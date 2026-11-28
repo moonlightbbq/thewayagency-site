@@ -150,6 +150,19 @@ describe('token URL scrub on the portal', () => {
     assert.equal(readToken('', entryA), 'tok-A');
     assert.equal(readToken('', entryB), 'tok-B');
   });
+  test('an anchor-jump entry (skip link) gets the token copied onto its empty state', () => {
+    const m = html.match(/window\.addEventListener\('hashchange', function \(\) \{[\s\S]*?\n\}\);/);
+    assert.ok(m, 'hashchange handler present');
+    let handler;
+    const history = makeHistory(null); // the new #main-content entry: empty state
+    const window = { addEventListener(ev, fn) { if (ev === 'hashchange') handler = fn; } };
+    vm.runInNewContext(m[0], { window, history, TOKEN: 'tok-A', Object });
+    handler();
+    assert.equal(readToken('', history), 'tok-A', 'a reload on that entry still finds the token');
+    assert.deepEqual(history.calls, [undefined], 'replaceState keeps the current URL and hash');
+    handler();
+    assert.equal(history.calls.length, 1, 'no rewrite when the entry already has the token');
+  });
   test('is the first script, right after the strict-origin referrer meta, before every subresource', () => {
     const metaAt = html.indexOf('<meta name="referrer" content="strict-origin">');
     const scrubAt = html.indexOf('<script>/* twa-url-scrub');
