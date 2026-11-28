@@ -16,7 +16,10 @@ const path = require('path');
 
 const SCRIPT = path.join(__dirname, '..', 'scripts', 'queue-status.js');
 // Far enough out that the horizon is entirely unreserved, so I1 is guaranteed.
-const FUTURE = '2026-12-01';
+// Relative to the real clock: the fixed '2026-12-01' broke on 2026-11-28, when the
+// real queue reserved a slot inside that date's horizon (reservations only ever
+// reach HORIZON_DAYS past today, so a year out stays empty).
+const FUTURE = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 function run(...args) {
   return spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
