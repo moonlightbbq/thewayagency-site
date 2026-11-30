@@ -423,7 +423,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont
 </div>
 </main>
 
-<div id="system-banner" style="display:none;padding:10px 20px;text-align:center;font-size:13px;font-weight:600;cursor:pointer" onclick="this.style.display='none'" role="alert"></div>
+<div id="system-banner" style="display:none;padding:10px 20px;text-align:center;font-size:13px;font-weight:600;cursor:pointer" data-action="dismiss-banner" role="alert"></div>
 
 <script>
 const SAGE_API = 'https://sage.thewayagency.com';
@@ -539,7 +539,7 @@ function renderStatusDashboard() {
   if (agent && agent.name) {
     // Validate photo URL to only allow https:// origins before injecting into src
     if (agent.photo && !agent.photo.startsWith('https://')) agent.photo = '';
-    const photo = agent.photo ? `<img src="${esc(agent.photo)}" alt="${esc(agent.name)}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">` : '';
+    const photo = agent.photo ? `<img src="${esc(agent.photo)}" alt="${esc(agent.name)}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;" data-hide-on-error>` : '';
     html += `<div class="card" style="padding:20px;margin-bottom:16px;display:flex;align-items:center;gap:16px">
       ${photo}
       <div>
@@ -615,6 +615,8 @@ function buildForm() {
   } else if (CONFIG.mode === 'risk_profile') {
     FIELDS = buildRiskProfileFields(CONFIG.requested);
   }
+  // L7a-07: one more pass so no builder can hand renderStep an unsafe key.
+  FIELDS = FIELDS.map(f => Object.assign({}, f, { key: safeKey(f.key) }));
 
   // Check if we need verification (phone or email fields present)
   const hasPhone = FIELDS.some(f => f.key === 'phone');
@@ -724,10 +726,10 @@ function buildMissingFields(requested) {
     'Total Project Value': { key: 'br_totalval', type: 'text', target: 'form_data', placeholder: 'e.g. $1,500,000' },
   };
 
-  return requested.map(label => {
+  return (Array.isArray(requested) ? requested : []).map(label => {
     const config = fieldMap[label];
     if (config) return { ...config, label };
-    return { key: label.toLowerCase().replace(/\s+/g, '_'), type: 'text', target: 'form_data', label, placeholder: '' };
+    return { key: safeKey(String(label).toLowerCase().replace(/\s+/g, '_')), type: 'text', target: 'form_data', label: String(label), placeholder: '' };
   });
 }
 
@@ -918,7 +920,7 @@ function buildFullAppFields(products) {
 function buildRiskProfileFields(requested) {
   const list = Array.isArray(requested) ? requested : [];
   const fields = list.map((r) => {
-    const k = (r.lob || '') + '.' + (r.key || '');
+    const k = safeKey((r.lob || '') + '.' + (r.key || ''));
     const f = { key: k, label: r.label || r.key, target: 'form_data' };
     if (r.type === 'bool') { f.type = 'select'; f.options = ['Yes', 'No']; }
     else if (r.type === 'currency') { f.type = 'text'; f.placeholder = 'e.g. $250,000'; }
@@ -931,7 +933,7 @@ function buildRiskProfileFields(requested) {
   });
   // Pre-fill from current values so the customer confirms instead of fills blank.
   list.forEach((r) => {
-    const k = (r.lob || '') + '.' + (r.key || '');
+    const k = safeKey((r.lob || '') + '.' + (r.key || ''));
     if (r.current == null || r.current === '') return;
     if (r.type === 'bool') FORM_DATA[k] = (r.current === 1 || r.current === '1' || r.current === true) ? 'Yes' : 'No';
     else FORM_DATA[k] = String(r.current);
@@ -964,27 +966,31 @@ function renderStep() {
     `<div class="progress-dot ${i < STEP ? 'done' : ''} ${i === STEP ? 'active' : ''}"></div>`
   ).join('');
 
+  // L7a-07: every label, key, option, placeholder and attribute below can come
+  // from staff-supplied portal fields (POST /api/portal/generate), so each one
+  // goes through esc() and keys are held to FIELD_KEY_RE (safeKey). No inline
+  // on* handler is built here: the delegated listeners near the end of this
+  // script read data-field-key, so no field value is ever parsed as script.
   const fieldsHtml = stepData.fields.map(f => {
-    const val = FORM_DATA[f.key] || '';
+    const key = safeKey(f.key);
+    const val = FORM_DATA[key] || '';
     if (f.type === 'select') {
-      const options = (f.options || []).map(o => `<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('');
+      const options = (f.options || []).map(o => { const ov = String(o); return `<option value="${esc(ov)}" ${val===ov?'selected':''}>${esc(ov)}</option>`; }).join('');
       return `<div class="field">
-        <label for="f_${f.key}">${f.label}</label>
-        <select id="f_${f.key}" onchange="saveField('${f.key}',this.value)">
+        <label for="f_${esc(key)}">${esc(f.label)}</label>
+        <select id="f_${esc(key)}" data-field-key="${esc(key)}">
           <option value="">Select...</option>${options}
         </select>
       </div>`;
     }
-    const needsValidation = ['zip','dob'].includes(f.key);
-    const displayVal = f.key === 'address' ? (FORM_DATA.address_display || val) : val;
-    const addrOninput = f.key === 'address' ? `FORM_DATA.address_display=''; saveField('${f.key}',this.value)` : `saveField('${f.key}',this.value)`;
+    const needsValidation = ['zip','dob'].includes(key);
+    const displayVal = key === 'address' ? (FORM_DATA.address_display || val) : val;
     return `<div class="field">
-      <label for="f_${f.key}">${f.label}</label>
-      <input id="f_${f.key}" type="${f.type}" value="${esc(displayVal)}" placeholder="${f.placeholder||''}"
-        ${f.pattern ? 'pattern="'+f.pattern+'"' : ''}
-        ${f.autocomplete ? 'autocomplete="'+f.autocomplete+'"' : ''}
-        oninput="${addrOninput}"
-        onblur="onFieldBlur(this,'${f.key}')">
+      <label for="f_${esc(key)}">${esc(f.label)}</label>
+      <input id="f_${esc(key)}" type="${esc(safeInputType(f.type))}" value="${esc(displayVal)}" placeholder="${esc(f.placeholder||'')}"
+        ${f.pattern ? 'pattern="'+esc(f.pattern)+'"' : ''}
+        ${f.autocomplete ? 'autocomplete="'+esc(f.autocomplete)+'"' : ''}
+        data-field-key="${esc(key)}">
       ${needsValidation ? '<div class="error-msg"></div>' : ''}
     </div>`;
   }).join('');
@@ -1041,7 +1047,7 @@ function renderVerifyStep(fields) {
         <label>Phone Number</label>
         <div class="verify-row">
           <input id="f_phone" type="tel" value="${esc(phoneVal)}" placeholder="(555) 123-4567"
-            oninput="saveField('phone',this.value); checkVerifyReady()"
+            data-field-key="phone" data-verify-ready
             ${phoneVerified ? 'disabled' : ''}>
           <button class="verify-btn ${phoneVerified?'verified':''}" id="btn-verify-phone"
             data-action="send-verify" data-channel="phone" ${phoneVerified?'disabled':''}>
@@ -1050,7 +1056,7 @@ function renderVerifyStep(fields) {
         </div>
         <div class="code-input-wrap" id="code-wrap-phone">
           <input id="code-phone" type="text" maxlength="6" placeholder="------"
-            oninput="checkCode('phone',this.value)">
+            data-code-channel="phone">
           <button class="verify-btn" data-action="send-verify" data-channel="phone" style="font-size:11px;padding:8px 12px">Resend</button>
         </div>
         <div class="verify-status" id="status-phone"></div>
@@ -1065,7 +1071,7 @@ function renderVerifyStep(fields) {
         <label>Email Address</label>
         <div class="verify-row">
           <input id="f_email" type="email" value="${esc(emailVal)}" placeholder="you@example.com"
-            oninput="saveField('email',this.value); checkVerifyReady()"
+            data-field-key="email" data-verify-ready
             ${emailVerified ? 'disabled' : ''}>
           <button class="verify-btn ${emailVerified?'verified':''}" id="btn-verify-email"
             data-action="send-verify" data-channel="email" ${emailVerified?'disabled':''}>
@@ -1074,7 +1080,7 @@ function renderVerifyStep(fields) {
         </div>
         <div class="code-input-wrap" id="code-wrap-email">
           <input id="code-email" type="text" maxlength="6" placeholder="------"
-            oninput="checkCode('email',this.value)">
+            data-code-channel="email">
           <button class="verify-btn" data-action="send-verify" data-channel="email" style="font-size:11px;padding:8px 12px">Resend</button>
         </div>
         <div class="verify-status" id="status-email"></div>
@@ -1282,7 +1288,7 @@ function buildDocUploadPage(name) {
           <div class="upload-text">Tap to take a photo or choose a file</div>
           <div style="font-size:11px;color:#94a3b8;margin-top:4px">Supports images (JPG, PNG) and PDFs</div>
         </div>
-        <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg" capture="environment" multiple style="display:none" onchange="handleFiles(this.files)">
+        <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg" capture="environment" multiple style="display:none" data-upload-input>
         <div id="upload-results" style="margin-top:16px"></div>
       </div>
     </div>`;
@@ -1415,7 +1421,14 @@ function fileToBase64(file) {
 }
 
 // ─── Utilities ───
-function esc(s) { if (!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s) { if (s == null || s === '') return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+// L7a-07: a field key becomes an element id and a FORM_DATA / payload key.
+// Only [A-Za-z0-9_.-] survives; anything else (quotes, angle brackets, spaces)
+// turns into "_", so a staff-supplied key can never close an attribute.
+const FIELD_KEY_RE = /[^A-Za-z0-9_.-]/g;
+function safeKey(k) { return String(k == null ? '' : k).replace(FIELD_KEY_RE, '_'); }
+const INPUT_TYPES = ['text', 'email', 'tel', 'date', 'number'];
+function safeInputType(t) { return INPUT_TYPES.includes(t) ? t : 'text'; }
 
 function showError(title, msg) {
   document.getElementById('root').innerHTML = `<div class="error-page"><h2>${esc(title)}</h2><p>${esc(msg)}</p></div>`;
@@ -1576,7 +1589,7 @@ function loadGoogleMaps() {
   if (!CONFIG?.has_google_maps || !CONFIG?.google_maps_key) return;
   if (window.google?.maps) { initAddressAutocomplete(); return; }
   const s = document.createElement('script');
-  s.src = `https://maps.googleapis.com/maps/api/js?key=${CONFIG.google_maps_key}&libraries=places&callback=_gmReady`;
+  s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(CONFIG.google_maps_key)}&libraries=places&callback=_gmReady`;
   s.async = true;
   s.defer = true;
   document.head.appendChild(s);
@@ -1597,7 +1610,37 @@ document.addEventListener('click', function(e) {
   else if (action === 'send-verify') sendVerification(el.dataset.channel);
   else if (action === 'submit-portal') submitPortal();
   else if (action === 'trigger-upload') document.getElementById('file-input').click();
+  else if (action === 'dismiss-banner') el.style.display = 'none';
 });
+
+// Field events, delegated (L7a-07, L7a-06): the rendered fields carry only
+// data-field-key / data-code-channel, never an inline handler, so the strict
+// CSP needs no 'unsafe-inline' and no field value is ever compiled as script.
+document.addEventListener('input', function(e) {
+  var el = e.target;
+  if (!el || !el.dataset) return;
+  if (el.dataset.codeChannel) { checkCode(el.dataset.codeChannel, el.value); return; }
+  var key = el.dataset.fieldKey;
+  if (!key || el.tagName === 'SELECT') return;
+  if (key === 'address') FORM_DATA.address_display = '';
+  saveField(key, el.value);
+  if (el.hasAttribute('data-verify-ready')) checkVerifyReady();
+});
+document.addEventListener('change', function(e) {
+  var el = e.target;
+  if (!el || !el.dataset) return;
+  if (el.tagName === 'SELECT' && el.dataset.fieldKey) saveField(el.dataset.fieldKey, el.value);
+  else if (el.hasAttribute('data-upload-input')) handleFiles(el.files);
+});
+document.addEventListener('focusout', function(e) {
+  var el = e.target;
+  if (el && el.tagName === 'INPUT' && el.dataset && el.dataset.fieldKey && !el.hasAttribute('data-verify-ready')) onFieldBlur(el, el.dataset.fieldKey);
+});
+// error does not bubble; listen in the capture phase.
+document.addEventListener('error', function(e) {
+  var el = e.target;
+  if (el && el.tagName === 'IMG' && el.hasAttribute('data-hide-on-error')) el.style.display = 'none';
+}, true);
 
 // Upload zone drag-and-drop
 var uploadZone = document.getElementById('upload-zone');

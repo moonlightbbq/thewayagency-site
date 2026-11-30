@@ -1096,10 +1096,10 @@ function showIntakeBanner(color, msg) {
       const avatarEl = document.getElementById('agent-avatar');
       if (card && avatarEl) {
         if (agent.avatar_url) {
-          avatarEl.innerHTML = '<img src="' + SAGE_API + agent.avatar_url + '" alt="' + agent.name + '">';
+          avatarEl.innerHTML = '<img src="' + esc(SAGE_API + agent.avatar_url) + '" alt="' + esc(agent.name) + '">';
         } else {
           const initials = agent.name.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
-          avatarEl.innerHTML = '<div class="agent-card__avatar-initials">' + initials + '</div>';
+          avatarEl.innerHTML = '<div class="agent-card__avatar-initials">' + esc(initials) + '</div>';
         }
         document.getElementById('agent-name').textContent = agent.name;
         const titleEl = document.getElementById('agent-title');
@@ -1109,9 +1109,9 @@ function showIntakeBanner(color, msg) {
         if (agent.phone) {
           var digits = agent.phone.replace(/\D/g, '');
           var display = digits.length === 10 ? '(' + digits.slice(0,3) + ') ' + digits.slice(3,6) + '-' + digits.slice(6) : agent.phone;
-          contactHtml += '<li><a href="tel:+1' + digits + '"><span style="font-size:13px;opacity:.6">&#128222;</span> ' + display + '</a></li>';
+          contactHtml += '<li><a href="tel:+1' + esc(digits) + '"><span style="font-size:13px;opacity:.6">&#128222;</span> ' + esc(display) + '</a></li>';
         }
-        if (agent.email) contactHtml += '<li><a href="mailto:' + agent.email + '"><span style="font-size:13px;opacity:.6">&#9993;</span> ' + agent.email + '</a></li>';
+        if (agent.email) contactHtml += '<li><a href="mailto:' + esc(agent.email) + '"><span style="font-size:13px;opacity:.6">&#9993;</span> ' + esc(agent.email) + '</a></li>';
         document.getElementById('agent-contact').innerHTML = contactHtml;
         card.classList.remove('hidden');
 
