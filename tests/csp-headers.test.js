@@ -5,18 +5,23 @@
  *
  *   node --test tests/          (npm test)
  */
-const { test, describe } = require('node:test');
+const { test, describe, before } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
 const HEADERS = fs.readFileSync(path.join(__dirname, '..', '_headers'), 'utf8');
 
+// The site-wide policy is the one in the /* block. The PII routes add a second,
+// stricter policy each (L7a-06, tests/pii-csp.test.js); no other block may.
 function csp() {
-  const lines = HEADERS.split('\n').filter((l) => /^\s+Content-Security-Policy:/.test(l));
-  assert.equal(lines.length, 1, 'expected exactly one Content-Security-Policy header');
+  const { policyFor } = require('../scripts/lib/pii-csp');
+  const value = policyFor(HEADERS, '/*');
+  assert.ok(value, 'the /* block has a Content-Security-Policy');
+  const count = HEADERS.split('\n').filter((l) => /^\s+Content-Security-Policy:/.test(l)).length;
+  assert.equal(count, 5, 'one site-wide policy plus one per PII route (/intake/*, /portal/*, /partner/*, /login)');
   const out = {};
-  for (const d of lines[0].replace(/^\s+Content-Security-Policy:\s*/, '').split(';')) {
+  for (const d of value.split(';')) {
     const [name, ...sources] = d.trim().split(/\s+/);
     if (name) out[name] = sources;
   }
@@ -24,7 +29,10 @@ function csp() {
 }
 
 describe('CSP (TECH-08)', () => {
-  const p = csp();
+  // Parsed in before(), never in the describe body: a throw there prints
+  // "not ok" but node --test still exits 0.
+  let p;
+  before(() => { p = csp(); });
   const want = {
     'script-src': ['https://tagmanager.google.com'],
     'style-src': ['https://tagmanager.google.com'],
@@ -41,7 +49,7 @@ describe('CSP (TECH-08)', () => {
 
   test("no directive allows 'unsafe-eval'", () => {
     for (const [dir, sources] of Object.entries(p)) assert.ok(!sources.includes("'unsafe-eval'"), `${dir} allows 'unsafe-eval'`);
-    assert.doesNotMatch(HEADERS.split('\n').find((l) => /Content-Security-Policy:/.test(l)), /unsafe-eval/);
+    for (const l of HEADERS.split('\n').filter((x) => /Content-Security-Policy:/.test(x))) assert.doesNotMatch(l, /unsafe-eval/);
   });
 
   test('the sources that were there before are kept', () => {
@@ -54,5 +62,12 @@ describe('CSP (TECH-08)', () => {
     assert.ok(p['font-src'].includes('https://fonts.gstatic.com'));
     assert.deepEqual(p['frame-ancestors'], ["'none'"]);
     assert.deepEqual(p['default-src'], ["'self'"]);
+  });
+});
+
+describe('X-XSS-Protection', () => {
+  test('is 0 site-wide (the legacy filter is off; CSP does the work, L7a-06 remediation)', () => {
+    const lines = HEADERS.split('\n').filter((l) => /^\s+X-XSS-Protection:/i.test(l));
+    assert.deepEqual(lines.map((l) => l.trim()), ['X-XSS-Protection: 0']);
   });
 });

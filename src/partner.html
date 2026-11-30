@@ -609,27 +609,27 @@
 </head>
 <body>
 
-<div class="system-banner" id="system-banner" role="alert" onclick="this.style.display='none'"></div>
+<div class="system-banner" id="system-banner" role="alert" data-action="dismiss-banner"></div>
 
 <!-- ═══ PORTAL SHELL ═══ -->
 <header class="portal-header">
   <div class="portal-header__inner">
     <div class="portal-header__brand">
       <img src="/src/assets/images/logo-horizontal-white.webp" alt="The Way Agency" class="portal-header__logo"
-           onerror="this.onerror=null;this.src='/src/assets/images/logo-horizontal-white.png'">
+           data-fallback-src="/src/assets/images/logo-horizontal-white.png">
       <div class="portal-header__text">
         <div class="portal-header__title">Partner Portal</div>
         <div class="portal-header__subtitle" id="header-partner-name"></div>
       </div>
     </div>
     <nav class="portal-header__nav" id="header-nav">
-      <button class="portal-header__link" id="login-btn" onclick="showLoginFlow()">Login</button>
+      <button class="portal-header__link" id="login-btn" data-action="login">Login</button>
       <div id="logged-in-nav" style="display:none;align-items:center;gap:16px">
-        <button class="portal-header__link active" data-view="refer" onclick="showView('refer',this)">New Referral</button>
-        <button class="portal-header__link" data-view="history" onclick="showView('history',this)">My Referrals</button>
-        <button class="portal-header__link" data-view="card" onclick="showView('card',this)">Referral Card</button>
+        <button class="portal-header__link active" data-view="refer" data-action="view">New Referral</button>
+        <button class="portal-header__link" data-view="history" data-action="view">My Referrals</button>
+        <button class="portal-header__link" data-view="card" data-action="view">Referral Card</button>
         <span class="portal-header__user" id="logged-in-label"></span>
-        <button class="portal-header__link portal-header__logout" onclick="logoutPartner()">Logout</button>
+        <button class="portal-header__link portal-header__logout" data-action="logout">Logout</button>
       </div>
     </nav>
   </div>
@@ -671,9 +671,9 @@
           </div>
           <div class="form-group">
             <label>Phone <span class="req">*</span></label>
-            <input type="tel" id="p_phone" autocomplete="tel" oninput="toggleTextPref()">
+            <input type="tel" id="p_phone" autocomplete="tel">
             <div class="text-pref-wrap hidden" id="text-pref">
-              <div class="text-toggle"><input type="checkbox" id="p_text_ok" checked><span class="text-toggle-track" onclick="var cb=document.getElementById('p_text_ok');cb.checked=!cb.checked"></span></div>
+              <div class="text-toggle"><input type="checkbox" id="p_text_ok" checked><span class="text-toggle-track" data-action="toggle-text-ok"></span></div>
               <span class="text-pref-label">Texting OK</span>
             </div>
           </div>
@@ -709,8 +709,7 @@
 
         <div class="form-group">
           <label>Need By Date</label>
-          <input type="text" id="p_need_by" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off"
-            oninput="autoFormatDate(this)" onblur="validateNeedByDate(this)">
+          <input type="text" id="p_need_by" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off">
         </div>
 
         <div class="form-group">
@@ -720,12 +719,12 @@
 
         <div class="form-group">
           <label>Attachments <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-          <div class="file-upload-area" id="file-drop-area" onclick="document.getElementById('file-input').click()">
+          <div class="file-upload-area" id="file-drop-area" data-action="pick-files">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
             <p>Drop files here or tap to browse</p>
             <p class="upload-hint">PDF, JPEG, or PNG &mdash; up to 10MB each</p>
           </div>
-          <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" style="display:none" onchange="handleFileSelect(this.files)">
+          <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" style="display:none">
           <div class="file-list" id="file-list"></div>
           <div class="file-upload-progress" id="file-progress">
             <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -734,7 +733,7 @@
         </div>
 
         <div class="form-error" id="refer-error"></div>
-        <button class="portal-btn" id="refer-btn" onclick="submitReferral()">Submit Referral</button>
+        <button class="portal-btn" id="refer-btn" data-action="submit-referral">Submit Referral</button>
       </div>
 
       <div id="refer-success" class="success-state hidden">
@@ -749,8 +748,8 @@
           <span id="refer-files-count"></span>
         </div>
         <div class="success-actions">
-          <button class="portal-btn" onclick="resetForm()" style="width:auto;padding:12px 32px">Submit Another</button>
-          <button class="btn-secondary" onclick="showView('history',document.querySelector('[data-view=history]'))">View My Referrals</button>
+          <button class="portal-btn" data-action="reset-form" style="width:auto;padding:12px 32px">Submit Another</button>
+          <button class="btn-secondary" data-action="view" data-target-view="history">View My Referrals</button>
         </div>
       </div>
     </div>
@@ -794,12 +793,12 @@
         <p>This portal is for referral partners of The Way Agency. If you're a partner, use the unique link we sent you — it has your access built in.</p>
 
         <div id="resend-section" style="margin-top:24px;text-align:left;max-width:360px;margin-left:auto;margin-right:auto">
-          <button id="resend-toggle" onclick="document.getElementById('resend-form').style.display='block';this.style.display='none'" style="padding:10px 24px;border:1.5px solid var(--border);border-radius:var(--border-radius);background:var(--white);color:var(--navy);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;width:100%">Resend My Link</button>
+          <button id="resend-toggle" data-action="show-resend" style="padding:10px 24px;border:1.5px solid var(--border);border-radius:var(--border-radius);background:var(--white);color:var(--navy);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;width:100%">Resend My Link</button>
           <div id="resend-form" style="display:none">
             <label style="font-size:var(--text-xs);font-weight:600;color:var(--navy);display:block;margin-bottom:6px">Enter the email address on file with us</label>
             <div style="display:flex;gap:8px">
-              <input id="resend-email" type="email" placeholder="you@example.com" style="flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--border-radius);font-size:var(--text-sm);font-family:var(--font-body)" onkeydown="if(event.key==='Enter')resendLink()">
-              <button onclick="resendLink()" style="padding:10px 20px;border:none;border-radius:var(--border-radius);background:var(--navy);color:var(--white);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap">Send</button>
+              <input id="resend-email" type="email" placeholder="you@example.com" style="flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--border-radius);font-size:var(--text-sm);font-family:var(--font-body)">
+              <button data-action="resend-link" style="padding:10px 20px;border:none;border-radius:var(--border-radius);background:var(--navy);color:var(--white);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap">Send</button>
             </div>
             <div id="resend-status" style="font-size:var(--text-xs);margin-top:8px;min-height:18px"></div>
           </div>
@@ -822,7 +821,7 @@
         <h3 id="auth-fail-title">Unable to Verify Your Link</h3>
         <p id="auth-fail-message">We couldn't connect to our system right now. This could be a temporary issue — try refreshing the page. If the problem continues, give us a call.</p>
         <p style="margin-top:16px">
-          <button onclick="location.reload()" style="padding:8px 20px;border:1.5px solid var(--border);border-radius:var(--border-radius);background:var(--white);color:var(--navy);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;margin-right:8px">Try Again</button>
+          <button data-action="reload" style="padding:8px 20px;border:1.5px solid var(--border);border-radius:var(--border-radius);background:var(--white);color:var(--navy);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;margin-right:8px">Try Again</button>
           <a href="tel:+15024135335" style="color:var(--blue);font-weight:500">Call</a> or <a href="sms:+15024135335" style="color:var(--blue);font-weight:500">text</a> (502) 413-5335
         </p>
       </div>
@@ -881,12 +880,15 @@ var PRODUCTS = [
   grid.setAttribute('role', 'group');
   grid.setAttribute('aria-label', 'Insurance products');
   grid.innerHTML = PRODUCTS.map(function(p) {
-    return '<div class="product-opt" role="checkbox" aria-checked="false" tabindex="0" data-pid="' + p.id + '" onclick="toggleProduct(this)" onkeydown="if(event.key===\' \'||event.key===\'Enter\'){event.preventDefault();toggleProduct(this)}"><span class="p-icon" aria-hidden="true">' + p.icon + '</span>' + p.label + '</div>';
+    return '<div class="product-opt" role="checkbox" aria-checked="false" tabindex="0" data-pid="' + esc(p.id) + '" data-action="toggle-product"><span class="p-icon" aria-hidden="true">' + p.icon + '</span>' + esc(p.label) + '</div>';
   }).join('');
 })();
 
 /* ── Init: read token from URL, authenticate silently ── */
 (function init() {
+  // L7a-08: the old shared offline queue had no owner; delete it unsent on any
+  // visit, with or without a token.
+  try { localStorage.removeItem('twa_partner_queue'); } catch(e) {}
   var params = new URLSearchParams(window.location.search);
   TOKEN = params.get('token');
 
@@ -912,7 +914,7 @@ var PRODUCTS = [
       try { localStorage.removeItem('twa_partner_session_' + TOKEN); } catch(e) {}
     }
   });
-  processQueue();
+  setTimeout(processQueue, 0); // after this script has defined the queue helpers below
 })();
 
 /* ── Resend portal link ── */
@@ -1185,9 +1187,13 @@ async function submitReferral() {
       errEl.style.display = 'block';
     }
   } catch(e) {
-    queueReferral(payload);
-    errEl.textContent = 'Saved offline \u2014 we\u2019ll submit automatically when you\u2019re back online.';
-    errEl.classList.add('visible', 'form-offline');
+    if (await queueReferral(payload)) {
+      errEl.textContent = 'Saved in this tab. We\u2019ll send it when you\u2019re back online; keep this tab open until then.';
+      errEl.classList.add('visible', 'form-offline');
+    } else {
+      errEl.textContent = 'We couldn\u2019t reach our system. Please try again in a moment.';
+      errEl.classList.add('visible');
+    }
     errEl.style.display = 'block';
   } finally {
     btn.innerHTML = 'Submit Referral'; btn.disabled = false;
@@ -1245,7 +1251,7 @@ function renderFileList() {
     return '<div class="file-item">' +
       '<span class="file-icon">' + icon + '</span>' +
       '<div class="file-info"><div class="file-name">' + escapeHtml(f.name) + '</div><div class="file-size">' + size + '</div></div>' +
-      '<button type="button" class="file-remove" onclick="removeFile(' + i + ')" title="Remove">&times;</button>' +
+      '<button type="button" class="file-remove" data-action="remove-file" data-idx="' + i + '" title="Remove">&times;</button>' +
     '</div>';
   }).join('');
 }
@@ -1322,31 +1328,96 @@ function resetForm() {
   document.getElementById('refer-error').style.display = 'none';
 }
 
-/* ── Offline Queue ── */
-function queueReferral(payload) {
+/* ── Offline Queue (L7a-08) ──
+   A referral that could not be sent (network error) waits in THIS TAB's
+   sessionStorage under a key derived from this partner's token, and is
+   replayed only with that same token: on the next load of this link in this
+   tab, and when the browser comes back online. sessionStorage, not
+   localStorage, so a referred client's details never outlive the tab on a
+   shared office computer, and another partner's link in another tab or a later
+   session can never pick them up. An item is dropped after one hard rejection
+   (a 4xx other than 408/429), after 24 hours, on logout, and when this tab
+   opens a different partner link. The old shared localStorage queue
+   (twa_partner_queue) had no owner, so it is deleted unsent. */
+var QUEUE_PREFIX = 'twa_partner_queue_';
+var QUEUE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+var _queueBusy = false;
+function queueStore() { try { return window.sessionStorage; } catch(e) { return null; } }
+async function queueKey(token) {
+  if (!token || !window.crypto || !window.crypto.subtle || !window.TextEncoder) return null;
+  var digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(token)));
+  var hex = Array.prototype.map.call(new Uint8Array(digest), function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  return QUEUE_PREFIX + hex.slice(0, 16);
+}
+function readQueue(store, key) {
+  try { var q = JSON.parse(store.getItem(key) || '[]'); return Array.isArray(q) ? q : []; } catch(e) { return []; }
+}
+function writeQueue(store, key, q) {
+  try { if (q.length) store.setItem(key, JSON.stringify(q)); else store.removeItem(key); } catch(e) {}
+}
+function dropOtherQueues(store, keepKey) {
+  try { localStorage.removeItem('twa_partner_queue'); } catch(e) {}
+  if (!store) return;
   try {
-    var queue = JSON.parse(localStorage.getItem('twa_partner_queue') || '[]');
-    queue.push({ payload: payload, ts: Date.now() });
-    localStorage.setItem('twa_partner_queue', JSON.stringify(queue));
+    var stale = [];
+    for (var i = 0; i < store.length; i++) {
+      var k = store.key(i);
+      if (k && k.indexOf(QUEUE_PREFIX) === 0 && k !== keepKey) stale.push(k);
+    }
+    stale.forEach(function(k) { store.removeItem(k); });
   } catch(e) {}
 }
-function processQueue() {
-  if (!TOKEN) return;
+/** Queue a referral for this partner. Resolves true only when it was saved. */
+async function queueReferral(payload) {
   try {
-    var queue = JSON.parse(localStorage.getItem('twa_partner_queue') || '[]');
-    if (!queue.length) return;
-    var remaining = [];
-    queue.forEach(function(item) {
-      fetch(SAGE_API + '/api/partners/portal/refer?token=' + encodeURIComponent(TOKEN), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(item.payload)
-      }).then(function(r) { return r.json(); }).then(function(d) {
-        if (!d.ok) remaining.push(item);
-      }).catch(function() { remaining.push(item); });
-    });
-    setTimeout(function() { localStorage.setItem('twa_partner_queue', JSON.stringify(remaining)); }, 5000);
-  } catch(e) {}
+    var store = queueStore();
+    var key = await queueKey(TOKEN);
+    if (!store || !key) return false;
+    var q = readQueue(store, key);
+    q.push({ payload: payload, ts: Date.now(), owner: key });
+    writeQueue(store, key, q);
+    return readQueue(store, key).length === q.length;
+  } catch(e) { return false; }
 }
+async function clearQueue() {
+  try { var store = queueStore(); var key = await queueKey(TOKEN); if (store && key) store.removeItem(key); } catch(e) {}
+}
+async function processQueue() {
+  if (!TOKEN || _queueBusy) return;
+  _queueBusy = true;
+  var sent = 0;
+  try {
+    var store = queueStore();
+    var key = await queueKey(TOKEN);
+    dropOtherQueues(store, key);
+    if (!store || !key) return;
+    var q = readQueue(store, key);
+    if (!q.length) return;
+    writeQueue(store, key, []); // out of storage while in flight; anything queued meanwhile is kept below
+    var keep = [];
+    for (var i = 0; i < q.length; i++) {
+      var item = q[i];
+      if (!item || item.owner !== key || !item.payload) continue;
+      var age = Date.now() - Number(item.ts);
+      if (!(age >= 0 && age < QUEUE_MAX_AGE_MS)) continue; // older than 24 h (or no valid time): drop unsent
+      try {
+        var r = await fetch(SAGE_API + '/api/partners/portal/refer?token=' + encodeURIComponent(TOKEN), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item.payload)
+        });
+        if (r.ok) { sent++; continue; }
+        if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) continue; // hard rejection: drop
+        keep.push(item); // 408, 429, 5xx: try again later (until 24 h)
+      } catch(e) { keep.push(item); }
+    }
+    writeQueue(store, key, keep.concat(readQueue(store, key)));
+  } catch(e) {
+  } finally {
+    _queueBusy = false;
+  }
+  if (sent) refreshData();
+}
+window.addEventListener('online', function() { processQueue(); });
 
 /* ── Refresh partner data ── */
 async function refreshData() {
@@ -1420,7 +1491,7 @@ function loadHistory() {
 
   html += '<div class="history-controls">';
   html += '<span class="history-count">' + referrals.length + ' referral' + (referrals.length !== 1 ? 's' : '') + '</span>';
-  html += '<select class="history-sort" onchange="currentSort=this.value;loadHistory()">';
+  html += '<select class="history-sort" data-change="history-sort">';
   html += '<option value="date-desc"' + (currentSort === 'date-desc' ? ' selected' : '') + '>Newest first</option>';
   html += '<option value="date-asc"' + (currentSort === 'date-asc' ? ' selected' : '') + '>Oldest first</option>';
   html += '<option value="status"' + (currentSort === 'status' ? ' selected' : '') + '>By status</option>';
@@ -1430,10 +1501,10 @@ function loadHistory() {
     var date = relativeDate(r.created_at);
     var prods = Array.isArray(r.products) ? r.products.join(', ') : (r.products || '');
 
-    html += '<div class="referral-card" id="ref-card-' + i + '" onclick="openTracker(\'' + esc(r.id) + '\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')openTracker(\'' + esc(r.id) + '\')" aria-label="View tracker for ' + esc(r.customer_name || r.reference) + '">';
-    html += '<div class="referral-card__top"><span class="referral-card__ref">#' + esc(r.reference) + '</span><span class="referral-card__date">' + date + '</span></div>';
+    html += '<div class="referral-card" id="ref-card-' + i + '" data-action="open-tracker" data-id="' + esc(r.id) + '" role="button" tabindex="0" aria-label="View tracker for ' + esc(r.customer_name || r.reference) + '">';
+    html += '<div class="referral-card__top"><span class="referral-card__ref">#' + esc(r.reference) + '</span><span class="referral-card__date">' + esc(date) + '</span></div>';
     html += '<div class="referral-card__mid"><div><div class="referral-card__client">' + esc(r.customer_name || '') + '</div><div class="referral-card__products">' + esc(prods) + '</div></div>';
-    html += '<div style="display:flex;align-items:center;gap:8px"><span class="status-badge status-' + esc(r.status || 'draft') + '">' + formatStatus(r.status) + '</span>';
+    html += '<div style="display:flex;align-items:center;gap:8px"><span class="status-badge status-' + esc(r.status || 'draft') + '">' + esc(formatStatus(r.status)) + '</span>';
     html += '<span class="referral-card__arrow">&rsaquo;</span></div></div>';
     html += '</div>';
   });
@@ -1475,7 +1546,7 @@ function loadTrackerData(submissionId) {
     .catch(function(err) {
       document.getElementById('tracker-content').innerHTML =
         '<div class="empty-state"><h3>Unable to load tracker</h3><p>' + esc(err.message) + '</p>' +
-        '<button class="tracker-back" onclick="showView(\'history\')">Back to Referrals</button></div>';
+        '<button class="tracker-back" data-action="view" data-target-view="history">Back to Referrals</button></div>';
     });
 }
 
@@ -1485,16 +1556,16 @@ function renderTracker(data) {
 
   // Header with back button
   html += '<div class="tracker-header">';
-  html += '<button class="tracker-back" onclick="showView(\'history\')">&#8592; Back</button>';
+  html += '<button class="tracker-back" data-action="view" data-target-view="history">&#8592; Back</button>';
   html += '<div><div class="tracker-client">' + esc(data.customer_name) + '</div>';
-  html += '<div class="tracker-ref">#' + esc(data.reference) + ' &middot; ' + esc(data.products.join(', ')) + '</div></div>';
+  html += '<div class="tracker-ref">#' + esc(data.reference) + ' &middot; ' + esc((data.products || []).join(', ')) + '</div></div>';
   html += '</div>';
 
   // Terminal status (declined, expired, closed)
   if (data.is_terminal) {
     var termClass = data.status === 'declined' ? 'declined' : data.status === 'expired' ? 'expired' : 'closed';
     var termLabel = data.status === 'declined' ? 'This referral was declined' : data.status === 'expired' ? 'This referral has expired' : 'This policy has been completed';
-    html += '<div class="tracker-terminal ' + termClass + '"><strong>' + termLabel + '</strong></div>';
+    html += '<div class="tracker-terminal ' + esc(termClass) + '"><strong>' + esc(termLabel) + '</strong></div>';
   } else {
     // Milestone stepper
     var reachedCount = 0;
@@ -1502,7 +1573,7 @@ function renderTracker(data) {
     var fillPct = data.milestones.length > 1 ? Math.max(0, (reachedCount - 1) / (data.milestones.length - 1) * 100) : 0;
 
     html += '<div class="tracker-stepper">';
-    html += '<div class="tracker-line"><div class="tracker-line__fill" style="width:' + fillPct + '%"></div></div>';
+    html += '<div class="tracker-line"><div class="tracker-line__fill" style="width:' + Number(fillPct) + '%"></div></div>';
     data.milestones.forEach(function(m, i) {
       var cls = m.reached ? 'reached' : '';
       // Mark the first unreached as "current"
@@ -1533,7 +1604,7 @@ function renderTracker(data) {
     tl.forEach(function(ev) {
       var d = ev.date ? new Date(ev.date.endsWith('Z') ? ev.date : ev.date + 'Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
       html += '<div class="tracker-timeline__item">';
-      if (d) html += '<div class="tracker-timeline__date">' + d + '</div>';
+      if (d) html += '<div class="tracker-timeline__date">' + esc(d) + '</div>';
       html += esc(ev.summary);
       html += '</div>';
     });
@@ -1544,7 +1615,7 @@ function renderTracker(data) {
 }
 
 /* ── Utilities ── */
-function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function formatStatus(s) {
   var map = { draft: 'Draft', submitted: 'Submitted', in_review: 'In Review', quoted: 'Quoted', bound: 'Bound', declined: 'Declined', expired: 'Expired', closed: 'Completed' };
   return map[s] || s || 'Draft';
@@ -1579,7 +1650,8 @@ function onLoginSuccess() {
 }
 
 function logoutPartner() {
-  // Clear session
+  // Clear session, and any referral still waiting to be sent (L7a-08)
+  clearQueue();
   SESSION_TOKEN = null;
   try { localStorage.removeItem('twa_partner_session_' + TOKEN); } catch(e) {}
   try { sessionStorage.removeItem('twa_partner_' + TOKEN); } catch(e) {}
@@ -1592,18 +1664,18 @@ function logoutPartner() {
   showView('refer');
 }
 
-/* ── Referral Card ── */
-function loadQRLib() {
-  return new Promise(function(resolve, reject) {
-    if (window.QRCode) return resolve();
-    var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js';
-    s.onload = resolve;
-    s.onerror = function() { reject(new Error('Failed to load QR library')); };
-    document.head.appendChild(s);
-  });
-}
-
+/* ── Referral Card ──
+   L7a-02 (security lap 2026-11): the card's QR code used to encode
+   https://thewayagency.com/partner?token=<this partner's access token>, so every
+   printed or downloaded card would have handed a working partner credential to
+   whoever scanned or photographed it. (The QR library it loaded from jsDelivr,
+   qrcode 1.5.4's build/ path, 404s, so no card ever carried one.)
+   The token never goes into printable output. The card has no QR code until
+   SAGE's GET /api/partners/portal returns a non-credential code for this
+   partner (partner.referral_card_code: a /Q/<code> flyer code from qr_codes),
+   which a self-hosted QR library would then encode as
+   https://thewayagency.com/Q/<code>. Until then it carries the website and the
+   phone number, and a prospect gets a quote there. */
 async function loadReferralCard() {
   var container = document.getElementById('card-content');
   if (!PARTNER_DATA || !TOKEN) {
@@ -1612,7 +1684,6 @@ async function loadReferralCard() {
   }
 
   var p = PARTNER_DATA.partner;
-  var portalUrl = 'https://thewayagency.com/partner?token=' + TOKEN;
 
   var html = '<div class="ref-card" id="ref-card-printable">';
 
@@ -1622,18 +1693,15 @@ async function loadReferralCard() {
     html += '<img src="' + SAGE_API + esc(p.logo_url) + '" alt="' + esc(p.company || p.name) + '" crossorigin="anonymous">';
     html += '<div class="ref-card__divider"></div>';
   }
-  html += '<img src="/src/assets/images/logo-horizontal.webp" alt="The Way Agency" onerror="this.onerror=null;this.src=\'/src/assets/images/logo-horizontal.png\'">';
+  html += '<img src="/src/assets/images/logo-horizontal.webp" alt="The Way Agency" data-fallback-src="/src/assets/images/logo-horizontal.png">';
   html += '</div>';
 
   // Copy
   html += '<h3>Need Insurance? We\u2019ve Got You.</h3>';
-  html += '<p>Scan to get a free quote from The Way Agency';
+  html += '<p>Get a free quote from The Way Agency';
   if (p.name) html += ' \u2014 referred by <strong>' + esc(p.name) + '</strong>';
   if (p.company) html += ', ' + esc(p.company);
   html += '.</p>';
-
-  // QR placeholder
-  html += '<div class="ref-card__qr" id="ref-card-qr"></div>';
 
   // Footer
   html += '<div class="ref-card__footer">';
@@ -1643,25 +1711,11 @@ async function loadReferralCard() {
 
   // Actions
   html += '<div class="ref-card-actions">';
-  html += '<button class="portal-btn" style="width:auto;padding:10px 28px;font-size:var(--text-sm)" onclick="printReferralCard()">Print Card</button>';
-  html += '<button class="btn-secondary" onclick="downloadReferralCard()">Download PNG</button>';
+  html += '<button class="portal-btn" style="width:auto;padding:10px 28px;font-size:var(--text-sm)" data-action="print-card">Print Card</button>';
+  html += '<button class="btn-secondary" data-action="download-card">Download PNG</button>';
   html += '</div>';
 
   container.innerHTML = html;
-
-  // Generate QR code
-  try {
-    await loadQRLib();
-    var qrContainer = document.getElementById('ref-card-qr');
-    if (qrContainer && window.QRCode) {
-      await QRCode.toCanvas(qrContainer.appendChild(document.createElement('canvas')), portalUrl, {
-        width: 160, margin: 2, color: { dark: '#173358', light: '#ffffff' }
-      });
-    }
-  } catch(e) {
-    var qrEl = document.getElementById('ref-card-qr');
-    if (qrEl) qrEl.innerHTML = '<div style="padding:12px;font-size:var(--text-xs);color:var(--gray)">QR code unavailable</div>';
-  }
 }
 
 function printReferralCard() {
@@ -1715,15 +1769,9 @@ function downloadReferralCard() {
     ctx.font = '300 13px Montserrat, Arial, sans-serif';
     var partnerName = (PARTNER_DATA.partner.name || '');
     var company = (PARTNER_DATA.partner.company || '');
-    ctx.fillText('Scan for a free quote from The Way Agency', 200, 140);
+    ctx.fillText('Get a free quote from The Way Agency', 200, 140);
     if (partnerName) {
       ctx.fillText('Referred by ' + partnerName + (company ? ', ' + company : ''), 200, 158);
-    }
-
-    // QR code (copy from existing canvas)
-    var qrCanvas = document.querySelector('#ref-card-qr canvas');
-    if (qrCanvas) {
-      ctx.drawImage(qrCanvas, 120, 180, 160, 160);
     }
 
     // Footer
@@ -1761,15 +1809,15 @@ function showVerifyGate(container) {
   html += '<h3>Verify Your Identity</h3>';
   html += '<p>To protect your clients\u2019 information, please verify your email before viewing referrals.</p>';
   html += '<div id="verify-flow" style="max-width:320px;margin:20px auto 0;text-align:left">';
-  html += '<button id="verify-send-btn" class="portal-btn" onclick="sendVerifyCode()" style="margin-bottom:12px">Send Verification Code</button>';
+  html += '<button id="verify-send-btn" class="portal-btn" data-action="send-verify-code" style="margin-bottom:12px">Send Verification Code</button>';
   html += '<div id="verify-code-section" class="hidden">';
   html += '<label style="font-size:var(--text-xs);font-weight:600;color:var(--navy);display:block;margin-bottom:6px">Enter the 6-digit code sent to <span id="verify-masked-email"></span></label>';
   html += '<div style="display:flex;gap:8px">';
-  html += '<input id="verify-code-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" placeholder="000000" style="flex:1;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--border-radius);font-size:20px;font-family:\'Courier New\',monospace;letter-spacing:6px;text-align:center" onkeydown="if(event.key===\'Enter\')checkVerifyCode()">';
-  html += '<button onclick="checkVerifyCode()" style="padding:12px 20px;border:none;border-radius:var(--border-radius);background:var(--navy);color:var(--white);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap">Verify</button>';
+  html += '<input id="verify-code-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" placeholder="000000" style="flex:1;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--border-radius);font-size:20px;font-family:\'Courier New\',monospace;letter-spacing:6px;text-align:center">';
+  html += '<button data-action="check-verify-code" style="padding:12px 20px;border:none;border-radius:var(--border-radius);background:var(--navy);color:var(--white);font-size:var(--text-sm);font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap">Verify</button>';
   html += '</div>';
   html += '<div id="verify-status" style="font-size:var(--text-xs);margin-top:8px;min-height:18px"></div>';
-  html += '<button id="verify-resend-btn" class="hidden" onclick="sendVerifyCode()" style="margin-top:8px;background:none;border:none;color:var(--blue);font-size:var(--text-xs);font-weight:500;cursor:pointer;font-family:var(--font-body);padding:0">Resend Code</button>';
+  html += '<button id="verify-resend-btn" class="hidden" data-action="send-verify-code" style="margin-top:8px;background:none;border:none;color:var(--blue);font-size:var(--text-xs);font-weight:500;cursor:pointer;font-family:var(--font-body);padding:0">Resend Code</button>';
   html += '</div></div></div>';
   container.innerHTML = html;
 }
@@ -1947,11 +1995,75 @@ window._initPartnerAutocomplete = function() {
   fetch(SAGE_API + '/api/config').then(function(r) { return r.json(); }).then(function(cfg) {
     if (!cfg.googleMapsKey) return;
     var s = document.createElement('script');
-    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + cfg.googleMapsKey + '&libraries=places&callback=_initPartnerAutocomplete&loading=async&v=weekly';
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(cfg.googleMapsKey) + '&libraries=places&callback=_initPartnerAutocomplete&loading=async&v=weekly';
     s.async = true; s.defer = true;
     document.head.appendChild(s);
   }).catch(function() {});
 })();
+
+/* ── Event delegation (L7a-07, L7a-06) ──
+   No element on this page carries an inline on* handler: rendered markup holds
+   only data-action / data-id / data-idx, and these listeners act on them. So a
+   server-supplied value is never compiled as script, and the strict CSP needs
+   no 'unsafe-inline'. */
+function navButton(view) { return document.querySelector('.portal-header__link[data-view="' + view + '"]'); }
+document.addEventListener('click', function(e) {
+  var el = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!el) return;
+  var a = el.getAttribute('data-action');
+  if (a === 'dismiss-banner') el.style.display = 'none';
+  else if (a === 'login') showLoginFlow();
+  else if (a === 'logout') logoutPartner();
+  else if (a === 'view') {
+    var v = el.getAttribute('data-view') || el.getAttribute('data-target-view');
+    showView(v, el.classList.contains('portal-header__link') ? el : navButton(v));
+  }
+  else if (a === 'toggle-text-ok') { var cb = document.getElementById('p_text_ok'); if (cb) cb.checked = !cb.checked; }
+  else if (a === 'pick-files') document.getElementById('file-input').click();
+  else if (a === 'submit-referral') submitReferral();
+  else if (a === 'reset-form') resetForm();
+  else if (a === 'show-resend') { document.getElementById('resend-form').style.display = 'block'; el.style.display = 'none'; }
+  else if (a === 'resend-link') resendLink();
+  else if (a === 'reload') location.reload();
+  else if (a === 'toggle-product') toggleProduct(el);
+  else if (a === 'remove-file') removeFile(parseInt(el.getAttribute('data-idx'), 10));
+  else if (a === 'open-tracker') openTracker(el.getAttribute('data-id'));
+  else if (a === 'print-card') printReferralCard();
+  else if (a === 'download-card') downloadReferralCard();
+  else if (a === 'send-verify-code') sendVerifyCode();
+  else if (a === 'check-verify-code') checkVerifyCode();
+});
+document.addEventListener('keydown', function(e) {
+  var t = e.target;
+  if (!t || !t.getAttribute) return;
+  var a = t.getAttribute('data-action');
+  if (a === 'toggle-product' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); toggleProduct(t); }
+  else if (a === 'open-tracker' && e.key === 'Enter') openTracker(t.getAttribute('data-id'));
+  else if (t.id === 'resend-email' && e.key === 'Enter') resendLink();
+  else if (t.id === 'verify-code-input' && e.key === 'Enter') checkVerifyCode();
+});
+document.addEventListener('change', function(e) {
+  var t = e.target;
+  if (!t) return;
+  if (t.id === 'file-input') handleFileSelect(t.files);
+  else if (t.getAttribute && t.getAttribute('data-change') === 'history-sort') { currentSort = t.value; loadHistory(); }
+});
+document.addEventListener('input', function(e) {
+  var t = e.target;
+  if (!t) return;
+  if (t.id === 'p_phone') toggleTextPref();
+  else if (t.id === 'p_need_by') autoFormatDate(t);
+});
+document.addEventListener('focusout', function(e) {
+  if (e.target && e.target.id === 'p_need_by') validateNeedByDate(e.target);
+});
+// error does not bubble; listen in the capture phase. One fallback per image.
+document.addEventListener('error', function(e) {
+  var t = e.target;
+  if (!t || t.tagName !== 'IMG') return;
+  var fb = t.getAttribute('data-fallback-src');
+  if (fb) { t.removeAttribute('data-fallback-src'); t.src = fb; }
+}, true);
 
 </script>
 </body>

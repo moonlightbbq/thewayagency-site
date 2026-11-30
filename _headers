@@ -6,6 +6,8 @@
 # - Batch 5: Added /admin/* no-store, X-Content-Type-Options on exports
 # - 2026-10 TECH-08: Google signals (*.g.doubleclick.net, *.google-analytics.com) and GTM Preview mode
 #   (tagmanager.google.com, font data:) per Google's tag CSP guide (2026-09-18). No 'unsafe-eval'.
+# - 2026-11 L7a-06: a second, strict CSP on /intake/*, /portal/*, /partner/* and /login (below);
+#   X-XSS-Protection 0 (the legacy filter is off; CSP does that job).
 
 /*
   X-Frame-Options: DENY
@@ -13,7 +15,7 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=()
-  X-XSS-Protection: 1; mode=block
+  X-XSS-Protection: 0
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://maps.googleapis.com https://maps.gstatic.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://*.clarity.ms https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://sage.thewayagency.com https://challenges.cloudflare.com https://vpic.nhtsa.dot.gov https://*.googleapis.com https://*.google.com https://www.google-analytics.com https://analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://*.clarity.ms https://region1.google-analytics.com https://*.g.doubleclick.net https://*.google-analytics.com https://www.googletagmanager.com; img-src 'self' data: https://sage.thewayagency.com https://*.gstatic.com https://*.googleapis.com https://*.google.com https://www.googletagmanager.com https://www.facebook.com https://www.google.com https://googleads.g.doubleclick.net https://*.clarity.ms https://*.g.doubleclick.net https://*.google-analytics.com; frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
 
 # Static assets — long cache, auto-purged on every deploy
@@ -33,15 +35,32 @@
 /
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Portal pages — no cache (dynamic content via API)
+# Portal pages — no cache (dynamic content via API).
+#
+# Strict CSP on the token, PII and sign-in pages (security lap 2026-11, L7a-06).
+# Pages sends this Content-Security-Policy AND the site-wide one above (it joins
+# repeated header values with a comma) and the browser enforces both, so these
+# narrow what /* allows: no 'unsafe-inline' script, no inline handlers, no
+# whole-CDN sources, and only the hosts each page needs. The policies come from
+# scripts/lib/pii-csp.js; tests/pii-csp.test.js checks these lines match it.
+# The hash token in each script-src is replaced at build time (scripts/build.js) with
+# the sha256 of each inline <script> in the BUILT page, and validate-build fails
+# if a built page runs an inline script its policy does not list.
 /intake/*
   Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; script-src 'self' {{pii-inline-script-hashes}} 'sha256-N7yH2mVSYyqifCmhwToX6OlFSyZO0ByotzoDGC3z3Zg=' https://challenges.cloudflare.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://*.clarity.ms https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://sage.thewayagency.com https://maps.gstatic.com https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://www.google.com https://googleads.g.doubleclick.net https://www.facebook.com https://*.clarity.ms; connect-src 'self' https://sage.thewayagency.com https://challenges.cloudflare.com https://maps.googleapis.com https://places.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.clarity.ms https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /portal/*
   Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; script-src {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://maps.googleapis.com https://maps.gstatic.com; script-src-elem {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://maps.googleapis.com https://maps.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://sage.thewayagency.com https://maps.gstatic.com https://maps.googleapis.com; connect-src 'self' https://sage.thewayagency.com https://maps.googleapis.com https://places.googleapis.com https://vpic.nhtsa.dot.gov; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /partner/*
   Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; script-src {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://maps.googleapis.com https://maps.gstatic.com; script-src-elem {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://maps.googleapis.com https://maps.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://sage.thewayagency.com https://maps.gstatic.com https://maps.googleapis.com; connect-src 'self' https://sage.thewayagency.com https://maps.googleapis.com https://places.googleapis.com; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Sign-in pointer page (L7a-03): no forms, no inline script.
+/login
+  Content-Security-Policy: default-src 'self'; script-src {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://challenges.cloudflare.com; script-src-elem {{pii-same-origin-scripts}} {{pii-inline-script-hashes}} https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://sage.thewayagency.com; connect-src 'self' https://sage.thewayagency.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # Admin panel — no cache (sensitive analytics data)
 /admin/*

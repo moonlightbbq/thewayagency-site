@@ -12,7 +12,6 @@
   <link rel="apple-touch-icon" href="/src/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
@@ -115,56 +114,38 @@
       <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
-  <section class="hero" style="min-height:30vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><h1 class="hero__title">Client Login</h1></div><div class="hero__accent"></div></section>
+  <section class="hero" style="min-height:30vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><h1 class="hero__title">Sign In</h1></div><div class="hero__accent"></div></section>
   <main id="main">
     <section class="section">
       <div class="container" style="max-width:900px;">
         <div class="login-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3xl);align-items:start;">
-          <!-- Login Form -->
+          <!-- Sign-in options (security lap 2026-11, L7a-03). This page used to
+               post passwords and magic-link requests to SAGE from the marketing
+               site. It now collects nothing: clients use the secure link we send
+               them, partners their partner link, and staff sign in on SAGE itself. -->
           <div>
             <div class="card" style="padding:var(--space-2xl);">
-              <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-xs);">Sign in to your account</h2>
-              <p style="font-size:var(--text-sm);color:var(--slate);margin-bottom:var(--space-xl);">Enter your email and we'll send you a secure login link.</p>
+              <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-xs);">Clients</h2>
+              <p style="font-size:var(--text-sm);color:var(--slate);margin-bottom:var(--space-lg);">There is no password to remember. When we need something from you or have something to share, we send you a secure link by email or text. Open the most recent link from us to see your application, upload documents and check your status.</p>
+              <p style="font-size:var(--text-sm);color:var(--slate);margin-bottom:var(--space-xl);">Can't find it? <a href="tel:+15024135335" style="color:var(--blue);font-weight:500;">Call</a> or <a href="sms:+15024135335" style="color:var(--blue);font-weight:500;">text</a> us at (502) 413-5335 and we'll send a new one.</p>
 
-              <div id="login-form">
-                <div class="form-group">
-                  <label for="login_email">Email Address</label>
-                  <input type="email" id="login_email" placeholder="you@example.com" required autocomplete="email">
-                </div>
-                <div id="login-error" style="display:none;color:#ef4444;font-size:12px;margin-bottom:12px;" role="alert" aria-live="polite"></div>
-                <button id="login-btn" class="btn btn--primary btn--lg" style="width:100%;">Send Magic Link</button>
+              <div style="padding-top:var(--space-lg);border-top:1px solid var(--border);">
+                <h2 style="font-size:var(--text-lg);margin-bottom:var(--space-xs);">Referral partners</h2>
+                <p style="font-size:var(--text-sm);color:var(--slate);margin-bottom:var(--space-md);">Open the partner portal link from your welcome email. Lost it? We can email it to you again.</p>
+                <a href="/partner/" id="login-partner-link" class="btn btn--outline" style="width:100%;text-align:center;">Partner Portal</a>
               </div>
 
-              <div id="login-success" style="display:none;text-align:center;padding:var(--space-lg) 0;">
-                <div style="width:48px;height:48px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);font-size:24px;">&#10003;</div>
-                <h3 style="margin-bottom:var(--space-xs);">Check your email</h3>
-                <p style="font-size:var(--text-sm);color:var(--slate);">We sent a login link to <strong id="login-email-sent"></strong>. It expires in 15 minutes.</p>
-                <button id="login-retry" class="btn btn--outline" style="margin-top:var(--space-lg);">Send Again</button>
-              </div>
-
-              <div style="text-align:center;margin-top:var(--space-lg);padding-top:var(--space-lg);border-top:1px solid var(--border);">
-                <button id="login-password-toggle" style="background:none;border:none;font-size:var(--text-sm);color:var(--blue);cursor:pointer;font-weight:500;">Log in with password instead</button>
-              </div>
-
-              <div id="login-password-form" style="display:none;margin-top:var(--space-lg);">
-                <div class="form-group">
-                  <label for="login_pass_email">Email</label>
-                  <input type="email" id="login_pass_email" autocomplete="email">
-                </div>
-                <div class="form-group">
-                  <label for="login_pass">Password</label>
-                  <input type="password" id="login_pass" autocomplete="current-password">
-                </div>
-                <div id="login-pass-error" style="display:none;color:#ef4444;font-size:12px;margin-bottom:12px;" role="alert" aria-live="polite"></div>
-                <button id="login-pass-btn" class="btn btn--primary btn--lg" style="width:100%;">Sign In</button>
-                <p style="text-align:center;margin-top:var(--space-sm);"><a href="#" id="login-forgot" style="font-size:var(--text-sm);color:var(--blue);">Forgot password?</a></p>
+              <div style="margin-top:var(--space-lg);padding-top:var(--space-lg);border-top:1px solid var(--border);">
+                <h2 style="font-size:var(--text-lg);margin-bottom:var(--space-xs);">Agency team</h2>
+                <p style="font-size:var(--text-sm);color:var(--slate);margin-bottom:var(--space-md);">Sign in on SAGE.</p>
+                <a href="https://sage.thewayagency.com/" id="login-sage-link" class="btn btn--primary btn--lg" style="width:100%;text-align:center;" rel="noopener">Sign in to SAGE</a>
               </div>
             </div>
           </div>
 
           <!-- Benefits -->
           <div style="padding-top:var(--space-lg);">
-            <h3 style="margin-bottom:var(--space-lg);">Your account gives you access to:</h3>
+            <h3 style="margin-bottom:var(--space-lg);">Your secure link gives you access to:</h3>
             <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
               <div style="display:flex;gap:12px;align-items:start;">
                 <div style="width:36px;height:36px;border-radius:8px;background:var(--linen);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -187,7 +168,7 @@
             </div>
             <div style="margin-top:var(--space-2xl);padding:var(--space-lg);background:var(--linen);border-radius:var(--border-radius);">
               <p style="font-size:var(--text-sm);line-height:1.6;color:var(--slate);margin:0;">
-                <strong style="color:var(--navy);">Don't have an account?</strong><br>
+                <strong style="color:var(--navy);">New to The Way Agency?</strong><br>
                 <a href="/intake/" style="color:var(--blue);font-weight:500;">Request a quote</a> and we'll set one up for you, or <a href="tel:+15024135335" style="color:var(--blue);font-weight:500;">call</a> or <a href="sms:+15024135335" style="color:var(--blue);font-weight:500;">text</a> us at (502) 413-5335.
               </p>
             </div>
@@ -196,100 +177,6 @@
       </div>
     </section>
 
-    <script>
-    (function() {
-      var SAGE = 'https://sage.thewayagency.com';
-      var emailInput = document.getElementById('login_email');
-      var btn = document.getElementById('login-btn');
-      var error = document.getElementById('login-error');
-      var form = document.getElementById('login-form');
-      var success = document.getElementById('login-success');
-      var sentEl = document.getElementById('login-email-sent');
-
-      function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-
-      function sendMagicLink() {
-        var email = emailInput.value.trim();
-        if (!email || !isValidEmail(email)) { error.style.display = 'block'; error.textContent = 'Please enter a valid email address.'; return; }
-        error.style.display = 'none';
-        btn.disabled = true; btn.textContent = 'Sending...';
-
-        if (window.dataLayer) dataLayer.push({ event: 'login_attempt', method: 'magic_link' });
-
-        fetch(SAGE + '/api/auth/magic-link', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
-        }).then(function(r) { return r.json(); }).then(function(data) {
-          if (data.ok || data.sent) {
-            form.style.display = 'none';
-            success.style.display = 'block';
-            sentEl.textContent = email;
-          } else {
-            error.style.display = 'block'; error.textContent = data.error || 'Unable to send login link. Please try again.';
-          }
-        }).catch(function() {
-          error.style.display = 'block'; error.textContent = 'Connection error. Please try again or call (502) 413-5335.';
-        }).finally(function() { btn.disabled = false; btn.textContent = 'Send Magic Link'; });
-      }
-
-      btn.addEventListener('click', sendMagicLink);
-      emailInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') sendMagicLink(); });
-      document.getElementById('login-retry').addEventListener('click', function() {
-        success.style.display = 'none'; form.style.display = 'block';
-      });
-
-      // Password fallback toggle
-      document.getElementById('login-password-toggle').addEventListener('click', function() {
-        var pf = document.getElementById('login-password-form');
-        pf.style.display = pf.style.display === 'none' ? 'block' : 'none';
-        this.textContent = pf.style.display === 'none' ? 'Log in with password instead' : 'Use magic link instead';
-      });
-
-      // Password login
-      document.getElementById('login-pass-btn').addEventListener('click', function() {
-        var email = document.getElementById('login_pass_email').value.trim();
-        var pass = document.getElementById('login_pass').value;
-        var err = document.getElementById('login-pass-error');
-        if (!email || !pass) { err.style.display = 'block'; err.textContent = 'Email and password required.'; return; }
-        err.style.display = 'none';
-        this.disabled = true; this.textContent = 'Signing in...';
-
-        if (window.dataLayer) dataLayer.push({ event: 'login_attempt', method: 'password' });
-
-        fetch(SAGE + '/api/auth/login', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, password: pass })
-        }).then(function(r) { return r.json(); }).then(function(data) {
-          if (data.ok && data.token) {
-            try { localStorage.setItem('twa_auth', data.token); } catch(e) {}
-            window.location.href = data.redirect || '/portal/';
-          } else {
-            err.style.display = 'block'; err.textContent = data.error || 'Invalid email or password.';
-          }
-        }).catch(function() {
-          err.style.display = 'block'; err.textContent = 'Connection error. Please try again.';
-        }).finally(function() {
-          document.getElementById('login-pass-btn').disabled = false;
-          document.getElementById('login-pass-btn').textContent = 'Sign In';
-        });
-      });
-
-      // Forgot password
-      document.getElementById('login-forgot').addEventListener('click', function(e) {
-        e.preventDefault();
-        var email = document.getElementById('login_pass_email').value.trim();
-        if (!email) { document.getElementById('login-pass-error').style.display = 'block'; document.getElementById('login-pass-error').textContent = 'Enter your email first.'; return; }
-        fetch(SAGE + '/api/auth/forgot-password', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
-        }).then(function() {
-          document.getElementById('login-pass-error').style.display = 'block';
-          document.getElementById('login-pass-error').style.color = '#16a34a';
-          document.getElementById('login-pass-error').textContent = 'If that email exists, we sent a reset link.';
-        }).catch(function() {});
-      });
-    })();
-    </script>
     <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Have a question?</h2><p class="cta-banner__text">We are here to help.</p><div class="cta-banner__actions"><a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a><a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a></div></div></section>
   </main>
   <footer class="footer">
