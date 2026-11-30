@@ -238,7 +238,10 @@ describe('the repo', () => {
     assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'scripts', 'build.js'), 'utf8'), /blog-writing/);
     const dp = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'deploy-protection.yml'), 'utf8');
     assert.match(dp, /fetch-depth: 0/);
-    assert.match(dp, /node scripts\/check-blog-writing\.js --changed "origin\/\$\{\{ github\.base_ref \}\}"/);
+    // The base branch reaches the script as an env value, never spliced into it
+    // (security lap 2026-11 workflow hygiene).
+    assert.match(dp, /BASE_REF: \$\{\{ github\.base_ref \}\}/);
+    assert.match(dp, /node scripts\/check-blog-writing\.js --changed "origin\/\$BASE_REF"/);
     assert.match(fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'publish-blog.yml'), 'utf8'), /--fail-on I4,I2b,I6,I7,I8,I9,W1\n/);
   });
 });

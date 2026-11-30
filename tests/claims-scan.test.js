@@ -13,6 +13,7 @@
  * builds in parallel, and a suite that reads build/ races it.
  */
 'use strict';
+const { escHtml } = require('../scripts/lib/html-safety');
 const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -246,7 +247,8 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         for (const name of intermediaries) if (html.includes(`carriers__logo">${name}<`)) problems.push(`${rel}: intermediary ${name} on the strip`);
         const cards = (html.match(/class="testimonial-card"/g) || []).length;
         if (cards !== wanted.length) problems.push(`${rel}: ${cards} testimonial cards, expected ${wanted.length}`);
-        for (const t of wanted) if (!html.includes(t.text)) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
+        // Printed as encoded text (scripts/lib/html-safety.js escHtml, L7b-02).
+        for (const t of wanted) if (!html.includes(escHtml(t.text))) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
         for (const p of scanHtml(html, rel)) problems.push(`${rel}: ${p}`);
       }
     }

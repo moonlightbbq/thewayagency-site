@@ -16,6 +16,13 @@ const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, re
 const { renderHubTeam, renderHubCarriers, renderRatingLine } = require('./hub-proof');
 // The Google rating badge: "<rating> on Google" linking to the listing, or nothing (TRUST-14).
 const { renderReviewBadge } = require('../lib/review-badge');
+// Output encoding (security lap 2026-11, L7b-02 / L5c-02). Every value from
+// data/*.json is text: esc() in an element or a quoted attribute, jsonLd() in
+// a JSON-LD <script>. Only the MARKUP_FIELDS of scripts/lib/html-safety.js
+// (landing-page context_sections[].body, which carries internal links) go
+// through the allowlist sanitiser, safeInlineHtml(). Markup the templates
+// write themselves (<br>, the hero accent <span>) is never from data.
+const { escHtml, jsonLd, safeInlineHtml } = require('../lib/html-safety');
 
 // ─── HTML Escape Helper ────────────────────────
 
@@ -29,10 +36,13 @@ function quoteCtaLabel(name) {
   return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
 }
 
-function esc(str) {
-  if (!str) return '';
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
+// Text for HTML: scripts/lib/html-safety.js escHtml (keeps a character
+// reference already in the data, e.g. testimonials' &#39;).
+const esc = escHtml;
+
+// A replacement for String.prototype.replace that is never read as a pattern
+// ("$&", "$'" in a data value would otherwise splice the template).
+const literal = (s) => () => s;
 
 // The states the agency is licensed in: data/entity.json licensed_states
 // (scripts/lib/licensed-states.js). Hub eyebrows and trust bars state the hub's
@@ -47,7 +57,7 @@ const HUB_HOURS_TEXT = 'Call or text Mon–Fri, 9–5 ET';
 
 function renderHubTrustBar(stateFull) {
   return `    <div class="trust-bar"><div class="trust-bar__inner">
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Licensed in ${stateFull}</div>
+      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Licensed in ${esc(stateFull)}</div>
       <div class="trust-bar__divider"></div>
       <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Independent agency</div>
       <div class="trust-bar__divider"></div>
@@ -61,16 +71,16 @@ function renderBreadcrumbs(items) {
   // items: [{ name, url }] — last item has no url (current page)
   const htmlItems = items.map((item, i) => {
     if (i < items.length - 1) {
-      return `<a href="${canonicalHref(item.url)}">${item.name}</a>`;
+      return `<a href="${esc(canonicalHref(item.url))}">${esc(item.name)}</a>`;
     }
-    return `<span>${item.name}</span>`;
+    return `<span>${esc(item.name)}</span>`;
   }).join(' <span style="color:var(--gray);margin:0 4px;">›</span> ');
 
   const html = `    <nav aria-label="Breadcrumb" style="max-width:var(--max-width);margin:0 auto;padding:var(--space-md) var(--space-xl);font-size:var(--text-sm);color:var(--slate);">
       ${htmlItems}
     </nav>`;
 
-  const schema = JSON.stringify({
+  const schema = jsonLd({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": items.map((item, i) => ({
@@ -103,7 +113,7 @@ function generateCarrierMarquee(carriers, lineKey) {
   const lineCarriers = getCarriersForLine(carriers, lineKey);
   if (!lineCarriers.length) return '';
   const carrierItems = lineCarriers.map(c =>
-    `<span class="carriers__logo">${c.name}</span>`
+    `<span class="carriers__logo">${esc(c.name)}</span>`
   ).join('\n          ');
   return `
     <section class="carriers">
@@ -152,10 +162,10 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = []) {
           ${revs.map(r => `
           <div class="testimonial-card">
             <span class="testimonial-card__quote-mark">&ldquo;</span>
-            <div class="testimonial-card__stars">${starSvg.repeat(r.rating)}</div>
-            <p class="testimonial-card__text">${r.text}</p>
-            <p class="testimonial-card__author">${r.name}</p>
-            <p class="testimonial-card__source">${r.source === 'google' ? 'Google Review' : r.source}</p>
+            <div class="testimonial-card__stars">${starSvg.repeat(Math.max(0, Math.min(5, Math.floor(Number(r.rating) || 0))))}</div>
+            <p class="testimonial-card__text">${esc(r.text)}</p>
+            <p class="testimonial-card__author">${esc(r.name)}</p>
+            <p class="testimonial-card__source">${r.source === 'google' ? 'Google Review' : esc(r.source)}</p>
           </div>`).join('')}
         </div>
       </div>
@@ -175,26 +185,33 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
 
   // Flyer redirects (Y-76): first in <head>, before GTM; '' on every page but two.
   const flyer = pagePath ? flyerRedirectScript(pagePath) : '';
+  // Every value here is text (titles and descriptions come from data): encoded
+  // once, here, so no caller can forget. `schema` is JSON-LD the callers build
+  // with jsonLd().
+  const t = esc(title);
+  const d = esc(description);
+  const ogT = esc(ogTitle || title);
+  const ogD = esc(ogDescription || description);
   return `<head>
   <meta charset="UTF-8">${flyer ? `
   ${flyer}` : ''}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
-  <meta name="description" content="${description}">
-  <link rel="canonical" href="${canonical}">${robots ? `
-  <meta name="robots" content="${robots}">` : ''}
-  <meta property="og:title" content="${ogTitle || title}">
-  <meta property="og:description" content="${ogDescription || description}">
+  <title>${t}</title>
+  <meta name="description" content="${d}">
+  <link rel="canonical" href="${esc(canonical)}">${robots ? `
+  <meta name="robots" content="${esc(robots)}">` : ''}
+  <meta property="og:title" content="${ogT}">
+  <meta property="og:description" content="${ogD}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${ogUrl || canonical}">
+  <meta property="og:url" content="${esc(ogUrl || canonical)}">
   <meta property="og:site_name" content="The Way Agency">
   <meta property="og:image" content="https://www.thewayagency.com/src/assets/images/logo-social.jpg">
   <meta property="og:image:width" content="631">
   <meta property="og:image:height" content="631">
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${ogTitle || title}">
-  <meta name="twitter:description" content="${ogDescription || description}">
+  <meta name="twitter:title" content="${ogT}">
+  <meta name="twitter:description" content="${ogD}">
   <meta name="twitter:image" content="https://www.thewayagency.com/src/assets/images/logo-social.jpg">
   <meta name="theme-color" content="#173358">
   <meta name="google-site-verification" content="UR_730X-tkdo6fvlzh_yGux9csokDdBhdEJANQAYlEo">
@@ -213,13 +230,16 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
 </head>`;
 }
 
+// `title` is markup the caller builds (it may carry the template's <br> or the
+// accent <span>): callers escape any data in it. eyebrow, subtitle and the
+// buttons are text and are encoded here.
 function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant }) {
   const height = minHeight || '40vh';
   const variantClass = variant ? ` hero--${variant}` : '';
-  const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${eyebrow}</p>` : '';
-  const subtitleHtml = subtitle ? `\n      <p class="hero__subtitle">${subtitle}</p>` : '';
+  const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${esc(eyebrow)}</p>` : '';
+  const subtitleHtml = subtitle ? `\n      <p class="hero__subtitle">${esc(subtitle)}</p>` : '';
   const bgStyleAttr = bgStyle ? ` style="${bgStyle}"` : '';
-  const buttonsHtml = buttons && buttons.length > 0 ? `\n      <div class="hero__actions">\n${buttons.map(b => `        <a href="${b.href}" class="${b.className || 'btn btn--primary btn--lg'}">${b.text}</a>`).join('\n')}\n      </div>` : '';
+  const buttonsHtml = buttons && buttons.length > 0 ? `\n      <div class="hero__actions">\n${buttons.map(b => `        <a href="${esc(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}\n      </div>` : '';
   return `  <section class="hero${variantClass}" style="min-height:${height};">
     <div class="hero__bg"${bgStyleAttr}></div>
     <div class="hero__texture"></div>
@@ -230,25 +250,27 @@ function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, var
   </section>`;
 }
 
+// title, text and the buttons are text (they carry data: product, city and
+// carrier names), encoded here.
 function renderCTA({ title, text, buttons, contactMethods }, office) {
   const showContact = contactMethods !== false;
   return `    <section class="cta-banner">
       <div class="container">
-        <h2 class="cta-banner__title">${title}</h2>
-        <p class="cta-banner__text">${text}</p>
+        <h2 class="cta-banner__title">${esc(title)}</h2>
+        <p class="cta-banner__text">${esc(text)}</p>
         <div class="cta-banner__actions">
-${buttons.map(b => `          <a href="${b.href}" class="${b.className || 'btn btn--primary btn--lg'}">${b.text}</a>`).join('\n')}
+${buttons.map(b => `          <a href="${esc(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
         </div>${showContact ? `
         <div class="contact-methods">
           <a href="tel:+15024135335">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            ${office.phone}
+            ${esc(office.phone)}
           </a>
           <a href="sms:+15024135335">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Text us
           </a>
-          <a href="mailto:${office.email}">
+          <a href="mailto:${esc(office.email)}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             Email
           </a>
@@ -276,12 +298,12 @@ function renderInlineForm(formId, hiddenFields) {
           <form class="inline-quote-form" data-ab-arm="control" action="/intake/" method="get" novalidate>
 ${hiddenHtml}
             <input type="hidden" name="src" value="inline">
-            <label for="${formId}-name" class="sr-only">Your name</label>
-            <input id="${formId}-name" type="text" data-field="name" placeholder="Your name" required autocomplete="name">
-            <label for="${formId}-email" class="sr-only">Email address</label>
-            <input id="${formId}-email" type="email" data-field="email" placeholder="Email address" required autocomplete="email">
-            <label for="${formId}-phone" class="sr-only">Phone (optional)</label>
-            <input id="${formId}-phone" type="tel" data-field="phone" placeholder="Phone (optional)" autocomplete="tel">
+            <label for="${esc(formId)}-name" class="sr-only">Your name</label>
+            <input id="${esc(formId)}-name" type="text" data-field="name" placeholder="Your name" required autocomplete="name">
+            <label for="${esc(formId)}-email" class="sr-only">Email address</label>
+            <input id="${esc(formId)}-email" type="email" data-field="email" placeholder="Email address" required autocomplete="email">
+            <label for="${esc(formId)}-phone" class="sr-only">Phone (optional)</label>
+            <input id="${esc(formId)}-phone" type="tel" data-field="phone" placeholder="Phone (optional)" autocomplete="tel">
             <!-- Honeypot - display:none, never off-screen. display:none is what
                  actually defeats autofill (Chrome and the password managers skip
                  it, but fill an off-screen field and 403 a real lead at sage's
@@ -378,9 +400,9 @@ function generateHubPage(lineKey, ctx) {
   const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
   function productCard(p) {
-    return `          <a href="${canonicalHref(p.url)}" class="card" style="text-decoration:none;">
-            <h3 class="card__title">${p.name}</h3>
-            <p class="card__text">${p.summary.split('.').slice(0, 2).join('.') + '.'}</p>
+    return `          <a href="${esc(canonicalHref(p.url))}" class="card" style="text-decoration:none;">
+            <h3 class="card__title">${esc(p.name)}</h3>
+            <p class="card__text">${esc(String(p.summary || '').split('.').slice(0, 2).join('.') + '.')}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`;
   }
@@ -440,7 +462,7 @@ ${renderHead({
     ogDescription: config.description,
     ogUrl: `https://www.thewayagency.com${config.canonical}`,
     schema: `<script type="application/ld+json">
-  ${JSON.stringify({
+  ${jsonLd({
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `https://www.thewayagency.com${config.canonical}#service`,
@@ -450,10 +472,10 @@ ${renderHead({
       "url": `https://www.thewayagency.com${config.canonical}`,
       "provider": orgRef(),
       "areaServed": stateAreaServed(areaServedStates({ line: lineKey }))
-    }, null, 2)}
+    }, 2)}
   </script>
   <script type="application/ld+json">
-  ${JSON.stringify({
+  ${jsonLd({
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": config.hero.eyebrow + " Products",
@@ -463,7 +485,7 @@ ${renderHead({
         "name": p.name,
         "url": pageUrl(p.url)
       }))
-    }, null, 2)}
+    }, 2)}
   </script>
   <script type="application/ld+json">
   ${hubBreadcrumbs.schema}
@@ -536,38 +558,41 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const displayFaqs = allFaqs.slice(0, 5);
 
   const directAnswerSection = rc.direct_answer ? `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${rc.direct_answer}</p>` : `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${product.summary}</p>`;
+      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(rc.direct_answer)}</p>` : `
+      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(product.summary)}</p>`;
+
+  // The product's name in running text, lower case and encoded.
+  const pname = esc(String(product.name).toLowerCase());
 
   const whoNeedsSection = rc.who_needs_it ? `
-      <h2>Who needs ${product.name.toLowerCase()}?</h2>
-      <p>${rc.who_needs_it}</p>` : (product.requirement ? `
-      <h2>Is ${product.name.toLowerCase()} required?</h2>
-      <p>${product.requirement}</p>` : '');
+      <h2>Who needs ${pname}?</h2>
+      <p>${esc(rc.who_needs_it)}</p>` : (product.requirement ? `
+      <h2>Is ${pname} required?</h2>
+      <p>${esc(product.requirement)}</p>` : '');
 
   const coversSection = rc.what_it_covers && rc.what_it_covers.length > 0 ? `
-      <h2>What does ${product.name.toLowerCase()} cover?</h2>
+      <h2>What does ${pname} cover?</h2>
       <ul class="coverage-list">
-        ${rc.what_it_covers.map(c => `<li>${c}</li>`).join('\n        ')}
+        ${rc.what_it_covers.map(c => `<li>${esc(c)}</li>`).join('\n        ')}
       </ul>` : '';
 
   const doesntCoverSection = (rc.what_it_doesnt_cover && rc.what_it_doesnt_cover.length > 0) ? `
-      <h2>What ${product.name.toLowerCase()} does NOT cover</h2>
+      <h2>What ${pname} does NOT cover</h2>
       <ul class="exclusion-list">
-        ${rc.what_it_doesnt_cover.map(e => `<li>${e}</li>`).join('\n        ')}
+        ${rc.what_it_doesnt_cover.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : (product.common_exclusions && product.common_exclusions.length > 0 ? `
-      <h2>What ${product.name.toLowerCase()} does NOT cover</h2>
+      <h2>What ${pname} does NOT cover</h2>
       <ul class="exclusion-list">
-        ${product.common_exclusions.map(e => `<li>${e}</li>`).join('\n        ')}
+        ${product.common_exclusions.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : '');
 
   const costSection = rc.cost_narrative ? `
-      <h2>What does ${product.name.toLowerCase()} cost?</h2>
-      <p>${rc.cost_narrative}</p>` : (product.typical_cost_range ? `
-      <h2>What does ${product.name.toLowerCase()} cost?</h2>
+      <h2>What does ${pname} cost?</h2>
+      <p>${esc(rc.cost_narrative)}</p>` : (product.typical_cost_range ? `
+      <h2>What does ${pname} cost?</h2>
       <p>
-        In our experience: <strong>${product.typical_cost_range}</strong>.
-        ${product.cost_factors ? 'Key factors that affect your premium include: ' + product.cost_factors.join(', ') + '.' : ''}
+        In our experience: <strong>${esc(product.typical_cost_range)}</strong>.
+        ${product.cost_factors ? 'Key factors that affect your premium include: ' + esc(product.cost_factors.join(', ')) + '.' : ''}
         As an independent agency, we compare the insurance companies we're appointed with and match you with the right one for your situation.
       </p>` : '');
 
@@ -577,11 +602,11 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
         ${displayFaqs.map(f => `
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${f.question}</h3>
+            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(f.question)}</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;transition:transform 0.2s;pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="faq-item__answer">
-            <p>${f.answer}</p>
+            <p>${esc(f.answer)}</p>
           </div>
         </div>`).join('')}
       </section>` : '';
@@ -594,10 +619,10 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
     "mainEntity": [
       ${displayFaqs.map(f => `{
         "@type": "Question",
-        "name": ${JSON.stringify(f.question)},
+        "name": ${jsonLd(f.question)},
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": ${JSON.stringify(f.answer)}
+          "text": ${jsonLd(f.answer)}
         }
       }`).join(',\n      ')}
     ]
@@ -608,7 +633,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const relatedLinks = (product.related_products || []).map(rId => {
     const rp = allProducts.find(p => p.id === rId);
     if (!rp) return '';
-    return `<li><a href="${canonicalHref(rp.url)}"><strong>${rp.name}</strong></a>  -  ${rp.summary ? rp.summary.split('.')[0] + '.' : ''}</li>`;
+    return `<li><a href="${esc(canonicalHref(rp.url))}"><strong>${esc(rp.name)}</strong></a>  -  ${rp.summary ? esc(String(rp.summary).split('.')[0] + '.') : ''}</li>`;
   }).filter(Boolean).join('\n        ');
 
   const allLines = {
@@ -645,7 +670,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
 
   const productUrl = pageUrl(product.url);
   const serviceSchema = `<script type="application/ld+json">
-  ${JSON.stringify({
+  ${jsonLd({
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${productUrl}#service`,
@@ -655,11 +680,11 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
     "provider": orgRef(),
     "areaServed": stateAreaServed(areaServedStates({ line: lineKey, productId: product.id })),
     "description": product.summary || ''
-  }, null, 2).replace(/</g, '\\u003c')}
+  }, 2)}
   </script>${faqSchema}`;
 
   const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug })
-    .replace('%%FORM_HEADING%%', `Let's find the right ${product.name.toLowerCase()} for you`)
+    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${pname} for you`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.');
 
   const breadcrumbs = renderBreadcrumbs([
@@ -689,8 +714,8 @@ ${renderNav()}
 
 ${renderHero({
     eyebrow: lineName,
-    title: product.h1 || product.name,
-    buttons: [{ href: `/intake/?product=${product.id}`, text: quoteCtaLabel(product.name), className: 'btn btn--primary btn--lg' }],
+    title: esc(product.h1 || product.name),
+    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: quoteCtaLabel(product.name), className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
   })}
@@ -722,7 +747,7 @@ ${renderCTA({
       title: `Ready to talk about ${product.name.toLowerCase()}?`,
       text: "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure.",
       buttons: [
-        { href: `/intake/?product=${product.id}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: '/contact', text: 'Request a Review', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
@@ -747,6 +772,21 @@ function hubH1(h1, place) {
   return i < 0 ? text : `${text.slice(0, i)}<span class="hero__title-accent">${name}</span>${text.slice(i + name.length)}`;
 }
 
+// A hub's context block (city or county): the context paragraphs and the
+// closing line are text; each context_sections[] heading is text and its body
+// the one data field that carries links on purpose (internal links), printed
+// through the allowlist sanitiser (scripts/lib/html-safety.js MARKUP_FIELDS).
+// The rendered markup is unchanged for the data of record.
+function renderContext(place) {
+  const paras = String(place.context || '').split(/\n\n+/).map(p => `        <p>${esc(p.trim())}</p>`).join('\n');
+  const sections = (place.context_sections || []).map(s => {
+    const sectionId = String(s.slug || String(s.heading || '').split(/\s+/)[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `        <h3 id="${sectionId}">${esc(s.heading)}</h3>\n        <p>${safeInlineHtml(s.body)}</p>`;
+  }).join('\n');
+  const closing = place.context_closing ? `        <p>${esc(place.context_closing)}</p>` : '';
+  return `${paras}\n${sections}\n${closing}`;
+}
+
 function generateCityPage(city, ctx) {
   const { office, landingData, renderNav, renderFooter, renderScripts } = ctx;
 
@@ -756,15 +796,15 @@ function generateCityPage(city, ctx) {
   const faqs = Array.isArray(city.faqs) ? city.faqs : [];
   const faqAccordion = faqs.length > 0 ? `
         <section class="faq-section" style="margin-top:var(--space-2xl);">
-          <h2>Frequently asked questions about insurance in ${city.city}</h2>
+          <h2>Frequently asked questions about insurance in ${esc(city.city)}</h2>
 ${faqs.map(f => `          <div class="faq-item">
             <button class="faq-item__question" aria-expanded="false">
-              <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${f.question}</h3>
+              <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(f.question)}</h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;transition:transform 0.2s;pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="faq-item__answer">
               <div class="faq-item__answer-inner">
-                <p>${f.answer}</p>
+                <p>${esc(f.answer)}</p>
               </div>
             </div>
           </div>`).join('\n')}
@@ -777,15 +817,15 @@ ${faqs.map(f => `          <div class="faq-item">
     "mainEntity": [
 ${faqs.map(f => `      {
         "@type": "Question",
-        "name": ${JSON.stringify(f.question)},
-        "acceptedAnswer": { "@type": "Answer", "text": ${JSON.stringify(f.answer)} }
+        "name": ${jsonLd(f.question)},
+        "acceptedAnswer": { "@type": "Answer", "text": ${jsonLd(f.answer)} }
       }`).join(',\n')}
     ]
   }
   </script>` : '';
 
   const cityFormHtml = renderInlineForm(city.slug, { city: city.city, state: city.state })
-    .replace('%%FORM_HEADING%%', `Get an insurance quote in ${city.city}`)
+    .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(city.city)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 
   // One breadcrumb trail, printed and in JSON-LD (TECH-01). The parent is
@@ -817,7 +857,7 @@ ${renderNav()}
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${STATE_NAMES[city.state] || city.state}`,
-    title: hubH1(city.h1, city.city) || `Insurance in <span class="hero__title-accent">${city.city}</span>, ${city.state}`,
+    title: hubH1(city.h1, city.city) || `Insurance in <span class="hero__title-accent">${esc(city.city)}</span>, ${esc(city.state)}`,
     subtitle: `Personal, commercial, and life insurance for ${city.city} families and businesses.`,
     buttons: [
       { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
@@ -834,15 +874,10 @@ ${renderHubTrustBar(STATE_NAMES[city.state] || city.state)}
 
     <section class="section">
       <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
-        <h2>Why ${city.city} families and businesses choose The Way Agency</h2>
-${city.context.split(/\n\n+/).map(p => `        <p>${p.trim()}</p>`).join('\n')}
-${(city.context_sections || []).map(s => {
-          const sectionId = (s.slug || s.heading.split(/\s+/)[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          return `        <h3 id="${sectionId}">${s.heading}</h3>\n        <p>${s.body}</p>`;
-        }).join('\n')}
-${city.context_closing ? `        <p>${city.context_closing}</p>` : ''}${renderHubCarriers(city, ctx)}
+        <h2>Why ${esc(city.city)} families and businesses choose The Way Agency</h2>
+${renderContext(city)}${renderHubCarriers(city, ctx)}
 
-        <h2>Insurance options in ${city.city}</h2>
+        <h2>Insurance options in ${esc(city.city)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
           return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
@@ -857,8 +892,8 @@ ${cityFormHtml}
 ${faqAccordion}${renderGuides(`/insurance/${city.slug}`, ctx, 'Local guides')}${renderNearby(city.slug, ctx)}
 
         <h2>How it works</h2>
-        <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${office.phone}. We just need basic info to get started.</p>
-        <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${city.city}.</p>
+        <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
+        <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(city.city)}.</p>
         <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
         <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
       </div>
@@ -898,15 +933,15 @@ function generateCountyPage(county, ctx) {
   const faqs = Array.isArray(county.faqs) ? county.faqs : [];
   const faqAccordion = faqs.length > 0 ? `
         <section class="faq-section" style="margin-top:var(--space-2xl);">
-          <h2>Frequently asked questions about insurance in ${countyName}</h2>
+          <h2>Frequently asked questions about insurance in ${esc(countyName)}</h2>
 ${faqs.map(f => `          <div class="faq-item">
             <button class="faq-item__question" aria-expanded="false">
-              <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${f.question}</h3>
+              <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(f.question)}</h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;transition:transform 0.2s;pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="faq-item__answer">
               <div class="faq-item__answer-inner">
-                <p>${f.answer}</p>
+                <p>${esc(f.answer)}</p>
               </div>
             </div>
           </div>`).join('\n')}
@@ -919,8 +954,8 @@ ${faqs.map(f => `          <div class="faq-item">
     "mainEntity": [
 ${faqs.map(f => `      {
         "@type": "Question",
-        "name": ${JSON.stringify(f.question)},
-        "acceptedAnswer": { "@type": "Answer", "text": ${JSON.stringify(f.answer)} }
+        "name": ${jsonLd(f.question)},
+        "acceptedAnswer": { "@type": "Answer", "text": ${jsonLd(f.answer)} }
       }`).join(',\n')}
     ]
   }
@@ -936,7 +971,7 @@ ${faqs.map(f => `      {
   const defaultDescription = `Insurance agency serving ${countyName}, ${stateAbbr}. Home, auto, commercial, farm, and life insurance.`;
 
   const countyFormHtml = renderInlineForm(county.slug, { county: countyName, state: stateAbbr })
-    .replace('%%FORM_HEADING%%', `Get an insurance quote in ${countyName}`)
+    .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(countyName)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 
   return `<!DOCTYPE html>
@@ -957,7 +992,7 @@ ${renderNav()}
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${stateFull}`,
-    title: hubH1(county.h1, countyName) || `Insurance in <span class="hero__title-accent">${countyName}</span>, ${stateAbbr}`,
+    title: hubH1(county.h1, countyName) || `Insurance in <span class="hero__title-accent">${esc(countyName)}</span>, ${esc(stateAbbr)}`,
     subtitle: `Personal, commercial, farm, and life insurance for ${countyName} families and businesses.`,
     buttons: [
       { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
@@ -974,15 +1009,10 @@ ${renderHubTrustBar(stateFull)}
 
     <section class="section">
       <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
-        <h2>Why ${countyName} families and businesses choose The Way Agency</h2>
-${county.context.split(/\n\n+/).map(p => `        <p>${p.trim()}</p>`).join('\n')}
-${(county.context_sections || []).map(s => {
-          const sectionId = (s.slug || s.heading.split(/\s+/)[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          return `        <h3 id="${sectionId}">${s.heading}</h3>\n        <p>${s.body}</p>`;
-        }).join('\n')}
-${county.context_closing ? `        <p>${county.context_closing}</p>` : ''}${renderHubCarriers(county, ctx)}
+        <h2>Why ${esc(countyName)} families and businesses choose The Way Agency</h2>
+${renderContext(county)}${renderHubCarriers(county, ctx)}
 
-        <h2>Insurance options in ${countyName}</h2>
+        <h2>Insurance options in ${esc(countyName)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
           return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
@@ -997,8 +1027,8 @@ ${countyFormHtml}
 ${faqAccordion}${renderGuides(`/insurance/${county.slug}`, ctx, 'Local guides')}${renderNearby(county.slug, ctx)}
 
         <h2>How it works</h2>
-        <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${office.phone}. We just need basic info to get started.</p>
-        <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${countyName}.</p>
+        <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
+        <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(countyName)}.</p>
         <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
         <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
       </div>
@@ -1026,10 +1056,13 @@ ${renderScripts()}
 function generateIndustryPage(ind, ctx) {
   const { office, renderNav, renderFooter, renderScripts } = ctx;
 
-  const coverageList = ind.typical_coverage.map(c => `<li>${c}</li>`).join('\n            ');
+  const coverageList = (ind.typical_coverage || []).map(c => `<li>${esc(c)}</li>`).join('\n            ');
+  // The industry's name in running text: as written and lower case, encoded.
+  const iname = esc(ind.name);
+  const inameLc = esc(String(ind.name).toLowerCase());
 
   const indFormHtml = renderInlineForm(ind.slug, { industry: ind.slug, line: 'commercial' })
-    .replace('%%FORM_HEADING%%', `Get a quote for your ${ind.name.toLowerCase().replace(/s$/, '')} business`)
+    .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${esc(String(ind.name).toLowerCase().replace(/s$/, ''))} business`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us about your business and we\'ll come back with coverage options from carriers that specialize in your industry.');
 
   // One breadcrumb trail, printed and in JSON-LD (TECH-01).
@@ -1044,11 +1077,11 @@ function generateIndustryPage(ind, ctx) {
 <html lang="en">
 ${renderHead({
     title: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
-    description: `Insurance for ${ind.name.toLowerCase()} in ${LICENSED_NAMES}. ${ind.description.split('.')[0]}. Get a quote.`,
-    canonical: `https://www.thewayagency.com/industries/${ind.slug}`,
+    description: `Insurance for ${String(ind.name).toLowerCase()} in ${LICENSED_NAMES}. ${String(ind.description || '').split('.')[0]}. Get a quote.`,
+    canonical: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     ogTitle: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
     ogDescription: `Insurance for ${ind.name.toLowerCase()} in ${LICENSED_NAMES}. Get a quote.`,
-    ogUrl: `https://www.thewayagency.com/industries/${ind.slug}`,
+    ogUrl: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     // The page's Service JSON-LD comes from schema-generator.js _buildIndustryService.
     schema: `<script type="application/ld+json">${crumbs.schema}</script>`,
   })}
@@ -1058,10 +1091,10 @@ ${renderNav()}
 
 ${renderHero({
     eyebrow: 'Industry Specialty',
-    title: `Insurance for<br>${ind.name}`,
+    title: `Insurance for<br>${iname}`,
     subtitle: ind.description,
     buttons: [
-      { href: `/intake/?line=commercial&industry=${ind.slug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+      { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
       { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
@@ -1074,22 +1107,22 @@ ${crumbs.html}
   <main id="main">
     <section class="section">
       <div class="container container--narrow">
-        <h2>What ${ind.name.toLowerCase()} typically need</h2>
-        <p>Based on our experience working with ${ind.name.toLowerCase()} across ${LICENSED_NAMES}, here are the coverage types you should have in place:</p>
+        <h2>What ${inameLc} typically need</h2>
+        <p>Based on our experience working with ${inameLc} across ${LICENSED_NAMES}, here are the coverage types you should have in place:</p>
         <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
             ${coverageList}
         </ul>
 
         <h2>Kentucky-specific requirements</h2>
-        <p>${ind.ky_notes}</p>
-        <p>We represent carriers including specialty markets for ${ind.name.toLowerCase()}, which means we can often find coverage that generalist agencies cannot. We also handle certificates of insurance, additional insured endorsements, and audit support.</p>
+        <p>${esc(ind.ky_notes)}</p>
+        <p>We represent carriers including specialty markets for ${inameLc}, which means we can often find coverage that generalist agencies cannot. We also handle certificates of insurance, additional insured endorsements, and audit support.</p>
 
 ${indFormHtml}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
         <p><a href="/industries/">All industries we insure</a></p>
 
-        <h2>Why choose The Way Agency for ${ind.name.toLowerCase()} insurance?</h2>
-        <p><strong>Industry experience.</strong> We understand the specific risks, contract requirements, and coverage gaps that ${ind.name.toLowerCase()} face. We don't sell generic policies  -  we build programs that match real-world operations.</p>
+        <h2>Why choose The Way Agency for ${inameLc} insurance?</h2>
+        <p><strong>Industry experience.</strong> We understand the specific risks, contract requirements, and coverage gaps that ${inameLc} face. We don't sell generic policies  -  we build programs that match real-world operations.</p>
         <p><strong>Carrier access.</strong> As an independent agency, we access markets that captive agents and direct-to-carrier sites cannot. For specialty trades, this access is the difference between getting covered and getting declined.</p>
         <p><strong>Certificate management.</strong> We handle COIs, additional insured requests, and evidence of coverage quickly. When you need a certificate for a job site by tomorrow morning, we make it happen.</p>
         <p><strong>Claims advocacy.</strong> When something goes wrong on a job, we help you navigate the claims process and push back on the carrier when needed. We work for you, not the insurance company.</p>
@@ -1097,10 +1130,10 @@ ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
     </section>
 
 ${renderCTA({
-      title: `Get coverage for your ${ind.name.toLowerCase().replace(/s$/, '')} business`,
+      title: `Get coverage for your ${String(ind.name).toLowerCase().replace(/s$/, '')} business`,
       text: "We'll build a program that matches your operations, contracts, and budget.",
       buttons: [
-        { href: `/intake/?line=commercial&industry=${ind.slug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
@@ -1144,7 +1177,7 @@ ${renderHead({
     ogDescription: description,
     ogUrl: url,
     schema: `<script type="application/ld+json">
-  ${JSON.stringify({
+  ${jsonLd({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       '@id': `${url}#webpage`,
@@ -1152,7 +1185,7 @@ ${renderHead({
       name: 'Business insurance by industry',
       publisher: orgRef(),
       hasPart: (industries || []).map((ind) => ({ '@type': 'WebPage', name: `Insurance for ${ind.name}`, url: `https://www.thewayagency.com/industries/${ind.slug}` })),
-    }, null, 2).replace(/</g, '\\u003c')}
+    }, 2)}
   </script>
   <script type="application/ld+json">${crumbs.schema}</script>`,
   })}
@@ -1209,19 +1242,22 @@ function generateCarrierPage(carrier, line, ctx) {
 
   const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
+  // The carrier's name, encoded once for the page body.
+  const cname = esc(carrier.name);
+
   const productCards = linkedProducts.length > 0 ? `
-        <h2>Coverage lines we place with ${carrier.name}</h2>
+        <h2>Coverage lines we place with ${cname}</h2>
         <div class="grid grid--3" style="margin:var(--space-lg) 0 var(--space-2xl);">
-${linkedProducts.map(p => `          <a href="${canonicalHref(p.url)}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-lg);">${p.name}</h3>
+${linkedProducts.map(p => `          <a href="${esc(canonicalHref(p.url))}" class="card" style="text-decoration:none;">
+            <h3 class="card__title" style="font-size:var(--text-lg);">${esc(p.name)}</h3>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n')}
         </div>` : '';
 
   const strengthsList = (carrier.strengths || []).length > 0 ? `
-        <h2>Why we recommend ${carrier.name}</h2>
+        <h2>Why we recommend ${cname}</h2>
         <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
-          ${carrier.strengths.map(s => `<li>${s}</li>`).join('\n          ')}
+          ${carrier.strengths.map(s => `<li>${esc(s)}</li>`).join('\n          ')}
         </ul>` : '';
 
   // No rating is printed until it carries an as-of date and a source (TRUST-05:
@@ -1239,12 +1275,12 @@ ${linkedProducts.map(p => `          <a href="${canonicalHref(p.url)}" class="ca
 ${renderHead({
     title: `${carrier.name} Insurance | The Way Agency`,
     description: `${carrier.name} insurance through The Way Agency. ${carrier.description || `We represent ${carrier.name} for ${lineName.toLowerCase()}.`}`,
-    canonical: `https://www.thewayagency.com/carriers/${carrier.slug}`,
+    canonical: `https://www.thewayagency.com/carriers/${encodeURIComponent(carrier.slug)}`,
     ogTitle: `${carrier.name} Insurance | The Way Agency`,
     ogDescription: carrier.description || `We represent ${carrier.name} at The Way Agency.`,
-    ogUrl: `https://www.thewayagency.com/carriers/${carrier.slug}`,
+    ogUrl: `https://www.thewayagency.com/carriers/${encodeURIComponent(carrier.slug)}`,
     schema: `<script type="application/ld+json">
-  ${JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":carrier.name,"description":carrier.description||`${carrier.name} insurance carrier represented by The Way Agency.`})}
+  ${jsonLd({"@context":"https://schema.org","@type":"Organization","name":carrier.name,"description":carrier.description||`${carrier.name} insurance carrier represented by The Way Agency.`})}
   </script>`,
   })}
 <body>
@@ -1253,7 +1289,7 @@ ${renderNav()}
 
 ${renderHero({
     eyebrow: 'Our Carriers',
-    title: carrier.name,
+    title: cname,
     subtitle: carrier.description || `We represent ${carrier.name} for ${lineName.toLowerCase()}.`,
     buttons: [
       { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
@@ -1270,8 +1306,8 @@ ${breadcrumbs.html}
         ${productCards}
         ${strengthsList}
         <h2>How it works</h2>
-        <p>As an independent agency, we represent ${carrier.name} alongside other insurance companies. When you request a quote, we compare options from multiple companies — including ${carrier.name} — to find the best combination of coverage, service, and price for your specific situation.</p>
-        <p>You get the strength and backing of ${carrier.name} with the personal service and advocacy of a local, independent agent.</p>
+        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from multiple companies — including ${cname} — to find the best combination of coverage, service, and price for your specific situation.</p>
+        <p>You get the strength and backing of ${cname} with the personal service and advocacy of a local, independent agent.</p>
       </div>
     </section>
 
@@ -1324,14 +1360,14 @@ function generateCarriersIndex(carriers, ctx) {
 
   // Ratings are not printed (see generateCarrierPage); the card text is the
   // description's first sentence without cutting "U.S." short.
-  const featuredCards = featured.map(c => `          <a href="/carriers/${c.slug}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-xl);">${c.name}</h3>
-            <p class="card__text">${firstSentence(c.description)}</p>
+  const featuredCards = featured.map(c => `          <a href="/carriers/${esc(c.slug)}" class="card" style="text-decoration:none;">
+            <h3 class="card__title" style="font-size:var(--text-xl);">${esc(c.name)}</h3>
+            <p class="card__text">${esc(firstSentence(c.description))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n');
 
   const standardList = standard.map(c => {
-    return `<li style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border);">${c.name}</li>`;
+    return `<li style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border);">${esc(c.name)}</li>`;
   }).join('\n            ');
 
   return `<!DOCTYPE html>
@@ -1343,14 +1379,14 @@ ${renderHead({
     ogTitle: 'Our Insurance Carriers | The Way Agency',
     ogDescription: 'We represent insurance carriers to find you the best coverage and price.',
     ogUrl: 'https://www.thewayagency.com/carriers/',
-    schema: JSON.stringify({
+    schema: jsonLd({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": "https://www.thewayagency.com/carriers/#webpage",
       "url": "https://www.thewayagency.com/carriers/",
       "name": "Our Insurance Carriers",
       "publisher": orgRef()
-    }, null, 2),
+    }, 2),
   })}
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>

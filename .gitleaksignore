@@ -1,0 +1,11 @@
+# Reviewed gitleaks false positives in history (security lap 2026-11, L7b-03).
+# Each is a low-entropy test vector in a test file (an HMAC test secret or a
+# token dated 2099), not a credential. Format: <commit>:<file>:<rule>:<line>.
+# Only past commits belong here; a hit in a new commit is fixed, not listed.
+0ef961d0598c2e2b3720b35b46b0cb03b47b92b4:tests/calendar-lost-update.test.js:generic-api-key:141
+3565b7974d0ba563f5dc457042c9f557b14c437b:tests/review-reply-binding.test.js:generic-api-key:41
+7e394f07e5c522877e56d93aac927327eb8a719c:tests/review-reply-binding.test.js:generic-api-key:41
+d177a235af7d2c350b0a3a2087d22bfd9c0bfdfc:tests/review-reply-binding.test.js:generic-api-key:29
+d177a235af7d2c350b0a3a2087d22bfd9c0bfdfc:tests/review-reply-binding.test.js:generic-api-key:32
+ff39f3302a4d70a633d71723d79c21f4eb0f7afd:tests/publish-review-stamp.test.js:generic-api-key:34
+ff39f3302a4d70a633d71723d79c21f4eb0f7afd:tests/render-review-gate.test.js:generic-api-key:33

@@ -19,8 +19,10 @@ on:
   workflow_dispatch:
     # Allow manual trigger from GitHub Actions UI
 
-permissions:
-  contents: write
+# Nothing by default (security lap 2026-11); the one job below gets
+# contents: write, which its commit-and-push step needs. Actions are pinned
+# to a full commit SHA.
+permissions: {}
 
 # One group for both workflows: each reads and commits the calendar, so an
 # overlap (a delayed publish run, a manual dispatch) would send a reviewer two
@@ -35,12 +37,14 @@ concurrency:
 jobs:
   final-review-reminders:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
 

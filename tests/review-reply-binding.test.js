@@ -38,7 +38,7 @@ const q = require('../scripts/lib/content-queue');
 const SECRET = 'test-vector-secret-test-vector-secret';
 const VECTOR_BYTES = Buffer.from('---\ntitle: "Café Test Vector"\nslug: test-vector-post\n---\n\nBody with é and — dash.\n', 'utf8');
 const VECTOR = { slug: 'test-vector-post', reviewerEmail: 'Test.Reviewer@Example.com', publishDate: '2099-12-31', content: VECTOR_BYTES };
-const VECTOR_TOKEN = '20991231.c0841c3afd9ee10b.B052nW4erF6M4Z3xZk-Q_S';
+const VECTOR_TOKEN = '20991231.c0841c3afd9ee10b.B052nW4erF6M4Z3xZk-Q_S'; // gitleaks:allow (test vector, dated 2099)
 
 // SAGE's signature on an approval (sage-server src/email/blog-review-guard.js
 // signApproval, written to the calendar entry as approval_mac). The site

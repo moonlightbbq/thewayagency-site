@@ -1,0 +1,18 @@
+# gitleaks configuration for this repo (security lap 2026-11, L7b-03).
+# Used by the "Secret scan (gitleaks)" step of the `test` job in
+# .github/workflows/deploy-protection.yml and by scripts/check-secrets.sh
+# (the pre-commit hook) when gitleaks is installed.
+#
+# The default rule set, plus one path allowlist. Reviewed false positives in
+# history are listed by fingerprint in .gitleaksignore; a test vector in the
+# current tree carries an inline "gitleaks:allow" comment. Never allowlist a
+# directory or a rule to silence a real hit: remove and rotate the secret.
+
+title = "thewayagency-site"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "data/.checksums.json holds SHA-256 digests of the data files (tooling output), never a credential"
+paths = ['''^data/\.checksums\.json$''']

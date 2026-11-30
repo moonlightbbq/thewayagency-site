@@ -29,14 +29,24 @@ if [ -n "$STAGED" ]; then
   fi
 fi
 
-# 2) Secret scanner (gitleaks if installed, grep fallback).
-if [ -x scripts/check-secrets.sh ]; then
-  scripts/check-secrets.sh || {
-    echo ""
-    echo "BLOCKED: secret scanner found a hit. Review above and remove before committing."
-    echo "To bypass (DANGEROUS):  git commit --no-verify"
-    exit 1
-  }
+# 2) Secret scanner (gitleaks if installed, grep fallback), over what is staged.
+#    This repo is public: a committed secret is world-readable at once. The
+#    scanner is part of the repo (scripts/check-secrets.sh); if it is missing or
+#    not executable the hook FAILS (security lap 2026-11, L7b-03: it used to
+#    skip silently, and the file had never existed, so no commit was scanned).
+SCANNER=scripts/check-secrets.sh
+if [ ! -x "$SCANNER" ]; then
+  echo "" >&2
+  echo "BLOCKED: the secret scanner $SCANNER is missing or not executable, so this commit cannot be scanned." >&2
+  echo "Restore it (git checkout -- $SCANNER; chmod +x $SCANNER) and commit again." >&2
+  echo "To bypass (DANGEROUS, nothing is scanned):  git commit --no-verify" >&2
+  exit 1
 fi
+"$SCANNER" --staged || {
+  echo ""
+  echo "BLOCKED: secret scanner found a hit. Review above and remove before committing."
+  echo "To bypass (DANGEROUS):  git commit --no-verify"
+  exit 1
+}
 
 exit 0

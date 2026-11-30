@@ -277,6 +277,38 @@ if (jsonLdUrlIssues === 0) pass('JSON-LD URLs reference valid paths');
   else if (blogProblems === 0) pass(`Blog HTML: ${blogPages} blog pages carry no javascript:, no event-handler attribute and no script URL; their posts hold only the generator's elements and attributes`);
 }
 
+// 7e1. Data-driven pages (security lap 2026-11, L5c-02 / L7b-02): the pages
+// scripts/builders/pages.js renders from data/*.json carry no "javascript:", no
+// event-handler or srcdoc attribute and no script URL. Their template has none
+// (src/js/app.js wires the buttons), so any one came from data.
+{
+  const { activeContentProblems } = require('./lib/blog-html-guard');
+  const DATA_PAGE_DIRS = ['personal', 'commercial', 'life', 'health', 'insurance', 'industries', 'carriers'];
+  let pages = 0;
+  let problems = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file);
+    if (!DATA_PAGE_DIRS.includes(rel.split(path.sep)[0])) continue;
+    pages++;
+    for (const p of activeContentProblems(fs.readFileSync(file, 'utf8'), rel)) { error(`Data page active content: ${p}`); problems++; }
+  }
+  if (pages === 0) error(`Data page active content: no built pages found under ${DATA_PAGE_DIRS.join(', ')}`);
+  else if (problems === 0) pass(`Data pages: ${pages} pages built from data carry no javascript:, no event-handler attribute and no script URL`);
+}
+
+// 7e1b. Markup in data (L7b-02 / L5c-02). A data/*.json string the site prints
+// as text may not hold "<", ">", "javascript:" or an on*= pattern; the fields
+// that carry links on purpose (scripts/lib/html-safety.js MARKUP_FIELDS) must
+// already be what the allowlist sanitiser prints. The builders encode either
+// way; this keeps a bad value out of main. Problems name the file and JSON
+// path only.
+{
+  const { dataMarkupProblems, MARKUP_FIELDS } = require('./lib/html-safety');
+  const problems = dataMarkupProblems(path.join(__dirname, '..', 'data'));
+  for (const p of problems) error(`Data markup: ${p}`);
+  if (problems.length === 0) pass(`Data markup: no rendered text field in data/*.json holds markup or a script pattern; ${MARKUP_FIELDS.length} link field(s) within the allowlist`);
+}
+
 // 7c. Carrier pages check
 const carrierDir = path.join(BUILD, 'carriers');
 if (fs.existsSync(carrierDir)) {
@@ -492,6 +524,18 @@ if (fs.existsSync(redirectsPath)) {
   const problems = redirectProblems(fs.readFileSync(redirectsPath, 'utf8'), routes, builtFiles);
   for (const p of problems) error(p);
   if (problems.length === 0) pass('Every redirect is one hop to a built page (no .html destinations, no host rules)');
+}
+
+// 9c. Data-driven redirect targets (security lap 2026-11, L5c-04). SAGE's
+// content pruner writes "/blog/<slug> <target_product_page> 301" into
+// _redirects. Every target_product_page in the calendar and the backlog must
+// be a plain site path (scripts/lib/redirect-targets.js TARGET_PATH, a
+// trailing .html dropped as the pruner drops it) that this build serves.
+{
+  const { redirectTargetProblems } = require('./lib/redirect-targets');
+  const problems = redirectTargetProblems(path.join(__dirname, '..', 'data'), routes);
+  for (const p of problems) error(`Redirect target: ${p}`);
+  if (problems.length === 0) pass('Redirect targets: every target_product_page is a plain site path this build serves');
 }
 
 // 10. Privacy guards (TRUST-08 / TRUST-12). Plain string and regex checks on the
