@@ -1661,18 +1661,18 @@ function logoutPartner() {
   showView('refer');
 }
 
-/* ── Referral Card ── */
-function loadQRLib() {
-  return new Promise(function(resolve, reject) {
-    if (window.QRCode) return resolve();
-    var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js';
-    s.onload = resolve;
-    s.onerror = function() { reject(new Error('Failed to load QR library')); };
-    document.head.appendChild(s);
-  });
-}
-
+/* ── Referral Card ──
+   L7a-02 (security lap 2026-11): the card's QR code used to encode
+   https://thewayagency.com/partner?token=<this partner's access token>, so every
+   printed or downloaded card would have handed a working partner credential to
+   whoever scanned or photographed it. (The QR library it loaded from
+   cdn.jsdelivr.net/npm/qrcode@1.5.4/build/ 404s, so no card ever carried one.)
+   The token never goes into printable output. The card has no QR code until
+   SAGE's GET /api/partners/portal returns a non-credential code for this
+   partner (partner.referral_card_code: a /Q/<code> flyer code from qr_codes),
+   which a self-hosted QR library would then encode as
+   https://thewayagency.com/Q/<code>. Until then it carries the website and the
+   phone number, and a prospect gets a quote there. */
 async function loadReferralCard() {
   var container = document.getElementById('card-content');
   if (!PARTNER_DATA || !TOKEN) {
@@ -1681,7 +1681,6 @@ async function loadReferralCard() {
   }
 
   var p = PARTNER_DATA.partner;
-  var portalUrl = 'https://thewayagency.com/partner?token=' + TOKEN;
 
   var html = '<div class="ref-card" id="ref-card-printable">';
 
@@ -1696,13 +1695,10 @@ async function loadReferralCard() {
 
   // Copy
   html += '<h3>Need Insurance? We\u2019ve Got You.</h3>';
-  html += '<p>Scan to get a free quote from The Way Agency';
+  html += '<p>Get a free quote from The Way Agency';
   if (p.name) html += ' \u2014 referred by <strong>' + esc(p.name) + '</strong>';
   if (p.company) html += ', ' + esc(p.company);
   html += '.</p>';
-
-  // QR placeholder
-  html += '<div class="ref-card__qr" id="ref-card-qr"></div>';
 
   // Footer
   html += '<div class="ref-card__footer">';
@@ -1717,20 +1713,6 @@ async function loadReferralCard() {
   html += '</div>';
 
   container.innerHTML = html;
-
-  // Generate QR code
-  try {
-    await loadQRLib();
-    var qrContainer = document.getElementById('ref-card-qr');
-    if (qrContainer && window.QRCode) {
-      await QRCode.toCanvas(qrContainer.appendChild(document.createElement('canvas')), portalUrl, {
-        width: 160, margin: 2, color: { dark: '#173358', light: '#ffffff' }
-      });
-    }
-  } catch(e) {
-    var qrEl = document.getElementById('ref-card-qr');
-    if (qrEl) qrEl.innerHTML = '<div style="padding:12px;font-size:var(--text-xs);color:var(--gray)">QR code unavailable</div>';
-  }
 }
 
 function printReferralCard() {
@@ -1784,15 +1766,9 @@ function downloadReferralCard() {
     ctx.font = '300 13px Montserrat, Arial, sans-serif';
     var partnerName = (PARTNER_DATA.partner.name || '');
     var company = (PARTNER_DATA.partner.company || '');
-    ctx.fillText('Scan for a free quote from The Way Agency', 200, 140);
+    ctx.fillText('Get a free quote from The Way Agency', 200, 140);
     if (partnerName) {
       ctx.fillText('Referred by ' + partnerName + (company ? ', ' + company : ''), 200, 158);
-    }
-
-    // QR code (copy from existing canvas)
-    var qrCanvas = document.querySelector('#ref-card-qr canvas');
-    if (qrCanvas) {
-      ctx.drawImage(qrCanvas, 120, 180, 160, 160);
     }
 
     // Footer
