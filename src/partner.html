@@ -911,7 +911,7 @@ var PRODUCTS = [
       try { localStorage.removeItem('twa_partner_session_' + TOKEN); } catch(e) {}
     }
   });
-  processQueue();
+  setTimeout(processQueue, 0); // after this script has defined the queue helpers below
 })();
 
 /* ── Resend portal link ── */
@@ -1184,9 +1184,13 @@ async function submitReferral() {
       errEl.style.display = 'block';
     }
   } catch(e) {
-    queueReferral(payload);
-    errEl.textContent = 'Saved offline \u2014 we\u2019ll submit automatically when you\u2019re back online.';
-    errEl.classList.add('visible', 'form-offline');
+    if (await queueReferral(payload)) {
+      errEl.textContent = 'Saved in this tab. We\u2019ll send it when you\u2019re back online; keep this tab open until then.';
+      errEl.classList.add('visible', 'form-offline');
+    } else {
+      errEl.textContent = 'We couldn\u2019t reach our system. Please try again in a moment.';
+      errEl.classList.add('visible');
+    }
     errEl.style.display = 'block';
   } finally {
     btn.innerHTML = 'Submit Referral'; btn.disabled = false;
@@ -1321,31 +1325,96 @@ function resetForm() {
   document.getElementById('refer-error').style.display = 'none';
 }
 
-/* ── Offline Queue ── */
-function queueReferral(payload) {
+/* ── Offline Queue (L7a-08) ──
+   A referral that could not be sent (network error) waits in THIS TAB's
+   sessionStorage under a key derived from this partner's token, and is
+   replayed only with that same token: on the next load of this link in this
+   tab, and when the browser comes back online. sessionStorage, not
+   localStorage, so a referred client's details never outlive the tab on a
+   shared office computer, and another partner's link in another tab or a later
+   session can never pick them up. An item is dropped after one hard rejection
+   (a 4xx other than 408/429), after 24 hours, on logout, and when this tab
+   opens a different partner link. The old shared localStorage queue
+   (twa_partner_queue) had no owner, so it is deleted unsent. */
+var QUEUE_PREFIX = 'twa_partner_queue_';
+var QUEUE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+var _queueBusy = false;
+function queueStore() { try { return window.sessionStorage; } catch(e) { return null; } }
+async function queueKey(token) {
+  if (!token || !window.crypto || !window.crypto.subtle || !window.TextEncoder) return null;
+  var digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(token)));
+  var hex = Array.prototype.map.call(new Uint8Array(digest), function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  return QUEUE_PREFIX + hex.slice(0, 16);
+}
+function readQueue(store, key) {
+  try { var q = JSON.parse(store.getItem(key) || '[]'); return Array.isArray(q) ? q : []; } catch(e) { return []; }
+}
+function writeQueue(store, key, q) {
+  try { if (q.length) store.setItem(key, JSON.stringify(q)); else store.removeItem(key); } catch(e) {}
+}
+function dropOtherQueues(store, keepKey) {
+  try { localStorage.removeItem('twa_partner_queue'); } catch(e) {}
+  if (!store) return;
   try {
-    var queue = JSON.parse(localStorage.getItem('twa_partner_queue') || '[]');
-    queue.push({ payload: payload, ts: Date.now() });
-    localStorage.setItem('twa_partner_queue', JSON.stringify(queue));
+    var stale = [];
+    for (var i = 0; i < store.length; i++) {
+      var k = store.key(i);
+      if (k && k.indexOf(QUEUE_PREFIX) === 0 && k !== keepKey) stale.push(k);
+    }
+    stale.forEach(function(k) { store.removeItem(k); });
   } catch(e) {}
 }
-function processQueue() {
-  if (!TOKEN) return;
+/** Queue a referral for this partner. Resolves true only when it was saved. */
+async function queueReferral(payload) {
   try {
-    var queue = JSON.parse(localStorage.getItem('twa_partner_queue') || '[]');
-    if (!queue.length) return;
-    var remaining = [];
-    queue.forEach(function(item) {
-      fetch(SAGE_API + '/api/partners/portal/refer?token=' + encodeURIComponent(TOKEN), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(item.payload)
-      }).then(function(r) { return r.json(); }).then(function(d) {
-        if (!d.ok) remaining.push(item);
-      }).catch(function() { remaining.push(item); });
-    });
-    setTimeout(function() { localStorage.setItem('twa_partner_queue', JSON.stringify(remaining)); }, 5000);
-  } catch(e) {}
+    var store = queueStore();
+    var key = await queueKey(TOKEN);
+    if (!store || !key) return false;
+    var q = readQueue(store, key);
+    q.push({ payload: payload, ts: Date.now(), owner: key });
+    writeQueue(store, key, q);
+    return readQueue(store, key).length === q.length;
+  } catch(e) { return false; }
 }
+async function clearQueue() {
+  try { var store = queueStore(); var key = await queueKey(TOKEN); if (store && key) store.removeItem(key); } catch(e) {}
+}
+async function processQueue() {
+  if (!TOKEN || _queueBusy) return;
+  _queueBusy = true;
+  var sent = 0;
+  try {
+    var store = queueStore();
+    var key = await queueKey(TOKEN);
+    dropOtherQueues(store, key);
+    if (!store || !key) return;
+    var q = readQueue(store, key);
+    if (!q.length) return;
+    writeQueue(store, key, []); // out of storage while in flight; anything queued meanwhile is kept below
+    var keep = [];
+    for (var i = 0; i < q.length; i++) {
+      var item = q[i];
+      if (!item || item.owner !== key || !item.payload) continue;
+      var age = Date.now() - Number(item.ts);
+      if (!(age >= 0 && age < QUEUE_MAX_AGE_MS)) continue; // older than 24 h (or no valid time): drop unsent
+      try {
+        var r = await fetch(SAGE_API + '/api/partners/portal/refer?token=' + encodeURIComponent(TOKEN), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item.payload)
+        });
+        if (r.ok) { sent++; continue; }
+        if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) continue; // hard rejection: drop
+        keep.push(item); // 408, 429, 5xx: try again later (until 24 h)
+      } catch(e) { keep.push(item); }
+    }
+    writeQueue(store, key, keep.concat(readQueue(store, key)));
+  } catch(e) {
+  } finally {
+    _queueBusy = false;
+  }
+  if (sent) refreshData();
+}
+window.addEventListener('online', function() { processQueue(); });
 
 /* ── Refresh partner data ── */
 async function refreshData() {
@@ -1578,7 +1647,8 @@ function onLoginSuccess() {
 }
 
 function logoutPartner() {
-  // Clear session
+  // Clear session, and any referral still waiting to be sent (L7a-08)
+  clearQueue();
   SESSION_TOKEN = null;
   try { localStorage.removeItem('twa_partner_session_' + TOKEN); } catch(e) {}
   try { sessionStorage.removeItem('twa_partner_' + TOKEN); } catch(e) {}
