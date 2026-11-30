@@ -617,6 +617,12 @@ if (fs.existsSync(redirectsPath)) {
     if (scrubAt < 0) perr('Privacy: portal/index.html has no twa-url-scrub');
     else if (h.search(/<script\b/i) !== scrubAt) perr('Privacy: twa-url-scrub is not the first <script> in portal/index.html');
   }
+  // L7a-03 (security lap 2026-11): /login collects no credentials. It points
+  // clients to their secure link and staff to SAGE's own sign-in.
+  {
+    const h = readBuild('login.html') || '';
+    if (/<form\b|<input\b[^>]*type="password"|\/api\/auth\//i.test(h)) perr('Privacy: login.html has a form, a password field or a call to SAGE /api/auth/ (L7a-03)');
+  }
   if (privacyErrors === 0) pass(`Privacy guards: hand-off, intake URL scrub, Meta payload, Clarity masks, ${inlineForms} inline forms, and no tags on portal/partner/login checked`);
 }
 
