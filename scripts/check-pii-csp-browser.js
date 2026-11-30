@@ -28,6 +28,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BUILD = path.join(ROOT, 'build');
 const SAGE = 'https://sage.thewayagency.com';
+const SITE_ORIGIN = 'https://www.thewayagency.com';
 
 function loadPlaywright() {
   const tries = [process.env.PLAYWRIGHT_DIR && path.join(process.env.PLAYWRIGHT_DIR, 'playwright'), 'playwright'].filter(Boolean);
@@ -69,11 +70,22 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 function serve(rules) {
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x');
+    // Stand-in for Cloudflare's same-origin Google tag gateway, which serves
+    // anyone's container at /c5b0/gtm.js?id=GTM-<any>: if it runs, it records
+    // where (an attacker's container could read history.state.twa_t).
+    if (u.pathname.startsWith('/c5b0/')) {
+      res.writeHead(200, { 'content-type': 'text/javascript' });
+      res.end('try{var w=window.top||window;(w.__c5b0ran=w.__c5b0ran||[]).push(location.href)}catch(e){}');
+      return;
+    }
     let file = PAGE_FILES[u.pathname] || decodeURIComponent(u.pathname).replace(/^\/+/, '');
     const full = path.join(BUILD, file);
     if (!full.startsWith(BUILD) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) { res.writeHead(404); res.end(); return; }
     const h = headersFor(rules, u.pathname);
     delete h['strict-transport-security'];
+    // The strict policies name same-origin scripts by full URL on the live
+    // origin; here the pages are served from 127.0.0.1.
+    if (h['content-security-policy']) h['content-security-policy'] = h['content-security-policy'].split(SITE_ORIGIN).join('http://' + req.headers.host);
     h['content-type'] = TYPES[path.extname(full)] || 'application/octet-stream';
     res.writeHead(200, h);
     res.end(fs.readFileSync(full));
@@ -113,7 +125,23 @@ async function main() {
   const errors = [];
   let portalConfig = null;
 
-  async function open(urlPath, label, drive, initScript) {
+  // Inject the tag-gateway script the way an HTML injection would: a script
+  // element in the page, and an <iframe srcdoc> (it inherits the page's policy;
+  // frame-src does not cover srcdoc). Returns where it ran and its violations.
+  async function probeGateway(page) {
+    await page.evaluate(() => {
+      const s = document.createElement('script');
+      s.src = '/c5b0/gtm.js?id=GTM-PROBE';
+      document.body.appendChild(s);
+      const f = document.createElement('iframe');
+      f.srcdoc = '<script src="/c5b0/gtm.js?id=GTM-PROBE"><\/script>';
+      document.body.appendChild(f);
+    });
+    await page.waitForTimeout(600);
+    return (await page.evaluate(() => window.__c5b0ran || [])) || [];
+  }
+
+  async function open(urlPath, label, drive, initScript, opts = {}) {
     const ctx = await browser.newContext();
     if (initScript) await ctx.addInitScript(initScript);
     await ctx.addInitScript(() => {
@@ -142,9 +170,19 @@ async function main() {
     let steps = [];
     try { steps = (await drive(page)) || []; } catch (e) { errors.push(`${label}: drive failed: ${e.message}`); }
     await page.waitForTimeout(400);
+    let probe = '';
+    if (opts.probe) {
+      const ran = await probeGateway(page);
+      if (opts.probe === 'blocked') {
+        if (ran.length) violations.push(`${label}: the /c5b0/ tag gateway script RAN (${ran.length}x): 'self' or a path source admits it`);
+        probe = ran.length ? `/c5b0/ gateway RAN ${ran.length}x` : '/c5b0/ gateway blocked (page and srcdoc iframe)';
+      } else probe = `/c5b0/ gateway ${ran.length ? 'runs' : 'blocked'} (known limit: ${opts.probe})`;
+    }
     const csp = (await page.evaluate(() => window.__cspv)) || [];
-    const all = [...new Set([...csp, ...consoleCsp])];
+    // The probe's own blocked loads are expected reports, not page faults.
+    const all = [...new Set([...csp, ...consoleCsp])].filter((v) => !(opts.probe && /\/c5b0\/|GTM-PROBE/.test(v)));
     for (const v of all) violations.push(`${label}: ${v}`);
+    if (probe) steps.push(probe);
     const policies = (await (await page.request.get(origin + urlPath)).headers())['content-security-policy'] || '';
     console.log(`${all.length ? '✗' : '✓'} ${label}: ${all.length} CSP violation(s); ${policies.split(/,\s*(?=default-src)/).length} policies enforced; ${steps.join('; ')}`);
     await ctx.close();
@@ -163,7 +201,7 @@ async function main() {
     await page.click('[data-action="prev-step"]');
     await page.click('#system-banner', { force: true }).catch(() => {});
     return [`review shows ${JSON.stringify(review)}`];
-  });
+  }, null, { probe: 'blocked' });
   portalConfig = { mode: 'document_upload', customer: { firstName: 'Test' } };
   await open('/portal/?t=tok-browser-aaaa', '/portal/ (document_upload)', async (page) => {
     await page.waitForSelector('#upload-zone');
@@ -188,12 +226,12 @@ async function main() {
     await page.waitForSelector('#ref-card-printable');
     const needBy = await page.inputValue('#p_need_by');
     return [`text pref shown=${textPref}`, `need-by formatted=${needBy}`, 'history, tracker and card rendered'];
-  }, () => { try { localStorage.setItem('twa_partner_session_tok-browser-aaaa', 'sess-aaaa'); } catch { /* */ } });
+  }, () => { try { localStorage.setItem('twa_partner_session_tok-browser-aaaa', 'sess-aaaa'); } catch { /* */ } }, { probe: 'blocked' });
 
   await open('/login', '/login', async (page) => {
     const n = await page.locator('main form, main input').count();
     return [`${n} form controls in <main>`];
-  });
+  }, null, { probe: 'blocked' });
 
   await open('/intake/', '/intake/', async (page) => {
     await page.waitForSelector('#i_address', { state: 'attached' });
@@ -202,7 +240,7 @@ async function main() {
     await page.waitForTimeout(1500);
     const fbq = await page.evaluate(() => typeof window.fbq);
     return [`GTM container served from --gtm-file; its Custom HTML tag ran: window.fbq is ${fbq}`];
-  });
+  }, null, { probe: "/intake/ keeps 'self' and googletagmanager.com, owner decision CONV-02" });
 
   await browser.close();
   server.close();

@@ -130,6 +130,16 @@ describe('L7a-08: offline referral queue is bound to one partner token and one t
     } finally { p.window.close(); }
   });
 
+  test('L7a-08: the legacy unowned queue is deleted on any /partner/ visit, with or without a token', async () => {
+    const legacy = JSON.stringify([{ payload: PAYLOAD, ts: Date.now() }]);
+    const p = load('', { local: { twa_partner_queue: legacy } });
+    try {
+      await tick(150);
+      assert.deepEqual(p.posts, []);
+      assert.equal(p.window.localStorage.getItem('twa_partner_queue'), null);
+    } finally { p.window.close(); }
+  });
+
   test('L7a-08: logout clears this partner\'s queue', async () => {
     const k = keyFor('tok-a');
     const p = load('tok-a', { session: { [k]: JSON.stringify([item(k)]) }, refer: () => 503 });

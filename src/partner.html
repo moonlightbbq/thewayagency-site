@@ -886,6 +886,9 @@ var PRODUCTS = [
 
 /* ── Init: read token from URL, authenticate silently ── */
 (function init() {
+  // L7a-08: the old shared offline queue had no owner; delete it unsent on any
+  // visit, with or without a token.
+  try { localStorage.removeItem('twa_partner_queue'); } catch(e) {}
   var params = new URLSearchParams(window.location.search);
   TOKEN = params.get('token');
 
@@ -1992,7 +1995,7 @@ window._initPartnerAutocomplete = function() {
   fetch(SAGE_API + '/api/config').then(function(r) { return r.json(); }).then(function(cfg) {
     if (!cfg.googleMapsKey) return;
     var s = document.createElement('script');
-    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + cfg.googleMapsKey + '&libraries=places&callback=_initPartnerAutocomplete&loading=async&v=weekly';
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(cfg.googleMapsKey) + '&libraries=places&callback=_initPartnerAutocomplete&loading=async&v=weekly';
     s.async = true; s.defer = true;
     document.head.appendChild(s);
   }).catch(function() {});

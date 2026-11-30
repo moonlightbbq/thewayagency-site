@@ -29,6 +29,32 @@ const SRC_HEADERS = () => fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
 const BUILT_HEADERS = () => fs.readFileSync(path.join(ROOT, 'build', '_headers'), 'utf8');
 const readBuilt = csp.readBuiltFrom(path.join(ROOT, 'build'));
 
+const SITE = 'https://www.thewayagency.com';
+// Insert before the LAST </body>: the partner page's own JS writes a '</body>' string.
+const beforeLastBody = (html, add) => { const i = html.lastIndexOf('</body>'); return html.slice(0, i) + add + html.slice(i); };
+
+/**
+ * Does one CSP source list allow a script URL loaded by a page on SITE?
+ * An independent oracle (CSP3 source matching, enough for these policies):
+ * 'self' is the page's origin; a host-source matches scheme, host (with a
+ * leading *.) and, when it has a path, the exact path, or the prefix when the
+ * path ends in "/". The query string never takes part.
+ */
+function allows(sources, url) {
+  const u = new URL(url, SITE);
+  return sources.some((s) => {
+    if (s === "'self'") return u.origin === SITE;
+    const m = /^(https?):\/\/([^/]+)(\/.*)?$/.exec(s);
+    if (!m) return false;
+    const [, scheme, host, p] = m;
+    if (u.protocol !== scheme + ':') return false;
+    const hostOk = host.startsWith('*.') ? u.hostname.endsWith(host.slice(1)) : u.hostname === host;
+    if (!hostOk) return false;
+    if (!p || p === '/') return true;
+    return p.endsWith('/') ? u.pathname.startsWith(p) : u.pathname === p;
+  });
+}
+
 describe('L7a-06: strict CSP on the PII routes', () => {
   test('L7a-06: _headers carries the strict policy from scripts/lib/pii-csp.js for each PII route', () => {
     const h = SRC_HEADERS();
@@ -72,6 +98,41 @@ describe('L7a-06: strict CSP on the PII routes', () => {
     assert.deepEqual(csp.piiCspProblems(built, readBuilt), []);
   });
 
+  test("L7a-06: no 'self' script source on /portal/*, /partner/*, /login, so the same-origin tag gateway (/c5b0/) cannot load", () => {
+    const built = BUILT_HEADERS();
+    const GATEWAY = [SITE + '/c5b0/gtm.js?id=GTM-X', SITE + '/c5b0/', SITE + '/c5b0/gtag/js?id=G-X'];
+    for (const route of ['/portal/*', '/partner/*', '/login']) {
+      const p = csp.parsePolicy(csp.policyFor(built, route) || '');
+      for (const dir of ['script-src', 'script-src-elem']) {
+        const src = p[dir];
+        assert.ok(src, `${route}: ${dir} present`);
+        assert.ok(!src.includes("'self'"), `${route}: ${dir} still allows 'self': ${src.join(' ')}`);
+        for (const g of GATEWAY) assert.equal(allows(src, g), false, `${route}: ${dir} allows ${g}`);
+        assert.equal(allows(src, SITE + '/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js'), true, `${route}: Cloudflare email decode`);
+      }
+      assert.deepEqual(p['script-src-elem'], p['script-src'], `${route}: script-src-elem matches script-src`);
+    }
+    const login = csp.parsePolicy(csp.policyFor(built, '/login'))['script-src'];
+    assert.equal(allows(login, SITE + '/src/js/app.js?v=2026-01-01-abc'), true, '/login runs app.js (query ignored)');
+    assert.equal(allows(login, SITE + '/src/js/attribution.js'), false, 'only the files the page loads');
+  });
+
+  test('L7a-06: an unlisted same-origin script src on a token page fails the guard', () => {
+    const page = csp.PII_PAGES.find((p) => p.route === '/partner/*');
+    const tampered = (rel) => (rel === page.file ? beforeLastBody(readBuilt(rel), '<script src="/src/js/extra.js?v=1"></script>') : readBuilt(rel));
+    const problems = csp.piiCspProblems(BUILT_HEADERS(), tampered);
+    assert.ok(problems.some((p) => /partner.*same-origin script \/src\/js\/extra\.js/.test(p)), problems.join('\n'));
+  });
+
+  test('L7a-06: every _headers line stays within Cloudflare\'s 2,000-character limit, and the guard reports a longer one', () => {
+    const built = BUILT_HEADERS();
+    for (const [i, line] of built.split('\n').entries()) assert.ok(line.length <= 2000, `build/_headers line ${i + 1} is ${line.length} characters`);
+    const long = built.replace('/admin/*\n', '/admin/*\n  X-Long: ' + 'a'.repeat(2001) + '\n');
+    assert.notEqual(long, built, 'the tamper applied');
+    const problems = csp.piiCspProblems(long, readBuilt);
+    assert.ok(problems.some((p) => /2,?000/.test(p)), problems.join('\n'));
+  });
+
   test('L7a-06: hashes are the browser\'s: sha256 of the exact script text, CRLF read as LF, data blocks skipped', () => {
     const html = '<script>a()</script><script type="application/ld+json">{"x":1}</script><script src="/x.js"></script><script type="module">b()\r\n</script>';
     assert.deepEqual(csp.inlineScripts(html), ['a()', 'b()\n']);
@@ -83,7 +144,7 @@ describe('L7a-06: strict CSP on the PII routes', () => {
     const tamper = (fn) => (rel) => (rel === page.file ? fn(readBuilt(rel)) : readBuilt(rel));
 
     test('L7a-06: an inline script added after the build (hash not in the policy) is reported', () => {
-      const problems = csp.piiCspProblems(BUILT_HEADERS(), tamper((h) => h.replace('</body>', '<script>alert(1)</script></body>')));
+      const problems = csp.piiCspProblems(BUILT_HEADERS(), tamper((h) => beforeLastBody(h, '<script>alert(1)</script>')));
       assert.ok(problems.some((p) => /portal.*is not in its script-src/.test(p)), problems.join('\n'));
     });
     test('L7a-06: an inline on* handler on a PII page is reported', () => {
@@ -91,7 +152,7 @@ describe('L7a-06: strict CSP on the PII routes', () => {
       assert.ok(problems.some((p) => /portal.*inline event handler/.test(p)), problems.join('\n'));
     });
     test("L7a-06: a policy edited to allow 'unsafe-inline' or all of jsDelivr is reported", () => {
-      const weakened = BUILT_HEADERS().replace(/(\/portal\/\*\n[^\n]*\n\s+Content-Security-Policy: [^\n]*?script-src 'self')/, "$1 'unsafe-inline' https://cdn.jsdelivr.net");
+      const weakened = BUILT_HEADERS().replace(/(\/portal\/\*\n[^\n]*\n\s+Content-Security-Policy: [^\n]*?script-src)/, "$1 'unsafe-inline' https://cdn.jsdelivr.net");
       assert.notEqual(weakened, BUILT_HEADERS(), 'the tamper applied');
       const problems = csp.piiCspProblems(weakened, readBuilt);
       assert.ok(problems.some((p) => /unsafe-inline/.test(p)), problems.join('\n'));
