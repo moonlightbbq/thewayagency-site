@@ -255,6 +255,27 @@ assets.copyRootFiles(ROOT, BUILD);
 // 8. Copy portal pages
 const portalPages = assets.copyPortalPages(SRC, BUILD, injectVersion);
 
+// 8a. Strict CSP on the PII pages (security lap 2026-11, L7a-06): fill each
+//     page's inline-script hashes into build/_headers from the BUILT HTML, then
+//     fail the build if any built PII page runs an inline script, inline
+//     handler or javascript: URL its policy does not allow. It runs here, not
+//     only in validate-build.js, because Cloudflare Pages runs this file and
+//     SAGE's publish pushes skip CI: a failure keeps the last good deploy live.
+{
+  const { fillPiiCsp, piiCspProblems, readBuiltFrom } = require('./lib/pii-csp');
+  const headersPath = path.join(BUILD, '_headers');
+  const readBuilt = readBuiltFrom(BUILD);
+  const { headers, filled } = fillPiiCsp(fs.readFileSync(headersPath, 'utf8'), readBuilt);
+  fs.writeFileSync(headersPath, headers);
+  const cspProblems = piiCspProblems(headers, readBuilt);
+  if (cspProblems.length) {
+    console.error('\n✗ PII page CSP guard failed:');
+    cspProblems.forEach((p) => console.error('  - ' + p));
+    throw new Error(`PII page CSP guard failed (${cspProblems.length} issue(s)).`);
+  }
+  console.log(`  ✓ PII CSP: ${filled.map((f) => `${f.route} ${f.hashes.length} hash${f.hashes.length === 1 ? '' : 'es'}`).join(', ')}`);
+}
+
 // 8b. Generate llms.txt and llms-full.txt for LLM grounding
 require('./builders/llms').generate(BUILD, { agency: locations.agency, office, landingData, entity });
 

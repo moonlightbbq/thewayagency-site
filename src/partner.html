@@ -1665,8 +1665,8 @@ function logoutPartner() {
    L7a-02 (security lap 2026-11): the card's QR code used to encode
    https://thewayagency.com/partner?token=<this partner's access token>, so every
    printed or downloaded card would have handed a working partner credential to
-   whoever scanned or photographed it. (The QR library it loaded from
-   cdn.jsdelivr.net/npm/qrcode@1.5.4/build/ 404s, so no card ever carried one.)
+   whoever scanned or photographed it. (The QR library it loaded from jsDelivr,
+   qrcode 1.5.4's build/ path, 404s, so no card ever carried one.)
    The token never goes into printable output. The card has no QR code until
    SAGE's GET /api/partners/portal returns a non-credential code for this
    partner (partner.referral_card_code: a /Q/<code> flyer code from qr_codes),

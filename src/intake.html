@@ -637,6 +637,8 @@
     .agent-card__contact { display: flex; gap: 12px; margin-top: 4px }
     .agent-card__contact li { padding: 0; border: none }
   }
+/* L7a-06: hover state for the review link, formerly inline onmouseenter/onmouseleave. */
+.review-cta:hover{background:#fffbeb !important;transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -674,7 +676,7 @@
 </nav>
 
 <main id="main" style="margin-top:var(--nav-height);">
-<div id="intake-system-banner" style="display:none;padding:10px 20px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;max-width:580px;margin:8px auto 0;border-radius:8px" onclick="this.style.display='none'" role="alert"></div>
+<div id="intake-system-banner" style="display:none;padding:10px 20px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;max-width:580px;margin:8px auto 0;border-radius:8px" data-action="dismiss-banner" role="alert"></div>
 <div id="agent-card" class="agent-card hidden">
   <div class="agent-card__avatar" id="agent-avatar"></div>
   <div class="agent-card__info">
@@ -762,7 +764,7 @@
          Google being down never blocks a lead. -->
     <div class="form-group" id="addr-group">
       <label for="i_address">Home address <span style="color:#ef4444">*</span></label>
-      <input type="text" id="i_address" required autocomplete="off" placeholder="Start typing your address" oninput="_onAddrInput(this)" aria-describedby="addr-verify-hint addr-verify-msg addr-verify-note">
+      <input type="text" id="i_address" required autocomplete="off" placeholder="Start typing your address" aria-describedby="addr-verify-hint addr-verify-msg addr-verify-note">
       <p id="addr-verify-hint" class="addr-verify-hint">Start typing, then pick your address from the list.</p>
       <!-- Not role="alert": #step1-error announces the same text; this one is
            read with the field (aria-describedby). -->
@@ -778,7 +780,7 @@
          shown, and required, only in the Google-unavailable fallback. -->
     <div class="form-group" id="state-group" style="max-width:280px;" hidden>
       <label for="i_state">What state are you in? <span style="color:#ef4444">*</span></label>
-      <select id="i_state" required onchange="onStateChange()"></select>
+      <select id="i_state" required></select>
     </div>
     <div id="state-hint" style="font-size:12px;color:#6b7280;margin:-8px 0 8px;"></div>
     <div id="state-oos" style="display:none;font-size:13px;color:#7c2d12;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;margin:0 0 16px;line-height:1.5;"></div>
@@ -949,7 +951,7 @@
       <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);text-align:center;">
         <p style="font-size:14px;color:var(--navy);font-weight:600;margin-bottom:4px;">How was your experience?</p>
         <p style="font-size:12px;color:var(--slate);margin-bottom:14px;">A quick review helps other families find the right coverage.</p>
-        <a href="https://g.page/r/CSHCy85xJ8VOEBM/review" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--white);border:2px solid #FBBC05;border-radius:10px;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;transition:background .15s,transform .15s;" onmouseenter="this.style.background='#fffbeb';this.style.transform='translateY(-2px)'" onmouseleave="this.style.background='';this.style.transform=''">
+        <a href="https://g.page/r/CSHCy85xJ8VOEBM/review" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--white);border:2px solid #FBBC05;border-radius:10px;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;transition:background .15s,transform .15s;" class="review-cta">
           <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
           <span style="color:#FBBC05;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           Leave a Review
@@ -3300,7 +3302,7 @@ function renderHomeownersBody(isCondo) {
       </div>
       ${addr ? `<div id="ho-addr-display" style="font-size:13px;color:var(--slate);margin-bottom:12px;padding:8px 12px;background:var(--light);border-radius:8px">${esc(addr)}</div>` : ''}
       <div id="ho-diff-addr" class="hidden" style="margin-bottom:12px">
-        <div class="form-group"><label>Property Address</label><input type="text" id="i_ho_address" placeholder="123 Main St, Louisville, KY 40202" autocomplete="off" oninput="_onHoAddrInput(this)"></div>
+        <div class="form-group"><label>Property Address</label><input type="text" id="i_ho_address" placeholder="123 Main St, Louisville, KY 40202" autocomplete="off"></div>
         <input type="hidden" id="i_ho_address_street">
         <input type="hidden" id="i_ho_city">
         <input type="hidden" id="i_ho_state">
@@ -4462,7 +4464,20 @@ document.addEventListener('click', (e) => {
     case 'return-to-form': returnToForm(); break;
     case 'set-ho-addr': setHomeSameAddr(el.dataset.same === 'true'); break;
     case 'toggle-qcard': toggleQCard(el); break;
+    case 'dismiss-banner': el.style.display = 'none'; break;
   }
+});
+
+// Field listeners that were inline oninput/onchange attributes (L7a-06: the
+// strict CSP on /intake/* allows no inline handler).
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === 'i_address') _onAddrInput(t);
+  else if (t.id === 'i_ho_address') _onHoAddrInput(t);
+});
+document.addEventListener('change', (e) => {
+  if (e.target && e.target.id === 'i_state') onStateChange();
 });
 
 // Keyboard activation for qcard headers (role=button): the delegated click handler

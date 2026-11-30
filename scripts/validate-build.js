@@ -626,6 +626,21 @@ if (fs.existsSync(redirectsPath)) {
   if (privacyErrors === 0) pass(`Privacy guards: hand-off, intake URL scrub, Meta payload, Clarity masks, ${inlineForms} inline forms, and no tags on portal/partner/login checked`);
 }
 
+// 10e. Strict CSP on the PII pages (security lap 2026-11, L7a-06): every PII
+// route has its own policy in build/_headers with no 'unsafe-inline' script and
+// no whole CDN, every inline <script> on the built page is hashed in it, and the
+// page has no inline handler or javascript: URL (scripts/lib/pii-csp.js).
+{
+  const { piiCspProblems, readBuiltFrom, PII_PAGES } = require('./lib/pii-csp');
+  const headersPath = path.join(BUILD, '_headers');
+  if (!fs.existsSync(headersPath)) error('PII CSP: build/_headers missing');
+  else {
+    const problems = piiCspProblems(fs.readFileSync(headersPath, 'utf8'), readBuiltFrom(BUILD));
+    for (const p of problems) error(`PII CSP: ${p}`);
+    if (!problems.length) pass(`PII CSP: ${PII_PAGES.map((p) => p.route).join(', ')} enforce a strict policy and hash every inline script`);
+  }
+}
+
 // 11. Blog feed (TECH-05): the 20 newest rendered posts, newest first, at
 // extensionless URLs; old .html guids kept with isPermaLink="false". Posts
 // that scripts/lib/feed-hold.js holds (health and Medicare, until PR #63's
