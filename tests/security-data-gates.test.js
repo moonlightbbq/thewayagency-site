@@ -215,9 +215,14 @@ describe('L7b-02 / L5c-02: the encoders and the sanitiser', () => {
     assert.deepEqual(JSON.parse(out), v);
   });
 
-  test('L5c-02: the sanitiser keeps a, strong, em, p, ul, ol, li, br and https:/site-relative hrefs only', () => {
+  // A link as the browser resolves it on the live site: the attribute value
+  // decoded once (jsdom), then URL-parsed ("\" reads as "/").
+  const SITE = 'https://www.thewayagency.com/';
+  const hostOf = (href) => new URL(href, SITE).host;
+
+  test('L5c-02: the sanitiser keeps a, strong, em, p, ul, ol, li, br and site-relative hrefs only', () => {
     const { sanitizeInlineHtml } = require('../scripts/lib/html-safety');
-    const ok = 'See <a href="/insurance/test-ky">the hub</a>, <strong>b</strong> <em>i</em><br> <a href="https://example.com/x">x</a>';
+    const ok = 'See <a href="/insurance/test-ky">the hub</a>, <strong>b</strong> <em>i</em><br> <a href="/personal/home#faq">x</a>';
     assert.deepEqual(sanitizeInlineHtml(ok), { html: ok, problems: [] });
     for (const bad of [
       '<a href="javascript:alert(1)">x</a>',
@@ -225,19 +230,97 @@ describe('L7b-02 / L5c-02: the encoders and the sanitiser', () => {
       '<a href="//evil.example">x</a>',
       '<a href="/\\evil.example">x</a>',
       '<a href="http://example.com">x</a>',
+      '<a href="https://example.com/x">x</a>',
       '<a href="/x" onclick="y">x</a>',
       '<p style="x">p</p>',
       '<img src=x onerror=alert(1)>',
       BREAKOUT,
       '<!-- c -->',
       '<svg/onload=alert(1)>',
+      // Review 2026-11-30: references decoded twice (sanitiser, then browser).
+      '<a href="/&amp;#47;evil.example/x">x</a>',
+      '<a href="/&bsol;evil.example/x">x</a>',
+      '<a href="/&amp;#9;/evil.example/x">x</a>',
+      '<a href="/&#47;evil.example/x">x</a>',
+      '<a href="/&Tab;/evil.example/x">x</a>',
     ]) {
       const r = sanitizeInlineHtml(bad);
       assert.ok(r.problems.length > 0, `refused: ${bad}`);
       const page = inspect(`<p>${r.html}</p>`);
       assert.deepEqual(page.handlers, [], bad);
       assert.equal(page.executable.length, 0, bad);
-      for (const a of page.doc.querySelectorAll('a[href]')) assert.match(a.getAttribute('href'), /^(\/(?![/\\])|https:\/\/)/, bad);
+      for (const a of page.doc.querySelectorAll('a[href]')) {
+        assert.match(a.getAttribute('href'), /^\/(?![/\\])[A-Za-z0-9/_#?=.-]*$/, bad);
+        assert.equal(hostOf(a.getAttribute('href')), 'www.thewayagency.com', bad);
+      }
+    }
+  });
+
+  test('L5c-02: an unclosed or misnested tag is reported and closed, so it cannot wrap what follows', () => {
+    const { sanitizeInlineHtml } = require('../scripts/lib/html-safety');
+    for (const bad of [
+      'Read <a href="/personal/home">our guide',
+      '<strong>bold <em>both</strong> em?</em>',
+      '<a href="/a">one <a href="/b">two</a></a>',
+      'stray </strong> close',
+      '<ul><li>one',
+    ]) {
+      const r = sanitizeInlineHtml(bad);
+      assert.ok(r.problems.length > 0, `reported: ${bad}`);
+      // The builders print the body in <p>…</p>, then the next section.
+      const page = inspect(`<main><p>${r.html}</p>\n<h3 id="next">Next section</h3><p>after</p></main>`);
+      const next = page.doc.getElementById('next');
+      assert.ok(next, bad);
+      assert.equal(next.closest('a, strong, em, ul, li'), null, `the next section is not inside a body element: ${bad}`);
+      assert.equal(page.doc.querySelectorAll('a a').length, 0, `no nested links: ${bad}`);
+    }
+  });
+
+  test('L5c-02: google-reviews-status.json and ingested testimonial text do not turn the data check red', () => {
+    const { dataMarkupProblems } = require('../scripts/lib/html-safety');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sec-data-'));
+    try {
+      writeJson(path.join(dir, 'google-reviews-status.json'), { last_error: 'HTTP 500 <html>' });
+      writeJson(path.join(dir, 'testimonials.json'), { testimonials: [{ id: 't1', name: 'A Reviewer', text: 'Great service <3 would recommend >5 stars' }] });
+      assert.deepEqual(dataMarkupProblems(dir), []);
+      // Only the ingested text is exempt: the reviewer name is still checked.
+      writeJson(path.join(dir, 'testimonials.json'), { testimonials: [{ id: 't1', name: 'A <b>Reviewer</b>', text: 'fine' }] });
+      assert.equal(dataMarkupProblems(dir).length, 1);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  test('L7b-02: a builder refuses a data-driven href with a script scheme, even entity-encoded', () => {
+    const pages = require('../scripts/builders/pages');
+    const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+    const locations = read('locations.json');
+    const richContent = {};
+    for (const f of ['content-personal.json', 'content-commercial.json', 'content-life.json', 'content-health.json']) Object.assign(richContent, read(f));
+    const ctx = {
+      products: read('products.json'), office: locations.offices[0], team: read('team.json'),
+      knowledgeBase: read('knowledge-base.json'), carriers: read('carriers.json'), testimonials: read('testimonials.json'),
+      testimonialsBlocklist: read('testimonials-blocklist.json'), reviews: null, richContent,
+      landingData: read('landing-pages.json'), internalLinks: read('internal-links.json'), seoData: read('seo.json'),
+      renderNav: () => '', renderFooter: () => '', renderScripts: () => '',
+    };
+    // Control: the real data renders.
+    assert.doesNotThrow(() => pages.generateHubPage('personal', ctx));
+    for (const url of ['&#106;avascript:alert(1)', 'javascript:alert(1)', '//evil.example/x', '/&bsol;evil.example', 'data:text/html,x']) {
+      const products = structuredClone(ctx.products);
+      products.personal[1].url = url;
+      const c = { ...ctx, products };
+      assert.throws(() => pages.generateHubPage('personal', c), /not a safe link/, `hub card: ${url}`);
+      const first = { ...products.personal[0], related_products: [products.personal[1].id] };
+      assert.throws(() => pages.generateProductPage(first, 'Personal Insurance', 'personal', 'personal', c), /not a safe link/, `related link: ${url}`);
+    }
+  });
+
+  test('L7b-02: safeUrl keeps http(s) and site paths and encodes "&" so the browser reads exactly what was checked', () => {
+    const { safeUrl } = require('../scripts/lib/html-safety');
+    assert.equal(safeUrl('/personal/home'), '/personal/home');
+    assert.equal(safeUrl('/intake/?a=1&b=2'), '/intake/?a=1&amp;b=2');
+    assert.equal(safeUrl('https://example.com/x?y=1'), 'https://example.com/x?y=1');
+    for (const bad of ['&#106;avascript:alert(1)', 'javascript:alert(1)', ' javascript:alert(1)', 'vbscript:x', 'data:text/html,x', '//evil.example', '/\\evil.example', '/&bsol;evil.example', 'java\tscript:x', '']) {
+      assert.throws(() => safeUrl(bad), /not a safe link/, JSON.stringify(bad));
     }
   });
 
@@ -402,6 +485,32 @@ describe('L7b-03: CI runs a pinned gitleaks with --redact; workflows are pinned 
     for (const name of ['test', 'data-integrity', 'safe-build', 'content-guard', 'blog-validation', 'analytics-validation']) {
       assert.match(s, new RegExp(`\\n  ${name}:\\n`), name);
     }
+  });
+
+  test('L7b-03: with no reachable base the gitleaks step scans the full history, never the tree only', () => {
+    const s = fs.readFileSync(path.join(dir, 'deploy-protection.yml'), 'utf8');
+    const step = s.slice(s.indexOf('name: Secret scan (gitleaks)'), s.indexOf('- uses:', s.indexOf('name: Secret scan (gitleaks)')));
+    const fallback = step.slice(step.search(/\n\s+else\n/), step.lastIndexOf('fi'));
+    assert.ok(fallback.length > 0, 'the step has an else branch');
+    assert.match(fallback, /"\$gl" git \. "\$\{opts\[@\]\}"\s*$/m, 'the else branch runs a full-history git scan');
+    assert.doesNotMatch(fallback, /--log-opts/);
+    assert.doesNotMatch(step, /only the tree was scanned/);
+  });
+
+  test('L7b-03: the data/.checksums.json allowlist only admits 64-hex digest lines, not the whole path', () => {
+    const toml = fs.readFileSync(path.join(ROOT, '.gitleaks.toml'), 'utf8');
+    const blocks = toml.split('[[allowlists]]').slice(1);
+    assert.equal(blocks.length, 1);
+    const b = blocks[0];
+    assert.match(b, /condition = "AND"/, 'path AND regex, not path alone');
+    assert.match(b, /paths = \['''\^data\/\\\.checksums\\\.json\$'''\]/);
+    assert.match(b, /regexTarget = "line"/);
+    const re = /regexes = \['''(.+)'''\]/.exec(b);
+    assert.ok(re, 'a regex limits what is allowed');
+    const line = new RegExp(re[1].replace(/\\s/g, '\\s'));
+    assert.ok(line.test(`  "landing-pages.json": "${'ab'.repeat(32)}",`), 'a digest line is allowed');
+    assert.ok(!line.test(`  "api_key": "${'Zx9'.repeat(10)}",`), 'any other value is still scanned');
+    assert.ok(!line.test(`  "a.json": "${'ab'.repeat(20)}",`), 'a shorter hex value is still scanned');
   });
 
   test('L7b-03: every action is pinned to a full commit SHA with its version in a comment', () => {

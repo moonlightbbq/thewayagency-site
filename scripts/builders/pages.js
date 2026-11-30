@@ -22,7 +22,7 @@ const { renderReviewBadge } = require('../lib/review-badge');
 // (landing-page context_sections[].body, which carries internal links) go
 // through the allowlist sanitiser, safeInlineHtml(). Markup the templates
 // write themselves (<br>, the hero accent <span>) is never from data.
-const { escHtml, jsonLd, safeInlineHtml } = require('../lib/html-safety');
+const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety');
 
 // ─── HTML Escape Helper ────────────────────────
 
@@ -43,6 +43,16 @@ const esc = escHtml;
 // A replacement for String.prototype.replace that is never read as a pattern
 // ("$&", "$'" in a data value would otherwise splice the template).
 const literal = (s) => () => s;
+
+// A link from data (a products.json url, a slug path): decoded as the browser
+// will decode it, refused unless it is a site path or http(s), and written
+// with every "&" encoded (html-safety.js safeUrl). esc() alone is not enough
+// in an href: it keeps character references, so "&#106;avascript:" would
+// reach the browser as "javascript:". A refused link throws, so build.js
+// stops and Cloudflare keeps the last good deploy.
+const link = (url, where) => safeUrl(canonicalHref(url), where);
+// A hero or CTA button: the template's tel:/sms: links, else a checked link.
+const buttonHref = (h) => (/^(?:tel|sms):\+?[0-9]+$/.test(String(h)) ? String(h) : safeUrl(h, 'button'));
 
 // The states the agency is licensed in: data/entity.json licensed_states
 // (scripts/lib/licensed-states.js). Hub eyebrows and trust bars state the hub's
@@ -71,7 +81,7 @@ function renderBreadcrumbs(items) {
   // items: [{ name, url }] — last item has no url (current page)
   const htmlItems = items.map((item, i) => {
     if (i < items.length - 1) {
-      return `<a href="${esc(canonicalHref(item.url))}">${esc(item.name)}</a>`;
+      return `<a href="${link(item.url, 'breadcrumb')}">${esc(item.name)}</a>`;
     }
     return `<span>${esc(item.name)}</span>`;
   }).join(' <span style="color:var(--gray);margin:0 4px;">›</span> ');
@@ -198,12 +208,12 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${t}</title>
   <meta name="description" content="${d}">
-  <link rel="canonical" href="${esc(canonical)}">${robots ? `
+  <link rel="canonical" href="${safeUrl(canonical, 'canonical')}">${robots ? `
   <meta name="robots" content="${esc(robots)}">` : ''}
   <meta property="og:title" content="${ogT}">
   <meta property="og:description" content="${ogD}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${esc(ogUrl || canonical)}">
+  <meta property="og:url" content="${safeUrl(ogUrl || canonical, 'og:url')}">
   <meta property="og:site_name" content="The Way Agency">
   <meta property="og:image" content="https://www.thewayagency.com/src/assets/images/logo-social.jpg">
   <meta property="og:image:width" content="631">
@@ -239,7 +249,7 @@ function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, var
   const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${esc(eyebrow)}</p>` : '';
   const subtitleHtml = subtitle ? `\n      <p class="hero__subtitle">${esc(subtitle)}</p>` : '';
   const bgStyleAttr = bgStyle ? ` style="${bgStyle}"` : '';
-  const buttonsHtml = buttons && buttons.length > 0 ? `\n      <div class="hero__actions">\n${buttons.map(b => `        <a href="${esc(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}\n      </div>` : '';
+  const buttonsHtml = buttons && buttons.length > 0 ? `\n      <div class="hero__actions">\n${buttons.map(b => `        <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}\n      </div>` : '';
   return `  <section class="hero${variantClass}" style="min-height:${height};">
     <div class="hero__bg"${bgStyleAttr}></div>
     <div class="hero__texture"></div>
@@ -259,7 +269,7 @@ function renderCTA({ title, text, buttons, contactMethods }, office) {
         <h2 class="cta-banner__title">${esc(title)}</h2>
         <p class="cta-banner__text">${esc(text)}</p>
         <div class="cta-banner__actions">
-${buttons.map(b => `          <a href="${esc(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
+${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
         </div>${showContact ? `
         <div class="contact-methods">
           <a href="tel:+15024135335">
@@ -400,7 +410,7 @@ function generateHubPage(lineKey, ctx) {
   const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
   function productCard(p) {
-    return `          <a href="${esc(canonicalHref(p.url))}" class="card" style="text-decoration:none;">
+    return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
             <h3 class="card__title">${esc(p.name)}</h3>
             <p class="card__text">${esc(String(p.summary || '').split('.').slice(0, 2).join('.') + '.')}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
@@ -633,7 +643,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const relatedLinks = (product.related_products || []).map(rId => {
     const rp = allProducts.find(p => p.id === rId);
     if (!rp) return '';
-    return `<li><a href="${esc(canonicalHref(rp.url))}"><strong>${esc(rp.name)}</strong></a>  -  ${rp.summary ? esc(String(rp.summary).split('.')[0] + '.') : ''}</li>`;
+    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>  -  ${rp.summary ? esc(String(rp.summary).split('.')[0] + '.') : ''}</li>`;
   }).filter(Boolean).join('\n        ');
 
   const allLines = {
@@ -1161,7 +1171,7 @@ function generateIndustriesIndex(industries, ctx) {
     { name: 'Commercial Insurance', url: '/commercial/' },
     { name: 'Industries' },
   ]);
-  const cards = (industries || []).map((ind) => `          <a href="/industries/${esc(ind.slug)}" class="card" style="text-decoration:none;">
+  const cards = (industries || []).map((ind) => `          <a href="${safeUrl(`/industries/${ind.slug}`, 'industry slug')}" class="card" style="text-decoration:none;">
             <h2 class="card__title" style="font-size:var(--text-xl);">${esc(ind.name)}</h2>
             <p class="card__text">${esc(firstSentence(ind.description))}</p>
             <span class="card__link">${esc(ind.name)} insurance ${arrowSvg}</span>
@@ -1248,7 +1258,7 @@ function generateCarrierPage(carrier, line, ctx) {
   const productCards = linkedProducts.length > 0 ? `
         <h2>Coverage lines we place with ${cname}</h2>
         <div class="grid grid--3" style="margin:var(--space-lg) 0 var(--space-2xl);">
-${linkedProducts.map(p => `          <a href="${esc(canonicalHref(p.url))}" class="card" style="text-decoration:none;">
+${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
             <h3 class="card__title" style="font-size:var(--text-lg);">${esc(p.name)}</h3>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n')}
@@ -1360,7 +1370,7 @@ function generateCarriersIndex(carriers, ctx) {
 
   // Ratings are not printed (see generateCarrierPage); the card text is the
   // description's first sentence without cutting "U.S." short.
-  const featuredCards = featured.map(c => `          <a href="/carriers/${esc(c.slug)}" class="card" style="text-decoration:none;">
+  const featuredCards = featured.map(c => `          <a href="${safeUrl(`/carriers/${c.slug}`, 'carrier slug')}" class="card" style="text-decoration:none;">
             <h3 class="card__title" style="font-size:var(--text-xl);">${esc(c.name)}</h3>
             <p class="card__text">${esc(firstSentence(c.description))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>

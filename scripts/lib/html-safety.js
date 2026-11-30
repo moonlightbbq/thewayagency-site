@@ -66,47 +66,72 @@ const ALLOWED_TAGS = new Set(['a', 'strong', 'em', 'p', 'ul', 'ol', 'li', 'br'])
 const TAG = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s"'<>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
 const ATTR = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
-/** An attribute value as the browser reads it (the few references that matter for a URL). */
+/** An attribute value as the browser reads it (the references that matter for a URL). */
 function decodeRefs(v) {
   return String(v).replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);?/g, (m, ref) => {
     if (ref[0] === '#') {
       const code = /^#[xX]/.test(ref) ? parseInt(ref.slice(2), 16) : parseInt(ref.slice(1), 10);
       return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : m;
     }
-    const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', sol: '/', tab: '\t', newline: '\n' }[ref.toLowerCase()];
+    const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', sol: '/', bsol: '\\', tab: '\t', newline: '\n', nbsp: ' ', period: '.', num: '#', quest: '?', equals: '=' }[ref.toLowerCase()];
     return named === undefined ? m : named;
   });
 }
 
 /**
- * A link the sanitiser keeps: https:, or site-relative ("/x", never "//x" or
- * "/\x", which browsers read as another host). No whitespace, controls,
- * quotes or angle brackets anywhere.
+ * A URL as an attribute value, for every href/src a builder writes from data
+ * (security lap 2026-11, L7b-02). The value is decoded the way the browser
+ * will decode it, checked, and then written with EVERY "&" encoded, so the
+ * browser reads exactly the string that was checked (no second decode).
+ * Allowed: a site path ("/x", never "//x" or "/\x") or http(s). Anything else
+ * (javascript:, data:, an entity-encoded scheme, whitespace or controls)
+ * throws: scripts/build.js stops, and Cloudflare keeps the last good deploy.
+ * @param {string} value  the URL from data
+ * @param {string} [where] what the link is, for the error
  */
-function safeHref(raw) {
+function safeUrl(value, where = 'a data-driven link') {
+  const raw = value === undefined || value === null ? '' : String(value);
   const v = decodeRefs(raw);
-  if (/[\u0000- \u007f"'<>\\`]/.test(v)) return null;
-  if (/^https:\/\/[^/]/i.test(v)) return v;
-  if (/^\/(?![/\\])/.test(v)) return v;
-  return null;
+  const ok = v !== ''
+    && !/[\u0000- \u007f-\u009f"'<>\\`]/.test(v)
+    && !/&[a-zA-Z]+;/.test(v) // a reference decodeRefs does not know: refuse, never guess
+    && (/^\/(?![/\\])/.test(v) || /^https?:\/\/[^/\\]/i.test(v));
+  if (!ok) throw new Error(`${where}: ${JSON.stringify(raw.slice(0, 80))} is not a safe link (a site path or http(s) URL)`);
+  return v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
+
+// An href the sanitiser keeps: a plain site path. No "&" at all (no
+// character reference can be decoded twice), no "//" or "\" host forms.
+const SAFE_HREF = /^\/(?![/\\])[A-Za-z0-9/_#?=.-]*$/;
+
+/** The href the sanitiser keeps, or null. `raw` is the attribute value as written. */
+function safeHref(raw) {
+  const v = String(raw);
+  return SAFE_HREF.test(v) && !v.includes('//') ? v : null;
+}
+
+const VOID_TAGS = new Set(['br']);
 
 /**
  * Markup from data, allowlist only: a, strong, em, p, ul, ol, li, br; on <a>
- * only href (https: or site-relative); no other attribute (no on*, no style,
- * no class), no comment. Anything else is printed as text.
- * Returns { html, problems }: problems lists what was dropped or escaped, so
- * validate-build can refuse a value instead of shipping a changed one.
+ * only href, a plain site path; no other attribute (no on*, no style, no
+ * class), no comment. Anything else is printed as text. Elements are
+ * balanced: an unclosed, misnested or stray tag is reported, and the output
+ * closes everything it opens, so a body can never wrap the page after it.
+ * Returns { html, problems }: problems lists what was dropped, closed or
+ * escaped, so validate-build can refuse a value instead of shipping a changed one.
  */
 function sanitizeInlineHtml(value) {
   const s = value === undefined || value === null ? '' : String(value);
   const problems = [];
+  const open = []; // the stack of elements the output has opened
   let out = '';
   let last = 0;
   const text = (t) => {
     if (/[<>]/.test(t)) problems.push('"<" or ">" outside an allowed tag');
     return escHtml(t);
   };
+  const closeTo = (i) => { while (open.length > i) out += `</${open.pop()}>`; };
   TAG.lastIndex = 0;
   let m;
   while ((m = TAG.exec(s)) !== null) {
@@ -121,7 +146,11 @@ function sanitizeInlineHtml(value) {
     }
     if (close) {
       if (rawAttrs.trim()) problems.push(`</${name}> carries attributes`);
-      out += name === 'br' ? '' : `</${name}>`;
+      if (VOID_TAGS.has(name)) { problems.push(`</${name}> is not a closing tag`); continue; }
+      const i = open.lastIndexOf(name);
+      if (i < 0) { problems.push(`</${name}> closes nothing`); continue; }
+      if (i !== open.length - 1) problems.push(`</${name}> closes <${open.slice(i + 1).join('>, <')}> too (misnested)`);
+      closeTo(i);
       continue;
     }
     let href = null;
@@ -132,14 +161,22 @@ function sanitizeInlineHtml(value) {
       const val = a[2] !== undefined ? a[2] : (a[3] !== undefined ? a[3] : a[4]);
       if (name === 'a' && attr === 'href' && val !== undefined && href === null) {
         href = safeHref(val);
-        if (href === null) problems.push('<a href> is not an https: or site-relative link');
+        if (href === null) problems.push('<a href> is not a plain site path (/..., no "&", "//" or "\\")');
         continue;
       }
       problems.push(`<${name} ${attr}> is not an allowed attribute${name === 'a' ? ' (only href)' : ''}`);
     }
-    out += name === 'a' ? (href === null ? '<a>' : `<a href="${escHtml(href)}">`) : `<${name}>`;
+    if (VOID_TAGS.has(name)) { out += `<${name}>`; continue; }
+    if (name === 'a' && open.includes('a')) {
+      problems.push('<a> inside <a> (the outer link is closed first)');
+      closeTo(open.lastIndexOf('a'));
+    }
+    out += name === 'a' ? (href === null ? '<a>' : `<a href="${href}">`) : `<${name}>`;
+    open.push(name);
   }
   out += text(s.slice(last));
+  if (open.length) problems.push(`unclosed <${open.join('>, <')}> (closed at the end)`);
+  closeTo(0);
   return { html: out, problems };
 }
 
@@ -168,6 +205,22 @@ const NOT_RENDERED = {
   'content-backlog.json': 'SAGE topic queue; no page renders it (its target pages are checked by redirect-targets.js)',
   'blog-writing-baseline.json': 'blog-writing guard counts',
   'blog-writing-exceptions.json': 'blog-writing guard exceptions',
+  'google-reviews-status.json': 'cron health of scripts/update-reviews.js (machine-written, may hold an HTTP error); no page renders it',
+};
+
+/**
+ * Rendered fields the text check skips, and why. Each is still encoded where
+ * it is printed (pages.js esc()); only the CI check is skipped, because the
+ * stored value is legitimately not plain text.
+ */
+const EXEMPT_FIELDS = {
+  // Google review text, HTML-escaped at ingest (scripts/update-reviews.js
+  // htmlEscape), so it holds &lt; / &gt; whenever a reviewer typed "<3" or
+  // ">5 stars"; pages.js prints it with esc(), which keeps those references.
+  // No AI edit can write it: sage-server hive/lib/site-edit-policy.js gives
+  // no bot data/testimonials.json in its dataFiles scope, and
+  // hive/lib/parse-data-edits.js FILE_IMMUTABLE_FIELDS lists 'text' for it.
+  'testimonials.json $.testimonials[].text': 'Google review text, escaped at ingest and at render; immutable to AI edits',
 };
 
 /**
@@ -223,6 +276,7 @@ function dataMarkupProblems(dataDir) {
       if (typeof v !== 'string') return;
       if (onlyKeys && !onlyKeys.has(key)) return;
       const field = `${name} ${p}`;
+      if (Object.prototype.hasOwnProperty.call(EXEMPT_FIELDS, field)) return;
       if (MARKUP_FIELDS.includes(field)) {
         const { problems: ps } = sanitizeInlineHtml(v);
         for (const q of ps) problems.push(`${field}: markup outside the allowlist: ${q}`);
@@ -242,10 +296,12 @@ module.exports = {
   sanitizeInlineHtml,
   safeInlineHtml,
   safeHref,
+  safeUrl,
   textValueProblems,
   dataMarkupProblems,
   MARKUP_FIELDS,
   NOT_RENDERED,
+  EXEMPT_FIELDS,
   RENDERED_KEYS,
   ALLOWED_TAGS,
 };

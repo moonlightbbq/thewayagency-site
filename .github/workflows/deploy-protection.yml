@@ -31,8 +31,9 @@ jobs:
       # this required job. The binary is pinned by version and sha256 (no
       # third-party action). --redact keeps any hit's value out of the log.
       # Config .gitleaks.toml; reviewed history false positives .gitleaksignore.
-      # 1) the tree as it stands; 2) every commit the push or PR adds, so a
-      # secret committed and removed again in the same PR still fails.
+      # 1) the tree as it stands; 2) every commit the push or PR adds (all of
+      # history when there is no reachable base), so a secret committed and
+      # removed again in the same PR still fails.
       - name: Secret scan (gitleaks)
         env:
           GITLEAKS_VERSION: 8.30.1
@@ -53,7 +54,9 @@ jobs:
           if [ -n "$base" ] && ! [[ "$base" =~ ^0+$ ]] && git cat-file -e "${base}^{commit}" 2>/dev/null; then
             "$gl" git . "${opts[@]}" --log-opts="${base}..HEAD"
           else
-            echo "::warning::Secret scan: no base commit for this $EVENT_NAME, so only the tree was scanned"
+            # No reachable base (a new branch, a force push): scan all of history.
+            echo "Secret scan: no reachable base commit for this $EVENT_NAME; scanning the full history"
+            "$gl" git . "${opts[@]}"
           fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
