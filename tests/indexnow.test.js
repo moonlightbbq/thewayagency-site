@@ -112,6 +112,7 @@ describe('wiring', () => {
     assert.match(wf, /indexnow\.js wait/);
     assert.match(wf, /indexnow\.js changed/);
     assert.match(wf, /vars\.INDEXNOW_ENABLED == 'true'/);
-    assert.doesNotMatch(wf, /[0-9a-f]{32}/);
+    // Pinned action SHAs (owner/repo@<40 hex>) are not a key.
+    assert.doesNotMatch(wf.replace(/uses: [\w./-]+@[0-9a-f]{40}/g, 'uses: pinned'), /[0-9a-f]{32}/);
   });
 });

@@ -1,0 +1,24 @@
+# gitleaks configuration for this repo (security lap 2026-11, L7b-03).
+# Used by the "Secret scan (gitleaks)" step of the `test` job in
+# .github/workflows/deploy-protection.yml and by scripts/check-secrets.sh
+# (the pre-commit hook) when gitleaks is installed.
+#
+# The default rule set, plus one narrow allowlist. Reviewed false positives
+# in history are listed by fingerprint in .gitleaksignore; a test vector in the
+# current tree carries an inline "gitleaks:allow" comment. Never allowlist a
+# directory or a rule to silence a real hit: remove and rotate the secret.
+
+title = "thewayagency-site"
+
+[extend]
+useDefault = true
+
+# data/.checksums.json maps each data file to its SHA-256 digest (tooling
+# output). Only a line of exactly that shape is allowed, and only in that
+# file: any other value there is still scanned.
+[[allowlists]]
+description = "data/.checksums.json SHA-256 digest lines"
+condition = "AND"
+paths = ['''^data/\.checksums\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"[A-Za-z0-9._-]+\.json":\s*"[0-9a-f]{64}",?\s*$''']

@@ -301,4 +301,30 @@ function blogHtmlProblems(html, rel = 'blog page', { listing = false } = {}) {
   return [...problems];
 }
 
-module.exports = { blogHtmlProblems, tokens, startTags, decodeOnce, schemeOf, POST_ELEMENTS, POST_ATTRIBUTES, RAW_TEXT_ELEMENTS };
+/**
+ * The page-wide half of blogHtmlProblems for any built page with no post
+ * allowlist (security lap 2026-11, L5c-02): "javascript:" anywhere, an on*
+ * event-handler or srcdoc attribute, or a javascript:/vbscript: attribute
+ * value, read both ways (markup and raw text). scripts/validate-build.js runs
+ * it over the pages scripts/builders/pages.js renders from data, which carry
+ * none of these (their buttons are wired by src/js/app.js).
+ */
+function activeContentProblems(html, rel = 'page') {
+  const s = String(html === undefined || html === null ? '' : html);
+  const problems = new Set();
+  const raw = /javascript:/i.exec(s);
+  if (raw) problems.add(`${rel}: "javascript:" in the page (at character ${raw.index})`);
+  for (const t of [...tokens(s), ...tokens(s, { rawText: true })]) {
+    if (t.end || t.comment) continue;
+    for (const a of t.attrs) {
+      if (/^on/.test(a.name)) { problems.add(`${rel}: <${t.tag}> has an event-handler attribute ${a.name}=`); continue; }
+      if (a.name === 'srcdoc') { problems.add(`${rel}: <${t.tag}> has a srcdoc attribute (an inline document)`); continue; }
+      if (a.value === null) continue;
+      const scheme = schemeOf(a.value);
+      if (scheme === 'javascript' || scheme === 'vbscript') problems.add(`${rel}: <${t.tag} ${a.name}> is a ${scheme}: URL`);
+    }
+  }
+  return [...problems];
+}
+
+module.exports = { blogHtmlProblems, activeContentProblems, tokens, startTags, decodeOnce, schemeOf, POST_ELEMENTS, POST_ATTRIBUTES, RAW_TEXT_ELEMENTS };

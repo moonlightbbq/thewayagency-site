@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Every job only reads the repo (security lap 2026-11, L7b-01 context): the
+# token can push nothing, and no checkout leaves it in .git/config
+# (persist-credentials: false). Third-party actions are pinned to a full
+# commit SHA, the version in the comment. No pull_request_target anywhere.
 permissions:
   contents: read
 
@@ -17,8 +21,44 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The secret scan reads the commits a push or PR adds: full history.
+          fetch-depth: 0
+          persist-credentials: false
+      # L7b-03 (security lap 2026-11): no secret reaches this PUBLIC repo
+      # unnoticed. gitleaks runs on every push and pull request, as a step of
+      # this required job. The binary is pinned by version and sha256 (no
+      # third-party action). --redact keeps any hit's value out of the log.
+      # Config .gitleaks.toml; reviewed history false positives .gitleaksignore.
+      # 1) the tree as it stands; 2) every commit the push or PR adds (all of
+      # history when there is no reachable base), so a secret committed and
+      # removed again in the same PR still fails.
+      - name: Secret scan (gitleaks)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          tgz="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $tgz" | sha256sum -c -
+          tar -xzf "$tgz" -C "$RUNNER_TEMP" gitleaks
+          gl="$RUNNER_TEMP/gitleaks"
+          opts=(--no-banner --redact --exit-code 1 --config .gitleaks.toml --gitleaks-ignore-path .gitleaksignore)
+          "$gl" dir . "${opts[@]}"
+          if [ "$EVENT_NAME" = pull_request ]; then base="$PR_BASE"; else base="$PUSH_BEFORE"; fi
+          if [ -n "$base" ] && ! [[ "$base" =~ ^0+$ ]] && git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            "$gl" git . "${opts[@]}" --log-opts="${base}..HEAD"
+          else
+            # No reachable base (a new branch, a force push): scan all of history.
+            echo "Secret scan: no reachable base commit for this $EVENT_NAME; scanning the full history"
+            "$gl" git . "${opts[@]}"
+          fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           # jsdom 29 requires ^20.19 || ^22.13 || >=24 — the '18' the other jobs
           # pin would not even load the test harness.
@@ -32,8 +72,10 @@ jobs:
   data-integrity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
       - name: Check data integrity
@@ -43,8 +85,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: data-integrity
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
           cache: 'npm'
@@ -59,8 +103,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
       - name: Content guard (warning only)
@@ -70,10 +116,11 @@ jobs:
   blog-validation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0  # the blog writing check diffs the PR against its base
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
       - name: Build site (needed for blog validation)
@@ -88,10 +135,13 @@ jobs:
       # a push to main only the live ratchet runs: SAGE and the weekly publisher
       # push drafts directly, and those are held at the review request instead.
       - name: Blog writing rules
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch --no-tags origin "${{ github.base_ref }}"
-            node scripts/check-blog-writing.js --changed "origin/${{ github.base_ref }}"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch --no-tags origin "$BASE_REF"
+            node scripts/check-blog-writing.js --changed "origin/$BASE_REF"
           else
             node scripts/check-blog-writing.js
           fi
@@ -100,8 +150,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: data-integrity
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
       - name: Validate API documentation

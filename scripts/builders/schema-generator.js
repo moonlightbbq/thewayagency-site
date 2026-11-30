@@ -19,6 +19,7 @@
  *
  * Usage: called from build.js, returns an injectSchema(html, pageType, context) function.
  */
+const { jsonLd } = require('../lib/html-safety');
 const { SITE_URL, STATE_NAMES, orgRef, agencyNode, phoneE164, stateAreaServed } = require('../lib/entity');
 
 /**
@@ -72,9 +73,10 @@ function createSchemaInjector({ agency, office, entity }) {
 
     if (schemas.length === 0) return html;
 
-    // '<' as \u003c, so no value can close the script element.
+    // '<', '>' and '&' as \u escapes (scripts/lib/html-safety.js jsonLd), so
+    // no value can close the script element (L7b-02).
     const scriptTags = schemas
-      .map(s => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`)
+      .map(s => `<script type="application/ld+json">${jsonLd(s)}</script>`)
       .join('\n    ');
 
     // Inject before </head>. A function replacement: a replacement string

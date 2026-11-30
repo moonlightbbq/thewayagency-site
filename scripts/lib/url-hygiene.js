@@ -9,6 +9,7 @@
  * without npm ci.
  */
 const { SITE_ORIGIN } = require('./site-urls');
+const { isSafeTargetPath, TARGET_PATH } = require('./redirect-targets');
 
 const REDIRECT_STATUSES = new Set([200, 301, 302, 303, 307, 308]);
 
@@ -30,9 +31,9 @@ function parseRedirects(text) {
   String(text).split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line || line.startsWith('#')) return;
-    const [source, destination, rawStatus] = line.split(/\s+/);
+    const [source, destination, rawStatus, ...extra] = line.split(/\s+/);
     const status = rawStatus === undefined ? 302 : (/^\d{3}$/.test(rawStatus) ? Number(rawStatus) : NaN);
-    rules.push({ line: i + 1, source, destination, status, rawStatus: rawStatus === undefined ? '' : rawStatus });
+    rules.push({ line: i + 1, source, destination, status, rawStatus: rawStatus === undefined ? '' : rawStatus, extra: extra.length });
   });
   return rules;
 }
@@ -74,6 +75,10 @@ function redirectProblems(text, routes = null, files = null) {
   rules.forEach((r, i) => {
     const at = `_redirects:${r.line} "${r.source} ${r.destination || ''} ${r.rawStatus}"`.replace(/\s+"$/, '"');
     if (!r.source || !r.destination) { problems.push(`${at}: needs a source and a destination`); return; }
+    // L5c-04: a rule is exactly "source destination [status]". More fields is
+    // a value with whitespace in it (a data-driven target written into the
+    // file), not a rule Pages documents.
+    if (r.extra) { problems.push(`${at}: ${r.extra} field(s) after the status; a rule is "source destination [status]"`); return; }
     if (!r.source.startsWith('/')) {
       problems.push(`${at}: Pages _redirects cannot match a host; canonicalise hosts with a Cloudflare Bulk Redirect`);
       return;
@@ -88,11 +93,21 @@ function redirectProblems(text, routes = null, files = null) {
       if (earlier) problems.push(`${at}: unreachable, line ${earlier.line} "${earlier.source}" matches it first; move it above that rule`);
     }
     const destPath = destinationPath(r.destination);
+    // L5c-04: no redirect leaves the site. This file only ever sends old URLs
+    // to pages this build serves; an off-host destination is refused, not
+    // skipped (an injected rule would send thewayagency.com traffic away).
+    if (destPath === null) { problems.push(`${at}: destination is not on this site (Pages _redirects here only point at pages this build serves)`); return; }
+    // L5c-04: retired-post rules (/blog/<slug>) are written by SAGE's content
+    // pruner from data (target_product_page): the destination must be a plain
+    // site path (scripts/lib/redirect-targets.js).
+    if (r.source.startsWith('/blog/') && !isSafeTargetPath(r.destination)) {
+      problems.push(`${at}: a /blog/ retirement must point at a plain site path matching ${TARGET_PATH}`);
+      return;
+    }
     if (r.status === 200) {
       if (files && destPath && !files.has(destPath.replace(/^\//, ''))) problems.push(`${at}: rewrite target is not a built file`);
       return;
     }
-    if (destPath === null) return; // another host: not ours to resolve
     if (isHtmlFileUrl(r.destination)) {
       problems.push(`${at}: destination names a .html file; Pages 308s it, a second hop. Use the extensionless URL`);
       return;

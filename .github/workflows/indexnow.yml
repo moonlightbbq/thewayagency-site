@@ -32,6 +32,9 @@ on:
     - cron: '30 12 * * *'
   workflow_dispatch:
 
+# contents: read for the checkout; actions: read for gh run list / download
+# of the previous run's state artifact. Nothing here pushes (security lap
+# 2026-11). Actions are pinned to a full commit SHA.
 permissions:
   contents: read
   actions: read
@@ -45,11 +48,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '18'
 
@@ -78,20 +82,27 @@ jobs:
           set -o pipefail
           echo "sha=$(node scripts/indexnow.js live)" >> "$GITHUB_OUTPUT"
 
+      # Step outputs reach the script as env values, never spliced into it
+      # (live.outputs.sha is read from the production site).
       - name: Changed URLs
+        env:
+          BASE_SHA: ${{ steps.state.outputs.base }}
+          LIVE_SHA: ${{ steps.live.outputs.sha }}
         run: |
-          node scripts/indexnow.js changed --base "${{ steps.state.outputs.base }}" \
-            --head "${{ steps.live.outputs.sha }}" --out "$RUNNER_TEMP/indexnow-urls.txt"
+          node scripts/indexnow.js changed --base "$BASE_SHA" \
+            --head "$LIVE_SHA" --out "$RUNNER_TEMP/indexnow-urls.txt"
 
       - name: Submit to IndexNow
         run: node scripts/indexnow.js submit --file "$RUNNER_TEMP/indexnow-urls.txt" ${{ vars.INDEXNOW_ENABLED == 'true' && ' ' || '--dry-run' }}
 
       - name: Record the live commit
+        env:
+          LIVE_SHA: ${{ steps.live.outputs.sha }}
         run: |
           mkdir -p "$RUNNER_TEMP/state"
-          echo "${{ steps.live.outputs.sha }}" > "$RUNNER_TEMP/state/last-sha"
+          echo "$LIVE_SHA" > "$RUNNER_TEMP/state/last-sha"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: indexnow-state
           path: ${{ runner.temp }}/state/last-sha
