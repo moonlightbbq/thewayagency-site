@@ -2089,14 +2089,20 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "approved",
       "source": "markdown",
       "notes": "",
       "reviewer": "Kelly McCallister",
       "reviewer_email": "kelly@thewayagency.com",
       "reviewer_slug": "kelly-mccallister",
       "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-16:kelly@thewayagency.com:af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9"
+      "consent_notice": "2026-12-16:kelly@thewayagency.com:af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9",
+      "approved_by": "Kelly McCallister",
+      "approved_by_email": "kelly@thewayagency.com",
+      "approved_sha256": "af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9",
+      "approved_date": "2026-12-02",
+      "approved_publish_date": "2026-12-16",
+      "approval_mac": "27gF4J37Vx4MyNefzf4qqomqO6AvJs3PouRXW5zL3Ro"
     },
     {
       "week": 40,
