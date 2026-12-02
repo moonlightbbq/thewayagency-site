@@ -2002,7 +2002,10 @@
       "reviewer_email": "jill@thewayagency.com",
       "reviewer_slug": "jill-boone",
       "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-05:jill@thewayagency.com:d9d11377a685026ca01412a84553ec7b2d6676952315dfc1527070c25f001f85"
+      "consent_notice": "2026-12-05:jill@thewayagency.com:d9d11377a685026ca01412a84553ec7b2d6676952315dfc1527070c25f001f85",
+      "final_reminder_dates": [
+        "2026-12-02"
+      ]
     },
     {
       "week": 36,
