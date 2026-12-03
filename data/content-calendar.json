@@ -2004,7 +2004,8 @@
       "review_sent_date": "2026-11-28",
       "consent_notice": "2026-12-05:jill@thewayagency.com:d9d11377a685026ca01412a84553ec7b2d6676952315dfc1527070c25f001f85",
       "final_reminder_dates": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ]
     },
     {
@@ -2041,7 +2042,7 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": false,
-      "status": "approved",
+      "status": "published",
       "source": "markdown",
       "notes": "",
       "reviewer": "Audrey Lillpop",
@@ -2054,7 +2055,9 @@
       "approved_sha256": "6a3ade0ff1d905cc1845ac5e6dd58eaf96464e8dcc89a4f0735e308a67ef65b2",
       "approved_date": "2026-11-25",
       "approved_publish_date": "2026-12-02",
-      "approval_mac": "eQAixd9Ypcli-N3F4H1oA0PPKB8Yxsev4meBWB5YTDU"
+      "approval_mac": "eQAixd9Ypcli-N3F4H1oA0PPKB8Yxsev4meBWB5YTDU",
+      "credited_sha256": "5af11b96d5aecb784ad8ff31ce3801931002dcde4576b60b8650cc8099ca1cfb",
+      "credit_mac": "211mykLIj1Zx20yfU4QZhmoB2rdMBFf5fbEAlSG0bkM"
     },
     {
       "week": 38,
@@ -2955,7 +2958,8 @@
       "reviewer_email": "jill@thewayagency.com",
       "reviewer_slug": "jill-boone",
       "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-09:jill@thewayagency.com:e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933"
+      "consent_notice": "2026-12-09:jill@thewayagency.com:e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933",
+      "reminder_sent": true
     },
     {
       "publish_date": "2026-12-12",
@@ -3050,7 +3054,8 @@
       "reviewer_email": "sheilia@thewayagency.com",
       "reviewer_slug": "sheilia-royal",
       "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-12:sheilia@thewayagency.com:11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9"
+      "consent_notice": "2026-12-12:sheilia@thewayagency.com:11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9",
+      "reminder_sent": true
     },
     {
       "publish_date": "2026-12-19",
@@ -3089,7 +3094,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "planned",
+      "status": "in-review",
       "source": "queue-lock",
       "locked_at": "2026-10-09",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date).",
@@ -3141,7 +3146,12 @@
           "https://adaptdigitalsolutions.com/articles/kentucky-contractor-license-requirements/",
           "https://rbisomerset.com/blog/kentucky-plumber-insurance/"
         ]
-      }
+      },
+      "reviewer": "Audrey Lillpop",
+      "reviewer_email": "audrey@thewayagency.com",
+      "reviewer_slug": "audrey-lillpop",
+      "review_sent_date": "2026-12-03",
+      "consent_notice": "2026-12-19:audrey@thewayagency.com:34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9"
     }
   ],
   "slots": [
