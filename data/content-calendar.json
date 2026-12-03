@@ -3094,7 +3094,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "approved",
       "source": "queue-lock",
       "locked_at": "2026-10-09",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date).",
@@ -3151,7 +3151,13 @@
       "reviewer_email": "audrey@thewayagency.com",
       "reviewer_slug": "audrey-lillpop",
       "review_sent_date": "2026-12-03",
-      "consent_notice": "2026-12-19:audrey@thewayagency.com:34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9"
+      "consent_notice": "2026-12-19:audrey@thewayagency.com:34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9",
+      "approved_by": "Audrey Lillpop",
+      "approved_by_email": "audrey@thewayagency.com",
+      "approved_sha256": "34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9",
+      "approved_date": "2026-12-03",
+      "approved_publish_date": "2026-12-19",
+      "approval_mac": "T73pEBnepnIgKLsoqsdO0FzvYPtbLlcuiNplo6GiUho"
     }
   ],
   "slots": [
