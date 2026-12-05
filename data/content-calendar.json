@@ -1995,7 +1995,7 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": false,
-      "status": "in-review",
+      "status": "approved",
       "source": "markdown",
       "notes": "Re-dated 2026-11-27 from 2026-11-18 (owner): its 11/15-11/17 review emails predated the silence-consent wording and got no reply, so it goes out again for 12/05 with the consent wording; reviewer unchanged.",
       "reviewer": "Jill Boone",
@@ -2007,7 +2007,14 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04"
-      ]
+      ],
+      "approved_by": "Jill Boone",
+      "approved_by_email": "jill@thewayagency.com",
+      "approved_sha256": "d9d11377a685026ca01412a84553ec7b2d6676952315dfc1527070c25f001f85",
+      "approved_date": "2026-12-05",
+      "approved_publish_date": "2026-12-05",
+      "approved_via": "silence",
+      "approval_mac": "eCvVSQgLzFqEdM0ZxIa6V4YvRUA_hdAzJhocLjj_Xug"
     },
     {
       "week": 36,
