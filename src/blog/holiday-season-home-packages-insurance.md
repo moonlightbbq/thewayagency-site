@@ -9,6 +9,10 @@ modified: 2026-12-05
 reading_time: 5 min read
 related_page: /personal/home.html
 tags: home insurance, holiday season, package theft, personal property, winter
+reviewer: Jill Boone
+reviewer_slug: jill-boone
+reviewer_title: Licensed Agent
+reviewed_date: 2026-12-05
 ---
 
 The holiday season brings a lot of good things. It also brings a spike in package deliveries, houseguests, decorations on every surface, and the kind of hectic schedule that makes it easy to overlook risks around your home.

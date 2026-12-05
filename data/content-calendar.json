@@ -1995,7 +1995,7 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": false,
-      "status": "approved",
+      "status": "published",
       "source": "markdown",
       "notes": "Re-dated 2026-11-27 from 2026-11-18 (owner): its 11/15-11/17 review emails predated the silence-consent wording and got no reply, so it goes out again for 12/05 with the consent wording; reviewer unchanged.",
       "reviewer": "Jill Boone",
@@ -2014,7 +2014,9 @@
       "approved_date": "2026-12-05",
       "approved_publish_date": "2026-12-05",
       "approved_via": "silence",
-      "approval_mac": "eCvVSQgLzFqEdM0ZxIa6V4YvRUA_hdAzJhocLjj_Xug"
+      "approval_mac": "eCvVSQgLzFqEdM0ZxIa6V4YvRUA_hdAzJhocLjj_Xug",
+      "credited_sha256": "767a0c31b2222cba1ba9b563be13cb5a677cd0f16251bf3ca882d83d38735f26",
+      "credit_mac": "JYefZayebTjCcisCydc1NK5Pla1xEfJQHbOkONHYyRU"
     },
     {
       "week": 36,
