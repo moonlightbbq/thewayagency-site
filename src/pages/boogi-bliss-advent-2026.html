@@ -128,8 +128,9 @@
     .bb-facts{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin:20px 0 0; padding:0; list-style:none; }
     .bb-facts li{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:var(--bb-ink); }
     .bb-facts svg{ color:var(--bb-pink-deep); flex:none; }
-    .bb-sponsor{ margin:20px 0 0; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--bb-ink-soft); }
-    .bb-sponsor strong{ color:var(--bb-berry); font-weight:700; white-space:nowrap; }
+    .bb-sponsor{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 12px; margin:22px 0 0;
+      font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--bb-ink-soft); }
+    .bb-sponsor img{ display:block; height:32px; width:auto; }
     .bb-box > .bb-checker{ border-radius:0 0 22px 22px; }
 
     .bb-head{ text-align:center; margin-bottom:22px; }
@@ -391,7 +392,7 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Delivered Friday, December 11</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Daviess County, KY</li>
             </ul>
-            <p class="bb-sponsor">A giveaway from <strong>The Way Agency</strong></p>
+            <p class="bb-sponsor"><span>A giveaway from</span> <img src="/src/assets/images/logo-horizontal-2x.png" alt="The Way Agency" width="406" height="80" loading="lazy"></p>
           </div>
           <div class="bb-checker" aria-hidden="true"></div>
         </div>
