@@ -68,3 +68,23 @@ test('every call link has a text link to the same number', () => {
   const sms = (html.match(/href="sms:\+15024135335"/g) || []).length;
   assert.ok(tel >= 1 && sms >= tel);
 });
+
+// Owner 12/08 on the first draft: "it seems like an ad for sage and a workday
+// like we tell them what to do." The page leads with who we are; SAGE is one
+// supporting line; no scripted schedule for an independent producer.
+test('values first: SAGE is one supporting line, never the headline', () => {
+  assert.match(html, /<h1>Do insurance <span>the right way\.<\/span><\/h1>/);
+  assert.strictEqual((visible.match(/SAGE/g) || []).length, 1);
+  assert.doesNotMatch(visible, /busywork|day in the life/i);
+  // No clock times telling a 1099 producer how to spend the day.
+  const main = /<main[\s\S]*?<\/main>/.exec(html)[0];
+  assert.doesNotMatch(main, /\b\d{1,2}:\d{2}\s?(AM|PM)\b/);
+  assert.match(visible, /Will you tell me how to run my day\?/);
+  // Who we are comes before what the job pays.
+  assert.ok(html.indexOf('id="who"') < html.indexOf('id="pay"'));
+  assert.ok(html.indexOf('id="why"') < html.indexOf('id="pay"'));
+});
+
+test('the promise card shows the agency logo at its declared size', () => {
+  assert.match(html, /<aside class="rc-promise" aria-label="Our promise to every client">\s*<img src="\/src\/assets\/images\/logo-horizontal-2x\.png" alt="The Way Agency" width="203" height="40">/);
+});
