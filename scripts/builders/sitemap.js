@@ -33,13 +33,13 @@ const W3C_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-
  * D4, TRUST-09): whether /about/careers/apply stays indexable, and which job
  * postings are open. They were never listed; this keeps them so. When the
  * owner rules, noindex or remove the page (it then drops out by itself) or
- * delete its line here.
+ * delete its line here. Owner 2026-12-08: the P&C producer posting is open
+ * (recruiting revamp), so /about/careers/pc-insurance-agent is listed.
  */
 const HELD_FOR_OWNER = new Set([
   '/about/careers/apply',
   '/about/careers/employee-benefits-leader',
   '/about/careers/intern',
-  '/about/careers/pc-insurance-agent',
 ]);
 
 const byCodeUnit = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
