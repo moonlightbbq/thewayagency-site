@@ -726,7 +726,7 @@ ${renderNav()}
         ${avatarHtml}<span class="blog-meta__text">
         <span>${writtenBy}</span>${hasReview ? `
         <span>Reviewed by ${reviewerLink}${meta.reviewer_title ? `, ${esc(meta.reviewer_title)}` : ''} on ${esc(fmtDate(meta.reviewed_date))}</span>` : ''}
-        <span class="blog-meta__dates"><span>Published <time datetime="${esc(published)}">${esc(dateFormatted)}</time></span>${updated ? `<span>Updated <time datetime="${esc(updated)}">${esc(fmtDate(updated))}</time></span>` : ''}<span>${esc(readingTime)}</span></span>
+        <span class="blog-meta__dates"><span class="blog-meta__date-list"><span>Published <time datetime="${esc(published)}">${esc(dateFormatted)}</time></span>${updated ? `<span>Updated <time datetime="${esc(updated)}">${esc(fmtDate(updated))}</time></span>` : ''}<span>${esc(readingTime)}</span></span></span>
         </span>
       </div>
       <div class="blog-share" style="display:flex;gap:8px;margin-bottom:var(--space-lg);flex-wrap:wrap;">

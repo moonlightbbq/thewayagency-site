@@ -26,15 +26,23 @@
 .blog-meta__text > span:first-child{color:var(--charcoal)}
 .blog-meta__author{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px}
 .blog-meta__author:hover{text-decoration-color:var(--navy)}
-.blog-meta__dates{display:flex;flex-wrap:wrap;column-gap:.5rem}
-.blog-meta__dates > span + span::before{content:"\00B7";content:"\00B7" / "";margin-right:.5rem}
+/* Every date item starts with a fixed 1.25rem separator dot. The list is
+   pulled 1.25rem left inside a clipping box, so the dot that opens each
+   line (the first item's, or one that wraps) is cut off: a wrapped line
+   never starts with an orphan "·" (DES-11). */
+.blog-meta__dates{display:block;overflow:hidden}
+.blog-meta__date-list{display:flex;flex-wrap:wrap;margin-left:-1.25rem}
+.blog-meta__date-list > span{white-space:nowrap}
+.blog-meta__date-list > span::before{content:"\00B7";content:"\00B7" / "";display:inline-block;width:1.25rem;text-align:center}
 
 /* ── Mid-post CTA: a short aside between two sections (VIS-17) ── */
 .blog-inline-cta{margin:var(--space-2xl) 0;padding:var(--space-lg) var(--space-xl);background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
-.blog-content .blog-inline-cta p{margin:0;max-width:none}
+/* The reset (0,2,1) zeroes every margin; the two spacing rules below carry
+   the "> .class" step so they outrank it (0,3,0) and are not silently lost. */
+.blog-content .blog-inline-cta > p{margin:0;max-width:none}
 .blog-content .blog-inline-cta__title{font-family:var(--font-heading);font-size:var(--text-lg);font-weight:600;color:var(--navy);line-height:1.35}
-.blog-content .blog-inline-cta__text{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--slate);line-height:1.6}
-.blog-content .blog-inline-cta__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.25rem}
+.blog-content .blog-inline-cta > .blog-inline-cta__text{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--slate);line-height:1.6}
+.blog-content .blog-inline-cta > .blog-inline-cta__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.25rem}
 .blog-inline-cta__link{font-size:var(--text-sm);font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px}
 .blog-inline-cta__link:hover{text-decoration-color:var(--navy)}
 

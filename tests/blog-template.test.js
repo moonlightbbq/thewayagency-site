@@ -6,8 +6,8 @@
  *            place and pairs Call with Text; health copy is unchanged;
  *   DES-11   one byline block with the author's photo and an Updated date only
  *            for a real update; sentence-case template headings; the hand-made
- *            pages lose the grey CTA box above the banner and label product
- *            cards "Related coverage";
+ *            pages lose the grey CTA box above the banner, label product
+ *            cards "Related coverage", and share the byline and heading case;
  *   VIS-16   every published post lands in a category filter; the index leads
  *            with the priority markets' local guides; cards name category,
  *            author and date; twelve show at first.
@@ -166,6 +166,73 @@ describe('DES-11: the post template', () => {
       const expected = posts.length === hrefs.length ? 'Related articles' : posts.length === 0 ? 'Related coverage' : 'Keep reading';
       assert.equal(h[1], expected, `${file}: ${hrefs.join(', ')}`);
     }
+  });
+
+  // Proper nouns and terms that keep their capitals inside a sentence-case heading.
+  const KEEP_CASE = new Set(['Kentucky', "Kentucky's", 'New', 'Madrid', 'Seismic', 'Zone', 'PIP', '(MFA)', 'Wi-Fi', 'HO-3', 'DP-3', '(ALE)']);
+  /** The capitalised words of a heading that sentence case would lower. */
+  const titleCaseWords = (heading) => heading.split(/\s+/).filter((w, i, all) =>
+    i > 0 && /^[A-Z]/.test(w) && !/:$/.test(all[i - 1]) && !/^\d+\.$/.test(all[i - 1]) && !KEEP_CASE.has(w.replace(/[?,.:]$/, '')));
+
+  test('the hand-made pages: sentence-case headings and the editorial byline, as on a generated post', () => {
+    const team = new Map(readJson('data/team.json').team.map((m) => [m.name, m]));
+    for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
+      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      const html = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
+      const article = doc(html.slice(html.indexOf('<article'), html.indexOf('</article>') + '</article>'.length));
+      for (const h of article.querySelectorAll('h2:not([class]), h3:not([class])')) {
+        assert.deepEqual(titleCaseWords(h.textContent.trim()), [], `${file}: "${h.textContent.trim()}"`);
+      }
+      assert.match(html, /<h2>Frequently asked questions<\/h2>/, file);
+
+      const meta = article.querySelector('.blog-meta');
+      assert.equal(meta.className, 'blog-meta blog-meta--post', file);
+      assert.doesNotMatch(meta.innerHTML, /<span>\|<\/span>/, `${file}: no "|" read out as text`);
+      const author = meta.querySelector('a.blog-meta__author');
+      const member = team.get(author.textContent);
+      assert.ok(member, `${file}: ${author.textContent} is on data/team.json`);
+      assert.equal(author.getAttribute('href'), `/about/team#${member.slug}`, file);
+      const photo = meta.querySelector('img.blog-meta__avatar');
+      assert.equal(photo ? photo.getAttribute('src') : '', fs.existsSync(path.join(ROOT, member.photo)) ? member.photo : '', `${file}: the photo shows when its file exists`);
+      if (photo) assert.equal(photo.getAttribute('alt'), '', file);
+      const time = meta.querySelector('.blog-meta__dates > .blog-meta__date-list > span > time');
+      const iso = time.getAttribute('datetime');
+      assert.equal(new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), time.textContent, `${file}: datetime ${iso}`);
+    }
+    assert.deepEqual(titleCaseWords('Step 1: Check for Injuries'), ['Injuries'], 'the check finds title case');
+  });
+
+  test('blog.css: the CTA spacing rules outrank the CTA paragraph reset; the date dots never open a wrapped line', () => {
+    const css = fs.readFileSync(path.join(ROOT, 'src', 'css', 'blog.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+    // [ids, classes + attributes + pseudo-classes, elements] of one selector.
+    const specificity = (sel) => {
+      const s = sel.replace(/::[a-z-]+/g, '');
+      return [(s.match(/#[\w-]+/g) || []).length,
+        (s.match(/\.[\w-]+|\[[^\]]*\]|:[a-z-]+/g) || []).length,
+        (s.replace(/[#.:][\w-]+|\[[^\]]*\]/g, ' ').match(/(^|[\s>+~])[a-z][a-z0-9]*/g) || []).length];
+    };
+    const beats = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+    const resets = rules.filter((r) => /\.blog-inline-cta\b[^,]*\bp$/.test(r.sel) && /(^|;)\s*margin\s*:/.test(r.body));
+    assert.ok(resets.length >= 1, 'the CTA paragraph reset is there');
+    for (const cls of ['blog-inline-cta__text', 'blog-inline-cta__actions']) {
+      const spacing = rules.filter((r) => r.sel.endsWith(`.${cls}`) && /margin-top\s*:/.test(r.body));
+      assert.equal(spacing.length, 1, cls);
+      for (const reset of resets) {
+        assert.ok(beats(specificity(spacing[0].sel), specificity(reset.sel)),
+          `${spacing[0].sel} (${specificity(spacing[0].sel)}) must outrank ${reset.sel} (${specificity(reset.sel)})`);
+      }
+    }
+    assert.ok(beats(specificity('.a .b > .c'), specificity('.a .b > p')) && !beats(specificity('.a .c'), specificity('.a .b p')), 'the specificity helper');
+
+    const rule = (sel) => (rules.find((r) => r.sel === sel) || { body: '' }).body;
+    assert.match(rule('.blog-meta__dates'), /overflow:hidden/);
+    const pull = /margin-left:-([\d.]+rem)/.exec(rule('.blog-meta__date-list'));
+    const dot = /width:([\d.]+rem)/.exec(rule('.blog-meta__date-list > span::before'));
+    assert.ok(pull && dot && pull[1] === dot[1], 'the list is pulled left by exactly one dot');
+    assert.ok(!rules.some((r) => /span\s*\+\s*span::before/.test(r.sel) && /blog-meta/.test(r.sel)), 'no "+ span" dot that would open a wrapped line');
+    const html = generateBlogPost({ title: 'SYNTHETIC', slug: 'test-dots', description: 'SYNTHETIC', date: '2026-03-27', modified: '2026-05-16' }, markdownToHtml('A.'), []);
+    assert.match(html, /<span class="blog-meta__dates"><span class="blog-meta__date-list"><span>Published <time[^>]*>[^<]*<\/time><\/span><span>Updated <time[^>]*>[^<]*<\/time><\/span><span>\d+ min read<\/span><\/span><\/span>/);
   });
 
   test('relatedBlockedProblems still reads the block under its sentence-case heading', () => {
