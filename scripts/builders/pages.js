@@ -1125,7 +1125,7 @@ ${crumbs.html}
 
         <h2>Kentucky-specific requirements</h2>
         <p>${esc(ind.ky_notes)}</p>
-        <p>We represent carriers including specialty markets for ${inameLc}, which means we can often find coverage that generalist agencies cannot. We also handle certificates of insurance, additional insured endorsements, and audit support.</p>
+        <p>We quote ${inameLc} with the commercial carriers we represent, and we handle certificates of insurance, additional insured endorsements and audit support.</p>
 
 ${indFormHtml}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}

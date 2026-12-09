@@ -35,7 +35,7 @@
     {
       "id": "home-cost",
       "question": "What does home insurance cost?",
-      "answer": "Most homeowners pay between $1,200 and $2,400 per year. The main factors are your home's replacement cost, age and roof condition, deductible choice, claims history, and proximity to a fire station. We represent top-rated carriers to find the best combination of coverage and price.",
+      "answer": "Most homeowners pay between $1,200 and $2,400 per year. The main factors are your home's replacement cost, age and roof condition, deductible choice, claims history, and proximity to a fire station. We compare the insurance companies we represent to find the best combination of coverage and price.",
       "category": "personal",
       "product": "home",
       "tags": [
@@ -48,7 +48,7 @@
     {
       "id": "home-deductible-choice",
       "question": "What deductible should I choose for homeowners insurance?",
-      "answer": "Most homeowners choose a $1,000 or $2,500 deductible. A higher deductible lowers your premium  -  moving from $1,000 to $2,500 often saves 10-15% on your annual premium. Choose the highest deductible you could comfortably pay out of pocket after a loss without financial strain.",
+      "answer": "Most homeowners choose a $1,000 or $2,500 deductible. A higher deductible lowers your premium; we can quote a $1,000 and a $2,500 deductible so you can see the difference. Choose the highest deductible you could comfortably pay out of pocket after a loss without financial strain.",
       "category": "personal",
       "product": "home",
       "related_products": [],
@@ -205,7 +205,7 @@
     {
       "id": "auto-teen-driver",
       "question": "How much does it cost to add a teen driver to my auto insurance?",
-      "answer": "Adding a teen driver typically increases your annual premium by $1,500 to $3,500. Good student discounts (B average or better) can save 10-25%. Completing a state-approved driver training course also helps. We shop multiple carriers because teen driver surcharges vary significantly  -  some carriers are much more competitive for households with young drivers.",
+      "answer": "Adding a teen driver typically increases your annual premium by $1,500 to $3,500. Many carriers offer a good student discount (usually for a B average or better). Completing a state-approved driver training course also helps. We shop multiple carriers because teen driver surcharges vary significantly  -  some carriers are much more competitive for households with young drivers.",
       "category": "personal",
       "product": "auto",
       "related_products": [],
@@ -446,7 +446,7 @@
     {
       "id": "motorcycle-seasonal",
       "question": "Can I reduce my motorcycle insurance during winter months?",
-      "answer": "Most carriers offer a lay-up or storage option that reduces premiums during months you are not riding, typically keeping comprehensive coverage active while suspending collision and liability. This can save 30-50% during the off-season months. Never cancel your policy entirely, as a lapse in coverage can result in higher rates when you restart.",
+      "answer": "Most carriers offer a lay-up or storage option that reduces premiums during months you are not riding, typically keeping comprehensive coverage active while suspending collision and liability. This lowers what you pay during the off-season months. Never cancel your policy entirely, as a lapse in coverage can result in higher rates when you restart.",
       "category": "personal",
       "product": "motorcycle",
       "related_products": [],
@@ -478,7 +478,7 @@
     {
       "id": "motorcycle-cost",
       "question": "How much does motorcycle insurance cost?",
-      "answer": "Motorcycle insurance typically costs $300 to $1,500 per year. Cruisers and touring bikes are less expensive to insure than sport bikes. Your riding experience, driving record, and the bike's value are the main factors. Bundling your motorcycle with your auto or home policy through the same carrier often provides a multi-policy discount of 10-15%.",
+      "answer": "Motorcycle insurance typically costs $300 to $1,500 per year. Cruisers and touring bikes are less expensive to insure than sport bikes. Your riding experience, driving record, and the bike's value are the main factors. Bundling your motorcycle with your auto or home policy through the same carrier often provides a multi-policy discount; the amount varies by carrier.",
       "category": "personal",
       "product": "motorcycle",
       "related_products": [
@@ -713,7 +713,7 @@
     {
       "id": "gl-bop-vs-standalone",
       "question": "Should I get a BOP or separate general liability and property policies?",
-      "answer": "A Business Owners Policy (BOP) bundles general liability and commercial property into one policy, often at a 10-20% discount over buying them separately. BOPs work well for small to mid-sized businesses with straightforward needs. Larger businesses or those with unique risks may need standalone policies for more customized coverage limits and endorsements. We compare both options when quoting.",
+      "answer": "A Business Owners Policy (BOP) bundles general liability and commercial property into one policy, often for less than buying them separately. BOPs work well for small to mid-sized businesses with straightforward needs. Larger businesses or those with unique risks may need standalone policies for more customized coverage limits and endorsements. We compare both options when quoting.",
       "category": "commercial",
       "product": "general-liability",
       "related_products": [
@@ -875,7 +875,7 @@
     {
       "id": "wc-experience-modifier",
       "question": "What is a workers comp experience modifier (mod rate)?",
-      "answer": "Your experience modification rate (EMR or mod) compares your business's claims history to similar businesses in your industry. A mod of 1.0 is average. Below 1.0 means fewer claims than average and lower premiums. Above 1.0 means more claims and higher premiums. A strong safety program that reduces workplace injuries can lower your mod significantly  -  a 0.80 mod saves 20% on your workers comp premium.",
+      "answer": "Your experience modification rate (EMR or mod) compares your business's claims history to similar businesses in your industry. A mod of 1.0 is average. Below 1.0 means fewer claims than average and lower premiums. Above 1.0 means more claims and higher premiums. A strong safety program that reduces workplace injuries can lower your mod significantly  -  a 0.80 mod means paying 80% of the workers comp premium at a 1.0 mod.",
       "category": "commercial",
       "product": "workers-compensation",
       "related_products": [],
@@ -1702,7 +1702,7 @@
     {
       "id": "independent-agent-what",
       "question": "What is an independent insurance agent?",
-      "answer": "An independent agent works with multiple insurance carriers instead of just one company. This means we can compare coverage and pricing across top-rated carriers to find the best fit for your situation, rather than being limited to selling one company's products. You get more options and someone who works for you, not the insurance company.",
+      "answer": "An independent agent works with multiple insurance carriers instead of just one company. This means we can compare coverage and pricing across the insurance companies we represent to find the best fit for your situation, rather than being limited to selling one company's products. You get more options and someone who works for you, not the insurance company.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1788,7 +1788,7 @@
     {
       "id": "bundling-discounts",
       "question": "Can I save money by bundling my insurance policies?",
-      "answer": "Yes. Most carriers offer multi-policy discounts of 10-25% when you bundle home and auto, or combine multiple lines of coverage. Bundling also simplifies management  -  one carrier, one bill, and one agent to call. We compare bundled pricing against standalone policies from different carriers to make sure bundling is actually saving you money, because sometimes the best rates come from splitting policies across carriers.",
+      "answer": "Yes. Most carriers offer a multi-policy discount when you bundle home and auto or combine other lines of coverage; the amount varies by carrier, so we quote it bundled and unbundled. Bundling also simplifies management  -  one carrier, one bill, and one agent to call. We compare bundled pricing against standalone policies from different carriers to make sure bundling is actually saving you money, because sometimes the best rates come from splitting policies across carriers.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1973,7 +1973,7 @@
     {
       "id": "general-independent-vs-captive",
       "question": "What is the difference between an independent agent and a captive agent?",
-      "answer": "A captive agent works for one insurance company (like State Farm or Farmers) and can only offer that company's products. An independent agent represents multiple carriers and shops the market on your behalf. This means we can compare rates and coverage from dozens of companies to find the best fit for your situation — not just one option.",
+      "answer": "A captive agent works for one insurance company (like State Farm or Farmers) and can only offer that company's products. An independent agent represents multiple carriers and shops the market on your behalf. This means we can compare rates and coverage from the insurance companies we represent to find the best fit for your situation, instead of offering one company's products.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2414,7 +2414,7 @@
     {
       "id": "rate-comparison-process",
       "question": "How do independent agents compare rates from multiple carriers?",
-      "answer": "We have direct appointments with top-rated carriers. When you request a quote, we submit your information to multiple carriers simultaneously and compare the results side by side. We look at more than just price — we evaluate coverage terms, deductible options, carrier financial strength, and claims reputation to give you a complete picture.",
+      "answer": "We have direct appointments with the insurance companies listed on our carriers page. When you request a quote, we submit your information to multiple carriers simultaneously and compare the results side by side. We look at more than just price — we evaluate coverage terms, deductible options, carrier financial strength, and claims reputation to give you a complete picture.",
       "category": "general",
       "product": null,
       "tags": [

@@ -96,10 +96,56 @@ const RULES = Object.freeze([
     ],
     softFile: (rel) => isBlogMarkdown(rel),
   },
+  {
+    id: 'superlative',
+    why: 'superlatives and vague carrier counts have no named source or date (COPY-08, AEO-11, TRUST-05); name the carriers from data/carriers.json instead; a warning only in blog posts',
+    patterns: [
+      /\btop[- ]rated\b/gi,
+      /\bbest[- ]in[- ]class\b/gi,
+      /\bdozens of (?:carriers|companies|insurance companies|insurers)\b/gi,
+    ],
+    // internal-links.json notes quote a post's retracted wording to explain a held link.
+    skipFile: (rel) => rel === 'data/internal-links.json',
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'savings-figure',
+    why: 'savings and discount percentages have no source, date or scope (COPY-08, AEO-11, TRUST-10): say the amount varies by carrier and offer to quote it both ways; a warning only in blog posts',
+    patterns: [
+      /\b(?:save|saves|saving|savings of)\s+(?:you\s+)?(?:up to\s+|about\s+|roughly\s+|around\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
+      /\bdiscounts?\s+(?:of\s+|typically range from\s+|range from\s+|ranging from\s+)(?:up to\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
+      /\b\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)\s+(?:discount|price differences?|less than|cheaper|savings)\b/gi,
+      /\b(?:swing|cut|reduce|lower|drop)\s+(?:your\s+)?(?:premium|rate|cost)s?\s+by\s+(?:up to\s+)?\d+/gi,
+    ],
+    skipFile: (rel) => rel === 'data/internal-links.json',
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'comparative-dig',
+    why: 'digs at captive or single-carrier agents are unsupported comparative claims (COPY-08); say what we do instead; a warning only in blog posts',
+    patterns: [
+      // "a captive agent cannot offer <another company's program>" is the definition, not a dig.
+      /\b(?:single-carrier|generalist) (?:agents?|agenc(?:y|ies))\b[^.]{0,40}?\bcannot\b/gi,
+      /\bpolicies written by single-carrier agents\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'same-premium',
+    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it ("Same carrier, same premium")',
+    patterns: [/\bSame premium\b/g, /\balways the same (?:premium|price)\b/gi],
+    softFile: (rel) => isBlogMarkdown(rel),
+  },
 ]);
 
 function isBlogMarkdown(rel) {
   return /^src\/blog\/[^/]+\.md$/.test(rel);
+}
+
+// The frozen hand-made blog pages (byte-pinned in scripts/lib/legacy-blog-pages.js):
+// the COPY-08 rules warn there, like a markdown post, until their own clean-up.
+function isFrozenBlogPage(rel) {
+  return /^src\/pages\/blog\/[^/]+\.html$/.test(rel);
 }
 
 /**

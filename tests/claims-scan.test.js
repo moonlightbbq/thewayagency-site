@@ -37,6 +37,7 @@ const PENDING = [
   { rule: 'claims-role', file: 'src/pages/about/index.html', match: 'lowball', max: 1, until: 'TRUST-13 / TRUST-15 case study, claims PR-5' },
   { rule: 'claims-role', file: 'src/pages/index.html', match: 'we fight for you', max: 1, until: 'TRUST-13 homepage card, claims PR-5' },
   { rule: 'office', file: 'src/intake.html', match: 'A local agent serving', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
+  { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
 function hard(findings) { return findings.filter((f) => f.severity === 'hard'); }
@@ -73,6 +74,21 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['claims-role', 'Before anything else, give us a call.', 'src/pages/about/claims.html'],
     ['claims-role', 'When you need to file a claim, we fight for you.', page],
     ['claims-role', 'we help you navigate the claims process and push back on the carrier when needed.', 'scripts/builders/pages.js'],
+    // COPY-08, AEO-11 (site review 2026-12-08)
+    ['superlative', 'We represent top-rated carriers to make sure both boxes are checked.', 'data/content-personal.json'],
+    ['superlative', 'Personal insurance from top-rated carriers: home, auto, renters', 'data/seo.json'],
+    ['superlative', 'Best-in-class compensation at a fast-growing agency', 'src/pages/about/careers.html'],
+    ['superlative', 'we can compare rates and coverage from dozens of companies', 'data/knowledge-base.json'],
+    ['savings-figure', 'A newer roof alone can save 15–25% on premium with many carriers.', 'data/content-personal.json'],
+    ['savings-figure', 'Discounts typically range from 5 to 25 percent depending on the carrier', 'data/landing-pages.json'],
+    ['savings-figure', 'we regularly see 30–40% price differences between carriers', 'data/content-commercial.json'],
+    ['savings-figure', 'your credit score can swing your premium by 30–50%.', 'data/content-personal.json'],
+    ['savings-figure', 'often earns a multi-vehicle or multi-policy discount of 5–15%.', 'data/content-personal.json'],
+    ['savings-figure', 'often 40–60% less than a standard auto policy', 'data/content-personal.json'],
+    ['comparative-dig', 'we can often find coverage that generalist agencies cannot.', 'scripts/builders/pages.js'],
+    ['comparative-dig', 'something a single-carrier agent simply cannot do.', 'data/content-personal.json'],
+    ['comparative-dig', 'overcharges when reviewing policies written by single-carrier agents', 'data/content-personal.json'],
+    ['same-premium', '<td>Same premium</td><td>Same premium</td>', 'src/pages/about/index.html'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -101,12 +117,26 @@ describe('claims scan: honest text passes', () => {
     ['the blog README describing the gate', '- **"Reviewed by"** is never written here.', 'src/blog/README.md'],
     ['a signed review line in a post', 'Reviewed by Test Reviewer A on December 1, 2025', 'src/blog/example-post.md'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
+    ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
+    ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
+    ['experience-mod arithmetic', 'a 0.90 mod means paying 90% of the premium at a 1.0 mod', 'data/content-commercial.json'],
+    ['the scoped premium statement', 'Same carrier, same premium: buying a policy through us costs no more than buying that policy direct.', 'src/pages/about/index.html'],
+    ['a discount with no figure', 'Many carriers discount renters and auto bought together; the amount varies by carrier.', 'data/content-personal.json'],
+    ['a held-link note quoting a post', "MKT-04 hub-to-post link held: the post says 'top-rated carriers' and 'save 10-15%'", 'data/internal-links.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
       assert.deepEqual(rulesHit(text, file), [], `flagged: ${text}`);
     });
   }
+
+  test('COPY-08 copy is a warning in blog posts and the frozen blog pages, a failure elsewhere', () => {
+    const text = 'We represent top-rated carriers, and bundling can save 5-25%.';
+    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['superlative', 'soft'], ['savings-figure', 'soft']], file);
+    }
+    assert.deepEqual(scanText(text, 'data/content-personal.json').map((f) => [f.rule, f.severity]), [['superlative', 'hard'], ['savings-figure', 'hard']]);
+  });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {
     const text = 'Your agent can push back on the carrier for you.';
@@ -138,6 +168,7 @@ describe('claims scan: source mode', () => {
       assert.deepEqual(hard(findings).map((f) => `${f.rule} ${f.file}`).sort(), [
         'carrier-count data/landing-pages.json',
         'medicare-count data/landing-pages.json',
+        'superlative data/landing-pages.json',
         'tenure-1998 src/pages/about/index.html',
       ]);
       assert.deepEqual(findings.filter((f) => f.severity === 'soft').map((f) => `${f.rule} ${f.file}`), ['claims-role src/blog/a-post.md']);

@@ -1,7 +1,7 @@
 {
   "home": {
     "direct_answer": "Home insurance is a policy that pays to repair or rebuild your house, replace your belongings, and cover legal liability if someone is injured on your property. If you have a mortgage, your lender requires it  -  but even if you own your home outright, it protects what is likely your single largest financial asset against fire, wind, theft, and dozens of other perils.",
-    "who_needs_it": "If you own a home, home insurance is not optional in practice  -  even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could cost $50,000 or more to repair. In our experience working with homeowners, the question is never whether you need home insurance  -  it is whether you have enough of it and are paying a fair price. We represent top-rated carriers to make sure both boxes are checked.",
+    "who_needs_it": "If you own a home, home insurance is not optional in practice  -  even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could cost $50,000 or more to repair. In our experience working with homeowners, the question is never whether you need home insurance  -  it is whether you have enough of it and are paying a fair price. We compare the insurance companies we represent to make sure both boxes are checked.",
     "what_it_covers": [
       "Your home's structure (dwelling coverage) including attached garage, porch, and built-in appliances",
       "Other structures on your property  -  detached garage, shed, fence, in-ground pool",
@@ -22,7 +22,7 @@
       "Intentional damage by the homeowner",
       "Home business equipment and liability beyond very small sub-limits ($2,500 typical)"
     ],
-    "cost_narrative": "Most homeowners pay between $1,200 and $2,400 per year, though homes with older roofs, higher replacement costs, or previous claims can run higher. Your premium depends heavily on your home's replacement cost, roof age and material, distance from a fire hydrant, your deductible choice, and your claims history. A newer roof alone can save 15–25% on premium with many carriers. Because we represent top-rated carriers, we frequently find coverage gaps or overcharges when reviewing policies written by single-carrier agents. Our goal is not just the lowest price  -  it is the right coverage at a fair price so you are not surprised at claim time.",
+    "cost_narrative": "Most homeowners pay between $1,200 and $2,400 per year, though homes with older roofs, higher replacement costs, or previous claims can run higher. Your premium depends heavily on your home's replacement cost, roof age and material, distance from a fire hydrant, your deductible choice, and your claims history. A newer roof often lowers the premium; how much depends on the carrier. When we review a policy, we check the coverage as well as the price, and we can quote it with several of the insurance companies we represent. Our goal is the right coverage at a fair price, so you are not surprised at claim time.",
     "faqs": [
       {
         "question": "How much home insurance do I actually need?",
@@ -67,7 +67,7 @@
       "Damage to your own vehicle if you only carry liability (no collision or comprehensive)",
       "Racing, track events, or off-road competitions"
     ],
-    "cost_narrative": "Auto insurance typically runs $1,000–$2,800 per year depending on your driving record, vehicle, and coverage limits. Factors like a clean driving record, multi-policy bundling, and your credit score can swing your premium by 30–50%. Younger drivers and those with at-fault accidents or DUIs will pay significantly more. Because we represent top-rated carriers, we can often find meaningful savings by matching your specific risk profile to the carrier that prices it most favorably  -  something a single-carrier agent simply cannot do.",
+    "cost_narrative": "Auto insurance typically runs $1,000–$2,800 per year depending on your driving record, vehicle, and coverage limits. Factors like a clean driving record, multi-policy bundling, and your credit score can change your premium a great deal. Younger drivers and those with at-fault accidents or DUIs will pay significantly more. Each carrier weighs these factors differently, so we quote your profile with several of the insurance companies we represent and show you how they compare.",
     "faqs": [
       {
         "question": "What do state minimum liability limits actually mean?",
@@ -87,7 +87,7 @@
       },
       {
         "question": "How do I get my rates down after an accident or ticket?",
-        "answer": "Most accidents and violations affect your rate for 3–5 years. During that period, the best strategy is to shop carriers, because different companies weigh violations differently. Some carriers are more forgiving of a single at-fault accident, while others penalize it heavily. We can requote your policy across top-rated carriers to find the one that treats your specific situation most favorably. Additionally, completing a state-approved defensive driving course can earn a small discount with some carriers."
+        "answer": "Most accidents and violations affect your rate for 3–5 years. During that period, the best strategy is to shop carriers, because different companies weigh violations differently. Some carriers are more forgiving of a single at-fault accident, while others penalize it heavily. We can requote your policy across the insurance companies we represent to find the one that treats your specific situation most favorably. Additionally, completing a state-approved defensive driving course can earn a small discount with some carriers."
       }
     ]
   },
@@ -111,7 +111,7 @@
       "Damage from pests, mold, or normal wear and tear",
       "Your vehicle or items permanently stored in your car"
     ],
-    "cost_narrative": "Renters insurance typically costs $15–$30 per month, making it one of the most affordable and impactful insurance products available. That is roughly the cost of one takeout dinner per month for $20,000–$50,000 in belongings coverage plus $100,000 or more in liability protection. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Bundling renters with your auto policy usually saves 5–15% on both policies. We shop multiple carriers to find the best value for your situation.",
+    "cost_narrative": "Renters insurance typically costs $15–$30 per month, making it one of the most affordable and impactful insurance products available. That is roughly the cost of one takeout dinner per month for $20,000–$50,000 in belongings coverage plus $100,000 or more in liability protection. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Many carriers discount renters and auto bought together; the amount varies by carrier, so we quote it bundled and unbundled. We shop multiple carriers to find the best value for your situation.",
     "faqs": [
       {
         "question": "Does renters insurance cover my belongings if my apartment floods?",
@@ -157,7 +157,7 @@
       "Liability arising from war or nuclear hazard",
       "Punitive damages  -  coverage varies by state; some states allow umbrella coverage of punitive damages while others restrict it"
     ],
-    "cost_narrative": "A $1 million umbrella policy typically costs $200–$500 per year, and each additional million is usually $75–$150 more. That works out to roughly $0.55–$1.37 per day for a million dollars in protection. Carriers require you to maintain minimum underlying limits on your home and auto policies  -  usually $300,000 or more on home liability and 250/500/100 on auto. If your current limits are lower, we will factor in the cost of increasing them when quoting your umbrella. Even with underlying limit increases, most clients find the total cost increase modest for the protection gained. We have access to umbrella policies from top-rated carriers with varying eligibility rules  -  some are more accommodating of rental properties, teen drivers, or recreational vehicles.",
+    "cost_narrative": "A $1 million umbrella policy typically costs $200–$500 per year, and each additional million is usually $75–$150 more. That works out to roughly $0.55–$1.37 per day for a million dollars in protection. Carriers require you to maintain minimum underlying limits on your home and auto policies  -  usually $300,000 or more on home liability and 250/500/100 on auto. If your current limits are lower, we will factor in the cost of increasing them when quoting your umbrella. Even with underlying limit increases, most clients find the total cost increase modest for the protection gained. The umbrella carriers we work with have different eligibility rules: some are more accommodating of rental properties, teen drivers, or recreational vehicles.",
     "faqs": [
       {
         "question": "How much umbrella coverage do I need?",
@@ -227,7 +227,7 @@
   },
   "motorcycle": {
     "direct_answer": "Motorcycle insurance covers liability for injuries and damage you cause while riding, plus optional coverage for your own bike, medical payments, and uninsured motorist protection. Most states require all registered motorcycles to carry minimum liability coverage  -  and riders face significantly higher injury risk than car drivers, making adequate coverage essential.",
-    "who_needs_it": "If you own or ride a motorcycle, your state's law likely requires liability coverage or other proof of financial responsibility. Riders know the joy of scenic routes through rolling hills and along waterways  -  but they also know the risks. Helmet laws vary by state  -  some require helmets for all riders, while others only require them for younger riders or permit holders. Deer crossings are common on rural roads, particularly in fall and early spring. And other drivers failing to see motorcycles remains the number-one cause of motorcycle accidents. With top-rated carriers, we work with riders from sport bike enthusiasts to Harley touring riders to custom cruiser owners, finding coverage that fits how you actually ride. Whether you ride year-round or just during the warmer months, we can structure a policy that fits your season and budget.",
+    "who_needs_it": "If you own or ride a motorcycle, your state's law likely requires liability coverage or other proof of financial responsibility. Riders know the joy of scenic routes through rolling hills and along waterways  -  but they also know the risks. Helmet laws vary by state  -  some require helmets for all riders, while others only require them for younger riders or permit holders. Deer crossings are common on rural roads, particularly in fall and early spring. And other drivers failing to see motorcycles remains the number-one cause of motorcycle accidents. We work with riders from sport bike enthusiasts to Harley touring riders to custom cruiser owners, finding coverage that fits how you actually ride. Whether you ride year-round or just during the warmer months, we can structure a policy that fits your season and budget.",
     "what_it_covers": [
       "Bodily injury liability  -  pays for others' injuries when you are at fault",
       "Property damage liability  -  pays for damage to others' vehicles and property",
@@ -247,11 +247,11 @@
       "Riding off-road on a street-registered motorcycle (some carriers exclude this)",
       "Commercial use  -  delivery, courier, or business use without a commercial endorsement"
     ],
-    "cost_narrative": "Motorcycle insurance typically ranges from about $300 to $1,500 per year, depending heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Completing a Motorcycle Safety Foundation (MSF) course can earn a 5–10% discount with most carriers. Because motorcycle rates vary dramatically between carriers, shopping across our carriers often yields significant savings.",
+    "cost_narrative": "Motorcycle insurance typically ranges from about $300 to $1,500 per year, depending heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Many carriers give a discount for completing a Motorcycle Safety Foundation (MSF) course; ask us which ones offer it. Because motorcycle rates vary dramatically between carriers, shopping across our carriers often yields significant savings.",
     "faqs": [
       {
         "question": "Do I need motorcycle insurance if I only ride on weekends?",
-        "answer": "Yes. Most states require liability insurance for all registered motorcycles regardless of how often you ride. Insurance must be in force at all times the motorcycle is registered, not just when you are on the road. If you ride seasonally, some carriers offer lay-up periods where you maintain comprehensive coverage (for theft and weather damage in storage) but drop collision and liability during months you are not riding, saving 20–40% annually."
+        "answer": "Yes. Most states require liability insurance for all registered motorcycles regardless of how often you ride. Insurance must be in force at all times the motorcycle is registered, not just when you are on the road. If you ride seasonally, some carriers offer lay-up periods where you maintain comprehensive coverage (for theft and weather damage in storage) but drop collision and liability during months you are not riding, which lowers what you pay for the off-season."
       },
       {
         "question": "Are my custom parts and aftermarket accessories covered?",
@@ -259,7 +259,7 @@
       },
       {
         "question": "Does my auto insurance cover my motorcycle?",
-        "answer": "No. Auto insurance policies specifically exclude motorcycles. You need a separate motorcycle insurance policy with its own liability, collision, and comprehensive coverage. However, bundling your motorcycle and auto policies with the same carrier often earns a multi-vehicle or multi-policy discount of 5–15%. Some carriers also offer a package discount if you insure your home with them as well."
+        "answer": "No. Auto insurance policies specifically exclude motorcycles. You need a separate motorcycle insurance policy with its own liability, collision, and comprehensive coverage. However, bundling your motorcycle and auto policies with the same carrier often earns a multi-vehicle or multi-policy discount; the amount varies by carrier. Some carriers also offer a package discount if you insure your home with them as well."
       },
       {
         "question": "What happens if I lend my motorcycle to a friend and they crash it?",
@@ -315,7 +315,7 @@
       },
       {
         "question": "Do I need a boating safety course to get boat insurance?",
-        "answer": "Many states require a boating education certificate for motorboat operators, particularly those born after a certain date. While it is not always strictly required for insurance, completing a state-approved boating safety course can earn you a 5–10% discount on your boat insurance premium with many carriers. The course covers navigation rules, safety equipment, and the specific hazards of your local waterways including river currents and commercial traffic."
+        "answer": "Many states require a boating education certificate for motorboat operators, particularly those born after a certain date. While it is not always strictly required for insurance, completing a state-approved boating safety course can earn you a discount on your boat insurance premium with many carriers. The course covers navigation rules, safety equipment, and the specific hazards of your local waterways including river currents and commercial traffic."
       }
     ]
   },
@@ -340,7 +340,7 @@
       "Mechanical breakdown and normal maintenance",
       "Vehicles that do not meet the carrier's age or eligibility requirements (typically 25+ years old or recognized as a collectible)"
     ],
-    "cost_narrative": "Classic car insurance typically costs $200–$800 per year  -  often 40–60% less than a standard auto policy for the same vehicle. The lower cost reflects the limited use, careful storage, and experienced drivers that characterize classic car ownership. Your premium depends on the agreed value, annual mileage limit, storage type (enclosed garage is preferred), your driving record, and whether the vehicle is your sole transportation or a secondary vehicle. Most classic car carriers require you to have a regular daily driver vehicle with its own insurance. We work with multiple specialty carriers and can find competitive rates for everything from a $15,000 restored pickup to a $250,000 concours-level collectible.",
+    "cost_narrative": "Classic car insurance typically costs $200–$800 per year, often less than a standard auto policy for the same vehicle. The lower cost reflects the limited use, careful storage, and experienced drivers that characterize classic car ownership. Your premium depends on the agreed value, annual mileage limit, storage type (enclosed garage is preferred), your driving record, and whether the vehicle is your sole transportation or a secondary vehicle. Most classic car carriers require you to have a regular daily driver vehicle with its own insurance. We work with multiple specialty carriers and can find competitive rates for everything from a $15,000 restored pickup to a $250,000 concours-level collectible.",
     "faqs": [
       {
         "question": "What qualifies as a classic car for insurance purposes?",
