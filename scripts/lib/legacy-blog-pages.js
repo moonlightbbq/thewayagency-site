@@ -42,6 +42,25 @@ const LEGACY_BLOG_PAGES = Object.freeze({
   'workers-comp-kentucky.html': '77c226a0a352f7eaef09adceff3c44bd028e721a354e3373c99c55e7fda9ca7d',
 });
 
+// Each hand-made page's category for the blog index filters (VIS-16): the
+// line of the coverage page it links as "Related coverage". A hand-made page
+// has no front matter, and four of these have no calendar fields that name a
+// product either, so without this they were in no filter.
+const LEGACY_BLOG_CATEGORIES = Object.freeze({
+  'after-car-accident-kentucky.html': 'personal',
+  'bundling-home-auto.html': 'personal',
+  'cyber-safety.html': 'commercial',
+  'earthquake-insurance.html': 'personal',
+  'home-vs-landlord-insurance.html': 'personal',
+  'landlord-insurance.html': 'personal',
+  'medicare-enrollment-guide.html': 'health',
+  'pet-insurance-guide.html': 'personal',
+  'tornado-season.html': 'personal',
+  'understanding-deductibles.html': 'personal',
+  'winter-storm.html': 'personal',
+  'workers-comp-kentucky.html': 'commercial',
+});
+
 /** sha256 hex of a page's text, CRLF read as LF. */
 function legacyPageHash(content) {
   const text = Buffer.isBuffer(content) ? content.toString('utf8') : String(content);
@@ -64,4 +83,4 @@ function legacyPageProblem(file, content) {
   return null;
 }
 
-module.exports = { LEGACY_BLOG_PAGES, legacyPageHash, legacyPageProblem };
+module.exports = { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, legacyPageHash, legacyPageProblem };

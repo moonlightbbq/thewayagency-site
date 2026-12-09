@@ -87,27 +87,29 @@ const LINK_ATTRIBUTES = ['href', 'xlink:href', 'action', 'formaction', 'data'];
 // Every element scripts/generate-blog.js puts inside a post's <article>: the
 // markdown renderer (p, h2-h4, strong, em, a, ul, ol, li, blockquote, hr, div
 // and span for stat highlights), the template (figure and img for a featured
-// image, the byline, share and Copy Link buttons with their svg icons, the
-// table of contents, the FAQ, the mid-post CTA, Related Coverage) and the
-// Related Articles and local-help blocks added after it. None of them is a
-// raw-text, RCDATA or script element, so none changes how what follows is
-// tokenized. The 78 pages built on 2026-10-04 use a subset of these; ol came
-// with A11Y-10 (2026-12).
-const POST_ELEMENTS = ['a', 'blockquote', 'button', 'div', 'em', 'figure', 'h2', 'h3', 'h4', 'hr', 'img', 'li', 'nav', 'ol', 'p', 'path', 'section', 'span', 'strong', 'svg', 'ul'];
+// image, the byline with its author photo and <time> dates, share and Copy
+// Link buttons with their svg icons, the table of contents, the FAQ, the
+// mid-post CTA, Related Coverage) and the Related Articles and local-help
+// blocks added after it. None of them is a raw-text, RCDATA or script
+// element, so none changes how what follows is tokenized. The 78 pages built
+// on 2026-10-04 use a subset of these; ol and time came with A11Y-10 and
+// DES-11 (2026-12).
+const POST_ELEMENTS = ['a', 'blockquote', 'button', 'div', 'em', 'figure', 'h2', 'h3', 'h4', 'hr', 'img', 'li', 'nav', 'ol', 'p', 'path', 'section', 'span', 'strong', 'svg', 'time', 'ul'];
 // Every attribute the generator puts on those elements inside a post (the 78
 // pages built on 2026-10-04 use all but the featured image's src, alt,
 // loading and fetchpriority). Lower case, as the tokenizer reports them
 // (viewBox is viewbox). Any other attribute is refused, every data-*
 // attribute but data-copy-link among them.
 //
-// start is an ordered list's first number (digits only).
+// start is an ordered list's first number (digits only), datetime a byline
+// date's YYYY-MM-DD.
 //
 // Markdown the renderer does not support today, and what supporting it would
 // add to these lists in the same change: tables (table, thead, tbody, tr, th,
 // td); code (pre, code); hard line breaks (br); h5 and h6; images in the body
 // (img with title, srcset is never allowed); figcaption; footnotes (sup, a
 // with id and href to #fn-...).
-const POST_ATTRIBUTES = ['alt', 'aria-expanded', 'aria-label', 'class', 'd', 'data-copy-link', 'fetchpriority', 'fill', 'height', 'href', 'id', 'loading', 'rel', 'src', 'start', 'stroke', 'stroke-width', 'style', 'target', 'type', 'viewbox', 'width'];
+const POST_ATTRIBUTES = ['alt', 'aria-expanded', 'aria-label', 'class', 'd', 'data-copy-link', 'datetime', 'fetchpriority', 'fill', 'height', 'href', 'id', 'loading', 'rel', 'src', 'start', 'stroke', 'stroke-width', 'style', 'target', 'type', 'viewbox', 'width'];
 const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', tab: '\t', newline: '\n', nbsp: ' ', sol: '/', lpar: '(', rpar: ')', period: '.', comma: ',', semi: ';', equals: '=', excl: '!', num: '#' };
 
 /** An attribute value as the browser reads it: character references decoded once. */
