@@ -931,6 +931,21 @@ if (fs.existsSync(redirectsPath)) {
   if (problems.length === 0) pass(`Head assets: ${pages} pages load the self-hosted font, link the mark icons, and share a section card or their own image`);
 }
 
+// 16. lastmod records (SEO-13; scripts/lib/page-lastmod.js): data/lastmod.json
+// is well formed, and the pages it no longer dates (new or changed since it was
+// refreshed) are listed as a warning, never given another date.
+{
+  const { loadManifest, manifestProblems } = require('./lib/page-lastmod');
+  const manifest = loadManifest();
+  const problems = manifestProblems(manifest, new Date().toISOString().slice(0, 10));
+  for (const p of problems) error(`data/lastmod.json: ${p}`);
+  const { sitemapEntries } = require('./builders/sitemap');
+  const entries = sitemapEntries(BUILD, { manifest });
+  const undated = entries.filter((e) => !e.lastmod).map((e) => e.route);
+  if (undated.length) warn(`lastmod: ${undated.length} sitemap page(s) have no current record in data/lastmod.json (refresh with scripts/lastmod-manifest.js): ${undated.slice(0, 8).join(', ')}${undated.length > 8 ? ', ...' : ''}`);
+  if (problems.length === 0) pass(`lastmod: ${entries.filter((e) => e.lastmodSource === 'manifest').length} pages dated from data/lastmod.json, ${entries.filter((e) => e.lastmodSource === 'page').length} from the page itself`);
+}
+
 // Summary
 console.log(`\n${errors === 0 ? '✅' : '❌'} Validation complete: ${errors} errors, ${warnings} warnings, ${htmlFiles.length} pages checked`);
 process.exit(errors > 0 ? 1 : 0);

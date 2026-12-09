@@ -6,16 +6,18 @@
  * rel=canonical to its own served URL. So a noindexed, canonicalised-elsewhere
  * or removed page drops out with no change here.
  *
- * lastmod: only a full date the page itself states. Today that is a markdown
- * blog post's Article dateModified (generate-blog.js: front matter
- * `modified || date`), and /blog/, which takes the newest listed post's
- * datePublished (a new card is what changes the index). Every other page has
- * none: Google uses lastmod only if it is "consistently and verifiably
- * accurate" (Build and submit a sitemap, updated 2026-07-08), and Bing asks
- * sites never to use the sitemap's generation time. The 12 frozen hand-made
- * posts (scripts/lib/legacy-blog-pages.js) get none either: their
- * dateModified equals datePublished only because no real date of their last
- * edit is known (entity-schema D5 default), so it is not a true lastmod.
+ * lastmod: only a true date. A markdown blog post's Article dateModified
+ * (generate-blog.js: front matter `modified || date`), and /blog/, which takes
+ * the newest listed post's datePublished (a new card is what changes the
+ * index). Every other page, the 12 frozen hand-made posts included
+ * (scripts/lib/legacy-blog-pages.js: their dateModified equals datePublished
+ * only because no real date of their last edit was known, entity-schema D5),
+ * takes the date data/lastmod.json records for it, and only while the page's
+ * content still hashes to the recorded value (scripts/lib/page-lastmod.js,
+ * SEO-13). Otherwise it has none. Google uses lastmod only if it is
+ * "consistently and verifiably accurate" (Build and submit a sitemap, updated
+ * 2026-07-08), and Bing asks sites never to use the sitemap's generation time,
+ * so the build's own clock is never a lastmod.
  * Google and Bing ignore changefreq and priority, so neither is printed.
  *
  * The output depends only on the built pages: two builds of one commit give
@@ -25,6 +27,7 @@ const fs = require('fs');
 const path = require('path');
 const { SITE_ORIGIN, routeOfFile } = require('../lib/site-urls');
 const { LEGACY_BLOG_PAGES } = require('../lib/legacy-blog-pages');
+const { loadManifest, recordedLastmod } = require('../lib/page-lastmod');
 
 const W3C_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/;
 
@@ -77,25 +80,35 @@ function pageFacts(html) {
 
 const isLegacyPost = (route) => route.startsWith('/blog/') && Object.prototype.hasOwnProperty.call(LEGACY_BLOG_PAGES, route.slice('/blog/'.length) + '.html');
 
-function sitemapEntries(BUILD) {
+/**
+ * opts.manifest: the data/lastmod.json object (default: the repo's file).
+ * Each entry says where its lastmod came from: 'page' (the page's own Article
+ * date or, for /blog/, its newest post), 'manifest', or null (none).
+ */
+function sitemapEntries(BUILD, opts = {}) {
+  const manifest = opts.manifest || loadManifest();
   const entries = [];
   for (const file of listHtml(BUILD)) {
     const route = routeOfFile(path.relative(BUILD, file));
     if (route === '/404' || HELD_FOR_OWNER.has(route)) continue;
-    const facts = pageFacts(fs.readFileSync(file, 'utf8'));
+    const html = fs.readFileSync(file, 'utf8');
+    const facts = pageFacts(html);
     if (facts.noindex || facts.canonical !== SITE_ORIGIN + route) continue;
     const dated = !isLegacyPost(route);
+    const own = dated ? facts.dateModified : null;
+    const recorded = own ? null : recordedLastmod(manifest, route, html);
     entries.push({
       route,
       loc: SITE_ORIGIN + route,
-      lastmod: dated ? facts.dateModified : null,
+      lastmod: own || recorded,
+      lastmodSource: own ? 'page' : recorded ? 'manifest' : null,
       datePublished: dated ? facts.datePublished : null,
     });
   }
   // /blog/ changes when a post is added: its lastmod is the newest listed post's datePublished.
   const newest = entries.map((e) => e.datePublished).filter(Boolean).sort().pop();
   const index = entries.find((e) => e.route === '/blog/');
-  if (index && newest) index.lastmod = newest;
+  if (index && newest) { index.lastmod = newest; index.lastmodSource = 'page'; }
   return entries.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : byCodeUnit(a.route, b.route)));
 }
 
@@ -105,10 +118,12 @@ function renderSitemap(entries) {
     + '\n</urlset>\n';
 }
 
-function generateSitemap(BUILD) {
-  const entries = sitemapEntries(BUILD);
+function generateSitemap(BUILD, opts = {}) {
+  const entries = sitemapEntries(BUILD, opts);
   fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), renderSitemap(entries));
-  console.log(`  ✓ sitemap.xml (${entries.length} URLs, ${entries.filter((e) => e.lastmod).length} with lastmod)`);
+  const undated = entries.filter((e) => !e.lastmod);
+  console.log(`  ✓ sitemap.xml (${entries.length} URLs, ${entries.length - undated.length} with lastmod: ${entries.filter((e) => e.lastmodSource === 'page').length} from the page, ${entries.filter((e) => e.lastmodSource === 'manifest').length} from data/lastmod.json)`);
+  if (undated.length) console.log(`  ! ${undated.length} sitemap URL(s) have no lastmod: no date of their own and no current record in data/lastmod.json (a new or changed page: refresh it with scripts/lastmod-manifest.js). First: ${undated.slice(0, 5).map((e) => e.route).join(', ')}`);
   return entries;
 }
 
