@@ -13,9 +13,11 @@ const { flyerRedirectScript } = require('../lib/flyer-redirects');
 // Navigation blocks rendered from data/internal-links.json (LOCAL-01, BLOG-03, TECH-01, MKT-04).
 const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, renderIndustriesSection } = require('./internal-links');
 // Local proof modules; each renders nothing until verified data exists (LOCAL-05).
-const { renderHubTeam, renderHubCarriers, renderRatingLine } = require('./hub-proof');
+const { renderHubTeam, renderHubCarriers, renderRatingLine, HUB_RATING_LINE_APPROVED } = require('./hub-proof');
 // The Google rating badge: "<rating> on Google" linking to the listing, or nothing (TRUST-14).
 const { renderReviewBadge } = require('../lib/review-badge');
+// The proof strip under a hero and the review cards (BEN-04, DES-13).
+const { renderProofStrip, renderReviewGrid } = require('../lib/proof');
 // Output encoding (security lap 2026-11, L7b-02 / L5c-02). Every value from
 // data/*.json is text: esc() in an element or a quoted attribute, jsonLd() in
 // a JSON-LD <script>. Only the MARKUP_FIELDS of scripts/lib/html-safety.js
@@ -102,15 +104,23 @@ const LICENSED_NAMES = stateNamesText(LICENSED); // every licensed state, by nam
 // Friday, 9:00 AM to 5:00 PM Eastern; shown as ET so it stays right in daylight time).
 const HUB_HOURS_TEXT = 'Call or text Mon–Fri, 9–5 ET';
 
-function renderHubTrustBar(stateFull) {
-  return `    <div class="trust-bar"><div class="trust-bar__inner">
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Licensed in ${esc(stateFull)}</div>
-      <div class="trust-bar__divider"></div>
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Independent agency</div>
-      <div class="trust-bar__divider"></div>
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${HUB_HOURS_TEXT}</div>
-    </div></div>`;
+// The hub strip: the same proof strip as the home and product pages, led by the
+// hub's licence state and with its hours as the call/text title. The Google
+// rating joins it only once the owner approves the hub rating line
+// (priority-hubs D5, hub-proof.js HUB_RATING_LINE_APPROVED).
+function renderHubTrustBar(stateFull, ctx) {
+  return `    ${renderProofStrip({
+    reviews: ctx && ctx.reviews,
+    phone: ctx && ctx.office && ctx.office.phone,
+    rating: HUB_RATING_LINE_APPROVED,
+    licensedIn: stateFull,
+    talkTitle: HUB_HOURS_TEXT,
+  })}`;
 }
+
+// The product pages that carry the proof strip under the hero: property and
+// casualty. Life and health pages wait for the licensed review of their copy.
+const PROOF_STRIP_LINES = new Set(['personal', 'commercial']);
 
 // ─── Breadcrumb Helper ──────────────────────────
 
@@ -224,8 +234,6 @@ function getTestimonialsForLine(testimonials, lineKey, blocked = []) {
   return filtered.slice(0, 3);
 }
 
-const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
-
 function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chosen = null) {
   const revs = chosen || getTestimonialsForLine(testimonials, lineKey, blocked);
   if (!revs.length) return '';
@@ -237,16 +245,7 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chos
           <h2>Real reviews from real clients</h2>
           ${renderReviewBadge('section', reviews)}
         </div>
-        <div class="grid grid--3">
-          ${revs.map(r => `
-          <div class="testimonial-card">
-            <span class="testimonial-card__quote-mark">&ldquo;</span>
-            <div class="testimonial-card__stars">${starSvg.repeat(Math.max(0, Math.min(5, Math.floor(Number(r.rating) || 0))))}</div>
-            <p class="testimonial-card__text">${esc(r.text)}</p>
-            <p class="testimonial-card__author">${esc(r.name)}</p>
-            <p class="testimonial-card__source">${r.source === 'google' ? 'Google Review' : esc(r.source)}</p>
-          </div>`).join('')}
-        </div>
+        ${renderReviewGrid(revs)}
       </div>
     </section>`;
 }
@@ -848,7 +847,9 @@ ${renderHero({
     variant: 'compact',
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
-
+${PROOF_STRIP_LINES.has(lineKey) ? `
+  ${renderProofStrip({ reviews, phone: office.phone })}
+` : ''}
 ${breadcrumbs.html}
   ${generateCarrierMarquee(carriers, lineKey)}
     <article class="product-content">
@@ -1000,7 +1001,7 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-${renderHubTrustBar(STATE_NAMES[city.state] || city.state)}
+${renderHubTrustBar(STATE_NAMES[city.state] || city.state, ctx)}
 
     <section class="section">
       <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
@@ -1134,7 +1135,7 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-${renderHubTrustBar(stateFull)}
+${renderHubTrustBar(stateFull, ctx)}
 
     <section class="section">
       <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}

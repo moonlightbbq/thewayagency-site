@@ -126,6 +126,21 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .trust-bar__divider{width:1px;height:20px;background:var(--border)}
 @media(max-width:768px){.trust-bar__inner{gap:var(--space-lg)}.trust-bar__divider{display:none}}
 
+/* ── Proof strip (BEN-04): the rating, independence and call/text, under the hero ── */
+.proof-strip{background:var(--light-bg);border-bottom:1px solid var(--border);padding:var(--space-lg) 0}
+.proof-strip__list{list-style:none;max-width:var(--max-width);margin:0 auto;padding:0 var(--space-xl);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:var(--space-md) 0}
+.proof-strip__item{display:flex;align-items:center;gap:var(--space-sm);margin:0;padding:0 var(--space-xl)}
+.proof-strip__item+.proof-strip__item{border-left:1px solid var(--border)}
+.proof-strip__item>.review-badge__listing{display:flex;align-items:center;gap:var(--space-sm);color:inherit;text-decoration:none}
+.proof-strip__icon{width:22px;height:22px;flex-shrink:0;color:var(--blue)}
+.proof-strip__text{display:flex;flex-direction:column;line-height:1.4;text-align:left}
+.proof-strip__title{font-size:var(--text-sm);font-weight:600;color:var(--navy);letter-spacing:.01em}
+.proof-strip__sub{font-size:var(--text-sm);font-weight:400;color:var(--slate)}
+.proof-strip__sub a,.proof-strip__count{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.proof-strip__sub a:hover,.review-badge__listing:hover .proof-strip__count{color:var(--blue)}
+.proof-strip__stars{color:#B7791F;letter-spacing:1px}
+@media(max-width:768px){.proof-strip__list{flex-direction:column;align-items:stretch;max-width:360px;padding:0 var(--space-lg);gap:var(--space-md)}.proof-strip__item{padding:0}.proof-strip__item+.proof-strip__item{border-left:0;border-top:1px solid var(--border);padding-top:var(--space-md)}}
+
 /* ── Cards ──
    One surface recipe (12px radius, 1px border) and one hover, used only where the
    whole card is a link (VIS-19). Text is 16px at weight 400 (A11Y-14). */
@@ -165,10 +180,14 @@ a.card:hover .card__link svg{transform:translateX(4px)}
    line is marked by a 4px accent bar. Sampled behind every text line at 390, 768
    and 1440, the lightest background point gives white 6.7:1 and the 92% white copy
    about 6:1 (A11Y-11; the old Life card faded to light teal, 2.4-3.4:1). */
-.lob-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-xl);transition:transform var(--transition-base),box-shadow var(--transition-base);color:var(--white);text-decoration:none;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 50%,var(--blue-dark) 120%)}
+.lob-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;padding:var(--space-xl);transition:transform var(--transition-base),box-shadow var(--transition-base);color:var(--white);text-decoration:none;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 50%,var(--blue-dark) 120%)}
 .lob-card::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;z-index:1;background:var(--lob-accent,var(--cyan))}
 .lob-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--white)}
-.lob-card__content{position:relative;z-index:2}
+.lob-card__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+/* No empty photo area (DES-13): the copy starts at the top and the actions sit at the bottom. */
+.lob-card__content>.btn,.lob-card__actions{margin-top:auto}
+.lob-card__actions{display:grid;gap:12px;width:max-content;max-width:100%}
+div.lob-card:hover{transform:none;box-shadow:none}
 .lob-card__title{color:var(--white);font-size:var(--text-2xl);margin-bottom:var(--space-sm)}
 .lob-card__text{color:rgba(255,255,255,.92);margin-bottom:var(--space-lg);font-weight:400}
 .lob-card--personal{--lob-accent:var(--blue)}
@@ -212,6 +231,16 @@ a.card:hover .card__link svg{transform:translateX(4px)}
 .testimonial-card__author{font-weight:600;font-size:var(--text-sm);color:var(--navy)}
 .testimonial-card__source{font-size:var(--text-sm);color:var(--text-muted)}
 .testimonial-card__quote-mark{position:absolute;top:var(--space-lg);right:var(--space-xl);font-size:5rem;color:var(--light-bg);line-height:1;pointer-events:none;font-weight:600}
+/* Review cards in a row sized to how many there are (DES-13): never a lone narrow card in a wide grid */
+.testimonial-grid{display:grid;gap:var(--space-xl);grid-template-columns:repeat(3,1fr);margin:0 auto}
+.testimonial-grid[data-count="2"]{grid-template-columns:repeat(2,1fr);max-width:860px}
+.testimonial-grid[data-count="1"]{grid-template-columns:1fr;max-width:480px}
+.testimonial-grid .testimonial-card{display:flex;flex-direction:column;min-height:0}
+.testimonial-grid .testimonial-card__text{flex:1;font-size:var(--text-base)}
+.testimonial-grid .testimonial-card__author{margin-bottom:2px}
+.testimonial-grid .testimonial-card__source{margin-bottom:0}
+@media(max-width:900px){.testimonial-grid,.testimonial-grid[data-count="2"]{grid-template-columns:1fr;max-width:560px;gap:var(--space-lg)}.testimonial-grid .testimonial-card{padding:var(--space-xl)}}
+
 
 /* ── Stat band (DES-02, BEN-03): figures rendered from data by scripts/lib/stat-band.js ── */
 .stat-band{display:grid;grid-template-columns:repeat(var(--stat-cols,3),minmax(0,1fr));gap:var(--space-xl);max-width:880px;margin:0 auto;text-align:center}

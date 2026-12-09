@@ -78,7 +78,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), renderHead_GTM, renderBody_GTM });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.

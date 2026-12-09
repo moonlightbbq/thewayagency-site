@@ -471,6 +471,19 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   }
 }
 
+// 7e3. Proof markers (BEN-04, DES-13): scripts/lib/proof.js fills every
+// <!--render:proof:...--> pair at build time; one left in a page means a page
+// shipped without its proof strip or review cards.
+{
+  let left = 0;
+  for (const file of htmlFiles) {
+    if (fs.readFileSync(file, 'utf8').includes('render:proof:')) {
+      error(`Proof markers: ${path.relative(BUILD, file).split(path.sep).join('/')} has an unfilled render:proof marker`); left++;
+    }
+  }
+  if (left === 0) pass('Proof markers: none left unfilled');
+}
+
 // 7f. CTA article (CONV-04): "Get a Auto Insurance Quote" and the like.
 {
   let articleProblems = 0;
