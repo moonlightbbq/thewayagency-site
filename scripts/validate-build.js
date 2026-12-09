@@ -319,19 +319,23 @@ if (fs.existsSync(carrierDir)) {
   else pass(`${carrierPages.length} carrier pages (including index)`);
 }
 
-// 7d. Turnstile loads only where a widget renders, async; app.js is deferred (PERF-02).
-// A deferred Turnstile loader on every page held DOMContentLoaded, and with it all of
-// app.js's set-up, on 179 pages that never render a widget.
+// 7d. Turnstile loads only where a widget renders (PERF-02), and there only on the
+// first use of the form (SEO-04): no page carries Cloudflare's api.js tag; the widget
+// pages load /src/js/turnstile-on-demand.js, deferred, which adds it on demand.
+// app.js is deferred. A deferred Turnstile loader on every page held DOMContentLoaded,
+// and with it all of app.js's set-up, on 179 pages that never render a widget; a
+// widget rendered at page entry cost every reader about 1.8 MB.
 const TURNSTILE_PAGES = new Set(['contact.html', 'about/careers/apply.html', 'intake/index.html', 'snowball-2026.html', 'boogi-bliss-advent-2026.html']);
 let turnstileIssues = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(BUILD, file).split(path.sep).join('/');
   const loaders = html.match(/<script\b[^>]*challenges\.cloudflare\.com\/turnstile[^>]*>/g) || [];
-  if (loaders.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
-  if (rel !== 'intake/index.html') {
-    for (const tag of loaders) if (!/\sasync\b/.test(tag)) { error(`Turnstile loader is not async in ${rel}`); turnstileIssues++; }
-  }
+  if (loaders.length) { error(`Turnstile api.js loaded at page entry in ${rel} (load it on demand: /src/js/turnstile-on-demand.js)`); turnstileIssues++; }
+  const onDemand = html.match(/<script\b[^>]*src="\/src\/js\/turnstile-on-demand\.js[^"]*"[^>]*>/g) || [];
+  if (onDemand.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
+  if (TURNSTILE_PAGES.has(rel) && onDemand.length !== 1) { error(`Widget page ${rel} must load /src/js/turnstile-on-demand.js once (found ${onDemand.length})`); turnstileIssues++; }
+  for (const tag of onDemand) if (!/\sdefer\b/.test(tag)) { error(`turnstile-on-demand.js is not deferred in ${rel}`); turnstileIssues++; }
   if (/<link\b[^>]*rel="preconnect"[^>]*href="https:\/\/challenges\.cloudflare\.com"[^>]*crossorigin/.test(html)) {
     error(`crossorigin preconnect to challenges.cloudflare.com in ${rel} (the script request is no-cors)`); turnstileIssues++;
   }

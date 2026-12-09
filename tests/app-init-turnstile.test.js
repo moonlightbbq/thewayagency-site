@@ -74,18 +74,20 @@ describe('Turnstile loads only where a widget renders', () => {
     }
   });
 
-  test('handcrafted pages: only the three widget pages load it, async, without a crossorigin preconnect', () => {
+  test('handcrafted pages: only the widget pages load Turnstile, on demand, without a crossorigin preconnect', () => {
     const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
       .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []));
     for (const rel of walk('src/pages')) {
       const html = read(rel);
-      const loaders = html.match(/<script\b[^>]*challenges\.cloudflare\.com\/turnstile[^>]*>/g) || [];
+      // SEO-04: no page loads Cloudflare's api.js at page entry.
+      assert.doesNotMatch(html, /<script\b[^>]*challenges\.cloudflare\.com\/turnstile/, rel);
+      const onDemand = html.match(/<script\b[^>]*src="\/src\/js\/turnstile-on-demand\.js"[^>]*>/g) || [];
       if (WIDGET_PAGES.includes(rel)) {
-        assert.equal(loaders.length, 1, rel);
-        assert.match(loaders[0], /\sasync>/, rel);
-        assert.doesNotMatch(loaders[0], /\sdefer/, rel);
+        assert.equal(onDemand.length, 1, rel);
+        assert.match(onDemand[0], /\sdefer>/, rel);
         assert.match(html, /<link rel="preconnect" href="https:\/\/challenges\.cloudflare\.com">/, rel);
       } else {
+        assert.equal(onDemand.length, 0, rel);
         assert.doesNotMatch(html, /challenges\.cloudflare\.com/, rel);
       }
       assert.doesNotMatch(html, /preconnect" href="https:\/\/challenges\.cloudflare\.com" crossorigin/, rel);
@@ -95,13 +97,14 @@ describe('Turnstile loads only where a widget renders', () => {
     }
   });
 
-  test('the widget pages still render their widget whichever script loads first', () => {
+  test('the widget pages render their widget on the first use of the form, and a submit loads it first', () => {
     for (const rel of WIDGET_PAGES) {
       const html = read(rel);
-      // Rendering is guarded by window.turnstile and re-tried at submit; the loader
-      // either calls back (?onload=) or the page listens for its load event.
-      assert.match(html, /if \(window\.turnstile\) \{ initTurnstile\(\); \}/, rel);
-      assert.ok(/onload=_\w+TurnstileReady/.test(html) || /addEventListener\('load', initTurnstile\)/.test(html), rel);
+      assert.match(html, /TWA_TURNSTILE\.loadOnFirstUse\(form, initTurnstile\)/, rel);
+      // The submit asks the loader for api.js before deciding there is no Turnstile.
+      assert.match(html, /if \(!window\.turnstile && window\.TWA_TURNSTILE\) await TWA_TURNSTILE\.load\(\);/, rel);
+      // Space is kept for the widget, so the submit button does not jump when it appears.
+      assert.match(html, /id="turnstile-container" style="[^"]*min-height:65px/, rel);
     }
   });
 

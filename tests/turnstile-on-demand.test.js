@@ -187,3 +187,81 @@ describe('/intake/ loads Turnstile on the first use of the form', () => {
   });
 });
 
+// ── /contact, /about/careers/apply and the giveaway pages ───────────────────
+const WIDGET_PAGES = {
+  'src/pages/contact.html': { form: 'contactForm', input: 'c_fname', url: '/contact' },
+  'src/pages/about/careers/apply.html': { form: 'applyForm', input: 'apply-email', url: '/about/careers/apply' },
+  // Giveaways run with the clock inside their window (snowball closed 2026-11-29,
+  // boogi closes 2026-12-11); after the close a page renders no form and loads no
+  // Turnstile (tested below).
+  'src/pages/snowball-2026.html': { form: 'giveawayForm', url: '/snowball-2026', now: '2026-11-20T15:00:00Z' },
+  'src/pages/boogi-bliss-advent-2026.html': { form: 'giveawayForm', url: '/boogi-bliss-advent-2026', now: '2026-12-05T15:00:00Z' },
+};
+function loadPage(rel, posts = [], { now = WIDGET_PAGES[rel].now } = {}) {
+  const html = withLoader(fs.readFileSync(path.join(ROOT, rel), 'utf8'), rel);
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously', url: 'https://www.thewayagency.com' + WIDGET_PAGES[rel].url,
+    beforeParse(w) {
+      if (now) { const at = Date.parse(now); w.Date.now = () => at; }
+      w.fetch = (u, opts = {}) => {
+        if (opts.method === 'POST') posts.push(JSON.parse(opts.body));
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true, valid: true }) });
+      };
+      w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+      w.scrollTo = () => {};
+      w.dataLayer = [];
+      Object.defineProperty(w.HTMLElement.prototype, 'scrollIntoView', { value: () => {} });
+    },
+  });
+  return dom.window;
+}
+
+describe('widget pages load Turnstile on the first use of their form', () => {
+  for (const [rel, page] of Object.entries(WIDGET_PAGES)) {
+    test(`${rel}: nothing at page entry; the first focus in the form loads api.js and renders the widget`, async () => {
+      const w = loadPage(rel);
+      try {
+        await sleep(50);
+        assert.equal(tags(w).length, 0, 'no api.js at page entry');
+        const form = w.document.getElementById(page.form);
+        const field = page.input ? w.document.getElementById(page.input) : form.querySelector('input:not([type=hidden])');
+        field.dispatchEvent(new w.FocusEvent('focusin', { bubbles: true }));
+        assert.equal(tags(w).length, 1, 'api.js requested on first use');
+        const renders = arrive(w);
+        await until(() => renders.includes('#turnstile-container'), 'the widget');
+      } finally { w.close(); }
+    });
+  }
+
+  test('an ended giveaway (snowball-2026 after its close) loads no Turnstile at all', async () => {
+    const w = loadPage('src/pages/snowball-2026.html', [], { now: '2026-12-09T15:00:00Z' });
+    try {
+      await sleep(50);
+      assert.equal(w.document.getElementById('giveawayForm').style.display, 'none');
+      w.document.querySelector('#giveawayForm input:not([type=hidden])').dispatchEvent(new w.FocusEvent('focusin', { bubbles: true }));
+      await sleep(30);
+      assert.equal(tags(w).length, 0);
+    } finally { w.close(); }
+  });
+
+  test('/contact: a submit before any first use loads api.js and waits for the token before posting', async () => {
+    const posts = [];
+    const w = loadPage('src/pages/contact.html', posts);
+    try {
+      await sleep(50);
+      const d = w.document;
+      d.getElementById('c_fname').value = 'Zz';
+      d.getElementById('c_lname').value = 'Ondemand';
+      d.getElementById('c_email').value = 'zz.ondemand@example.com';
+      d.getElementById('c_phone').value = '(555) 555-0123';
+      d.getElementById('subject').value = 'quote';
+      d.getElementById('contactForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
+      await until(() => tags(w).length === 1, 'api.js requested by the submit');
+      await sleep(30);
+      assert.equal(posts.length, 0, 'no POST while Turnstile is still loading');
+      arrive(w);
+      await until(() => posts.length === 1, 'the POST');
+      assert.equal(posts[0].cfToken, TOKEN);
+    } finally { w.close(); }
+  });
+});

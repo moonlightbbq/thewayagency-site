@@ -232,7 +232,7 @@
                 <label for="message">Message <span id="msg-counter" style="font-weight:400;color:var(--slate);float:right"></span></label>
                 <textarea id="message" name="message" placeholder="Tell us how we can help..." maxlength="5000"></textarea>
               </div>
-              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;"></div>
+              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;min-height:65px;"></div>
               <div id="contact-error" style="display:none;color:var(--error);font-size:var(--text-sm);font-weight:500;margin-bottom:12px" role="alert" aria-live="polite"></div>
               <div id="contact-success" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
                 <div style="font-size:28px;margin-bottom:8px">&#10003;</div>
@@ -312,11 +312,13 @@
         });
       } catch(e) { console.error('[Turnstile]', e); }
     }
-    // Turnstile's api.js (end of <body>) uses ?onload=_contactTurnstileReady and calls
-    // this once ready, regardless of script order. A load-listener here is unreliable:
-    // this inline script runs before the deferred api.js tag exists in the DOM.
-    window._contactTurnstileReady = initTurnstile;
-    if (window.turnstile) { initTurnstile(); }
+    // Turnstile loads on the first use of the form, not at page entry (SEO-04):
+    // /src/js/turnstile-on-demand.js is deferred, so it is ready by DOMContentLoaded
+    // (this script runs while the page is still parsing, before it).
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.turnstile) initTurnstile();
+      else if (window.TWA_TURNSTILE) TWA_TURNSTILE.loadOnFirstUse(form, initTurnstile);
+    });
 
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -358,6 +360,8 @@
       // The lead API refuses a submission without one, so with no Turnstile at all
       // (blocked script, old browser) say so at once and offer call and text.
       if (!turnstileToken) {
+        // A submit before the form's first use loaded Turnstile asks for it now.
+        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
         if (!window.turnstile) {
           showFallback('We couldn\'t run the security check in this browser, so your message wasn\'t sent.');
           pushSubmitError('turnstile_unavailable');
@@ -561,7 +565,7 @@
     <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=_contactTurnstileReady" async></script>
+  <script src="/src/js/turnstile-on-demand.js" defer></script>
   <script src="/src/js/app.js" defer></script>
 </body>
 </html>

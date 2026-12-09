@@ -449,7 +449,7 @@
                 <textarea id="g_question" name="questionText" placeholder="Type your insurance question here..." maxlength="2000"></textarea>
               </div>
 
-              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;"></div>
+              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;min-height:65px;"></div>
 
               <div id="giveaway-error" style="display:none;color:#FFC2CC;font-size:13px;margin-bottom:12px" role="alert" aria-live="polite"></div>
 
@@ -578,10 +578,11 @@
         });
       } catch(e) { console.error('[Turnstile]', e); }
     }
-    // Turnstile's api.js is loaded at the end of <body> with ?onload=_sbTurnstileReady,
-    // so it invokes this callback once the library is ready regardless of script order.
-    window._sbTurnstileReady = initTurnstile;
-    if (window.turnstile) { initTurnstile(); }
+    // Turnstile loads on the first use of the form, not at page entry (SEO-04):
+    // /src/js/turnstile-on-demand.js is deferred, so it is ready by DOMContentLoaded.
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TWA_TURNSTILE) TWA_TURNSTILE.loadOnFirstUse(form, initTurnstile);
+    });
 
     function radioVal(name) {
       var el = document.querySelector('input[name="' + name + '"]:checked');
@@ -632,6 +633,8 @@
 
       // Ensure a Turnstile token (render/reset if it isn't ready yet), polling up to ~5s.
       if (!turnstileToken) {
+        // A submit before the form's first use loaded Turnstile asks for it now.
+        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
         if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
         else initTurnstile();
         for (var _i = 0; _i < 25 && !turnstileToken; _i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
@@ -784,7 +787,7 @@
     <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=_sbTurnstileReady" async></script>
+  <script src="/src/js/turnstile-on-demand.js" defer></script>
   <script src="/src/js/app.js" defer></script>
 </body>
 </html>
