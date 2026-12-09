@@ -53,7 +53,7 @@
     }
     body{ background:var(--sb-night); }
     /* Dark page: the site focus ring (navy) is gold here (A11Y-05). */
-    main *:focus-visible{ outline-color:var(--sb-gold); }
+    main{ --focus-ring:var(--sb-gold); }
 
     .sb-hero{ position:relative; overflow:hidden; isolation:isolate;
       padding:calc(var(--nav-height, 72px) + 48px) 20px 96px;

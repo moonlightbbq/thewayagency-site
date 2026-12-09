@@ -20,7 +20,7 @@
 .blog-content .callout--example{border-left-color:var(--slate);background:rgba(100,116,139,.05)}
 
 /* ── Stat highlight ── */
-.blog-content .stat-highlight{text-align:center;padding:var(--space-xl) var(--space-2xl);margin:var(--space-xl) 0;background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:var(--border-radius-lg);color:var(--white)}
+.blog-content .stat-highlight{text-align:center;padding:var(--space-xl) var(--space-2xl);margin:var(--space-xl) 0;background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:var(--border-radius-lg);color:var(--white);--focus-ring:var(--white)}
 .stat-highlight__number{display:block;font-size:var(--text-3xl);font-weight:700;color:var(--cyan);margin-bottom:var(--space-xs);font-family:var(--font-heading)}
 .stat-highlight__label{font-size:var(--text-sm);font-weight:300;opacity:.8}
 

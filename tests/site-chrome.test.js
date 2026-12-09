@@ -5,7 +5,8 @@
  *   header, the About menu and the footer, to pages that exist.
  * - UX-14: Contact in the menu; "Where We Serve", never "Locations" (no offices).
  * - A11Y-07: the footer licence / legal-entity line is legible.
- * - A11Y-05: one visible focus ring; no stylesheet suppresses the outline.
+ * - A11Y-05: one visible focus ring (--focus-ring: navy, white on every dark surface);
+ *   no stylesheet suppresses the outline.
  * - The compliance pages repeat the components.css chrome block verbatim.
  *
  * Reads src/, the shared templates and the build/ that `npm test` makes first.
@@ -20,7 +21,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { renderNav, renderFooter } = require('../scripts/shared-templates');
-const { injectNavUtility, NAV_UTILITY_HTML } = require('../scripts/builders/seo');
+const { injectNavUtility, NAV_UTILITY_HTML, NAV_UTILITY_ROOT_CLASS } = require('../scripts/builders/seo');
 
 const OFFICE = { street: 'PO Box 187', city: 'Owensboro', state: 'KY', zip: '42302', phone: '(502) 413-5335', email: 'hello@thewayagency.com' };
 const COMPLIANCE = ['privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security'];
@@ -61,39 +62,60 @@ describe('desktop header utility bar (UX-01, BEN-08, BEN-10)', () => {
     assert.doesNotMatch(NAV_UTILITY_HTML, /sms:[^"]*\?/, 'no prefilled text body');
   });
 
-  test('injected once, as the first row of the site nav', () => {
+  test('injected once, as the first row of the site nav; <html> is marked for the taller header', () => {
     const out = injectNavUtility(page(renderNav()), '/x.html');
     assert.equal(out.split('class="nav__utility"').length - 1, 1);
     assert.ok(out.indexOf('class="nav__utility"') < out.indexOf('class="nav__inner"'));
     assert.ok(/<nav class="nav" id="nav">\s*<div class="nav__utility">/.test(out));
+    assert.equal(NAV_UTILITY_ROOT_CLASS, 'has-nav-utility');
+    assert.ok(out.startsWith('<!DOCTYPE html><html class="has-nav-utility">'), out.slice(0, 60));
     assert.equal(injectNavUtility(out, '/x.html'), out, 'idempotent');
+    // lang and an existing class are kept.
+    const withClass = injectNavUtility(`<!DOCTYPE html><html lang="en" class="js"><body>${renderNav()}</body></html>`, '/y.html');
+    assert.match(withClass, /^<!DOCTYPE html><html lang="en" class="js has-nav-utility">/);
   });
 
   test('pages without the site menu are left alone; a menu outside the site nav fails the build', () => {
     const plain = '<html><body><h1>x</h1></body></html>';
     assert.equal(injectNavUtility(plain, '/p.html'), plain);
+    // The quote flow's header (a nav without #navLinks) gets no bar and no mark.
+    const quoteFlow = '<html lang="en"><body><nav class="nav" id="nav"><div class="nav__inner"></div></nav></body></html>';
+    assert.equal(injectNavUtility(quoteFlow, '/intake/index.html'), quoteFlow);
     assert.throws(() => injectNavUtility('<div class="nav__links" id="navLinks"></div>', '/bad.html'), /nav__utility: \/bad\.html/);
   });
 
-  test('every built page with the site menu carries the bar once; its targets exist', () => {
+  test('every built page with the site menu carries the bar once and the <html> mark; no other page has the mark', () => {
     const files = htmlFiles(path.join(ROOT, 'build'));
     let n = 0;
     for (const f of files) {
       const html = fs.readFileSync(f, 'utf8');
-      if (!html.includes('id="navLinks"')) continue;
+      const marked = /<html\b[^>]*\bclass="[^"]*\bhas-nav-utility\b/.test(html);
+      if (!html.includes('id="navLinks"')) {
+        assert.equal(marked, false, `${path.relative(ROOT, f)}: marked without the bar`);
+        continue;
+      }
       n++;
       assert.equal(html.split('class="nav__utility"').length - 1, 1, path.relative(ROOT, f));
+      assert.ok(marked, `${path.relative(ROOT, f)}: <html> lacks has-nav-utility`);
     }
     assert.ok(n > 150, `${n} pages with the menu`);
+    // The quote flow has the site header (components.css) but not the bar, so it keeps 76px.
+    const intake = read('build/intake/index.html');
+    assert.match(intake, /<nav class="nav"/);
+    assert.match(intake, /css\/components\.css/);
+    assert.doesNotMatch(intake, /has-nav-utility|class="nav__utility"/);
     const claims = read('build/about/claims.html');
     assert.match(claims, /<section class="section" id="policy-help">/);
     assert.ok(fs.existsSync(path.join(ROOT, 'build/contact.html')));
   });
 
-  test('components.css shows the bar from 969 px and grows --nav-height with it', () => {
+  test('components.css shows the bar from 969 px; --nav-height grows only on pages marked with the bar', () => {
     const css = read('src/css/components.css');
     assert.match(css, /\.nav__utility\{display:none\}/);
-    assert.match(css, /@media\(min-width:969px\)\{\s*:root\{--nav-height:112px\}[\s\S]*?\.nav__utility\{display:block;flex:0 0 36px;/);
+    assert.match(css, /@media\(min-width:969px\)\{\s*html\.has-nav-utility\{--nav-height:112px\}\s*\.has-nav-utility \.nav\{display:flex;flex-direction:column\}\s*\.has-nav-utility \.nav__inner\{[^}]*\}[\s\S]*?\.nav__utility\{display:block;flex:0 0 36px;/);
+    // Every --nav-height other than base.css's 76px is scoped to the mark (the /intake/ regression).
+    for (const m of css.matchAll(/([^{}]*)\{[^{}]*--nav-height:\s*\d+px/g)) assert.equal(m[1].trim(), 'html.has-nav-utility', m[0]);
+    for (const rule of ['.nav{display:flex', '.nav__inner{width:100%']) assert.ok(!css.includes(`\n  ${rule}`), `unscoped ${rule}`);
   });
 });
 
@@ -165,17 +187,98 @@ describe('footer licence line (A11Y-07)', () => {
 
 describe('focus indicators (A11Y-05)', () => {
   const css = read('src/css/components.css');
+  // The containers the chrome block turns white (components.css, mirrored by the compliance pages).
+  const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility'];
+  const darkRule = () => {
+    const m = /\n((?:\.[\w-]+,)*\.[\w-]+)\{--focus-ring:var\(--white\)\}/.exec(css);
+    assert.ok(m, 'the dark-surface --focus-ring rule');
+    return m[1].split(',');
+  };
 
-  test('one navy ring (2px, offset 2px) at least 3:1 on white; white on the dark sections', () => {
-    assert.match(css, /(^|\n):focus-visible\{outline:2px solid var\(--navy\);outline-offset:2px\}/);
+  test('one ring (2px, offset 2px) in --focus-ring: navy by default, at least 3:1 on white; white on the dark surfaces', () => {
+    assert.match(css, /(^|\n):focus-visible\{outline:2px solid var\(--focus-ring,var\(--navy\)\);outline-offset:2px\}/);
     assert.ok(contrast(hex('#173358'), hex('#FFFFFF')) >= 3);
-    const dark = /\n(\.hero \*:focus-visible[^{]*)\{outline-color:var\(--white\)\}/.exec(css);
-    assert.ok(dark, 'dark-section override');
-    for (const s of ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility']) assert.ok(dark[1].includes(`${s} *:focus-visible`), s);
+    assert.deepEqual(darkRule(), DARK_LIST);
     // White against the lightest hero blue and against navy-dark.
     assert.ok(contrast(hex('#FFFFFF'), hex('#2680B5')) >= 3);
     assert.ok(contrast(hex('#FFFFFF'), hex('#0F2240')) >= 3);
     assert.doesNotMatch(read('src/css/base.css'), /outline:\s*2px solid var\(--cyan\)/, 'the old 2.2:1 cyan ring is gone');
+    // No rule recolours the ring some other way: every override goes through --focus-ring.
+    for (const m of css.matchAll(/[^{}]*:focus-visible[^{}]*\{([^}]*)\}/g)) assert.doesNotMatch(m[1], /outline-color/, m[0]);
+  });
+
+  // Every rule in the site's CSS that paints a navy background must turn the ring white
+  // for what sits inside it (set --focus-ring, or be in the chrome list), or say here why
+  // it needs nothing. A new dark container then fails this test instead of shipping a
+  // navy ring on navy (round-1 review: the /intake/ help float and the chat header).
+  const DARK_BG = /background(?:-color|-image)?\s*:[^;}]*(?:var\(--navy(?:-dark)?\)|var\(--blue-dark\)|#173358|#0f2240|#1a4a7a)/i;
+  const EXEMPT = {
+    '.hero__bg': 'decorative layer inside .hero, which sets the ring; nothing focusable inside',
+    '.lob-card--personal': 'the card is the link; its ring sits on the light section around it',
+    '.lob-card--commercial': 'the card is the link; its ring sits on the light section around it',
+    '.blog-filter__pill--active': 'the pill is the button; its ring sits on the light page',
+    '.loc-state-badge': 'a label; nothing focusable inside',
+    '.agent-card__avatar-initials': 'initials; nothing focusable inside',
+    '.producer-card__avatar-initials': 'initials; nothing focusable inside',
+    '.ff-hero': 'inside <main>, which sets --focus-ring to cyan on this dark page',
+    '.bd-btn': 'the birthday page loads no components.css and sets its own gold ring',
+    '.bd-cta': 'the birthday page loads no components.css; .bd-cta a and .bd-btn have its gold ring',
+  };
+  const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
+  function cssSources() {
+    const out = [];
+    for (const f of fs.readdirSync(path.join(ROOT, 'src/css'))) out.push([`src/css/${f}`, read(`src/css/${f}`)]);
+    const htmls = [...htmlFiles(path.join(ROOT, 'src'))];
+    for (const f of htmls) {
+      const styles = [...fs.readFileSync(f, 'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+      if (styles) out.push([path.relative(ROOT, f), styles]);
+    }
+    // The chat widget's CSS is a list of strings in app.js.
+    out.push(['src/js/app.js', [...read('src/js/app.js').matchAll(/'([^'\n]*\{[^'\n]*\}[^'\n]*)'/g)].map((m) => m[1]).join('\n')]);
+    return out;
+  }
+
+  test('every dark-background rule sets a light ring for its content or is a listed exemption', () => {
+    const misses = [];
+    let checked = 0;
+    const rules = (text) => [...text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .map((m) => ({ sels: m[1].split(',').map((x) => x.trim()).filter(Boolean), body: m[2] }));
+    for (const [where, text] of cssSources()) {
+      const all = rules(text);
+      // Selectors that set --focus-ring in any rule of the same source (e.g. `.skip-link`
+      // in the chrome block, apart from the rule that paints it).
+      const setsRing = new Set(all.filter((r) => /--focus-ring\s*:/.test(r.body)).flatMap((r) => r.sels));
+      for (const r of all) {
+        if (!DARK_BG.test(r.body)) continue;
+        for (const sel of r.sels) {
+          if (STATE.test(sel)) continue; // a state of the focused element itself: its ring sits outside it
+          checked++;
+          if (setsRing.has(sel) || DARK_LIST.includes(sel) || EXEMPT[sel]) continue;
+          // `.blog-content .stat-highlight` and the like: the last compound names the surface.
+          const last = sel.split(/\s+/).pop();
+          if (EXEMPT[last]) continue;
+          misses.push(`${where}: ${sel}`);
+        }
+      }
+    }
+    assert.ok(checked > 40, `${checked} dark rules checked`);
+    assert.deepEqual(misses, [], 'dark surfaces without a light focus ring');
+  });
+
+  test('the surfaces the round-1 review found: /intake/ help float, chat header, partner header, blog boxes', () => {
+    assert.match(read('src/intake.html'), /\.intake-help-float \{[^}]*background: var\(--navy\);[^}]*--focus-ring: #fff;/);
+    assert.match(read('src/js/app.js'), /'\.twa-cb-header\{background:linear-gradient\(135deg,#173358,#1a4a7a\);color:#fff;--focus-ring:#fff;/);
+    // The bubble and the skip link float over light and dark surfaces: white ring, inset.
+    assert.match(read('src/js/app.js'), /'\.twa-cb-bubble\{[^']*background:#173358;color:#fff;--focus-ring:#fff;/);
+    assert.match(read('src/js/app.js'), /'\.twa-cb-bubble:focus-visible\{outline-offset:-6px\}'/);
+    assert.match(css, /\n\.skip-link\{--focus-ring:var\(--white\)\}\n\.skip-link:focus-visible\{outline-offset:-6px\}/);
+    assert.match(read('src/partner.html'), /\.portal-header \{[^}]*--focus-ring: #fff;/);
+    assert.match(read('src/css/blog.css'), /\.blog-content \.stat-highlight\{[^}]*--focus-ring:var\(--white\)\}/);
+    // The generated posts' mid-post quote box is an inline style.
+    assert.match(read('scripts/generate-blog.js'), /<div style="background:linear-gradient\(135deg,var\(--navy-dark\),var\(--navy\)\);--focus-ring:var\(--white\);/);
+    // The dark giveaway pages recolour the ring through the same variable.
+    assert.match(read('src/pages/forrest-frank-2026.html'), /\n\s*main\{ --focus-ring:var\(--ff-cyan\); \}/);
+    assert.match(read('src/pages/snowball-2026.html'), /\n\s*main\{ --focus-ring:var\(--sb-gold\); \}/);
   });
 
   test('no stylesheet, page or script suppresses the outline (portal and partner excepted, see follow-up)', () => {
@@ -191,16 +294,11 @@ describe('focus indicators (A11Y-05)', () => {
     assert.match(css, /\.faq-item__icon\{[^}]*color:var\(--navy\)\}/);
   });
 
-  test('the built stylesheet keeps the ring', () => {
-    assert.match(read('build/src/css/components.css'), /:focus-visible\{outline:2px solid var\(--navy\);outline-offset:2px\}/);
-    // The minifier deletes the space before ':' (scripts/builders/assets.js), so
-    // `.hero :focus-visible` would ship as `.hero:focus-visible` and leave a navy
-    // ring on the navy hero; the explicit '*' keeps the descendant combinator.
+  test('the built stylesheet keeps the ring and the dark-surface rule', () => {
     const built = read('build/src/css/components.css');
-    for (const s of ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility']) {
-      assert.ok(built.includes(`${s} *:focus-visible`), `built: ${s} *:focus-visible`);
-    }
-    assert.doesNotMatch(built, /\.hero:focus-visible/);
+    assert.match(built, /:focus-visible\{outline:2px solid var\(--focus-ring,var\(--navy\)\);outline-offset:2px\}/);
+    assert.ok(built.includes(`${DARK_LIST.join(',')}{--focus-ring:var(--white)}`), 'built: dark-surface rule');
+    assert.match(built, /html\.has-nav-utility\{--nav-height:112px\}/);
   });
 });
 

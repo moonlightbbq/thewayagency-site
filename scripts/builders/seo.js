@@ -64,17 +64,35 @@ const NAV_UTILITY_HTML = '<div class="nav__utility"><div class="nav__utility-inn
   + `<a href="sms:+15024135335">${TEXT_SVG}Text us</a></p>`
   + '</div></div>';
 
+// Class on <html> of every page that carries the bar. components.css keys the
+// taller header (--nav-height 112px at 969 px and wider) on it, so a page with
+// the nav but no bar (the /intake/ quote flow) keeps the 76px header.
+const NAV_UTILITY_ROOT_CLASS = 'has-nav-utility';
+
+/** Add `cls` to the document's <html> tag (keeping any class it has). */
+function addRootClass(html, cls, outputPath) {
+  const m = /<html\b([^>]*)>/i.exec(html);
+  if (!m) throw new Error(`nav__utility: ${outputPath || 'a page'} has no <html> tag to mark with ${cls}`);
+  const attrs = m[1];
+  const c = /\sclass="([^"]*)"/.exec(attrs);
+  const next = c
+    ? (c[1].split(/\s+/).includes(cls) ? attrs : attrs.replace(c[0], ` class="${(c[1] + ' ' + cls).trim()}"`))
+    : `${attrs} class="${cls}"`;
+  return html.slice(0, m.index) + `<html${next}>` + html.slice(m.index + m[0].length);
+}
+
 /**
  * Insert NAV_UTILITY_HTML as the first row of the site nav (the
- * <nav class="nav" id="nav"> that holds #navLinks). A page with the menu but
- * not that nav element fails the build rather than ship without the bar.
+ * <nav class="nav" id="nav"> that holds #navLinks) and mark <html> with
+ * NAV_UTILITY_ROOT_CLASS. A page with the menu but not that nav element fails
+ * the build rather than ship without the bar.
  */
 function injectNavUtility(html, outputPath) {
   if (!html.includes('id="navLinks"') || html.includes('class="nav__utility"')) return html;
   const m = /<nav class="nav" id="nav"[^>]*>/.exec(html);
   if (!m || m.index > html.indexOf('id="navLinks"')) throw new Error(`nav__utility: ${outputPath || 'a page'} has #navLinks but no <nav class="nav" id="nav"> around it`);
   const at = m.index + m[0].length;
-  return html.slice(0, at) + '\n      ' + NAV_UTILITY_HTML + html.slice(at);
+  return addRootClass(html.slice(0, at) + '\n      ' + NAV_UTILITY_HTML + html.slice(at), NAV_UTILITY_ROOT_CLASS, outputPath);
 }
 
 /**
@@ -169,4 +187,4 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
   };
 }
 
-module.exports = { getGitInfo, createVersionInfo, createInjectVersion, injectNavContact, injectNavUtility, NAV_CONTACT_HTML, NAV_UTILITY_HTML, isNoTagPage };
+module.exports = { getGitInfo, createVersionInfo, createInjectVersion, injectNavContact, injectNavUtility, NAV_CONTACT_HTML, NAV_UTILITY_HTML, NAV_UTILITY_ROOT_CLASS, isNoTagPage };

@@ -319,22 +319,30 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 /* chrome:start ── Header utility bar, focus ring and footer. The six compliance pages carry
    their own inline CSS and repeat this block verbatim (tests/site-chrome.test.js). */
 
-/* Focus (A11Y-05): one ring everywhere, 2px with a 2px gap. Navy on light surfaces
-   (12.7:1 on white); white on the dark ones (4.3:1 on the lightest hero blue,
-   15.9:1 on navy-dark). Form fields keep it: no rule may remove the outline.
-   Write the overrides as `.x *:focus-visible`: the build minifier drops the
-   space before ':', which would turn `.x :focus-visible` into `.x:focus-visible`. */
-:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.hero *:focus-visible,.section--navy *:focus-visible,.cta-banner *:focus-visible,.footer *:focus-visible,.sticky-cta *:focus-visible,.nav__utility *:focus-visible{outline-color:var(--white)}
+/* Focus (A11Y-05): one ring everywhere, 2px with a 2px gap, in the colour of
+   --focus-ring: navy by default (12.7:1 on white). A dark surface sets
+   --focus-ring to white (4.3:1 on the lightest hero blue, 15.9:1 on navy-dark) and
+   everything inside it inherits that; a light card inside a dark surface sets it
+   back. Every rule that paints a dark background either sets --focus-ring or is
+   listed with its reason in tests/site-chrome.test.js. Form fields keep the ring:
+   no rule may remove the outline. */
+:focus-visible{outline:2px solid var(--focus-ring,var(--navy));outline-offset:2px}
+.hero,.section--navy,.cta-banner,.footer,.sticky-cta,.nav__utility{--focus-ring:var(--white)}
+/* The skip link is a navy box over whatever the header shows (the navy utility bar
+   on wide screens, white below): its ring is white and inset, inside the box. */
+.skip-link{--focus-ring:var(--white)}
+.skip-link:focus-visible{outline-offset:-6px}
 
 /* Header utility bar (UX-01, BEN-08, BEN-10): client help, Contact and the call +
-   text pair above the main row, 969 px and wider. --nav-height grows with it, so the
-   hero offset, scroll padding and anchors follow. */
+   text pair above the main row, 969 px and wider. The build marks <html> with
+   .has-nav-utility on the pages that carry the bar (scripts/builders/seo.js);
+   there --nav-height grows with it, so the hero offset, scroll padding and anchors
+   follow. A page with the nav but no bar (the /intake/ quote flow) keeps 76px. */
 .nav__utility{display:none}
 @media(min-width:969px){
-  :root{--nav-height:112px}
-  .nav{display:flex;flex-direction:column}
-  .nav__inner{width:100%;height:auto;flex:1 1 auto}
+  html.has-nav-utility{--nav-height:112px}
+  .has-nav-utility .nav{display:flex;flex-direction:column}
+  .has-nav-utility .nav__inner{width:100%;height:auto;flex:1 1 auto}
   .nav__utility{display:block;flex:0 0 36px;background:var(--navy-dark);font-size:13px;line-height:1.2}
   .nav__utility-inner{max-width:var(--max-width);height:100%;margin:0 auto;padding:0 var(--space-xl);display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg)}
   .nav__utility-group{display:flex;align-items:center;gap:var(--space-lg);margin:0;max-width:none}
