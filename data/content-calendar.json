@@ -2914,7 +2914,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "approved",
       "source": "queue-lock",
       "locked_at": "2026-10-03",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Seasonality set to year-round (research tagged it medicare-enrollment, which does not fit a small-group health topic). Overlaps the live group-health-insurance-small-business-kentucky post in subject; keep this one focused on groups under 10 employees. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-14 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-09 after the normal licensed review and shows 2026-10-14 (display_date).",
@@ -2973,7 +2973,14 @@
       "final_reminder_dates": [
         "2026-12-06",
         "2026-12-08"
-      ]
+      ],
+      "approved_by": "Jill Boone",
+      "approved_by_email": "jill@thewayagency.com",
+      "approved_sha256": "e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933",
+      "approved_date": "2026-12-09",
+      "approved_publish_date": "2026-12-09",
+      "approved_via": "silence",
+      "approval_mac": "JLU79TVfG8ey6eRCAxzwovcH20X1W-cdQlFWxaSIPNk"
     },
     {
       "publish_date": "2026-12-12",
