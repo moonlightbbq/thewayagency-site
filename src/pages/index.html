@@ -192,10 +192,13 @@
     <div class="hero__content">
       <h1 class="hero__title" data-i18n="hero.title">The Way Insurance<br>Gets Done</h1>
       <p class="hero__subtitle" data-i18n="hero.subtitle">Insurance shouldn't be confusing or one-size-fits-all. We compare coverage from the insurance companies we're appointed with to find what fits your life. Serving families and businesses across Kentucky, Indiana, Ohio, and Tennessee.</p>
+      <!-- Held while the hero-cta-v2 A/B test runs (owner decision D1, UX-07): these two
+           buttons stay as they are. When the test ends, "Learn About Us" gives way to the
+           call + text pair (UX-01; tests/cta-label.test.js). -->
       <div class="hero__actions">
         <a href="/intake/?src=hero" class="btn btn--primary btn--lg" data-ab-test="hero-cta" data-i18n="hero.cta_quote">Get a Quote</a>
+        <a href="/about/" class="btn btn--outline-white btn--lg" data-i18n="hero.cta_about">Learn About Us</a>
       </div>
-      <!--render:contact-pair-->
     </div>
     <div class="hero__accent"></div>
   </section>

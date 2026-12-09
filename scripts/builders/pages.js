@@ -26,6 +26,23 @@ const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety
 // The call + text pair every CTA group ends with (VIS-15, UX-01).
 const { renderContactPair } = require('../shared-templates');
 
+// Health line heroes (/health/ and /health/*, Medicare included) stay as they
+// were until the licensed health signer acts on the health copy (sage-server
+// PR #63): their own quote label and no call + text pair. The sitewide chrome
+// (header, menu, footer, sticky bar) and the CTA band are not health copy.
+const HERO_HELD_LINES = new Set(['health']);
+
+/**
+ * Hero CTA label for a product or line name: "a" or "an" by the sound of the
+ * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
+ * takes "an" except before a "yoo" sound (Universal, Usage-based, Utility).
+ * Used only by the held health heroes; every other hero reads "Get a Quote".
+ */
+function quoteCtaLabel(name) {
+  const n = String(name);
+  return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
+}
+
 // ─── HTML Escape Helper ────────────────────────
 
 // A display name in running text: lower case, except words written in capitals
@@ -537,9 +554,10 @@ ${renderHero({
     eyebrow: config.hero.eyebrow,
     title: config.hero.title,
     subtitle: config.hero.subtitle,
-    buttons: [{ href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?line=${lineSlug}`, text: HERO_HELD_LINES.has(lineKey) ? quoteCtaLabel(config.hero.eyebrow) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
+    contact: !HERO_HELD_LINES.has(lineKey),
   })}
 
 ${hubBreadcrumbs.html}
@@ -765,9 +783,10 @@ ${renderNav()}
 ${renderHero({
     eyebrow: lineName,
     title: esc(product.h1 || product.name),
-    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: HERO_HELD_LINES.has(lineKey) ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
+    contact: !HERO_HELD_LINES.has(lineKey),
   })}
 
   ${generateCarrierMarquee(carriers, lineKey)}
@@ -1512,4 +1531,6 @@ module.exports = {
   renderHero,
   renderCTA,
   renderInlineForm,
+  quoteCtaLabel,
+  HERO_HELD_LINES,
 };

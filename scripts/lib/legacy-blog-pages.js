@@ -34,7 +34,7 @@ const LEGACY_BLOG_PAGES = Object.freeze({
   'home-vs-landlord-insurance.html': 'c3682de14a3202c1362bbacafa3d0e23320b7641cd8a691de701cff0ceea9e75',
   'index.html': 'f8f223b64f8e13b9ef885c9b7617d4bd0a9a7280769e6b78cb002baafe1787ef',
   'landlord-insurance.html': '8033191a0629e5a4fb43353b21bba5cb7613d3bfde8517b3df06f0b6852b05b5',
-  'medicare-enrollment-guide.html': '48ea13927a9f8e0793abb6949ab954de9b0a129f50280fa09b77fa958b3b10c3',
+  'medicare-enrollment-guide.html': '8edbd6f2ef4d40f4f562004b1850250d9be95a17bf4f491ac8d7a296938c78b4',
   'pet-insurance-guide.html': '33bdc5aae33289b2bf7e29608d32d28aacfb2dbce7ce2f4011e5cebac3bf100b',
   'tornado-season.html': 'cc63fe3420bb8542d6e7cb983b3b45196fd64f503b92aa0cdbfc9fa0a1eea286',
   'understanding-deductibles.html': 'ad1ddfc2e422e41bf5ac8a2cad0dee916642c59d11a9d0f14f4a8d9f0e0a8c52',

@@ -131,6 +131,9 @@
   <section class="hero" style="min-height:35vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content">
     <h1 class="hero__title">Claims support</h1>
     <p class="hero__subtitle" style="max-width:560px;">Filing a claim can feel overwhelming. You are not going through it alone. We're here to help you get started.</p>
+    <!-- Deliberately claims-specific (VIS-15 exception): a claim is the one task where the call
+         itself is the primary action, so the hero says what the call is for. The rest of the
+         page uses the shared call + text pair, once per intent: filing, then policy help. -->
     <div style="margin-top:var(--space-lg);display:flex;gap:var(--space-md);flex-wrap:wrap;justify-content:center;">
       <a href="tel:+15024135335" class="btn btn--primary btn--lg">Call to File a Claim</a>
       <a href="sms:+15024135335" class="btn btn--outline-white btn--lg">Text Us</a>
@@ -205,14 +208,14 @@
 
     <!-- ════════ READY TO FILE ════════ -->
     <section class="section section--linen">
-      <div class="container" style="max-width:640px;text-align:center;">
+      <div class="container text-center" style="max-width:640px;">
         <div class="section-header">
           <p class="section-header__eyebrow">Ready to File?</p>
           <h2>We are a phone call away</h2>
         </div>
-        <p style="font-size:var(--text-base);color:var(--slate);line-height:1.7;margin-bottom:var(--space-xl);">Whether it is a fender bender, storm damage or something more serious, call or text us during business hours and we will help you get started.</p>
-        <div style="display:flex;justify-content:center;margin-bottom:var(--space-xl);"><!--render:contact-pair--></div>
-        <p style="font-size:var(--text-sm);color:var(--stone);">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM &middot; After-hours claims can be reported directly to your carrier. We will follow up the next business day.</p>
+        <p style="font-size:var(--text-base);color:var(--slate);line-height:1.7;">Whether it is a fender bender, storm damage or something more serious, call or text us during business hours and we will help you get started. Not sure if you should file? Call or text us and we will help you think it through. No obligation.</p>
+        <!--render:contact-pair-->
+        <p style="font-size:var(--text-sm);color:var(--stone);margin-top:var(--space-xl);">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM &middot; After-hours claims can be reported directly to your carrier. We will follow up the next business day.</p>
       </div>
     </section>
 
@@ -233,7 +236,6 @@
       </div>
     </section>
 
-    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Not sure if you should file?</h2><p class="cta-banner__text">Call us and we will help you think through it. No obligation.</p><!--render:contact-pair--></div></section>
   </main>
   <footer class="footer">
     <div class="footer__grid">
