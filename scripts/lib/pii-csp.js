@@ -3,8 +3,8 @@
  * sign-in: /portal/*, /partner/*, /login and /intake/* (security lap 2026-11,
  * L7a-06).
  *
- * The site-wide policy in _headers (/*) allows script-src 'unsafe-inline' and
- * all of https://cdn.jsdelivr.net, so it stops no injected script. Each PII
+ * The site-wide policy in _headers (/*) allows script-src 'unsafe-inline', so
+ * it stops no injected script. Each PII
  * route gets a second Content-Security-Policy in _headers. Cloudflare Pages
  * sends both (it joins repeated header values with a comma) and the browser
  * enforces both, so a script or connection must pass the site-wide policy AND
@@ -57,8 +57,6 @@ const TURNSTILE = 'https://challenges.cloudflare.com';
 const MAPS_SCRIPT = ['https://maps.googleapis.com', 'https://maps.gstatic.com'];
 const MAPS_CONNECT = ['https://maps.googleapis.com', 'https://places.googleapis.com'];
 const MAPS_IMG = ['https://maps.gstatic.com', 'https://maps.googleapis.com'];
-const FONTS_CSS = 'https://fonts.googleapis.com';
-const FONTS = 'https://fonts.gstatic.com';
 const VPIC = 'https://vpic.nhtsa.dot.gov';
 
 // /intake/ only (owner decision CONV-02 keeps its tags; TRUST-08 keeps them off
@@ -124,8 +122,10 @@ function policyTemplate(page) {
     // cannot widen what an injected element may load.
     ...(page.noSelf ? [`script-src-elem ${scriptSources}`] : []),
     "script-src-attr 'none'",
-    `style-src 'self' 'unsafe-inline' ${FONTS_CSS}`,
-    `font-src 'self' data: ${FONTS}`,
+    // The site font is self-hosted (scripts/lib/head-assets.js, SEO-11): no
+    // Google Fonts stylesheet or font host on these pages.
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
     `img-src 'self' data: ${page.img.join(' ')}`,
     `connect-src 'self' ${page.connect.join(' ')}`,
     `frame-src ${page.frame.length ? page.frame.join(' ') : "'none'"}`,
