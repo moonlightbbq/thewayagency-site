@@ -112,7 +112,7 @@ describe('built surfaces derive the states', () => {
     };
     const ind = ctx.landingData.industries[0];
     const html = inject(pages.generateIndustryPage(ind, ctx), 'industry', ind);
-    assert.ok(html.includes(`Insurance for ${ind.name.toLowerCase()} in Kentucky, Indiana, Ohio, and Tennessee.`));
+    assert.ok(html.includes(`Insurance for ${pages.runningName(ind.name)} in Kentucky, Indiana, Ohio, and Tennessee.`)); // acronyms kept (COPY-11)
     assert.ok(html.includes('across Kentucky, Indiana, Ohio, and Tennessee, here are'));
     const served = [...html.matchAll(/"areaServed":\s*(\[[^\]]*\])/g)].map((m) => JSON.parse(m[1]).map((s) => s.name));
     assert.ok(served.length >= 1);
