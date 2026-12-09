@@ -297,6 +297,7 @@ describe('claims scan: honest text passes', () => {
     ['a lawyer who advocates for you', 'A lawyer can advocate for you in court.', 'data/landing-pages.json'],
     ['the venue that may ask for proof', 'Your venue may ask for proof of event insurance before you book the space. Venues such as convention centers, parks, churches and private event spaces may ask for a certificate of liability insurance naming them as additional insured, so check your venue contract.', 'data/content-commercial.json'],
     ['licensed agents in the home H1', 'Licensed agents who shop several insurance companies for you', 'src/pages/index.html'],
+    ['Kentucky-licensed agents in the home H1', 'Kentucky-licensed agents who shop several insurance companies for you', 'src/pages/index.html'],
     ['a carrier\'s own agent network', '"strengths": ["Multi-policy discounts", "Local agents"]', 'data/carriers.json'],
     ['a local agency (the agency, not a person)', 'A local independent agency for Owensboro families.', 'src/pages/index.html'],
   ];

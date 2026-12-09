@@ -1,14 +1,26 @@
 /**
  * VIS-05, BEN-02, BEN-11 (site review 2026-12): the home page makes one argument.
  *
- * - BEN-02: the hero H1 is the offer (licensed agents, several insurance companies), not
- *   the agency's name; nobody is called a "local agent" (RW-D10, LOCAL-05). The subtitle
+ * - BEN-02: the hero H1 is the offer (Kentucky-licensed agents, several insurance
+ *   companies), not the agency's name. The licence claim is true on its own: every person
+ *   in data/team.json holds a Kentucky licence (one through a non-resident licence), and
+ *   nobody holds Ohio's, so the H1 names Kentucky and the four-state list in the subtitle
+ *   stays at agency level ("An independent agency ... across Kentucky, Indiana, Ohio and
+ *   Tennessee"), as on main; the Ohio wording is an owner decision (TRUST-03). Nobody is
+ *   called a "local agent" (RW-D10, LOCAL-05; claims-scan local-agent rule). The subtitle
  *   names Owensboro, then Mt Washington, then every licensed state, in the same words as
- *   the Areas heading. "shouldn't be confusing" and "one-size-fits-all" are retired on
- *   home and About; About's H1 states the structure without the agency-role wording that
- *   waits on the owner. "The Way insurance gets done" survives once, as the How-it-works
- *   heading. The comparison is said once in the hero and once in the steps; the licence
- *   sentence keeps its per-agent qualifier (TRUST-03).
+ *   the Areas heading, and its "Call or text us" is a tel + sms pair, so the first screen
+ *   on a phone has something to tap (the strip's call/text item is hidden there and the
+ *   sticky bar waits for a scroll). "shouldn't be confusing" and "one-size-fits-all" are
+ *   retired on home and About. About's H1 states the structure (independent, a choice of
+ *   companies) without "works for you, not one insurer": agency-role wording is an open
+ *   item under the claims spec (KRS 304.9-035), so it stays out of headlines. "The Way
+ *   insurance gets done" survives once, as the How-it-works heading. The comparison is
+ *   said once in the hero and once in the steps; the licence sentence keeps its per-agent
+ *   qualifier (TRUST-03).
+ * - Page source carries section markers only: review reasoning, legal citations and open
+ *   compliance items live here and in commit messages, never in an HTML comment that
+ *   ships to every visitor.
  * - VIS-05: the three "why us" blocks (numbered-circle steps, four icon cards, the
  *   About teaser with its Clarity / Trust / Partnership triad) are one How-it-works
  *   section; no icons in circles on home or in About's values; "we fight for you" is
@@ -67,18 +79,45 @@ describe('BEN-02: the hero is the offer', () => {
   const sub = textOf(between(hero, /<p class="hero__subtitle"/, '</p>'));
 
   test('the H1 says what the agency does, not its name', () => {
-    assert.equal(h1, 'Licensed agents who shop several insurance companies for you');
+    assert.equal(h1, 'Kentucky-licensed agents who shop several insurance companies for you');
     assert.doesNotMatch(h1, /The Way|Gets Done/i);
+    // Nothing in the H1 is nowrap: the hero clips overflow, so an unbreakable run would be cut off on a narrow phone.
+    assert.doesNotMatch(between(hero, /<h1 /, '</h1>'), /nowrap/);
+    assert.doesNotMatch(rule('.hero__title--sentence'), /nowrap/);
   });
 
-  test('nobody is called a local agent (RW-D10, LOCAL-05), and the H1 rests on team.json', () => {
-    assert.doesNotMatch(h1, /\blocal agents?\b/i);
-    assert.doesNotMatch(sub, /\blocal agents?\b/i);
-    // "Licensed agents": every person on the team holds a licence (all hold Kentucky's).
+  test('the H1 licence claim is true on its own: every agent holds each state it names (TRUST-03)', () => {
     const team = JSON.parse(read('data/team.json'));
     const people = Array.isArray(team) ? team : (team.team || team.members);
     assert.ok(people.length > 0);
-    for (const p of people) assert.ok((p.license_states || []).includes('KY'), `${p.name} holds a KY licence`);
+    const NAMES = { KY: 'Kentucky', IN: 'Indiana', OH: 'Ohio', TN: 'Tennessee' };
+    assert.ok(/\blicensed\b/i.test(h1), 'the H1 makes a licence claim');
+    // A bare "Licensed agents" next to the subtitle's four states reads as "licensed for Ohio".
+    assert.doesNotMatch(h1, /^licensed agents\b/i, 'the licence claim names its state');
+    const named = Object.entries(NAMES).filter(([, name]) => h1.includes(name));
+    assert.ok(named.length > 0, 'the H1 names the state the agents hold');
+    for (const [code, name] of named) {
+      for (const p of people) assert.ok((p.license_states || []).includes(code), `${p.name} holds a ${name} licence`);
+    }
+    // The four-state list stays at agency level, after "An independent agency", as on main.
+    assert.match(sub, /^An independent agency for families and businesses in /);
+  });
+
+  test('nobody is called a local agent (RW-D10, LOCAL-05)', () => {
+    assert.doesNotMatch(h1, /\blocal agents?\b/i);
+    assert.doesNotMatch(sub, /\blocal agents?\b/i);
+  });
+
+  test('"Call or text us" in the subtitle is a tel + sms pair on the agency number, on the first screen at every width', () => {
+    const subHtml = between(hero, /<p class="hero__subtitle"/, '</p>');
+    assert.match(subHtml, /<a class="hero__contact" href="tel:\+15024135335" aria-label="Call \(502\) 413-5335">Call<\/a> or <a class="hero__contact" href="sms:\+15024135335" aria-label="Text \(502\) 413-5335">text<\/a> us with a question/);
+    assert.deepEqual(findUnpairedTelLinks(hero), []);
+    // The proof strip (after the hero) is not what makes the promise tappable: its call/text item is hidden on phones.
+    assert.ok(HOME.indexOf('href="tel:') < HOME.indexOf('<!--render:proof:strip-->'), 'a tel link before the strip');
+    assert.ok(HOME.indexOf('href="sms:') < HOME.indexOf('<!--render:proof:strip-->'), 'an sms link before the strip');
+    // White and underlined on the navy hero (not colour alone; axe link-in-text-block).
+    assert.match(rule('.hero__contact'), /color:var\(--white\)/);
+    assert.match(rule('.hero__contact'), /text-decoration:underline/);
   });
 
   test('the subtitle names independent, Owensboro, then Mt Washington, then every licensed state, and call or text', () => {
@@ -138,7 +177,14 @@ describe('BEN-02: the hero is the offer', () => {
     assert.equal(aboutH1, 'One independent agency, several insurance companies to choose from');
     // The agency-role wording waits on the owner and E&O (claims spec; KRS 304.9-035): not in a headline.
     assert.doesNotMatch(aboutH1, /works? for you|not one insurer|\blocal agents?\b/i);
-    assert.match(textOf(between(ABOUT, /<p class="hero__subtitle"/, '</p>')), /Owensboro, Mt Washington and across/);
+  });
+
+  test('About\'s subtitle: the verb first, then the same place list as home (no serial comma, from data)', () => {
+    const aboutSub = textOf(between(ABOUT, /<p class="hero__subtitle"/, '</p>'));
+    const states = stateNamesText(licensedStates(), { oxford: false });
+    assert.equal(aboutSub, `We help families and businesses compare insurance companies and choose coverage they understand, in Owensboro, Mt Washington and across ${states}.`);
+    assert.ok(sub.includes(`Owensboro, Mt Washington and across ${states}`), 'home says the places the same way');
+    assert.match(between(ABOUT, /<p class="hero__subtitle"/, '</p>'), /Mt&nbsp;Washington/, 'Mt Washington never breaks across lines');
   });
 
   test('"The Way insurance gets done" appears once, as the How-it-works heading', () => {
@@ -151,6 +197,9 @@ describe('BEN-02: the hero is the offer', () => {
     const r = rule('.hero__title--sentence');
     assert.match(r, /font-size:clamp\(/);
     assert.match(r, /text-wrap:balance/);
+    assert.match(r, /max-width:880px/, 'wide enough for three balanced lines at desktop size');
+    // Below 390px the size follows the width, so "Kentucky-licensed" fits one line on a 320-360px phone.
+    assert.ok(CSS.includes('@media(max-width:389px){.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}'));
     assert.match(HOME, /<h1 class="hero__title hero__title--sentence"/);
     assert.match(ABOUT, /<h1 class="hero__title hero__title--sentence"/);
   });
@@ -266,5 +315,35 @@ describe('house style in the new home copy', () => {
 
   test('no Mount Washington office and no storefront wording', () => {
     assert.doesNotMatch(copy, /\boffice\b|stop by|visit us|walk-?in/i);
+  });
+});
+
+describe('page source carries section markers, not review reasoning', () => {
+  // Every HTML comment in src/ ships to every visitor (the build keeps comments).
+  const INTERNAL = /E&O|E&amp;O|\bKRS\b|claims spec|\bstatut|\bregulat|\battorney|\bcounsel\b|owner decision|pending owner|open owner|\bRW-[A-Z]\d|\bLOCAL-05\b/i;
+  const files = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.html')) files.push(p);
+    }
+  };
+  walk(path.join(ROOT, 'src'));
+
+  test('no HTML comment in src/ cites a statute, E&O, a review ID or an open owner item', () => {
+    assert.ok(files.length > 10);
+    const hits = [];
+    for (const f of files) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/<!--[\s\S]*?-->/g)) {
+        if (INTERNAL.test(m[0])) hits.push(`${path.relative(ROOT, f)}: ${m[0].replace(/\s+/g, ' ').slice(0, 120)}`);
+      }
+    }
+    assert.deepEqual(hits, []);
+  });
+
+  test('the home and About heroes carry a plain marker', () => {
+    assert.match(between(HOME, /<section class="hero">/, '</section>'), /<!-- HERO \(BEN-02\) -->/);
+    assert.match(between(ABOUT, /<section class="hero"/, '</section>'), /<!-- HERO \(BEN-02\) -->/);
   });
 });

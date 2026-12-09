@@ -190,13 +190,12 @@
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
-      <!-- BEN-02: the H1 is the offer, the subtitle the proof (independent, the two towns first, call or text). True facts only:
-           every staff member holds a KY licence (data/team.json). No person is described as local (RW-D10, LOCAL-05; claims-scan local-agent rule). -->
-      <h1 class="hero__title hero__title--sentence" data-i18n="hero.title">Licensed agents who shop several insurance companies for you</h1>
-      <p class="hero__subtitle" data-i18n="hero.subtitle">An independent agency for families and businesses in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee. Call or text us with a question, or get a quote online.</p>
-      <!-- Held while the hero-cta-v2 A/B test runs (owner decision D1, UX-07): these two
-           buttons stay as they are. When the test ends, "Learn About Us" gives way to the
-           call + text pair (UX-01; tests/cta-label.test.js). -->
+      <!-- HERO (BEN-02) -->
+      <h1 class="hero__title hero__title--sentence" data-i18n="hero.title">Kentucky-licensed agents who shop several insurance companies for you</h1>
+      <p class="hero__subtitle" data-i18n="hero.subtitle">An independent agency for families and businesses in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee. <a class="hero__contact" href="tel:+15024135335" aria-label="Call (502) 413-5335">Call</a> or <a class="hero__contact" href="sms:+15024135335" aria-label="Text (502) 413-5335">text</a> us with a question, or get a quote online.</p>
+      <!-- Held while the hero-cta-v2 A/B test runs (UX-07): these two buttons stay as they are.
+           When the test ends, "Learn About Us" gives way to the call + text pair
+           (UX-01; tests/cta-label.test.js). -->
       <div class="hero__actions">
         <a href="/intake/?src=hero" class="btn btn--primary btn--lg" data-ab-test="hero-cta" data-i18n="hero.cta_quote">Get a Quote</a>
         <a href="/about/" class="btn btn--outline-white btn--lg" data-i18n="hero.cta_about">Learn About Us</a>
@@ -322,9 +321,7 @@
       </div>
     </section>
 
-    <!-- ════════ HOW IT WORKS (VIS-05) ════════
-         One section makes the independent-agency argument. It replaces the numbered-circle steps,
-         the four icon cards and the About teaser with its Clarity / Trust / Partnership triad. -->
+    <!-- ════════ HOW IT WORKS (VIS-05) ════════ -->
     <section class="section section--linen" aria-labelledby="how-it-works-title">
       <div class="container">
         <div class="process">
@@ -352,8 +349,7 @@
     </section>
 
     <!-- ════════ OUR STANDARD (BEN-11) ════════
-         The conduct promise from About ("Why 'The Way'"), in the owner's words, lightly edited.
-         Conduct, not preaching: John 14:6 stays on About, where it explains the name. -->
+         Quotes About's "Why 'The Way'" section (/about/#why-the-way). -->
     <section class="section standard" aria-labelledby="standard-title">
       <div class="container">
         <div class="standard__grid">
