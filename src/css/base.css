@@ -93,18 +93,8 @@ strong{font-weight:600}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* Keyboard focus indicators */
-.btn:focus-visible,
-.nav__link:focus-visible,
-.card:focus-visible,
-.faq-item__question:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
+/* Keyboard focus indicators: one ring for every element, in the components.css
+   chrome block (A11Y-05), which the compliance pages repeat inline. */
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 

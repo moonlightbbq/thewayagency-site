@@ -50,7 +50,6 @@
 }
 
 .inline-quote-form input:focus {
-  outline: none;
   border-color: var(--blue);
   box-shadow: 0 0 0 3px rgba(48, 151, 211, 0.1);
 }

@@ -52,7 +52,6 @@
 }
 .blog-filter__search::placeholder{color:var(--slate);font-weight:300}
 .blog-filter__search:focus{
-  outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 4px rgba(48,151,211,.1);
 }

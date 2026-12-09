@@ -97,8 +97,9 @@ describe('desktop (1366 px)', () => {
     try {
       assert.equal($(w, '#navLinks').hasAttribute('inert'), false);
       assert.equal(w.document.querySelectorAll('.nav__dropdown-menu[inert]').length, 0);
-      assert.equal(w.document.querySelectorAll('.footer__link-list[inert]').length, 0);
+      assert.equal(w.document.querySelectorAll('.footer__link-list[hidden]').length, 0);
       assert.equal(w.document.querySelectorAll('.footer__heading[role]').length, 0);
+      assert.equal(w.document.querySelectorAll('.footer__toggle').length, 0);
     } finally { w.close(); }
   });
 });
@@ -116,18 +117,44 @@ describe('footer', () => {
     for (const p of pages) assert.doesNotMatch(read(p), /<h4 class="footer__heading"/, p);
   });
 
-  test('mobile: collapsed lists are inert; a heading is a button that opens its list', async () => {
+  test('mobile: each heading stays an h2 and holds a disclosure button; a collapsed list is hidden (A11Y-13)', async () => {
     const w = await load(390);
     try {
-      const h = $(w, '.footer__heading');
-      const list = h.nextElementSibling;
-      assert.equal(h.getAttribute('role'), 'button');
-      assert.equal(h.getAttribute('aria-expanded'), 'false');
-      assert.equal(h.getAttribute('aria-controls'), list.id);
-      assert.ok(list.hasAttribute('inert'));
-      h.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-      assert.equal(h.getAttribute('aria-expanded'), 'true');
-      assert.equal(list.hasAttribute('inert'), false);
+      const headings = [...w.document.querySelectorAll('.footer__heading')];
+      assert.ok(headings.length >= 4);
+      for (const h of headings) {
+        assert.equal(h.tagName, 'H2');
+        assert.equal(h.hasAttribute('role'), false, 'the heading keeps its heading role');
+        assert.equal(h.hasAttribute('tabindex'), false);
+        const button = h.querySelector(':scope > button.footer__toggle[type="button"]');
+        assert.ok(button, 'a button inside the heading');
+        assert.equal(h.children.length, 1);
+        const list = h.nextElementSibling;
+        assert.equal(button.getAttribute('aria-controls'), list.id);
+        assert.equal(button.getAttribute('aria-expanded'), 'false');
+        assert.equal(list.hidden, true);
+        assert.equal(button.textContent.trim(), h.textContent.trim());
+      }
+      const button = $(w, '.footer__toggle');
+      const list = w.document.getElementById(button.getAttribute('aria-controls'));
+      button.click();
+      assert.equal(button.getAttribute('aria-expanded'), 'true');
+      assert.equal(list.hidden, false);
+      button.click();
+      assert.equal(button.getAttribute('aria-expanded'), 'false');
+      assert.equal(list.hidden, true);
+    } finally { w.close(); }
+  });
+
+  test('growing past 768 px unwraps the buttons and opens every list', async () => {
+    const w = await load(390);
+    try {
+      assert.ok(w.document.querySelectorAll('.footer__toggle').length >= 4);
+      w.innerWidth = 1366;
+      w.dispatchEvent(new w.Event('resize'));
+      assert.equal(w.document.querySelectorAll('.footer__toggle').length, 0);
+      assert.equal(w.document.querySelectorAll('.footer__link-list[hidden]').length, 0);
+      assert.equal($(w, '.footer__heading').textContent.trim(), 'Personal');
     } finally { w.close(); }
   });
 });
@@ -148,7 +175,7 @@ describe('anchors and headings in CSS and templates', () => {
     const { createInjectVersion } = require('../scripts/builders/seo');
     const inject = createInjectVersion({ buildVersion: 't', gitInfo: { branch: 'b' }, buildDate: 'd', reviews: { count: 1 }, renderHead_GTM: () => '', renderBody_GTM: () => '' });
     for (const btn of ['<button class="nav__toggle" id="navToggle" aria-label="Toggle menu">', '<button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">']) {
-      const html = `<html><head></head><body><nav><div class="nav__links" id="navLinks"><a href="/intake/" class="btn btn--primary">Get a Quote</a></div>${btn}</nav>gtm.js</body></html>`;
+      const html = `<html><head></head><body><nav class="nav" id="nav"><div class="nav__links" id="navLinks"><a href="/intake/" class="btn btn--primary">Get a Quote</a></div>${btn}</nav>gtm.js</body></html>`;
       const out = inject(html, '/x.html').match(/<button[^>]*navToggle[^>]*>/)[0];
       assert.equal((out.match(/aria-controls="navLinks"/g) || []).length, 1, out);
       assert.equal((out.match(/aria-expanded=/g) || []).length, 1, out);

@@ -1326,7 +1326,8 @@
       '.twa-cb-typing span:nth-child(3){animation-delay:.4s}',
       '@keyframes twaCbBounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}',
       '.twa-cb-input{display:flex;border-top:1px solid #e2e8f0;flex-shrink:0}',
-      '.twa-cb-input input{flex:1;border:none;padding:12px 14px;font-size:16px;outline:none;background:transparent}',
+      '.twa-cb-input input{flex:1;border:none;padding:12px 14px;font-size:16px;background:transparent}',
+      '.twa-cb-input input:focus-visible{outline:2px solid #173358;outline-offset:-3px}',
       '.twa-cb-input button{background:none;border:none;padding:0 14px;cursor:pointer;color:#1a6fb5;font-size:18px}',
       '.twa-cb-input button:disabled{color:#cbd5e1;cursor:not-allowed}',
       '.twa-cb-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px;align-self:flex-start;max-width:85%}',
@@ -1970,39 +1971,42 @@
   // FOOTER ACCORDION (mobile)
   // ═══════════════════════════════════════════════
   function initFooterAccordion() {
-    // Mobile: each footer heading is a disclosure button for its link list, and a
-    // collapsed list leaves the tab order (PERF-07; max-height:0 alone left its
-    // links focusable). Desktop: plain headings, lists always open.
+    // Mobile: each footer heading keeps its heading role and holds a disclosure
+    // button (aria-expanded, aria-controls) for its link list; a collapsed list
+    // is hidden, so its links leave the tab order (PERF-07). role=button on the
+    // h2 itself took the four headings out of the outline (A11Y-13). Desktop:
+    // plain headings, lists always open. The button exists only on mobile and is
+    // unwrapped again when the window grows past 768 px.
     const headings = $$('.footer__heading');
     if (!headings.length) return;
     headings.forEach(function(heading, i) {
       const list = heading.nextElementSibling;
       if (!list || !list.classList.contains('footer__link-list')) return;
       if (!list.id) list.id = 'footer-list-' + (i + 1);
+      let button = null;
+      let open = false;
       function sync() {
         const mobile = window.innerWidth <= 768;
-        const open = heading.classList.contains('footer__heading--open');
-        if (mobile) {
-          heading.setAttribute('role', 'button');
-          heading.setAttribute('tabindex', '0');
-          heading.setAttribute('aria-expanded', open ? 'true' : 'false');
-          heading.setAttribute('aria-controls', list.id);
-          if (open) list.removeAttribute('inert'); else list.setAttribute('inert', '');
+        if (mobile && !button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'footer__toggle';
+          button.setAttribute('aria-controls', list.id);
+          while (heading.firstChild) button.appendChild(heading.firstChild);
+          heading.appendChild(button);
+          button.addEventListener('click', function() { open = !open; sync(); });
+        } else if (!mobile && button) {
+          while (button.firstChild) heading.insertBefore(button.firstChild, button);
+          heading.removeChild(button);
+          button = null;
+        }
+        if (button) {
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          list.hidden = !open;
         } else {
-          ['role', 'tabindex', 'aria-expanded', 'aria-controls'].forEach(function(a) { heading.removeAttribute(a); });
-          list.removeAttribute('inert');
+          list.hidden = false;
         }
       }
-      function toggleList() {
-        if (window.innerWidth > 768) return;
-        heading.classList.toggle('footer__heading--open');
-        sync();
-      }
-      heading.addEventListener('click', toggleList);
-      heading.addEventListener('keydown', function(e) {
-        if (window.innerWidth > 768) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleList(); }
-      });
       window.addEventListener('resize', sync, { passive: true });
       sync();
     });
