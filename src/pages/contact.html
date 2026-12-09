@@ -48,7 +48,7 @@
   }
   </script>
 
-  <style>#contact-error a{color:inherit;font-weight:600;text-decoration:underline;white-space:nowrap}</style>
+  <style>#contact-error a{color:inherit;font-weight:600;text-decoration:underline;white-space:nowrap}#turnstile-container.is-interactive{margin:var(--space-md) 0}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -211,7 +211,7 @@
                 <label for="subject">What can we help with? *</label>
                 <select id="subject" name="subject" required>
                   <option value="">Select one...</option>
-                  <option value="callback">Request a callback</option>
+                  <option value="callback">Request a call or text back</option>
                   <option value="quote">I need a quote</option>
                   <option value="review">I want a coverage review</option>
                   <option value="claim">I have a question about a claim</option>
@@ -220,19 +220,23 @@
                 </select>
               </div>
               <div id="callback-time-group" class="form-group" style="display:none;">
-                <label for="cb_time">Preferred Callback Time</label>
+                <label for="cb_time">How should we reach you?</label>
+                <!-- UX-15: "text" rides the existing preferred_time select; it is folded
+                     into the message below like the call windows, so SAGE needs no change. -->
                 <select id="cb_time" name="preferred_time">
-                  <option value="">Any time during business hours</option>
-                  <option value="morning">Morning (9:00 – 11:00 AM)</option>
-                  <option value="afternoon">Afternoon (12:00 – 3:00 PM)</option>
-                  <option value="evening">Late Afternoon (3:00 – 5:00 PM)</option>
+                  <option value="">A call, any time during business hours</option>
+                  <option value="morning">A call in the morning (9:00 – 11:00 AM)</option>
+                  <option value="afternoon">A call in the afternoon (12:00 – 3:00 PM)</option>
+                  <option value="evening">A call in the late afternoon (3:00 – 5:00 PM)</option>
+                  <option value="text">A text message instead of a call</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="message">Message <span id="msg-counter" style="font-weight:400;color:var(--slate);float:right"></span></label>
                 <textarea id="message" name="message" placeholder="Tell us how we can help..." maxlength="5000"></textarea>
               </div>
-              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;min-height:65px;"></div>
+              <!-- interaction-only: takes no space unless Cloudflare asks this visitor to click (UX-15). -->
+              <div id="turnstile-container" style="display:flex;justify-content:center;"></div>
               <div id="contact-error" style="display:none;color:var(--error);font-size:var(--text-sm);font-weight:500;margin-bottom:12px" role="alert" aria-live="polite"></div>
               <div id="contact-success" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
                 <div style="font-size:28px;margin-bottom:8px">&#10003;</div>
@@ -301,6 +305,13 @@
       try {
         turnstileWidgetId = turnstile.render('#turnstile-container', {
           sitekey: TURNSTILE_KEY,
+          // Invisible unless Cloudflare needs a click, so no empty band sits
+          // above Send Message (UX-15). The box gets its spacing only once it shows.
+          appearance: 'interaction-only',
+          'before-interactive-callback': function() {
+            var box = document.getElementById('turnstile-container');
+            if (box) box.classList.add('is-interactive');
+          },
           callback: function(token) { turnstileToken = token; },
           'expired-callback': function() { turnstileToken = null; },
           'error-callback': function(code) {
@@ -397,7 +408,7 @@
         payload.attribution = TWA.getAttribution();
       }
       if (subject === 'callback' && cbTime) {
-        payload.message = (cbTime ? 'Preferred callback time: ' + cbTime + '. ' : '') + (msg || '');
+        payload.message = (cbTime === 'text' ? 'Please text back instead of calling. ' : 'Preferred callback time: ' + cbTime + '. ') + (msg || '');
       }
 
       function resetAfterFailure() {
@@ -451,7 +462,7 @@
         form.style.display = 'none';
         successEl.style.display = 'block';
         var successMsg = subject === 'callback'
-          ? 'Thanks, ' + fname + '! We\'ll call you back soon.'
+          ? 'Thanks, ' + fname + (cbTime === 'text' ? '! We\'ll text you back soon.' : '! We\'ll call you back soon.')
           : 'Thanks, ' + fname + '! We\'ll get back to you within one business day.';
         document.getElementById('contact-success-msg').textContent = successMsg + (d.reference ? ' Ref: #' + d.reference : '');
       } else {

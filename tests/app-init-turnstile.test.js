@@ -104,7 +104,14 @@ describe('Turnstile loads only where a widget renders', () => {
       // The submit asks the loader for api.js before deciding there is no Turnstile.
       assert.match(html, /if \(!window\.turnstile && window\.TWA_TURNSTILE\) await TWA_TURNSTILE\.load\(\);/, rel);
       // Space is kept for the widget, so the submit button does not jump when it appears.
-      assert.match(html, /id="turnstile-container" style="[^"]*min-height:65px/, rel);
+      // /contact renders it interaction-only (UX-15): nothing shows unless Cloudflare asks
+      // for a click, so it keeps no space (tests/contact-reach-preference.test.js).
+      if (rel === 'src/pages/contact.html') {
+        assert.match(html, /appearance: 'interaction-only'/, rel);
+        assert.doesNotMatch(html, /id="turnstile-container" style="[^"]*min-height/, rel);
+      } else {
+        assert.match(html, /id="turnstile-container" style="[^"]*min-height:65px/, rel);
+      }
     }
   });
 
