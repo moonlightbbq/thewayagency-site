@@ -1,12 +1,14 @@
 /**
- * Scroll animations never hide what is already on screen (PERF-04, above-the-fold
+ * No content waits for a scroll event to appear (VIS-06; PERF-04, above-the-fold
  * spec Step 1.5).
  *
- * initScrollAnimations() set opacity:0 on every .card, .step, .testimonial-card,
- * .section-header and .lob-card at init and waited for an IntersectionObserver to
- * fade them back in, so content in the first viewport blinked out after first paint.
- * It now skips elements that are already in view (or scrolled past), and does nothing
- * for visitors who ask for reduced motion.
+ * initScrollAnimations() used to set opacity:0 and translateY(20px) on every
+ * .card, .step, .testimonial-card, .section-header and .lob-card below the fold
+ * and fade them in when an IntersectionObserver fired. It failed closed: link
+ * previews, print, anchor jumps and screenshot tools saw blank bands where the
+ * reviews and the "why us" cards should be. The reveal is gone; every section
+ * paints with the page. (The homepage hero-cta hold is a separate, documented
+ * A/B exception, guarded in tests/hero-css.test.js.)
  *
  * Drives the real src/js/app.js (with attribution.js prepended, as the build does) in
  * jsdom. jsdom has no layout, so each element's top comes from a data-top attribute.
@@ -20,8 +22,8 @@ const path = require('path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..');
-const APP = fs.readFileSync(path.join(ROOT, 'src', 'js', 'attribution.js'), 'utf8') + '\n;\n'
-  + fs.readFileSync(path.join(ROOT, 'src', 'js', 'app.js'), 'utf8');
+const APP_SRC = fs.readFileSync(path.join(ROOT, 'src', 'js', 'app.js'), 'utf8');
+const APP = fs.readFileSync(path.join(ROOT, 'src', 'js', 'attribution.js'), 'utf8') + '\n;\n' + APP_SRC;
 
 const PAGE = `<!DOCTYPE html><html><head></head><body>
   <section class="hero"><h1 class="hero__title">Title</h1></section>
@@ -30,7 +32,8 @@ const PAGE = `<!DOCTYPE html><html><head></head><body>
   <div class="card" id="card-scrolled-past" data-top="-900"></div>
   <div class="card" id="card-below" data-top="1900"></div>
   <div class="step" id="step-below" data-top="2600"></div>
-  <div class="product-content"><div class="card" id="card-in-article" data-top="3000"></div></div>
+  <div class="testimonial-card" id="review-below" data-top="3200"></div>
+  <a class="lob-card" id="lob-below" data-top="3600"></a>
 </body></html>`;
 
 async function loadApp({ reduce = false } = {}) {
@@ -67,40 +70,35 @@ async function loadApp({ reduce = false } = {}) {
   return { w, observed };
 }
 
-// The scroll-animation observer is the one with rootMargin '0px 0px -40px 0px'.
-const scrollObserved = (observed) => observed.filter((o) => o.rootMargin === '0px 0px -40px 0px').map((o) => o.id);
+const REVEALED = '.card, .step, .testimonial-card, .section-header, .lob-card';
 
-describe('initScrollAnimations', () => {
-  test('never hides an element that is already in view or scrolled past', async () => {
-    const { w, observed } = await loadApp();
-    try {
-      for (const id of ['head-in-view', 'card-in-view', 'card-scrolled-past']) {
-        const el = w.document.getElementById(id);
-        assert.equal(el.style.opacity, '', `${id} was hidden`);
-        assert.equal(el.style.transform, '', `${id} was moved`);
-      }
-      assert.ok(!scrollObserved(observed).includes('card-in-view'));
-    } finally { w.close(); }
+describe('no scroll reveal (VIS-06)', () => {
+  for (const reduce of [false, true]) {
+    test(`no section is hidden or moved, in view or below the fold${reduce ? ' (reduced motion)' : ''}`, async () => {
+      const { w, observed } = await loadApp({ reduce });
+      try {
+        for (const el of w.document.querySelectorAll(REVEALED)) {
+          assert.equal(el.style.opacity, '', `${el.id} was hidden`);
+          assert.equal(el.style.transform, '', `${el.id} was moved`);
+        }
+        const ids = new Set([...w.document.querySelectorAll(REVEALED)].map((el) => el.id));
+        assert.deepEqual(observed.filter((o) => ids.has(o.id)), [], 'a section is waiting on an IntersectionObserver');
+        assert.doesNotMatch(w.document.head.innerHTML, /animate-in/, 'the reveal stylesheet is still injected');
+      } finally { w.close(); }
+    });
+  }
+
+  test('app.js carries no reveal code', () => {
+    assert.doesNotMatch(APP_SRC, /initScrollAnimations|animate-in|translateY\(20px\)/);
   });
 
-  test('still animates elements below the fold, and leaves article cards alone', async () => {
-    const { w, observed } = await loadApp();
-    try {
-      for (const id of ['card-below', 'step-below']) {
-        assert.equal(w.document.getElementById(id).style.opacity, '0', `${id} should start hidden until it scrolls in`);
+  test('no stylesheet hides the revealed components at rest', () => {
+    for (const f of ['base.css', 'components.css', 'leadgen.css', 'blog.css']) {
+      const css = fs.readFileSync(path.join(ROOT, 'src', 'css', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+        if (!/\.(card|step|testimonial-card|section-header|lob-card)\b/.test(m[1])) continue;
+        assert.doesNotMatch(m[2], /(^|;)opacity:\s*0(?![.\d])/, `${f}: ${m[1].trim()} starts hidden`);
       }
-      assert.deepEqual(scrollObserved(observed).sort(), ['card-below', 'step-below']);
-      assert.equal(w.document.getElementById('card-in-article').style.opacity, '');
-    } finally { w.close(); }
-  });
-
-  test('does nothing for visitors who prefer reduced motion', async () => {
-    const { w, observed } = await loadApp({ reduce: true });
-    try {
-      for (const el of w.document.querySelectorAll('.card, .step, .section-header')) {
-        assert.equal(el.style.opacity, '', `${el.id} was hidden under reduced motion`);
-      }
-      assert.deepEqual(scrollObserved(observed), []);
-    } finally { w.close(); }
+    }
   });
 });
