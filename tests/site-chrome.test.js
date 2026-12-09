@@ -281,13 +281,25 @@ describe('focus indicators (A11Y-05)', () => {
     assert.match(read('src/pages/snowball-2026.html'), /\n\s*main\{ --focus-ring:var\(--sb-gold\); \}/);
   });
 
-  test('no stylesheet, page or script suppresses the outline (portal and partner excepted, see follow-up)', () => {
+  test('no stylesheet, page or script suppresses the outline', () => {
     const files = [
       ...fs.readdirSync(path.join(ROOT, 'src/css')).map((f) => `src/css/${f}`),
-      'src/js/app.js', 'src/intake.html',
+      'src/js/app.js', 'src/intake.html', 'src/partner.html', 'src/portal.html',
       ...htmlFiles(path.join(ROOT, 'src/pages')).map((f) => path.relative(ROOT, f)),
     ];
     for (const rel of files) assert.doesNotMatch(read(rel), /outline\s*:\s*(none|0)\b/, rel);
+  });
+
+  test('the portal (no components.css) carries the same ring, white on its dark header', () => {
+    const html = read('src/portal.html');
+    assert.ok(!html.includes('/src/css/components.css'), 'portal still loads no components.css: if it does, drop this inline ring');
+    assert.match(html, /:focus-visible\{outline:2px solid var\(--focus-ring,#173358\);outline-offset:2px\}/);
+    assert.match(html, /\.site-header,\.skip-link\{--focus-ring:#fff\}/);
+    assert.match(html, /\.skip-link:focus-visible\{outline-offset:-6px\}/, 'the skip link ring sits inside it, as in components.css');
+  });
+
+  test('partner.html loads components.css, so its fields get the shared ring', () => {
+    assert.ok(read('src/partner.html').includes('/src/css/components.css'));
   });
 
   test('the FAQ state icon is navy, not 2.2:1 cyan', () => {
