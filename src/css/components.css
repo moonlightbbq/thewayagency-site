@@ -85,7 +85,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero__bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(32,188,238,.12) 0%,transparent 60%),radial-gradient(ellipse at 20% 70%,rgba(101,197,179,.08) 0%,transparent 50%)}
 .hero__texture{position:absolute;inset:0;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff' fill-opacity='1'/%3E%3C/svg%3E");z-index:1}
 .hero__content{position:relative;z-index:2;max-width:var(--max-width);margin:0 auto;padding:var(--space-4xl) var(--space-xl);color:var(--white)}
-.hero__eyebrow{font-size:var(--text-sm);font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:var(--space-md)}
+.hero__eyebrow{font-size:var(--text-sm);font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:var(--space-md);text-wrap:balance}
 .hero__title{color:var(--white);max-width:700px;margin-bottom:var(--space-lg)}
 .hero__subtitle{font-size:var(--text-lg);font-weight:300;line-height:1.8;max-width:560px;color:rgba(255,255,255,.8);margin-bottom:var(--space-2xl)}
 .hero__actions{display:flex;gap:var(--space-md);flex-wrap:wrap}
@@ -181,6 +181,31 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .cta-banner__title{color:var(--white);font-size:clamp(1.75rem,4vw,2.25rem);margin-bottom:var(--space-md);position:relative}
 .cta-banner__text{color:rgba(255,255,255,.75);font-size:var(--text-lg);font-weight:300;margin-bottom:var(--space-2xl);max-width:600px;margin-left:auto;margin-right:auto;position:relative}
 .cta-banner__actions{display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ── CTA groups (VIS-15, UX-01, BEN-08): one system for heroes and CTA bands. A
+   primary "Get a Quote" button, at most one secondary outline button ("Review my
+   coverage"), then the call + text pair: "Call or text (502) 413-5335" with two
+   equal tap targets, the number shown once. Markup: shared-templates.js
+   renderContactPair. On phones every button is full width and the pair splits 50/50. ── */
+.contact-pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-md);margin-top:var(--space-lg);position:relative}
+.contact-pair__label{font-size:var(--text-sm);font-weight:500;color:var(--navy)}
+.contact-pair__actions{display:flex;gap:var(--space-sm)}
+.contact-pair__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);min-width:7rem;min-height:44px;padding:0 var(--space-md);border:2px solid var(--navy);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;line-height:1;color:var(--navy);text-decoration:none;transition:background var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast)}
+.contact-pair__btn:hover{background:var(--navy);color:var(--white)}
+.contact-pair__btn svg{flex-shrink:0}
+.hero .contact-pair__label,.cta-banner .contact-pair__label,.section--navy .contact-pair__label{color:rgba(255,255,255,.85)}
+.hero .contact-pair__btn,.cta-banner .contact-pair__btn,.section--navy .contact-pair__btn{color:var(--white);border-color:rgba(255,255,255,.6)}
+.hero .contact-pair__btn:hover,.cta-banner .contact-pair__btn:hover,.section--navy .contact-pair__btn:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.cta-banner .contact-pair,.text-center .contact-pair{justify-content:center}
+.cta-banner__email{position:relative;margin:var(--space-md) auto 0;font-size:var(--text-sm);color:rgba(255,255,255,.75)}
+.cta-banner__email a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){
+  .hero__actions,.cta-banner__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn,.cta-banner__actions .btn{width:100%}
+  .contact-pair{flex-direction:column;align-items:stretch;text-align:center}
+  .hero .contact-pair{text-align:left}
+  .contact-pair__btn{flex:1 1 0;min-width:0}
+}
 
 /* ── Forms ── */
 .form-group{margin-bottom:var(--space-lg)}

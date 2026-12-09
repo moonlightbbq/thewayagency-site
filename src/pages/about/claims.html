@@ -211,16 +211,7 @@
           <h2>We are a phone call away</h2>
         </div>
         <p style="font-size:var(--text-base);color:var(--slate);line-height:1.7;margin-bottom:var(--space-xl);">Whether it is a fender bender, storm damage or something more serious, call or text us during business hours and we will help you get started.</p>
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-xl);">
-          <a href="tel:+15024135335" style="display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--white);border:2px solid var(--blue);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:var(--text-base);transition:background .15s,transform .15s;" onmouseenter="this.style.background='var(--light-bg)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.background='';this.style.transform=''">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            (502) 413-5335
-          </a>
-          <a href="sms:+15024135335" style="display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--white);border:2px solid var(--blue);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:var(--text-base);transition:background .15s,transform .15s;" onmouseenter="this.style.background='var(--light-bg)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.background='';this.style.transform=''">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Text (502) 413-5335
-          </a>
-        </div>
+        <div style="display:flex;justify-content:center;margin-bottom:var(--space-xl);"><!--render:contact-pair--></div>
         <p style="font-size:var(--text-sm);color:var(--stone);">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM &middot; After-hours claims can be reported directly to your carrier. We will follow up the next business day.</p>
       </div>
     </section>
@@ -231,17 +222,18 @@
         <div class="section-header">
           <p class="section-header__eyebrow">Already a Client?</p>
           <h2>Policy changes, ID cards and billing questions</h2>
-          <p>Text or call us, or email <a href="mailto:hello@thewayagency.com">hello@thewayagency.com</a>. Tell us your name and which policy it is about.</p>
+          <p>Text or call us, or email <a href="mailto:hello@thewayagency.com" style="text-decoration:underline;text-underline-offset:2px;">hello@thewayagency.com</a>. Tell us your name and which policy it is about.</p>
         </div>
         <ul class="job-checklist">
           <li><strong>Policy changes:</strong> adding or removing a car, a driver or a property, a new address, or a different coverage or deductible.</li>
           <li><strong>ID cards and proof of insurance:</strong> a copy of your auto ID card, or proof of coverage for a lender or a landlord.</li>
           <li><strong>Bills and payments:</strong> a question about a bill, or where to make a payment.</li>
         </ul>
+        <!--render:contact-pair-->
       </div>
     </section>
 
-    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Not sure if you should file?</h2><p class="cta-banner__text">Call us and we will help you think through it. No obligation.</p><div class="cta-banner__actions"><a href="tel:+15024135335" class="btn btn--primary btn--lg">Call Us</a><a href="sms:+15024135335" class="btn btn--outline-white btn--lg">Text Us</a><a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a></div></div></section>
+    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Not sure if you should file?</h2><p class="cta-banner__text">Call us and we will help you think through it. No obligation.</p><!--render:contact-pair--></div></section>
   </main>
   <footer class="footer">
     <div class="footer__grid">

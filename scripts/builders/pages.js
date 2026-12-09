@@ -23,6 +23,8 @@ const { renderReviewBadge } = require('../lib/review-badge');
 // through the allowlist sanitiser, safeInlineHtml(). Markup the templates
 // write themselves (<br>, the hero accent <span>) is never from data.
 const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety');
+// The call + text pair every CTA group ends with (VIS-15, UX-01).
+const { renderContactPair } = require('../shared-templates');
 
 // ─── HTML Escape Helper ────────────────────────
 
@@ -53,16 +55,6 @@ function coverageName(product) {
   const n = runningName(product.name);
   if (/\binsurance$/i.test(n) || PLURAL_PRODUCTS.has(product.id)) return n;
   return `${n} insurance`;
-}
-
-/**
- * Hero CTA label for a product or line name: "a" or "an" by the sound of the
- * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
- * takes "an" except before a "yoo" sound (Universal, Usage-based, Utility).
- */
-function quoteCtaLabel(name) {
-  const n = String(name);
-  return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
 }
 
 // Text for HTML: scripts/lib/html-safety.js escHtml (keeps a character
@@ -285,7 +277,10 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
 // `title` is markup the caller builds (it may carry the template's <br> or the
 // accent <span>): callers escape any data in it. eyebrow, subtitle and the
 // buttons are text and are encoded here.
-function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant }) {
+// One CTA system (VIS-15, UX-01): the primary "Get a Quote" button, then the
+// call + text pair under it, so call and text are in the first viewport of
+// every generated page; never a separate Call button plus an "Or Text" button.
+function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant, contact = true }) {
   const height = minHeight || '40vh';
   const variantClass = variant ? ` hero--${variant}` : '';
   const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${esc(eyebrow)}</p>` : '';
@@ -296,14 +291,16 @@ function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, var
     <div class="hero__bg"${bgStyleAttr}></div>
     <div class="hero__texture"></div>
     <div class="hero__content">${eyebrowHtml}
-      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}
+      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}${contact ? `\n      ${renderContactPair()}` : ''}
     </div>
     <div class="hero__accent"></div>
   </section>`;
 }
 
 // title, text and the buttons are text (they carry data: product, city and
-// carrier names), encoded here.
+// carrier names), encoded here. The buttons are the primary "Get a Quote" and at
+// most one secondary ("Review my coverage"); call and text come from the pair
+// below them, the number shown once (VIS-15), then a quiet email line.
 function renderCTA({ title, text, buttons, contactMethods }, office) {
   const showContact = contactMethods !== false;
   return `    <section class="cta-banner">
@@ -313,20 +310,8 @@ function renderCTA({ title, text, buttons, contactMethods }, office) {
         <div class="cta-banner__actions">
 ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
         </div>${showContact ? `
-        <div class="contact-methods">
-          <a href="tel:+15024135335">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            ${esc(office.phone)}
-          </a>
-          <a href="sms:+15024135335">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Text us
-          </a>
-          <a href="mailto:${esc(office.email)}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-          </a>
-        </div>` : ''}
+        ${renderContactPair()}
+        <p class="cta-banner__email">Or email <a href="mailto:${esc(office.email)}">${esc(office.email)}</a></p>` : ''}
       </div>
     </section>`;
 }
@@ -363,7 +348,7 @@ ${hiddenHtml}
                  intake.html / contact.html / apply.html / forrest-frank-2026.html. -->
             <input type="text" name="_hp_company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"
                    data-1p-ignore data-lpignore="true" data-form-type="other">
-            <button type="submit">Get Quote</button>
+            <button type="submit">Get a Quote</button>
           </form>
           <p style="font-size:11px;color:var(--slate,#64748b);margin-top:8px;text-align:center;">We never sell your data. <a href="/privacy" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
         </div>`;
@@ -552,7 +537,7 @@ ${renderHero({
     eyebrow: config.hero.eyebrow,
     title: config.hero.title,
     subtitle: config.hero.subtitle,
-    buttons: [{ href: `/intake/?line=${lineSlug}`, text: quoteCtaLabel(config.hero.eyebrow), className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
   })}
@@ -583,7 +568,7 @@ ${renderCTA({
     text: config.ctaText,
     buttons: [
       { href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: '/contact', text: 'Request a Coverage Review', className: 'btn btn--outline-white btn--lg' },
+      { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
     ],
   }, office)}
   </main>
@@ -780,7 +765,7 @@ ${renderNav()}
 ${renderHero({
     eyebrow: lineName,
     title: esc(product.h1 || product.name),
-    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: quoteCtaLabel(product.name), className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
   })}
@@ -816,7 +801,7 @@ ${renderCTA({
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Request a Review', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -930,8 +915,6 @@ ${renderHero({
     subtitle: `Personal, commercial, and life insurance for ${city.city} families and businesses.`,
     buttons: [
       { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
@@ -972,7 +955,6 @@ ${renderCTA({
       text: "Request a quote or call us directly. We're here to help.",
       buttons: [
         { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1065,8 +1047,6 @@ ${renderHero({
     subtitle: `Personal, commercial, farm, and life insurance for ${countyName} families and businesses.`,
     buttons: [
       { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
@@ -1107,7 +1087,6 @@ ${renderCTA({
       text: "Request a quote or call us directly. We're here to help.",
       buttons: [
         { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1179,8 +1158,6 @@ ${renderHero({
     subtitle: ind.description,
     buttons: [
       { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
     bgStyle: 'background:linear-gradient(135deg, #0F2240 0%, #173358 40%, #2680B5 100%);',
@@ -1211,7 +1188,6 @@ ${renderCTA({
       text: ind.cta_text || '',
       buttons: [
         { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1393,7 +1369,7 @@ ${renderCTA({
       text: "Request a quote and we'll compare options from multiple carriers, including " + carrier.name + ".",
       buttons: [
         { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Contact Us', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1508,7 +1484,7 @@ ${renderCTA({
       text: 'Tell us what you need and we\'ll compare options from our full carrier lineup.',
       buttons: [
         { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Contact Us', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1522,7 +1498,6 @@ ${renderScripts()}
 
 module.exports = {
   summaryLead, runningName, coverageName,
-  quoteCtaLabel,
   getTestimonialsForLine,
   hubConfig,
   generateHubPage,

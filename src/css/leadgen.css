@@ -308,31 +308,7 @@
   color: var(--blue);
 }
 
-/* ── CTA Banner Enhanced ── */
-.cta-banner .contact-methods {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-xl);
-  margin-top: var(--space-lg);
-  font-size: var(--text-sm);
-}
-
-.cta-banner .contact-methods a {
-  color: rgba(255, 255, 255, 0.7);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-}
-
-.cta-banner .contact-methods a:hover {
-  color: var(--cyan);
-}
-
-.cta-banner .contact-methods svg {
-  width: 16px;
-  height: 16px;
-}
+/* ── CTA Banner contact row: replaced by .contact-pair in components.css (VIS-15) ── */
 
 /* ── Badge / Pill ── */
 .badge {

@@ -254,7 +254,7 @@ const office = locations.offices[0];
 const agency = locations.agency;
 // The Google rating or null (stale, missing or no listing URL): TRUST-14.
 const _reviews = require('./lib/review-badge').googleRating(agency);
-const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM } = require('./shared-templates');
+const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
 function renderFooter() { return _renderFooter(office, _reviews); }
 // The licensed states for the blog index subtitle: data/entity.json licensed_states.
 const LICENSED_NAMES = require('./lib/entity').stateNamesText(require('./lib/licensed-states').licensedStates(DATA), { oxford: false });
@@ -601,8 +601,9 @@ ${relatedPage ? `
         <p class="cta-banner__text">${esc(meta.cta_text || "We're here to help. Get a quote or request a coverage review.")}</p>
         <div class="cta-banner__actions">
           <a href="${intakeHref(relatedPage)}" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a>
+          <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
         </div>
+        ${renderContactPair()}
       </div>
     </section>
   </main>
@@ -804,8 +805,8 @@ ${renderNav()}
         <p class="cta-banner__text">We're happy to answer questions about your coverage, even if you're not a client yet.</p>
         <div class="cta-banner__actions">
           <a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Ask a Question</a>
         </div>
+        ${renderContactPair()}
       </div>
     </section>
   </main>

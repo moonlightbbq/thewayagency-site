@@ -6,6 +6,7 @@
 const { execSync } = require('child_process');
 const { renderReviewBadgeMarkers } = require('../lib/review-badge');
 const { renderStatBandMarkers } = require('../lib/stat-band');
+const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -119,6 +120,9 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     // Google figures from the same googleRating() as the badge, never typed by hand
     // (DES-02, BEN-03). Google figures drop out when the rating is null.
     html = renderStatBandMarkers(html, { states: licensedStates, reviews }, outputPath || 'a page');
+    // Hand-made pages mark where a CTA group's call + text pair goes (VIS-15):
+    // one copy of the markup, scripts/shared-templates.js renderContactPair.
+    html = html.split(CONTACT_PAIR_MARKER).join(renderContactPair());
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
