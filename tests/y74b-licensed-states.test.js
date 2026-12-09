@@ -203,8 +203,10 @@ describe('hand-made pages (Y0 rulings)', () => {
       const html = read(`src/pages/${p}.html`);
       assert.match(html, />Version 2026\.11<\/span>/, p);
       assert.match(html, />Updated November 14, 2026<\/span>/, p);
-      const main = (h) => /<main[\s\S]*<\/main>/.exec(h)[0];
-      assert.equal(main(read(`legal-archive/2026.11/${p}.html`)), main(html), p);
+      // <main> without the page hero, as scripts/snapshot-legal-pages.js compares it:
+      // the hero moved inside <main> (A11Y-08) after 2026.11 was archived.
+      const { extractMain } = require('../scripts/snapshot-legal-pages');
+      assert.equal(extractMain(read(`legal-archive/2026.11/${p}.html`)), extractMain(html), p);
       assert.match(read(`legal-archive/2026.10/${p}.html`), />Version 2026\.10<\/span>/, `${p} 2026.10 kept`);
     }
   });
