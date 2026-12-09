@@ -41,7 +41,7 @@
   --light-bg: #F4F7FA;
   --white: #FFFFFF;
   --black: #000000;
-  --error: #D94040;
+  --error: #C0392B;          /* error text and borders, 5.4:1 / 5.1:1 */
   --success: #2EAD6B;
   /* Old names, kept so existing markup lands on the one family. */
   --slate: var(--text);
@@ -133,6 +133,12 @@ strong,b{font-weight:600}
    it sits on the page container's left edge, like the logo, hero and
    breadcrumb, and card grids inside it break out to the full width. */
 .container--reading>:not(.grid,.breakout){max-width:var(--measure)}
+/* The six compliance pages keep their archived <main> markup (legal-archive/),
+   which uses .container--narrow. On those pages (body.page-legal) it is the same
+   reading column on the container edge, and its card grid breaks out. */
+.page-legal main .container--narrow{max-width:var(--max-width)}
+.page-legal main .container--narrow>:not(.grid,.breakout){max-width:var(--measure)}
+.page-legal main .container--narrow h2{margin-top:var(--space-2xl)}
 .section{padding:var(--space-section) 0}
 .section--light{background:var(--light-bg)}
 .section--navy{background:var(--navy);color:var(--white)}

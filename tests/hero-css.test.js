@@ -78,12 +78,16 @@ describe('the hero is visible from the first painted frame', () => {
     assertHeroVisible(read('src/css/components.css'), 'components.css');
   });
 
+  // The compliance pages used to carry an inline copy of the design system; they now
+  // load base.css and components.css like every other page (site review 2026-12, DES-10),
+  // so the components.css check above covers their hero too.
   for (const page of COMPLIANCE) {
-    test(`${page}.html inline head CSS: the four hero parts have no opacity:0 and no animation`, () => {
-      const css = inlineHeadCss(read(`src/pages/${page}.html`));
-      assertHeroVisible(css, page);
-      assert.ok(!rules(css).some((r) => r.prelude === D1_HOLD), `${page}: the D1 hold belongs to components.css only`);
-      assert.match(css, /@keyframes fadeUp\{/, `${page}: .wizard-step still uses fadeUp`);
+    test(`${page}.html takes its hero from components.css, with no inline hero rules`, () => {
+      const html = read(`src/pages/${page}.html`);
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/base\.css">\s*<link rel="stylesheet" href="\/src\/css\/components\.css">/, page);
+      const css = inlineHeadCss(html);
+      assert.doesNotMatch(css, /\.hero__(eyebrow|title|subtitle|actions)\b|@keyframes fadeUp/, `${page}: inline hero CSS is back`);
     });
   }
 

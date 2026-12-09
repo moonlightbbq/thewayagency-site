@@ -134,8 +134,10 @@ a.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color
 .card__link:hover,a.card:hover .card__link{color:var(--navy)}
 .card__link svg{width:16px;height:16px;flex-shrink:0;transition:transform var(--transition-fast)}
 a.card:hover .card__link svg{transform:translateX(4px)}
-/* Help card that closes a product grid: call and text, side by side. */
-.card--help{background:var(--light-bg)}
+/* Help card that closes a product grid: call and text, side by side. It keeps the
+   white card surface (so its links sit on the same background as every other link)
+   and is marked by a cyan accent bar instead. */
+.card--help{box-shadow:inset 0 4px 0 var(--cyan)}
 .card__actions{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg);margin:auto 0 0;font-size:var(--text-sm);font-weight:600}
 .card__actions a{text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:600px){.card{padding:var(--space-lg)}}
@@ -270,7 +272,9 @@ a.card:hover .card__link svg{transform:translateX(4px)}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--border-radius);font-family:var(--font-body);font-size:var(--text-base);font-weight:400;color:var(--charcoal);background:var(--white);transition:border-color var(--transition-fast)}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(48,151,211,.12)}
 .form-group textarea{min-height:120px;resize:vertical}
-.form-privacy{font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-md);line-height:1.6}
+.form-privacy{font-size:var(--text-sm);color:var(--text-muted);margin-top:var(--space-md);line-height:1.6}
+/* Inline field errors (app.js): readable size, AA red. */
+p.field-error{margin:4px 0 0;font-size:var(--text-sm);font-weight:500;line-height:1.5;color:var(--error)}
 .form-privacy a{color:var(--blue);text-decoration:underline}
 
 /* ── FAQ ── */
@@ -368,6 +372,9 @@ a.card:hover .card__link svg{transform:translateX(4px)}
 
 .job-benefits{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-md)}
 .job-benefit{display:flex;gap:var(--space-md);align-items:flex-start}
+/* Round icon disc (About values, claims reasons): solid navy like the step discs (DES-06). */
+.icon-disc{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border-radius:var(--radius-full);background:var(--navy);color:var(--white)}
+.icon-disc--lg{width:56px;height:56px;margin:0 auto var(--space-md)}
 .job-benefit__icon{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .job-benefit__icon svg{width:20px;height:20px;color:var(--white)}
 .job-benefit__text{font-size:var(--text-base);font-weight:400;color:var(--navy);line-height:1.5}
@@ -386,8 +393,8 @@ a.card:hover .card__link svg{transform:translateX(4px)}
   .job-meta{gap:var(--space-xs)}
 }
 
-/* chrome:start ── Header utility bar, focus ring and footer. The six compliance pages carry
-   their own inline CSS and repeat this block verbatim (tests/site-chrome.test.js). */
+/* chrome:start ── Header utility bar, focus ring and footer. The six compliance pages load
+   this sheet too (tests/site-chrome.test.js). */
 
 /* Focus (A11Y-05): one ring everywhere, 2px with a 2px gap, in the colour of
    --focus-ring: navy by default (12.7:1 on white). A dark surface sets

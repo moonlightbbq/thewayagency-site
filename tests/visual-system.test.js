@@ -3,8 +3,12 @@
  * cards, motion and links. Each block names the finding it guards.
  *
  *   DES-05, VIS-11, A11Y-14  type: weight 400 body, 3 loaded weights, 13px floor,
- *                            one body grey at 4.5:1 or better, one heading scale
- *   DES-06                   one neutral family; gold, linen and stone retired
+ *                            one body grey at 4.5:1 or better, one heading scale;
+ *                            built pages: no inline paragraph copy under 16px, nothing
+ *                            under 13px in <main> or a page <style> block
+ *   DES-06                   one neutral family; gold, linen and stone retired; AA error
+ *                            red; solid icon discs
+ *   DES-10, VIS-10 (legal)   the six compliance pages load the shared stylesheets
  *   DES-10, VIS-10           one left edge: hero, breadcrumb, nav and reading column
  *                            share the container and its gutter
  *   DES-07, VIS-08           hub and carrier card grids break out of the reading column
@@ -127,14 +131,103 @@ describe('type (DES-05, VIS-11, A11Y-14)', () => {
   });
 
   test('marketing pages set no Light (300) weight inline', () => {
-    const legal = /(privacy|terms|disclosures|privacy-notice|ai-disclosure|information-security)\.html$/;
-    for (const f of MARKETING_PAGES.filter((p) => !legal.test(p))) {
+    for (const f of MARKETING_PAGES) {
       assert.doesNotMatch(read(f), /font-weight:\s*300\b/, `${f} sets weight 300 inline`);
     }
+  });
+
+  // Built pages: what a template or hand page sets inline, which the shared-CSS checks
+  // above cannot see. /intake/ belongs to the intake batch (A11Y-04) and is checked there.
+  const BUILT_PAGES = (() => {
+    const out = [];
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (e.name.endsWith('.html')) out.push(path.relative(BUILD, p));
+      }
+    };
+    if (fs.existsSync(BUILD)) walk(BUILD);
+    const own = /(^|\/)(404|boogi-bliss-advent-2026|forrest-frank-2026|snowball-2026|happy-birthday|portal|partner)\.html$|^(intake|partner|portal|admin)\//;
+    return out.filter((p) => !own.test(p.split(path.sep).join('/')));
+  })();
+  const SIZE_PX = { 'var(--text-xs)': 13, 'var(--text-sm)': 14, 'var(--text-base)': 16 };
+  const px = (v) => {
+    v = v.trim();
+    if (v in SIZE_PX) return SIZE_PX[v];
+    let m = /^([\d.]+)px$/.exec(v);
+    if (m) return Number(m[1]);
+    m = /^([\d.]+)r?em$/.exec(v);
+    return m ? Number(m[1]) * 16 : null; // clamp() and other tokens are 16px or more
+  };
+  const mainOf = (html) => { const a = html.indexOf('<main'); const b = html.indexOf('</main>'); return a >= 0 && b > a ? html.slice(a, b) : ''; };
+  const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, 'x').replace(/\s+/g, ' ').trim();
+
+  test('built pages: a paragraph in <main> set inline under 16px is a short label, never copy', () => {
+    assert.ok(BUILT_PAGES.length > 150, `only ${BUILT_PAGES.length} built pages`);
+    const bad = [];
+    for (const rel of BUILT_PAGES) {
+      for (const m of mainOf(fs.readFileSync(path.join(BUILD, rel), 'utf8')).matchAll(/<p\b[^>]*\bstyle="([^"]*)"[^>]*>([\s\S]*?)<\/p>/g)) {
+        const fz = /(?:^|;)\s*font-size:\s*([^;]+)/.exec(m[1]);
+        const size = fz && px(fz[1]);
+        const t = text(m[2]);
+        if (size !== null && size < 16 && t.length > 60) bad.push(`${rel}: ${size}px "${t.slice(0, 60)}"`);
+      }
+    }
+    assert.deepEqual(bad, [], 'paragraph copy is 16px or more; 13-14px is for labels and meta only');
+  });
+
+  test('built pages: nothing in <main> or in a page <style> block is set under 13px', () => {
+    const bad = [];
+    for (const rel of BUILT_PAGES) {
+      const html = fs.readFileSync(path.join(BUILD, rel), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      const css = [...head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+      const inline = [...mainOf(html).matchAll(/\bstyle="([^"]*)"/g)].map((m) => m[1]).join(';');
+      for (const m of `${css};${inline}`.matchAll(/font-size:\s*([^;}"!]+)/g)) {
+        const size = px(m[1]);
+        if (size !== null && size < 13) bad.push(`${rel}: font-size:${m[1].trim()}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+});
+
+describe('the compliance pages use the shared system (DES-10, VIS-10, A11Y-14)', () => {
+  const COMPLIANCE = ['privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security'];
+  test('each loads base.css and components.css and carries no inline copy of the design system', () => {
+    for (const n of COMPLIANCE) {
+      const html = read(`src/pages/${n}.html`);
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/base\.css">\s*<link rel="stylesheet" href="\/src\/css\/components\.css">/, n);
+      assert.doesNotMatch(head, /:root\s*\{|\.hero__content\s*\{|\.grid--3\s*\{/, `${n}: an inline design-system copy is back`);
+      assert.match(html, /<body class="page-legal">/, `${n}: body.page-legal maps the archived narrow column onto the reading column`);
+    }
+  });
+  test('on those pages the archived narrow column is the reading column on the container edge', () => {
+    const base = noComments(read('src/css/base.css'));
+    assert.match(base, /\.page-legal main \.container--narrow\{max-width:var\(--max-width\)\}/);
+    assert.match(base, /\.page-legal main \.container--narrow>:not\(\.grid,\.breakout\)\{max-width:var\(--measure\)\}/);
+    // The <main> markup itself is the archived legal text and does not change (legal-archive/).
+    const main = (h) => /<main[\s\S]*<\/main>/.exec(h)[0];
+    for (const n of ['terms', 'privacy']) assert.equal(main(read(`legal-archive/2026.11/${n}.html`)), main(read(`src/pages/${n}.html`)), n);
   });
 });
 
 describe('palette (DES-06)', () => {
+  test('error text is AA on white and on the light band, at 14px or more', () => {
+    for (const bg of ['#FFFFFF', token('light-bg')]) assert.ok(ratio(token('error'), bg) >= 4.5, `--error on ${bg}`);
+    const comp = noComments(read('src/css/components.css'));
+    assert.match(comp, /p\.field-error\{[^}]*font-size:var\(--text-sm\)[^}]*color:var\(--error\)/);
+    assert.match(comp, /\.form-privacy\{font-size:var\(--text-sm\)/);
+    assert.doesNotMatch(read('src/js/app.js'), /class="field-error"[^>]*style=/, 'field errors take their size from components.css');
+  });
+
+  test('icon discs are solid navy: no blue-to-cyan gradient left in a hand page', () => {
+    for (const f of MARKETING_PAGES) assert.doesNotMatch(read(f), /linear-gradient\(135deg,var\(--blue\),var\(--cyan\)\)/, f);
+    assert.match(noComments(read('src/css/components.css')), /\.icon-disc\{[^}]*background:var\(--navy\)/);
+  });
+
   test('gold is retired: no gold token, no gold on the team page', () => {
     assert.doesNotMatch(read('src/css/base.css'), /--gold\b/);
     assert.doesNotMatch(read('src/pages/about/team.html'), /var\(--gold\)|#b8860b/i);
@@ -263,6 +356,12 @@ describe('grids (VIS-09)', () => {
     assert.ok(help && grid.lastElementChild === help, 'no help card closing the grid');
     assert.ok(help.querySelector('a[href^="tel:"]') && help.querySelector('a[href^="sms:"]'), 'the call link must be paired with a text link');
     assert.equal(grid.children.length % 3, 2, 'the last row holds two cards, centred');
+  });
+  test('the help card sits on the white card surface, marked by an accent bar (its links never sit on the light band)', () => {
+    const comp = noComments(read('src/css/components.css'));
+    const help = comp.match(/\.card--help\{([^}]*)\}/)[1];
+    assert.doesNotMatch(help, /background/, 'the help card must keep the white .card surface');
+    assert.match(help, /box-shadow:inset 0 4px 0 var\(--cyan\)/);
   });
   test('cross-sell rows hold all three other lines in one row', () => {
     for (const page of ['personal', 'personal/auto']) {

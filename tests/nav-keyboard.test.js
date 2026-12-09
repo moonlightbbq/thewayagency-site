@@ -160,10 +160,10 @@ describe('footer', () => {
 });
 
 describe('anchors and headings in CSS and templates', () => {
-  test('scroll-padding clears the fixed nav (base.css and the six compliance pages)', () => {
+  test('scroll-padding clears the fixed nav (base.css, which the six compliance pages load too)', () => {
     assert.match(read('src/css/base.css'), /html\{scroll-padding-top:calc\(var\(--nav-height\) \+ 16px\)\}/);
     for (const n of ['privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security']) {
-      assert.match(read(`src/pages/${n}.html`), /html\{scroll-padding-top:calc\(var\(--nav-height\) \+ 16px\)\}/, n);
+      assert.match(read(`src/pages/${n}.html`), /<link rel="stylesheet" href="\/src\/css\/base\.css">/, n);
     }
   });
 

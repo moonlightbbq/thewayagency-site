@@ -641,7 +641,7 @@
         function showErr(field, msg) {
           hasError = true;
           const el = form.querySelector(`[data-field="${field}"]`);
-          if (el) { const errId = 'err-' + field + '-' + Date.now(); el.style.borderColor = 'var(--error)'; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', errId); el.insertAdjacentHTML('afterend', `<p id="${errId}" class="field-error" role="alert" style="color:var(--error);font-size:12px;margin:4px 0 0;">${msg}</p>`); }
+          if (el) { const errId = 'err-' + field + '-' + Date.now(); el.style.borderColor = 'var(--error)'; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', errId); el.insertAdjacentHTML('afterend', `<p id="${errId}" class="field-error" role="alert">${msg}</p>`); }
         }
         if (!data.name || !data.name.trim()) showErr('name', 'Name is required');
         if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) showErr('email', 'Please enter a valid email address');
@@ -947,7 +947,7 @@
       function showError(field, msg) {
         hasError = true;
         const el = form.querySelector(`[name="${field}"]`);
-        if (el) { const errId = 'err-' + field + '-' + Date.now(); el.style.borderColor = 'var(--error)'; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', errId); el.insertAdjacentHTML('afterend', `<p id="${errId}" class="field-error" role="alert" style="color:var(--error);font-size:12px;margin:4px 0 0;">${msg}</p>`); }
+        if (el) { const errId = 'err-' + field + '-' + Date.now(); el.style.borderColor = 'var(--error)'; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', errId); el.insertAdjacentHTML('afterend', `<p id="${errId}" class="field-error" role="alert">${msg}</p>`); }
       }
       const data = Object.fromEntries(new FormData(form));
       form.querySelectorAll('input, textarea, select').forEach(el => { el.style.borderColor = ''; el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });

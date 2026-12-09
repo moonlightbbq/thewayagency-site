@@ -7,7 +7,7 @@
  * - A11Y-07: the footer licence / legal-entity line is legible.
  * - A11Y-05: one visible focus ring (--focus-ring: navy, white on every dark surface);
  *   no stylesheet suppresses the outline.
- * - The compliance pages repeat the components.css chrome block verbatim.
+ * - The compliance pages load base.css and components.css, so they share the chrome block.
  *
  * Reads src/, the shared templates and the build/ that `npm test` makes first.
  *
@@ -194,7 +194,7 @@ describe('footer licence line (A11Y-07)', () => {
 
 describe('focus indicators (A11Y-05)', () => {
   const css = read('src/css/components.css');
-  // The containers the chrome block turns white (components.css, mirrored by the compliance pages).
+  // The containers the chrome block turns white (components.css; the compliance pages load it).
   const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.nav__utility'];
 
   test('the sticky bar turns its ring white only where leadgen.css paints it navy (not on /404 or the compliance pages)', () => {
@@ -329,15 +329,15 @@ describe('focus indicators (A11Y-05)', () => {
   });
 });
 
-describe('compliance pages repeat the chrome block (inline CSS, no components.css)', () => {
-  const block = /\/\* chrome:start[\s\S]*?\/\* chrome:end \*\//.exec(read('src/css/components.css'));
-  test('components.css has the block', () => assert.ok(block));
+describe('compliance pages load the shared sheets (the chrome block lives in components.css only)', () => {
+  test('components.css has the block', () => assert.ok(/\/\* chrome:start[\s\S]*?\/\* chrome:end \*\//.test(read('src/css/components.css'))));
   for (const n of COMPLIANCE) {
-    test(`${n}: same block, inside <head>`, () => {
+    test(`${n}: links base.css and components.css in <head>, no inline copy of the block`, () => {
       const html = read(`src/pages/${n}.html`);
-      const at = html.indexOf(block[0]);
-      assert.ok(at > 0, 'block copied verbatim');
-      assert.ok(at < html.indexOf('</head>'));
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/base\.css">/);
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/components\.css">/);
+      assert.doesNotMatch(html, /chrome:start/, 'no inline copy left to drift');
     });
   }
 });
