@@ -169,9 +169,9 @@ describe('focus indicators (A11Y-05)', () => {
   test('one navy ring (2px, offset 2px) at least 3:1 on white; white on the dark sections', () => {
     assert.match(css, /(^|\n):focus-visible\{outline:2px solid var\(--navy\);outline-offset:2px\}/);
     assert.ok(contrast(hex('#173358'), hex('#FFFFFF')) >= 3);
-    const dark = /\n(\.hero :focus-visible[^{]*)\{outline-color:var\(--white\)\}/.exec(css);
+    const dark = /\n(\.hero \*:focus-visible[^{]*)\{outline-color:var\(--white\)\}/.exec(css);
     assert.ok(dark, 'dark-section override');
-    for (const s of ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility']) assert.ok(dark[1].includes(`${s} :focus-visible`), s);
+    for (const s of ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility']) assert.ok(dark[1].includes(`${s} *:focus-visible`), s);
     // White against the lightest hero blue and against navy-dark.
     assert.ok(contrast(hex('#FFFFFF'), hex('#2680B5')) >= 3);
     assert.ok(contrast(hex('#FFFFFF'), hex('#0F2240')) >= 3);
@@ -193,6 +193,14 @@ describe('focus indicators (A11Y-05)', () => {
 
   test('the built stylesheet keeps the ring', () => {
     assert.match(read('build/src/css/components.css'), /:focus-visible\{outline:2px solid var\(--navy\);outline-offset:2px\}/);
+    // The minifier deletes the space before ':' (scripts/builders/assets.js), so
+    // `.hero :focus-visible` would ship as `.hero:focus-visible` and leave a navy
+    // ring on the navy hero; the explicit '*' keeps the descendant combinator.
+    const built = read('build/src/css/components.css');
+    for (const s of ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility']) {
+      assert.ok(built.includes(`${s} *:focus-visible`), `built: ${s} *:focus-visible`);
+    }
+    assert.doesNotMatch(built, /\.hero:focus-visible/);
   });
 });
 

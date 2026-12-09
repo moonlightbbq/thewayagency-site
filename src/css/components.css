@@ -321,9 +321,11 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 
 /* Focus (A11Y-05): one ring everywhere, 2px with a 2px gap. Navy on light surfaces
    (12.7:1 on white); white on the dark ones (4.3:1 on the lightest hero blue,
-   15.9:1 on navy-dark). Form fields keep it: no rule may remove the outline. */
+   15.9:1 on navy-dark). Form fields keep it: no rule may remove the outline.
+   Write the overrides as `.x *:focus-visible`: the build minifier drops the
+   space before ':', which would turn `.x :focus-visible` into `.x:focus-visible`. */
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.hero :focus-visible,.section--navy :focus-visible,.cta-banner :focus-visible,.footer :focus-visible,.sticky-cta :focus-visible,.nav__utility :focus-visible{outline-color:var(--white)}
+.hero *:focus-visible,.section--navy *:focus-visible,.cta-banner *:focus-visible,.footer *:focus-visible,.sticky-cta *:focus-visible,.nav__utility *:focus-visible{outline-color:var(--white)}
 
 /* Header utility bar (UX-01, BEN-08, BEN-10): client help, Contact and the call +
    text pair above the main row, 969 px and wider. --nav-height grows with it, so the
