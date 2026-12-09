@@ -154,6 +154,36 @@ function printedText(html) {
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+// ─── Ordered lists (A11Y-10; ported from draft BLOG-04) ──
+// Consecutive "N. " lines become ONE <ol> (a single blank line between items is
+// allowed: a loose list), with start="N" when the first item is not 1. They
+// used to become bare <li> elements with no list around them (invalid HTML,
+// no numbers on screen, no "list, 6 items" for a screen reader). A blank line
+// is kept on both sides of the list so the paragraph pass never folds the text
+// around it into the list block, and never wraps the list in a <p>.
+function wrapOrderedLists(text) {
+  const lines = String(text).split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^(\d+)\. (.+)$/.exec(lines[i]);
+    if (!m) { out.push(lines[i]); continue; }
+    const items = [m[2]];
+    let j = i + 1;
+    while (j < lines.length) {
+      const n = /^\d+\. (.+)$/.exec(lines[j]);
+      if (n) { items.push(n[1]); j++; continue; }
+      if (lines[j] === '' && /^\d+\. /.test(lines[j + 1] || '')) { j++; continue; }
+      break;
+    }
+    const start = Number(m[1]);
+    if (out.length && out[out.length - 1] !== '') out.push('');
+    out.push(`<ol${start !== 1 ? ` start="${start}"` : ''}>\n${items.map((t) => `<li>${t}</li>`).join('\n')}\n</ol>`);
+    if (j < lines.length && lines[j] !== '') out.push('');
+    i = j - 1;
+  }
+  return out.join('\n');
+}
+
 // ─── Simple Markdown to HTML converter ──────
 function markdownToHtml(md) {
   let html = md
@@ -188,11 +218,13 @@ function markdownToHtml(md) {
     // Links. Site-relative targets print extensionless (/x.html 308s to /x);
     // the markdown itself is not edited (its bytes bind a review credit).
     .replace(/\[(.+?)\]\((.+?)\)/g, (_m, text, url) => `<a href="${safeHref(canonicalHref(url))}">${text}</a>`)
-    // Unordered lists
+    // Unordered lists: one <ul> per run of "- " lines, set apart by blank
+    // lines so a list right under a text line ("Examples:") is not put inside
+    // that line's <p> (a <ul> cannot sit in a <p>: A11Y-10).
     .replace(/^- (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `<ul>\n${match}</ul>\n`)
-    // Ordered lists
-    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `\n\n<ul>\n${match}</ul>\n\n`);
+  // Ordered lists: one <ol> per run of "N. " lines, never bare <li> (A11Y-10).
+  html = wrapOrderedLists(html)
     // Paragraphs (lines not already wrapped in tags)
     .split('\n\n')
     .map(block => {
@@ -203,6 +235,7 @@ function markdownToHtml(md) {
       }
       return `<p>${block}</p>`;
     })
+    .filter(Boolean)
     .join('\n\n');
 
   return html;
@@ -841,7 +874,7 @@ ${renderScripts()}
 // when this file is the program: `node scripts/generate-blog.js`, as
 // scripts/builders/blog-helpers.js runs it. (A top-level return is legal in a
 // CommonJS module.)
-module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, parseFrontMatter, extractFAQs, generateBlogPost, productSlugFromRelatedPage, intakeHref };
+module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, productSlugFromRelatedPage, intakeHref };
 if (require.main !== module) return;
 
 // ─── Build ──────────────────────────────────

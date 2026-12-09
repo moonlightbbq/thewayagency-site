@@ -7,9 +7,12 @@
 .blog-content h3{margin-top:var(--space-xl);margin-bottom:var(--space-sm)}
 .blog-content p{margin-bottom:var(--space-md);line-height:1.8}
 .blog-content ul,.blog-content ol{margin-bottom:var(--space-lg);padding-left:var(--space-xl)}
+/* Numbered steps show their numbers (A11Y-10; base.css resets ul,ol to none). */
+.blog-content ol{list-style:decimal;padding-left:1.5em}
 .blog-content li{margin-bottom:var(--space-sm);line-height:1.7}
 .blog-content li::marker{color:var(--cyan)}
 /* Links in the article are underlined by the site-wide running-text rule (base.css). */
+.blog-content ol > li::marker{color:var(--navy);font-weight:600}
 .blog-content blockquote{border-left:4px solid var(--cyan);margin:var(--space-xl) 0;padding:var(--space-lg) var(--space-xl);background:var(--light-bg);border-radius:0 var(--border-radius) var(--border-radius) 0;line-height:1.7}
 .blog-content blockquote p{margin-bottom:0}
 .blog-meta{font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--space-xl)}
