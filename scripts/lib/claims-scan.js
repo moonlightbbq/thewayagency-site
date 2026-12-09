@@ -152,6 +152,12 @@ const RULES = Object.freeze([
     ],
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
   },
+  {
+    id: 'place-name',
+    why: 'one short form for the second priority market (COPY-18, AEO-13, DES-16): "Mt. Washington", with the official "Mount Washington" in the hub title, first sentence and schema; a warning only in blog posts',
+    patterns: [/\bMt Washington\b/g],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
 ]);
 
 function isBlogMarkdown(rel) {

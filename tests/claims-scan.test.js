@@ -35,6 +35,8 @@ const PENDING = [
   { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'not just', max: 1, until: 'the product template keeps its health-page pull-line (healthHold) until the licensed health signer reviews health copy (PR #63); VIS-03' },
   { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'someone in your corner', max: 1, until: 'healthHold pull-line, as above' },
   { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'No pressure, no jargon', max: 1, until: 'healthHold form subtext, as above' },
+  { rule: 'place-name', file: 'scripts/builders/llms.js', match: 'Mt Washington', max: 2, until: 'the llms files wait on owner decision D1 (site review 2026-12); COPY-18' },
+  { rule: 'place-name', file: 'data/landing-pages.json', match: 'Mt Washington', max: 1, until: 'the Bullitt County Medicare FAQ answer waits for the licensed health signer (PR #63); COPY-18' },
   { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
@@ -90,6 +92,8 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['comparative-dig', 'something a single-carrier agent simply cannot do.', 'data/content-personal.json'],
     ['comparative-dig', 'overcharges when reviewing policies written by single-carrier agents', 'data/content-personal.json'],
     ['same-premium', '<td>Same premium</td><td>Same premium</td>', 'src/pages/about/index.html'],
+    // COPY-18, AEO-13
+    ['place-name', 'Insurance in Mt Washington, KY', 'data/landing-pages.json'],
     // VIS-03, COPY-11
     ['stock-phrase', "We're not just selling insurance.", 'scripts/builders/pages.js'],
     ['stock-phrase', 'More than policies. We build relationships.', 'src/pages/index.html'],
@@ -124,6 +128,8 @@ describe('claims scan: honest text passes', () => {
     ['a signed review line in a post', 'Reviewed by Test Reviewer A on December 1, 2025', 'src/blog/example-post.md'],
     ['the claims page first step (COPY-09)', 'Make sure everyone is safe (call 911 if anyone is hurt) and report the loss promptly. During business hours, call or text us.', 'src/pages/about/claims.html'],
     ['the decide-later advice (COPY-09)', 'If you are not sure whether a loss is worth a claim, ask us before deciding.', 'data/content-personal.json'],
+    ['the short form with its period', 'Insurance in Mt. Washington, KY', 'data/landing-pages.json'],
+    ['the official name', 'Mount Washington (Mt. Washington) is one of the fastest-growing', 'data/landing-pages.json'],
     ['a factual "more than" figure', 'More than 15 square miles of Daviess County land sit in flood-prone areas.', 'data/landing-pages.json'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
@@ -261,7 +267,11 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
       const eyebrow = (html.match(/hero__eyebrow">([^<]*)</) || [])[1];
       if (eyebrow !== `Independent agency · Licensed in ${STATE[city.state]}`) problems.push(`${city.slug}: eyebrow "${eyebrow}"`);
       if (/twenty-five years|\b40\+/.test(html)) problems.push(`${city.slug}: tenure or count`);
-      for (const p of scanHtml(html, `build/insurance/${city.slug}.html`)) problems.push(`${city.slug}: ${p}`);
+      for (const p of scanHtml(html, `build/insurance/${city.slug}.html`)) {
+        // The held Bullitt County Medicare FAQ answer (PR #63), printed twice: the FAQ and its FAQPage schema.
+        if (city.slug === 'mt-washington-ky' && p === 'place-name "Mt Washington"' && html.includes('We help Mt Washington and Bullitt County clients compare Medicare')) continue;
+        problems.push(`${city.slug}: ${p}`);
+      }
     }
     for (const county of ctx.landingData.counties || []) {
       const html = pages.generateCountyPage(county, ctx);

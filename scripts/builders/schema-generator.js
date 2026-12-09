@@ -106,10 +106,23 @@ function _buildHubNodes(html, place, kind, office) {
   const page = _readPage(html);
   const state = { '@type': 'State', name: STATE_NAMES[place.state] || place.state };
 
-  const areaServed = [{ '@type': isCounty ? 'AdministrativeArea' : 'City', name: label, containedInPlace: state }];
+  // The official place name, with the short form the page uses as an
+  // alternateName, and sameAs links to the place's Wikipedia and Wikidata
+  // entries where data has them, so engines can tell this Mount Washington
+  // from the others (AEO-13; landing-pages.json official_name, same_as,
+  // county_same_as).
+  const official = !isCounty && place.official_name && place.official_name !== placeName ? `${place.official_name}, ${place.state}` : null;
+  const placeNode = { '@type': isCounty ? 'AdministrativeArea' : 'City', name: official || label };
+  if (official) placeNode.alternateName = label;
+  if (Array.isArray(place.same_as) && place.same_as.length) placeNode.sameAs = place.same_as.slice();
+  placeNode.containedInPlace = state;
+  const areaServed = [placeNode];
   // The county, where the page names it in its content (not only in the hero).
   if (!isCounty && place.county && page.mainText.includes(place.county)) {
-    areaServed.push({ '@type': 'AdministrativeArea', name: `${place.county}, ${place.state}`, containedInPlace: state });
+    const countyNode = { '@type': 'AdministrativeArea', name: `${place.county}, ${place.state}` };
+    if (Array.isArray(place.county_same_as) && place.county_same_as.length) countyNode.sameAs = place.county_same_as.slice();
+    countyNode.containedInPlace = state;
+    areaServed.push(countyNode);
   }
 
   const service = {

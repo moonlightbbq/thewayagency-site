@@ -155,3 +155,52 @@ describe('copy lint over built pages (VIS-14)', () => {
     assert.match(src, /copyLintProblems\(fs\.readFileSync\(file, 'utf8'\), rel\)/);
   });
 });
+
+describe('the second priority market has one short name and its official one (COPY-18, AEO-13, DES-16)', () => {
+  const ldNodes = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : (j['@graph'] || [j]); });
+  const areaServed = (rel) => ldNodes(built(rel)).filter((n) => n['@type'] === 'Service').flatMap((n) => n.areaServed || []);
+
+  test('the hub title and first sentence carry "Mount Washington (Mt. Washington)"', () => {
+    const html = built('insurance/mt-washington-ky.html');
+    assert.match(html, /<title>Insurance in Mount Washington \(Mt\. Washington\), KY \| The Way Agency<\/title>/);
+    assert.match(text(html), /Mount Washington \(Mt\. Washington\) is one of the fastest-growing communities in Bullitt County/);
+  });
+  test('MUST-FAIL before: the hub mixed "Mt Washington" and "Mt. Washington"; only the held Medicare answer keeps the old form', () => {
+    const t = text(built('insurance/mt-washington-ky.html'));
+    const old = t.match(/\bMt Washington\b/g) || [];
+    // The one held string: the Bullitt County Medicare FAQ answer (licensed health signer, PR #63).
+    assert.ok(old.length <= 1, `${old.length} "Mt Washington" on the hub`);
+    if (old.length) assert.match(t, /We help Mt Washington and Bullitt County clients compare Medicare/);
+    assert.ok((t.match(/\bMt\. Washington\b/g) || []).length > 10);
+  });
+  test('footers and home page use "Mt. Washington"', () => {
+    for (const rel of ['index.html', 'about/index.html', 'contact.html', 'personal/auto.html', 'insurance/owensboro-ky.html']) {
+      const t = text(built(rel));
+      assert.doesNotMatch(t, /\bMt Washington\b/, rel);
+      assert.match(t, /Mt\. Washington & Bullitt County/, rel);
+    }
+  });
+  test('hub schema: official name, short form as alternateName, Wikipedia and Wikidata sameAs for both priority markets', () => {
+    const mw = areaServed('insurance/mt-washington-ky.html');
+    const city = mw.find((n) => n['@type'] === 'City');
+    assert.equal(city.name, 'Mount Washington, KY');
+    assert.equal(city.alternateName, 'Mt. Washington, KY');
+    assert.deepEqual(city.sameAs, ['https://en.wikipedia.org/wiki/Mount_Washington,_Kentucky', 'https://www.wikidata.org/wiki/Q2667318']);
+    assert.deepEqual(mw.find((n) => n.name === 'Bullitt County, KY').sameAs, ['https://en.wikipedia.org/wiki/Bullitt_County,_Kentucky', 'https://www.wikidata.org/wiki/Q491976']);
+    const ow = areaServed('insurance/owensboro-ky.html');
+    const owCity = ow.find((n) => n['@type'] === 'City');
+    assert.equal(owCity.name, 'Owensboro, KY');
+    assert.equal(owCity.alternateName, undefined);
+    assert.deepEqual(owCity.sameAs, ['https://en.wikipedia.org/wiki/Owensboro,_Kentucky', 'https://www.wikidata.org/wiki/Q494295']);
+    const dc = areaServed('insurance/daviess-county-ky.html').find((n) => n.name === 'Daviess County, KY');
+    assert.deepEqual(dc.sameAs, ['https://en.wikipedia.org/wiki/Daviess_County,_Kentucky', 'https://www.wikidata.org/wiki/Q400757']);
+  });
+  test('a hub without sameAs data gets none (no invented links)', () => {
+    for (const n of areaServed('insurance/evansville-in.html')) assert.equal(n.sameAs, undefined);
+  });
+  test('About headings are sentence case', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'about', 'index.html'), 'utf8');
+    for (const h of ['Our story', 'Our mission', 'Coverage in action']) assert.ok(src.includes(`<h2>${h}</h2>`), h);
+  });
+});

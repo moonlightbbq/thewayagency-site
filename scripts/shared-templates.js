@@ -101,7 +101,7 @@ function renderNav() {
 // block as text (tests/priority-hubs.test.js keeps every copy identical to this).
 const SERVICE_AREA_LINKS = [
   ['/insurance/owensboro-ky', 'Owensboro &amp; Daviess County'],
-  ['/insurance/mt-washington-ky', 'Mt Washington &amp; Bullitt County'],
+  ['/insurance/mt-washington-ky', 'Mt. Washington &amp; Bullitt County'],
   ['/about/locations', 'All service areas'],
 ];
 
