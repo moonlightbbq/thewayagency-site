@@ -31,11 +31,7 @@ const ROOT = path.join(__dirname, '..');
 const PENDING = [
   { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'push back on the carrier', max: 1, until: 'TRUST-13 industry-page copy, claims PR-5 (owner plus E&O or counsel)' },
   { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'We work for you, not the insurance company', max: 1, until: 'TRUST-13, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'Before anything else', max: 1, until: 'TRUST-13 /about/claims copy, claims PR-5' },
   { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'a person picks up', max: 1, until: 'TRUST-13 / D12, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/index.html', match: 'handled fairly', max: 1, until: 'TRUST-13, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/index.html', match: 'lowball', max: 1, until: 'TRUST-13 / TRUST-15 case study, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/index.html', match: 'we fight for you', max: 1, until: 'TRUST-13 homepage card, claims PR-5' },
   { rule: 'office', file: 'src/intake.html', match: 'A local agent serving', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
   { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
@@ -74,6 +70,9 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['claims-role', 'Before anything else, give us a call.', 'src/pages/about/claims.html'],
     ['claims-role', 'When you need to file a claim, we fight for you.', page],
     ['claims-role', 'we help you navigate the claims process and push back on the carrier when needed.', 'scripts/builders/pages.js'],
+    ['claims-role', 'Call us first and we will help you report your claim.', 'src/pages/about/claims.html'],
+    ['claims-role', 'claims under $2,000–$3,000 above your deductible are often not worth filing.', 'data/content-personal.json'],
+    ['claims-role', 'We advocate for you throughout the claims process to ensure fair settlement.', 'data/knowledge-base.json'],
     // COPY-08, AEO-11 (site review 2026-12-08)
     ['superlative', 'We represent top-rated carriers to make sure both boxes are checked.', 'data/content-personal.json'],
     ['superlative', 'Personal insurance from top-rated carriers: home, auto, renters', 'data/seo.json'],
@@ -116,6 +115,8 @@ describe('claims scan: honest text passes', () => {
     ['the signed review gate in the renderer', '<span>Reviewed by ${reviewerLink}</span>', 'scripts/generate-blog.js'],
     ['the blog README describing the gate', '- **"Reviewed by"** is never written here.', 'src/blog/README.md'],
     ['a signed review line in a post', 'Reviewed by Test Reviewer A on December 1, 2025', 'src/blog/example-post.md'],
+    ['the claims page first step (COPY-09)', 'Make sure everyone is safe (call 911 if anyone is hurt) and report the loss promptly. During business hours, call or text us.', 'src/pages/about/claims.html'],
+    ['the decide-later advice (COPY-09)', 'If you are not sure whether a loss is worth a claim, ask us before deciding.', 'data/content-personal.json'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
     ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],

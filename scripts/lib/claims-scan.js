@@ -93,6 +93,11 @@ const RULES = Object.freeze([
       /\bWe work for you, not the insurance company\b/g,
       /\bhandled fairly\b/gi,
       /\blowball\b/gi,
+      // COPY-09: putting the agency ahead of safety and prompt notice, and
+      // dollar thresholds for not filing, can cost a policyholder a claim.
+      /\bcall us first\b/gi,
+      /\bnot worth filing\b/gi,
+      /\bensure (?:a )?fair settlement\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel),
   },

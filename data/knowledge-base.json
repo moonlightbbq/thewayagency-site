@@ -1744,7 +1744,7 @@
     {
       "id": "claims-how-to-file",
       "question": "How do I file an insurance claim?",
-      "answer": "Contact us by phone or email and we will guide you through the process  -  we can often file the claim on your behalf directly with the carrier. For emergencies (fire, major accident, break-in), call 911 first, then contact us as soon as possible. Document the damage with photos and do not throw away damaged items until the adjuster has seen them. We advocate for you throughout the claims process to ensure fair settlement.",
+      "answer": "Make sure everyone is safe first (call 911 if anyone is hurt or in danger), then report the loss promptly. During business hours, call or text us and we will guide you through the process; we can often report the claim to your insurance company for you. After hours, use your insurance company's 24/7 claims line, printed on your policy documents. Document the damage with photos and do not throw away damaged items until the adjuster has seen them. Your insurance company investigates and decides the claim; we help you file and follow up.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1945,7 +1945,7 @@
     {
       "id": "general-claims-process",
       "question": "What happens when I file an insurance claim?",
-      "answer": "You report the claim to your agent or carrier, they assign an adjuster to investigate, the adjuster assesses the damage or liability, and the carrier makes a settlement offer. As your independent agent, we advocate for you throughout this process — we push back on low estimates, help document your loss, and make sure the carrier treats you fairly.",
+      "answer": "You report the claim to your agent or carrier, they assign an adjuster to investigate, the adjuster assesses the damage or liability, and the carrier makes a settlement offer. As your independent agent, we help you document your loss, answer your questions about your policy and follow up with the adjuster while the claim is open. Your insurance company investigates and decides the claim.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2444,7 +2444,7 @@
     {
       "id": "policy-endorsements",
       "question": "How does your agency handle policy endorsements?",
-      "answer": "An endorsement is a change to your existing policy — adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We process most endorsements same-day and confirm the changes with you before they take effect.",
+      "answer": "An endorsement is a change to your existing policy — adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
       "category": "general",
       "product": null,
       "tags": [
