@@ -754,11 +754,31 @@
     return u.pathname + u.search;
   }
 
+  // ─── Fixed bottom layers ─────────────────────
+  // One breakpoint for every layer fixed to the bottom edge: at this width and
+  // below the sticky bar exists, the chat docks into it (no floating bubble) and
+  // the chat panel fills the screen (DES-15, UX-12, VIS-07).
+  const FLOAT_MOBILE_MAX = 768;
+  function isMobileLayout() { return window.innerWidth <= FLOAT_MOBILE_MAX; }
+
+  // While a layer is fixed to the bottom edge (the sticky bar on phones, the
+  // chat bubble on wider screens), <html> gets scroll-padding-bottom of its
+  // height, so an element reached with Tab is scrolled clear of it instead of
+  // just into view underneath it (A11Y-15, WCAG 2.2 2.4.11). Inline styles, so
+  // it works on every template, including the ones without base.css.
+  const bottomLayers = {};
+  function setBottomClearance(name, px) {
+    bottomLayers[name] = px > 0 ? px : 0;
+    const max = Math.max(0, ...Object.values(bottomLayers));
+    document.documentElement.style.scrollPaddingBottom = max ? max + 'px' : '';
+  }
+
   // Mobile sticky bar: Call + Text (CONTENT_RULES rule 3, both to the one agency
   // number, never a prefilled text body) + Get a Quote. Built from nodes, no
   // innerHTML. app.js never loads on /intake/, so there is no intake branch.
+  // The chat adds a fourth item (renderChatWidget) when it is enabled.
   function initStickyMobileCTA() {
-    if (window.innerWidth > 768) return;
+    if (!isMobileLayout()) return;
     const svg = (d) => {
       const NS = 'http://www.w3.org/2000/svg';
       const el = document.createElementNS(NS, 'svg');
@@ -788,12 +808,21 @@
       link(stickyQuoteHref(), 'sticky-cta__link sticky-cta__link--primary', null, 'Get a Quote'),
     );
     quickContactRegion().appendChild(bar);
+    // While the bar shows, the page gets bottom padding equal to the bar's real
+    // height (safe-area inset included), so the end of the page can scroll
+    // above it, and the same clearance for keyboard focus (A11Y-15).
     let shown = false;
+    const clear = () => {
+      const h = shown ? (bar.offsetHeight || 64) : 0; // 64: the bar's height when layout is unknown
+      document.body.style.paddingBottom = h ? h + 'px' : '';
+      setBottomClearance('stickyBar', h ? h + 8 : 0);
+    };
     window.addEventListener('scroll', () => {
       const shouldShow = window.scrollY > 400;
-      if (shouldShow && !shown) { bar.classList.add('sticky-cta--visible'); shown = true; document.body.style.paddingBottom = '64px'; }
-      else if (!shouldShow && shown) { bar.classList.remove('sticky-cta--visible'); shown = false; document.body.style.paddingBottom = ''; }
+      if (shouldShow && !shown) { bar.classList.add('sticky-cta--visible'); shown = true; clear(); }
+      else if (!shouldShow && shown) { bar.classList.remove('sticky-cta--visible'); shown = false; clear(); }
     }, { passive: true });
+    window.addEventListener('resize', () => { if (shown) clear(); }, { passive: true });
   }
 
   // ═══════════════════════════════════════════════
@@ -817,6 +846,8 @@
   }
 
   function showExitPopup() {
+    // Focus goes back where it was when the popup closes (A11Y-09).
+    const returnFocusTo = document.activeElement;
     const overlay = createElement('div', { id: 'exitOverlay', class: 'exit-overlay' }, `
       <div class="exit-popup">
         <button id="exitClose" class="exit-popup__close" aria-label="Close">
@@ -841,10 +872,19 @@
     const lastFocusable = focusable[focusable.length - 1];
     if (firstFocusable) firstFocusable.focus();
 
+    let closed = false;
     function closeExit() {
+      if (closed) return;
+      closed = true;
       overlay.classList.remove('exit-overlay--visible');
       setCookie('twa_exit_dismissed', true, 1);
-      setTimeout(() => { overlay.remove(); document.removeEventListener('keydown', onKeyDown); }, 300);
+      document.removeEventListener('keydown', onKeyDown);
+      if (returnFocusTo && returnFocusTo !== document.body && returnFocusTo.isConnected && typeof returnFocusTo.focus === 'function') {
+        returnFocusTo.focus({ preventScroll: true });
+      } else if (overlay.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      setTimeout(() => { overlay.remove(); }, 300);
     }
     function onKeyDown(e) {
       if (e.key === 'Escape') { closeExit(); return; }
@@ -1331,10 +1371,24 @@
     style.textContent = [
       '.twa-cb-bubble{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));right:20px;z-index:1002;width:56px;height:56px;border-radius:50%;background:#173358;color:#fff;--focus-ring:#fff;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s;-webkit-tap-highlight-color:transparent}',
       '.twa-cb-bubble:hover{transform:scale(1.08)}',
+      // Phones: the chat lives in the sticky bar, so the bubble never floats over
+      // the page (DES-15, UX-12, VIS-07). Only when the bar took the chat item.
+      '@media(max-width:' + FLOAT_MOBILE_MAX + 'px){html.twa-cb-docked .twa-cb-bubble{display:none}}',
+      // Focus rings that read on light and dark page sections alike.
+      '.twa-cb-bubble:focus-visible,.twa-cb-teaser:focus-visible{outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 5px #1a6fb5}',
+      '.twa-cb-panel button:focus-visible{outline:2px solid #1a6fb5;outline-offset:2px}',
+      '.twa-cb-header button:focus-visible{outline-color:#fff}',
+      '.twa-cb-msgs:focus-visible{outline:2px solid #1a6fb5;outline-offset:-2px}',
+      '.twa-cb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+      // After-hours teaser: wider screens only, above the bubble (see below).
+      '.twa-cb-teaser{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom, 0px));right:20px;z-index:1002;background:#173358;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:500;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}',
+      '.twa-cb-teaser.is-shown{opacity:1;transform:translateY(0)}',
+      '@media(max-width:' + FLOAT_MOBILE_MAX + 'px){.twa-cb-teaser{display:none}}',
+      '@media(prefers-reduced-motion:reduce){.twa-cb-teaser,.twa-cb-bubble{transition:none}}',
       '.twa-cb-panel{position:fixed;bottom:86px;right:20px;z-index:1003;width:360px;height:480px;max-width:calc(100% - 40px);background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden}',
       '.twa-cb-panel.open{display:flex}',
-      '@media(max-width:767px){.twa-cb-panel.open{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;max-width:100%;border-radius:0;z-index:1003}.twa-cb-bubble{bottom:calc(80px + env(safe-area-inset-bottom, 0px))}.twa-cb-input{padding-bottom:env(safe-area-inset-bottom, 0px)}.twa-cb-action-btn{padding:14px 20px;font-size:15px;min-height:48px}.twa-cb-powered{display:none}}',
-      '@media(max-width:767px) and (max-height:500px){.twa-cb-header{padding:8px 16px;font-size:14px}.twa-cb-msg{padding:6px 10px;font-size:13px}.twa-cb-input input{padding:8px 14px}}',
+      '@media(max-width:' + FLOAT_MOBILE_MAX + 'px){.twa-cb-panel.open{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;max-width:100%;border-radius:0;z-index:1003}.twa-cb-input{padding-bottom:env(safe-area-inset-bottom, 0px)}.twa-cb-action-btn{padding:14px 20px;font-size:15px;min-height:48px}.twa-cb-powered{display:none}}',
+      '@media(max-width:' + FLOAT_MOBILE_MAX + 'px) and (max-height:500px){.twa-cb-header{padding:8px 16px;font-size:14px}.twa-cb-msg{padding:6px 10px;font-size:13px}.twa-cb-input input{padding:8px 14px}}',
       '.twa-cb-header{background:linear-gradient(135deg,#173358,#1a4a7a);color:#fff;--focus-ring:#fff;padding:14px 16px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}',
       // Focus ring (A11Y-05): the header sets --focus-ring to white for the site ring (components.css);
       // the bubble floats over light and dark sections alike, so its white ring sits inset, inside the navy circle.
@@ -1362,7 +1416,7 @@
       '.twa-cb-action-btn.secondary{background:#f1f5f9;color:#173358;border:1px solid #e2e8f0}',
       '.twa-cb-action-btn.secondary:hover{background:#e2e8f0}',
       '.twa-cb-action-btn:disabled{opacity:.6;cursor:not-allowed}',
-      '.twa-cb-powered{text-align:center;font-size:10px;color:#94a3b8;padding:4px 0 8px;flex-shrink:0}',
+      '.twa-cb-powered{text-align:center;font-size:11px;color:#64748b;padding:4px 0 8px;flex-shrink:0}',
       '.twa-cb-verify{align-self:center;max-width:100%}',
       '.twa-cb-verify-msg{margin:0 0 6px;font-size:13px;color:#475569;text-align:center}',
       '.twa-cb-verify-msg:empty{display:none}',
@@ -1373,19 +1427,38 @@
     document.head.appendChild(style);
 
     // ─── Build DOM ───────────────────────────────
-    var bubble = createElement('button', { class: 'twa-cb-bubble', 'aria-label': 'Chat with us' },
-      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>');
+    // A11Y-09: every launcher says it opens the chat dialog and whether it is open.
+    var bubble = createElement('button', { type: 'button', class: 'twa-cb-bubble', 'aria-label': 'Chat with us', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'twaChatPanel' },
+      '<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>');
 
+    // The panel is a dialog named by its header: non-modal beside the page on
+    // wider screens, modal (the page behind it inert) when it fills a phone.
     var panel = document.createElement('div');
     panel.className = 'twa-cb-panel';
     panel.setAttribute('id', 'twaChatPanel');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-labelledby', 'twaChatTitle');
 
     var header = document.createElement('div');
     header.className = 'twa-cb-header';
-    header.innerHTML = '<span>The Way Agency</span><div style="display:flex;gap:8px;align-items:center;"><button class="twa-cb-new" aria-label="New chat" title="New chat" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:4px;padding:8px 12px;font-size:12px;cursor:pointer;min-height:44px;display:flex;align-items:center;-webkit-tap-highlight-color:transparent">New</button><button class="twa-cb-close" aria-label="Close chat">&times;</button></div>';
+    header.innerHTML = '<span id="twaChatTitle">The Way Agency</span><div style="display:flex;gap:8px;align-items:center;"><button class="twa-cb-new" aria-label="New chat" title="New chat" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:4px;padding:8px 12px;font-size:12px;cursor:pointer;min-height:44px;display:flex;align-items:center;-webkit-tap-highlight-color:transparent">New</button><button class="twa-cb-close" aria-label="Close chat">&times;</button></div>';
 
+    // The conversation: a log a screen reader can read back, and a scrollable
+    // area a keyboard can scroll. Its own live announcements are off because
+    // replies stream in word by word; each finished message is announced once
+    // through the polite live region below instead (A11Y-09, WCAG 4.1.3).
     var msgsArea = document.createElement('div');
     msgsArea.className = 'twa-cb-msgs';
+    msgsArea.setAttribute('role', 'log');
+    msgsArea.setAttribute('aria-live', 'off');
+    msgsArea.setAttribute('aria-label', 'Conversation');
+    msgsArea.setAttribute('tabindex', '0');
+
+    var announcer = document.createElement('div');
+    announcer.className = 'twa-cb-sr';
+    announcer.setAttribute('role', 'log');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.setAttribute('aria-atomic', 'false');
 
     var inputBar = document.createElement('div');
     inputBar.className = 'twa-cb-input';
@@ -1401,16 +1474,39 @@
 
     var powered = document.createElement('div');
     powered.className = 'twa-cb-powered';
-    powered.innerHTML = '<a href="/privacy" target="_blank" style="color:#94a3b8;text-decoration:underline;">Privacy Policy</a>';
+    powered.innerHTML = '<a href="/privacy" target="_blank" style="color:#64748b;text-decoration:underline;">Privacy Policy</a>';
 
     panel.appendChild(header);
     panel.appendChild(msgsArea);
     panel.appendChild(inputBar);
     panel.appendChild(powered);
+    panel.appendChild(announcer);
 
     var quickContact = quickContactRegion();
     quickContact.appendChild(panel);
     quickContact.appendChild(bubble);
+
+    // Phones: the chat docks into the sticky bar as a fourth item instead of a
+    // bubble over the page (DES-15, UX-12, VIS-07). Only when the bar is styled
+    // as a fixed bar: a template without its stylesheet keeps the bubble.
+    var dockBtn = null;
+    var stickyBar = document.getElementById('stickyMobileCTA');
+    if (stickyBar && window.getComputedStyle(stickyBar).position === 'fixed') {
+      dockBtn = createElement('button', { type: 'button', class: 'sticky-cta__link sticky-cta__link--chat', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'twaChatPanel' },
+        '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>');
+      dockBtn.appendChild(document.createTextNode('Chat'));
+      stickyBar.insertBefore(dockBtn, stickyBar.querySelector('.sticky-cta__link--primary'));
+      stickyBar.classList.add('sticky-cta--with-chat');
+      document.documentElement.classList.add('twa-cb-docked');
+    }
+    var launchers = dockBtn ? [bubble, dockBtn] : [bubble];
+
+    // The bubble is fixed to the bottom right where it shows: keep keyboard focus
+    // clear of it (A11Y-15). 20 px offset + 56 px bubble + 12 px gap.
+    function syncBubbleClearance() {
+      var hidden = (dockBtn && isMobileLayout()) || window.getComputedStyle(bubble).display === 'none';
+      setBottomClearance('chatBubble', hidden ? 0 : 88);
+    }
 
     // ─── Message rendering ───────────────────────
     function formatChatText(text) {
@@ -1440,6 +1536,20 @@
       el.textContent = text;
       msgsArea.appendChild(el);
       msgsArea.scrollTop = msgsArea.scrollHeight;
+      announce(text);
+    }
+
+    // Says a finished message once, politely, to a screen reader (A11Y-09). The
+    // short delay lets a region that has just been shown register first.
+    function announce(text) {
+      var plain = String(text || '').replace(/\*\*/g, '').trim();
+      if (!plain) return;
+      setTimeout(function() {
+        var line = document.createElement('p');
+        line.textContent = plain;
+        announcer.appendChild(line);
+        while (announcer.childNodes.length > 3) announcer.removeChild(announcer.firstChild);
+      }, 120);
     }
 
     function showTyping() {
@@ -1468,6 +1578,7 @@
       msgsArea.appendChild(card);
       msgsArea.scrollTop = msgsArea.scrollHeight;
       if (!restored) {
+        announce('Info submitted. ' + agentName + ' will reach out within one business day.');
         // BL-26: only a lead SAGE created carries a reference. A request held
         // for a person to confirm (no human check), or one already on file, is
         // not a lead yet and is tracked as its own event.
@@ -1704,6 +1815,7 @@
           // Strip the JSON action block from visible text
           botText = botText.replace(/\s*\{"action"\s*:\s*"(?:connect_agent|update_lead)"[\s\S]*?\}\s*$/m, '').trim();
           if (botEl) botEl.innerHTML = formatChatText(botText);
+          announce(botText);
           var msgEntry = { role: 'bot', text: botText };
           if (actionData) msgEntry.action = actionData;
           chatMessages.push(msgEntry);
@@ -1720,6 +1832,7 @@
           // Partial response received before error
           chatMessages.push({ role: 'bot', text: botText });
           saveState();
+          announce(botText);
           addErrorEl('Connection lost. Partial response shown above.');
         } else {
           addErrorEl('Connection issue \u2014 please call us at ' + CONFIG.phone);
@@ -1745,6 +1858,7 @@
       var welcome = afterHours ? afterHoursWelcome : defaultWelcome;
       chatMessages.push({ role: 'bot', text: welcome });
       addMessageEl('bot', welcome);
+      announce(welcome);
       saveState();
       inputField.focus();
     }
@@ -1759,11 +1873,47 @@
     var defaultWelcome = 'Hi! I\u2019m an AI assistant for The Way Agency \u2014 I can collect your info and connect you with a licensed agent. What are you looking for today?';
 
     // ─── Toggle panel ────────────────────────────
-    // Opens only from a visitor's click (bubble or teaser): the chat never opens
-    // itself and never moves focus on its own (CONV-01).
-    function openChat(byUser) {
+    // Opens only from a visitor's click (bubble, docked bar item or teaser): the
+    // chat never opens itself and never moves focus on its own (CONV-01).
+    // A11Y-09: focus moves into the dialog on open and back to the control that
+    // opened it on close; on a phone it is modal and the page behind is inert.
+    var openedFrom = null;
+    var inerted = [];
+
+    function isShown(el) {
+      if (!el || !el.isConnected) return false;
+      for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+        var cs = window.getComputedStyle(n);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      }
+      return true;
+    }
+
+    function setLaunchersExpanded(open) {
+      launchers.forEach(function(l) { l.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    }
+
+    function setPageInert(on) {
+      if (on) {
+        Array.prototype.forEach.call(document.body.children, function(el) {
+          if (el === panel || el.inert || el.hasAttribute('inert')) return;
+          el.inert = true;
+          el.setAttribute('inert', '');
+          inerted.push(el);
+        });
+      } else {
+        inerted.forEach(function(el) { el.inert = false; el.removeAttribute('inert'); });
+        inerted = [];
+      }
+    }
+
+    function openChat(byUser, from) {
+      if (isOpen) return;
       isOpen = true;
+      openedFrom = from || null;
+      withdrawTeaser();
       panel.classList.add('open');
+      setLaunchersExpanded(true);
       track('chatbot_opened', { category: 'engagement', afterHours: afterHours, trigger: byUser === true ? 'click' : 'auto' });
       if (!hasOpened) {
         hasOpened = true;
@@ -1771,6 +1921,7 @@
           var welcome = afterHours ? afterHoursWelcome : defaultWelcome;
           chatMessages.push({ role: 'bot', text: welcome });
           addMessageEl('bot', welcome);
+          announce(welcome);
           saveState();
         } else {
           restoreMessages();
@@ -1780,37 +1931,51 @@
           }
         }
       }
-      // On mobile, hide sticky CTA and prevent body scroll while chat is open
-      if (window.innerWidth <= 767) {
-        var cta = document.getElementById('stickyMobileCTA');
-        if (cta) cta.style.display = 'none';
+      // On a phone the panel fills the screen: hide the sticky bar, stop the page
+      // scrolling behind it, and make it a modal dialog (the page inert).
+      if (isMobileLayout()) {
+        if (stickyBar) stickyBar.style.display = 'none';
         document.body.style.overflow = 'hidden';
+        panel.setAttribute('aria-modal', 'true');
+        setPageInert(true);
+      } else {
+        panel.removeAttribute('aria-modal');
       }
       if (byUser === true) inputField.focus();
     }
 
     function closeChat() {
+      if (!isOpen) return;
       isOpen = false;
+      setPageInert(false);
+      panel.removeAttribute('aria-modal');
+      // Restore the sticky bar and page scroll (phone layout)
+      if (stickyBar) stickyBar.style.display = '';
+      document.body.style.overflow = '';
+      panel.style.height = '';
+      panel.style.top = '';
+      setLaunchersExpanded(false);
+      // Focus goes back to the control that opened the chat, or else to the
+      // launcher that shows at this width, never lost to the top of the page.
+      var back = [openedFrom, dockBtn, bubble].filter(isShown)[0];
+      openedFrom = null;
+      var hadFocus = panel.contains(document.activeElement);
+      if (back) back.focus({ preventScroll: true });
+      else if (hadFocus) document.activeElement.blur();
       panel.classList.remove('open');
-      // Restore sticky CTA and body scroll on mobile
-      if (window.innerWidth <= 767) {
-        var cta = document.getElementById('stickyMobileCTA');
-        if (cta) cta.style.display = '';
-        document.body.style.overflow = '';
-        panel.style.height = '';
-        panel.style.top = '';
-      }
     }
 
-    function toggleChat() {
+    function toggleChat(from) {
       if (isOpen) closeChat();
-      else openChat(true);
+      else openChat(true, from);
     }
 
     // ─── Event listeners ─────────────────────────
-    bubble.addEventListener('click', toggleChat);
+    launchers.forEach(function(l) { l.addEventListener('click', function() { toggleChat(l); }); });
     header.querySelector('.twa-cb-close').addEventListener('click', closeChat);
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) closeChat(); });
+    window.addEventListener('resize', syncBubbleClearance, { passive: true });
+    syncBubbleClearance();
 
     sendBtn.addEventListener('click', function() { sendMessage(inputField.value); });
     inputField.addEventListener('keydown', function(e) {
@@ -1821,56 +1986,77 @@
     });
 
     // ─── After-hours teaser ───────────────────────
-    // Never auto-opens (CONV-01). After hours, a non-modal teaser (pulsing dot on the
-    // bubble plus a short toast) appears on every width, but not on a page with a
-    // form, and not once the visitor has started interacting with the page.
+    // Never auto-opens (CONV-01) and never covers the hero (UX-12, BEN-16,
+    // VIS-07): after hours, on wider screens only (on a phone the chat is in the
+    // sticky bar), once per visit, and only after the visitor has scrolled past
+    // the hero. Not on a page with a form. It is a <button> (A11Y-09) that opens
+    // the chat; it goes after 8 s, at a tap or Escape elsewhere, or when the chat
+    // opens. No badge on the bubble: nothing is waiting to be read (VIS-07).
     var hasForm = path === '/contact' || path === '/contact.html'
       || !!document.querySelector('form.inline-quote-form, #contactForm, #applyForm, #giveawayForm');
-    if (afterHours && chatMessages.length === 0 && !hasForm) {
-      var interacted = false, dot = null, toast = null;
-      var teaserTimers = [];
-      var interactTypes = ['pointerdown', 'keydown', 'scroll', 'focusin'];
-      var onInteract = function(e) {
-        // A tap on the teaser or the bubble is the visitor accepting it, not a
-        // reason to withdraw it before its click lands.
+    var TEASER_KEY = 'twa_cb_teaser_seen';
+    var teaser = null;
+    var teaserTimer = null;
+    var teaserStops = [];
+    function teaserSeen() {
+      try { return sessionStorage.getItem(TEASER_KEY) === '1'; } catch (e) { return false; }
+    }
+    function withdrawTeaser() {
+      clearTimeout(teaserTimer);
+      teaserStops.forEach(function(stop) { stop(); });
+      teaserStops = [];
+      if (!teaser) return;
+      var t = teaser;
+      teaser = null;
+      t.classList.remove('is-shown');
+      setTimeout(function() { t.remove(); }, 300);
+    }
+    function listen(target, type, fn, opts) {
+      target.addEventListener(type, fn, opts);
+      teaserStops.push(function() { target.removeEventListener(type, fn, opts); });
+    }
+    function pastHero() {
+      if (window.scrollY < 400) return false;
+      var hero = document.querySelector('.hero');
+      return !hero || hero.getBoundingClientRect().bottom <= 0;
+    }
+    function showTeaser() {
+      if (teaser || isOpen || teaserSeen() || isMobileLayout()) return;
+      teaserStops.forEach(function(stop) { stop(); });
+      teaserStops = [];
+      try { sessionStorage.setItem(TEASER_KEY, '1'); } catch (e) { /* storage blocked: once per page instead */ }
+      teaser = createElement('button', { type: 'button', class: 'twa-cb-teaser', 'aria-controls': 'twaChatPanel', 'aria-haspopup': 'dialog' });
+      teaser.textContent = 'After hours? Chat with us!';
+      bubble.parentNode.insertBefore(teaser, bubble);
+      var shown = teaser;
+      requestAnimationFrame(function() { requestAnimationFrame(function() { shown.classList.add('is-shown'); }); });
+      shown.addEventListener('click', function() { openChat(true, bubble); });
+      // Hover or focus holds it; leaving starts a short countdown again.
+      var hide = function(ms) { clearTimeout(teaserTimer); teaserTimer = setTimeout(withdrawTeaser, ms); };
+      shown.addEventListener('mouseenter', function() { clearTimeout(teaserTimer); });
+      shown.addEventListener('focus', function() { clearTimeout(teaserTimer); });
+      shown.addEventListener('mouseleave', function() { hide(3000); });
+      shown.addEventListener('blur', function() { hide(3000); });
+      hide(8000);
+      // A tap or Escape elsewhere withdraws it. A tap on the teaser or the bubble
+      // is the visitor accepting it, not a reason to withdraw it before its click lands.
+      listen(window, 'pointerdown', function(e) {
         var t = e && e.target;
-        if (t && t.nodeType === 1 && ((toast && toast.contains(t)) || bubble.contains(t))) return;
-        interacted = true;
-        teaserTimers.forEach(clearTimeout);
-        if (toast) { toast.remove(); toast = null; }
-        interactTypes.forEach(function(type) { window.removeEventListener(type, onInteract, true); });
-      };
-      interactTypes.forEach(function(type) {
-        window.addEventListener(type, onInteract, { capture: true, passive: true });
-      });
-      teaserTimers.push(setTimeout(function() {
-        if (interacted || isOpen) return;
-        dot = document.createElement('span');
-        dot.style.cssText = 'position:absolute;top:2px;right:2px;width:12px;height:12px;background:#ef4444;border-radius:50%;border:2px solid #173358;animation:twaCbPulse 1.5s ease infinite;';
-        // The bubble is position:fixed (components CSS) and already the containing block for the absolute dot;
-        // forcing 'relative' here dropped it into normal flow at the end of <body>, off screen (review F1).
-        bubble.appendChild(dot);
-        var style = document.createElement('style');
-        style.textContent = '@keyframes twaCbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}';
-        document.head.appendChild(style);
-
-        toast = document.createElement('div');
-        toast.className = 'twa-cb-teaser';
-        toast.style.cssText = 'position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:20px;background:#173358;color:#fff;padding:10px 16px;border-radius:20px;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:1002;opacity:0;transform:translateY(10px);transition:all .3s ease;cursor:pointer;';
-        toast.textContent = 'After hours? Chat with us!';
-        document.body.appendChild(toast);
-        var shown = toast;
-        requestAnimationFrame(function() { requestAnimationFrame(function() { shown.style.opacity = '1'; shown.style.transform = 'translateY(0)'; }); });
-        teaserTimers.push(setTimeout(function() { shown.style.opacity = '0'; shown.style.transform = 'translateY(10px)'; setTimeout(function() { shown.remove(); }, 300); }, 5000));
-        shown.addEventListener('click', function() { shown.remove(); if (dot) dot.remove(); openChat(true); });
-        bubble.addEventListener('click', function() { if (dot) dot.remove(); shown.remove(); }, { once: true });
-      }, 500));
+        if (t && t.nodeType === 1 && (shown.contains(t) || bubble.contains(t))) return;
+        withdrawTeaser();
+      }, true);
+      listen(document, 'keydown', function(e) { if (e.key === 'Escape') withdrawTeaser(); });
+    }
+    if (afterHours && chatMessages.length === 0 && !hasForm && !teaserSeen()) {
+      var onTeaserScroll = function() { if (pastHero()) showTeaser(); };
+      listen(window, 'scroll', onTeaserScroll, { passive: true });
+      onTeaserScroll();
     }
 
     // ─── Virtual keyboard resize handling ────────
     if (window.visualViewport) {
       var vpHandler = function() {
-        if (!isOpen || window.innerWidth > 767) return;
+        if (!isOpen || !isMobileLayout()) return;
         var vv = window.visualViewport;
         panel.style.height = vv.height + 'px';
         panel.style.top = vv.offsetTop + 'px';

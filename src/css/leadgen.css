@@ -459,7 +459,8 @@
   /* White focus ring only where the bar is painted navy (this sheet). A page
      without leadgen.css keeps the default navy ring on its unstyled bar. */
   --focus-ring: var(--white);
-  padding: var(--space-sm) var(--space-md);
+  /* Clear of the home indicator on notched phones (0 where there is no inset). */
+  padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
   display: flex;
   gap: var(--space-sm);
   justify-content: center;
@@ -495,6 +496,17 @@
   background: var(--cyan);
   border-color: var(--cyan);
   color: var(--navy-dark);
+}
+/* Chat docks into the bar as its own item on phones, so the chat bubble never
+   floats over the page there (DES-15, UX-12, VIS-07). It is a <button>. */
+button.sticky-cta__link { font-family: inherit; line-height: inherit; cursor: pointer; -webkit-appearance: none; appearance: none }
+.sticky-cta__link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px }
+.sticky-cta__link--primary:focus-visible { outline-color: var(--white) }
+/* Four items on a phone: icons sit over their labels so "Get a Quote" keeps one line. */
+@media (max-width: 479px) {
+  .sticky-cta--with-chat { gap: 6px; padding-left: 12px; padding-right: 12px }
+  .sticky-cta--with-chat .sticky-cta__link { flex-direction: column; gap: 3px; padding: 6px 2px; align-self: stretch }
+  .sticky-cta--with-chat .sticky-cta__link--primary { flex: 0 0 auto; flex-direction: row; padding: 10px 14px }
 }
 
 /* ── Exit Intent Popup ── */
