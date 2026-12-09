@@ -1,10 +1,29 @@
 /* ═══════════════════════════════════════════════
    THE WAY AGENCY — Design System
-   Brand: Blue #3097D3, Cyan #20BCEE, Green #65C5B3, Navy #173358
-   Type: Montserrat Semi Bold (headings) + Montserrat Light (body)
+   Brand: Navy #173358, Blue #3097D3, Cyan #20BCEE, Green #65C5B3, White
+   Type: Montserrat 600 (headings, buttons) + Montserrat 400 (body); 3 weights
+         are loaded (400, 500, 600). No Light (300) text anywhere.
+
+   Palette rules (DES-06):
+   - Navy is ink for headings and the dark surface (hero, CTA band, footer).
+   - Cyan is the action colour (cyan button, navy text). Blue is the link
+     colour (its hue waits on owner decision D8; links in running text are
+     underlined so they never rely on colour alone, A11Y-12).
+   - Green is the secondary accent (rules, the hero accent bar, small labels
+     in --green-dark).
+   - One cool neutral family: --text for running copy, --text-muted for
+     meta, --border, --light-bg for alternate bands. The old warm linen and
+     stone and the off-brand gold are retired (aliases below keep old
+     markup on the cool family).
+   - Two gradients: the hero device (.hero__bg plus its accent bar, reused on
+     the home line cards) and the CTA band glow.
    ═══════════════════════════════════════════════ */
 
 :root {
+  /* Brand */
+  --navy: #173358;
+  --navy-dark: #0F2240;
+  --navy-light: #1E4470;
   --blue: #3097D3;
   --blue-dark: #2680B5;
   --blue-light: #4AABDE;
@@ -12,91 +31,147 @@
   --cyan-light: #5FD0F3;
   --green: #65C5B3;
   --green-light: #8AD4C7;
-  --navy: #173358;
-  --navy-dark: #0F2240;
-  --navy-light: #1E4470;
-  --charcoal: #1A1A1A;
-  --slate: #555555;
-  --gray: #6B7280;
+  --green-dark: #0F6E56;
+
+  /* Neutrals: one cool family. Ratios are on white / on --light-bg. */
+  --charcoal: #1A1A1A;      /* strongest ink: nav items, quotes */
+  --text: #3D4451;          /* running copy, 9.8:1 / 9.1:1 */
+  --text-muted: #566070;    /* meta, captions, labels, 6.4:1 / 5.9:1 */
   --border: #D8DDE3;
   --light-bg: #F4F7FA;
   --white: #FFFFFF;
   --black: #000000;
   --error: #D94040;
   --success: #2EAD6B;
-  --stone: #78716c;
-  --linen: #faf5ef;
-  --gold: #b8860b;
+  /* Old names, kept so existing markup lands on the one family. */
+  --slate: var(--text);
+  --gray: var(--text-muted);
+  --stone: var(--text-muted);
+  --linen: var(--light-bg);
 
-  --green-dark: #0F6E56;
-
+  /* Type */
   --font-heading: 'Montserrat', 'Segoe UI', sans-serif;
   --font-body: 'Montserrat', 'Segoe UI', sans-serif;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem;
+  --text-xs: 0.8125rem;     /* 13px: the floor for any text (labels, eyebrows) */
+  --text-sm: 0.875rem;      /* 14px: meta and labels only, never paragraphs */
+  --text-base: 1rem;        /* 16px: card and paragraph minimum */
+  --text-body: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem); /* 16px phone, 17px desktop */
   --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem;
   --text-3xl: 1.875rem; --text-4xl: 2.25rem;
-  --text-hero: clamp(2.5rem, 5vw, 4rem);
+  /* Heading scale (VIS-11): one size per role, whatever the template. */
+  --text-h4: 1.125rem;                                   /* 18 */
+  --text-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);  /* 20 -> 22 */
+  --text-h2: clamp(1.625rem, 1.4rem + 1vw, 2rem);        /* 26 -> 32 */
+  --text-h1: clamp(2rem, 1.55rem + 1.9vw, 3rem);         /* 32 -> 48: every page H1 */
+  --text-h1-article: clamp(1.875rem, 1.6rem + 1.2vw, 2.625rem); /* 30 -> 42: blog posts */
+  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);/* 36 -> 56: home hero only */
+  --text-hero: var(--text-h1);
 
   --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem;
   --space-lg: 1.5rem; --space-xl: 2rem; --space-2xl: 3rem;
   --space-3xl: 4rem; --space-4xl: 6rem;
   --space-section: clamp(3rem, 6vw, 6rem);
 
+  /* Layout: one container and one gutter for nav, hero, breadcrumb and body
+     (DES-10, VIS-10). --measure is the reading column inside it. */
   --max-width: 1200px; --max-width-narrow: 800px;
-  --nav-height: 76px; --border-radius: 6px; --border-radius-lg: 10px;
+  --gutter: var(--space-xl);
+  --measure: 46rem;
+  --grid-gap: clamp(1.25rem, 2.4vw, 2rem);
+  --nav-height: 76px;
+
+  /* Shape and elevation (VIS-19): two radii plus a full radius, one scale. */
+  --radius-sm: 6px;         /* controls: buttons, inputs, chips */
+  --radius-lg: 12px;        /* surfaces: cards, panels, menus */
+  --radius-full: 999px;     /* avatars, pills, round icons */
+  --border-radius: var(--radius-sm);
+  --border-radius-lg: var(--radius-lg);
   --shadow-sm: 0 1px 3px rgba(23,51,88,.06);
-  --shadow-md: 0 4px 14px rgba(23,51,88,.08);
-  --shadow-lg: 0 8px 30px rgba(23,51,88,.1);
-  --shadow-card: 0 2px 10px rgba(23,51,88,.06);
+  --shadow-md: 0 6px 18px rgba(23,51,88,.10);
+  --shadow-lg: 0 12px 36px rgba(23,51,88,.14);
+  --shadow-card: var(--shadow-sm);
   --transition-fast: 150ms ease; --transition-base: 250ms ease; --transition-slow: 400ms ease;
 }
+@media(max-width:480px){:root{--gutter:1.25rem}}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 /* In-page anchors (team bios, blog contents) land below the fixed nav (PERF-07). */
 html{scroll-padding-top:calc(var(--nav-height) + 16px)}
-body{font-family:var(--font-body);font-weight:300;font-size:var(--text-base);line-height:1.7;color:var(--charcoal);background:var(--white);overflow-x:hidden}
+body{font-family:var(--font-body);font-weight:400;font-size:var(--text-body);line-height:1.65;color:var(--text);background:var(--white);overflow-x:hidden}
 img,video{max-width:100%;height:auto;display:block}
 a{color:var(--blue);text-decoration:none;transition:color var(--transition-fast)}
 a:hover{color:var(--navy)}
 ul,ol{list-style:none}
 
-h1,h2,h3,h4,h5{font-family:var(--font-heading);font-weight:600;line-height:1.2;color:var(--navy)}
-h1{font-size:var(--text-hero);margin-bottom:var(--space-lg);letter-spacing:-0.01em}
-h2{font-size:clamp(1.75rem,4vw,2.25rem);margin-bottom:var(--space-lg)}
-h3{font-size:var(--text-2xl);margin-bottom:var(--space-md)}
-h4{font-size:var(--text-xl);margin-bottom:var(--space-sm)}
-p{margin-bottom:var(--space-md);max-width:min(72ch, 100%)}
+/* Links inside running text are underlined, so they never rely on colour alone
+   (A11Y-12, WCAG 1.4.1). Components (buttons, cards, BEM-classed links) keep
+   their own treatment. */
+main *:is(p,li,td,dd,figcaption,blockquote) a:not(.btn):not([class*="__"]),
+.product-meta a,.blog-meta a,.breadcrumb a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+main *:is(p,li,td,dd,figcaption,blockquote) a:not(.btn):not([class*="__"]):hover,
+.product-meta a:hover,.blog-meta a:hover,.breadcrumb a:hover{text-decoration-thickness:2px}
+
+h1,h2,h3,h4,h5{font-family:var(--font-heading);font-weight:600;line-height:1.2;color:var(--navy);text-wrap:balance}
+h1{font-size:var(--text-h1);line-height:1.1;margin-bottom:var(--space-lg);letter-spacing:-0.01em}
+h2{font-size:var(--text-h2);margin-bottom:var(--space-lg)}
+h3{font-size:var(--text-h3);line-height:1.3;margin-bottom:var(--space-md)}
+h4{font-size:var(--text-h4);line-height:1.35;margin-bottom:var(--space-sm)}
+p{margin-bottom:var(--space-md);max-width:min(72ch, 100%);text-wrap:pretty}
 [style*="text-align:center"]>p, [style*="text-align: center"]>p, .text-center>p, .text-center p{margin-left:auto;margin-right:auto}
 p[style*="text-align:center"], p[style*="text-align: center"]{margin-left:auto;margin-right:auto}
-strong{font-weight:600}
+strong,b{font-weight:600}
 
 .text-center{text-align:center;margin-left:auto;margin-right:auto} .text-sm{font-size:var(--text-sm)}
-.text-lg{font-size:var(--text-lg);line-height:1.8}
-.text-slate{color:var(--slate)} .text-white{color:var(--white)}
+.text-lg{font-size:var(--text-lg);line-height:1.75}
+.text-slate{color:var(--text)} .text-muted{color:var(--text-muted)} .text-white{color:var(--white)}
 
-.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 var(--space-xl)}
+.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter)}
+/* A centred narrow column, for deliberately centred sections. */
 .container--narrow{max-width:var(--max-width-narrow)}
+/* The reading column on article-style templates (hubs, carriers, industries):
+   it sits on the page container's left edge, like the logo, hero and
+   breadcrumb, and card grids inside it break out to the full width. */
+.container--reading>:not(.grid,.breakout){max-width:var(--measure)}
 .section{padding:var(--space-section) 0}
 .section--light{background:var(--light-bg)}
 .section--navy{background:var(--navy);color:var(--white)}
 .section--navy h2,.section--navy h3{color:var(--white)}
-.section--linen{background:var(--linen)}
+.section--linen{background:var(--light-bg)}
 
-.grid{display:grid;gap:var(--space-xl)}
-.grid--2{grid-template-columns:repeat(2,1fr)}
-.grid--3{grid-template-columns:repeat(3,1fr)}
-.grid--4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:768px){.grid--2,.grid--3,.grid--4{grid-template-columns:1fr}}
-@media(min-width:769px) and (max-width:1024px){.grid--3,.grid--4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.container{padding-left:var(--space-md);padding-right:var(--space-md)}}
+/* ── Grids (VIS-09) ──
+   One column only up to 600px; two from 601 to 1024px; the declared count
+   above that. Columns are minmax(0,1fr), so a card can never push its grid
+   wider than its container (VIS-08). Tracks are doubled (each card spans
+   two) so an incomplete last row is centred instead of left as an orphan. */
+.grid{display:grid;gap:var(--grid-gap);grid-template-columns:minmax(0,1fr)}
+@media(min-width:601px){
+  .grid--2,.grid--3,.grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid--2>*,.grid--3>*,.grid--4>*{grid-column:span 2}
+  .grid--2>:nth-child(2n+1):last-child{grid-column:2/span 2}
+}
+@media(min-width:601px) and (max-width:1024px){
+  .grid--3>:nth-child(2n+1):last-child,.grid--4>:nth-child(2n+1):last-child{grid-column:2/span 2}
+}
+@media(min-width:1025px){
+  .grid--3{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .grid--4{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .grid--3>:nth-child(3n+1):last-child{grid-column:3/span 2}
+  .grid--3>:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+  .grid--4>:nth-child(4n+1):last-child{grid-column:4/span 2}
+  .grid--4>:nth-child(4n+1):nth-last-child(2){grid-column:3/span 2}
+  .grid--4>:nth-child(4n+1):nth-last-child(3){grid-column:2/span 2}
+}
+/* Lists a script filters (blog index): plain left-to-right flow, because
+   hidden cards still count for :nth-child. */
+.grid--flow>*{grid-column:auto !important}
+@media(min-width:601px){.grid--flow.grid--3,.grid--flow.grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1025px){.grid--flow.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid--flow.grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Keyboard focus indicators: one ring for every element, in the components.css
    chrome block (A11Y-05), which the compliance pages repeat inline. */
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 @media print {
   .nav, .footer, .sticky-cta, .exit-overlay, .intake-help-float { display: none !important; }

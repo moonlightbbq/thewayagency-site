@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -37,22 +37,22 @@
 
   <style>
     .loc-contact-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto; }
-    .loc-contact-item { display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px;background:var(--light-bg,#f4f7fa);border-radius:10px;text-align:center; }
+    .loc-contact-item { display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px;background:var(--light-bg,#f4f7fa);border-radius:var(--radius-lg);text-align:center; }
     .loc-contact-item svg { color:var(--blue); }
     .loc-contact-item .loc-contact-label { font-size:11px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.5px; }
     .loc-contact-item span, .loc-contact-item a { font-size:var(--text-sm);color:var(--navy);font-weight:600;text-decoration:none; }
     .loc-contact-item a:hover { color:var(--blue); }
     .loc-state-header { display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:var(--space-sm); }
     .loc-state-header h2 { margin:0; }
-    .loc-state-badge { display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:var(--navy);color:#fff;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px; }
+    .loc-state-badge { display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:var(--navy);color:#fff;border-radius:var(--radius-full);font-size:12px;font-weight:600;letter-spacing:.5px; }
     .loc-city-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px; }
-    .loc-city-card { display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border-radius:10px;border:1px solid var(--border,#e2e8f0);text-decoration:none;color:var(--navy);transition:box-shadow .2s,border-color .2s,transform .2s; }
+    .loc-city-card { display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border-radius:var(--radius-lg);border:1px solid var(--border,#e2e8f0);text-decoration:none;color:var(--navy);transition:box-shadow .2s,border-color .2s,transform .2s; }
     .loc-city-card:hover { box-shadow:0 4px 12px rgba(0,0,0,.08);border-color:var(--cyan);transform:translateY(-2px); }
-    .loc-city-icon { width:36px;height:36px;border-radius:8px;background:var(--light-bg,#f4f7fa);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .loc-city-icon { width:36px;height:36px;border-radius:var(--radius-sm);background:var(--light-bg,#f4f7fa);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
     .loc-city-icon svg { width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2; }
     .loc-city-name { font-size:15px;font-weight:600;display:block; }
     .loc-city-county { font-size:12px;color:var(--slate,#64748b);font-weight:400; }
-    .loc-state-desc { color:var(--slate);font-weight:300;max-width:560px;margin:0 auto var(--space-xl);text-align:center; }
+    .loc-state-desc { color:var(--slate);font-weight:400;max-width:560px;margin:0 auto var(--space-xl);text-align:center; }
     @media (max-width: 900px) {
       .loc-city-grid { grid-template-columns:repeat(2,1fr); }
     }

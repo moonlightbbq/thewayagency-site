@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -201,19 +201,19 @@
       align-items: start;
       text-align: left;
       padding: var(--space-2xl);
-      border: 2px solid var(--gold);
+      border: 2px solid var(--navy);
       position: relative;
     }
     .team-featured .team-badge-principal {
       position: absolute;
       top: 16px;
       right: 16px;
-      background: var(--gold);
-      color: var(--navy-dark);
+      background: var(--navy);
+      color: var(--white);
       font-size: var(--text-xs);
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 12px;
-      border-radius: 20px;
+      border-radius: var(--radius-full);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -240,6 +240,8 @@
       color: var(--stone);
       font-family: var(--font-display);
     }
+    /* Role line: the secondary accent (--green-dark, 6.2:1), not the retired gold. */
+    .team-role { font-size: var(--text-sm); font-weight: 600; color: var(--green-dark); margin-bottom: var(--space-xs); }
     .team-card {
       text-align: center;
       padding: var(--space-xl);
@@ -261,9 +263,9 @@
     .team-license-badge {
       display: inline-block;
       font-size: var(--text-xs);
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       background: var(--blue);
       color: #fff;
       letter-spacing: 0.5px;
@@ -273,7 +275,7 @@
       font-size: var(--text-xs);
       font-weight: 500;
       padding: 3px 10px;
-      border-radius: 20px;
+      border-radius: var(--radius-full);
       background: var(--linen);
       color: var(--charcoal);
     }
@@ -405,7 +407,7 @@
           </div>
           <div>
             <h3 class="card__title" style="font-size:var(--text-xl);margin-bottom:2px;">Sheilia Royal</h3>
-            <p style="font-size:var(--text-sm);font-weight:600;color:var(--gold);margin-bottom:var(--space-xs);">Agency Principal / Licensed Agent</p>
+            <p class="team-role">Agency Principal / Licensed Agent</p>
             <p class="team-experience">Licensed in KY, IN, OH, TN</p>
             <p class="card__text" style="font-size:var(--text-sm);margin-top:var(--space-md);">Reach Sheilia at <a href="mailto:sheilia@thewayagency.com">sheilia@thewayagency.com</a>, call <a href="tel:+15024135335" style="white-space:nowrap;">(502) 413-5335 ext 1</a> or text <a href="sms:+15024135335" style="white-space:nowrap;">(502) 413-5335</a>.</p>
             <a href="/intake/?agent=sheilia-royal" class="team-contact-btn">
@@ -420,7 +422,7 @@
           <div class="card team-card" id="audrey-lillpop">
             <img class="team-photo" src="/src/assets/images/team/audrey-lillpop.webp" alt="Audrey Lillpop, Licensed Agent" loading="lazy" onerror="this.outerHTML='<div class=\'team-photo-placeholder\'>A</div>'">
             <h3 class="card__title" style="font-size:var(--text-xl);">Audrey Lillpop</h3>
-            <p style="font-size:var(--text-sm);font-weight:600;color:var(--gold);margin-bottom:var(--space-xs);">Licensed Agent</p>
+            <p class="team-role">Licensed Agent</p>
             <p class="team-experience">Licensed in KY, IN</p>
             <p class="card__text" style="font-size:var(--text-sm);margin-top:var(--space-md);">Reach Audrey at <a href="mailto:audrey@thewayagency.com">audrey@thewayagency.com</a>, or call or text her at <span style="white-space:nowrap;">(270) 414-4385</span>.</p>
             <a href="/intake/?agent=audrey-lillpop" class="team-contact-btn">
@@ -432,7 +434,7 @@
           <div class="card team-card" id="kelly-mccallister">
             <img class="team-photo" src="/src/assets/images/team/kelly-mccallister.webp" alt="Kelly McCallister, Client Care Specialist" loading="lazy" onerror="this.outerHTML='<div class=\'team-photo-placeholder\'>K</div>'">
             <h3 class="card__title" style="font-size:var(--text-xl);">Kelly McCallister</h3>
-            <p style="font-size:var(--text-sm);font-weight:600;color:var(--gold);margin-bottom:var(--space-xs);">Client Care Specialist</p>
+            <p class="team-role">Client Care Specialist</p>
             <p class="team-experience">Licensed in KY, IN, OH, TN</p>
             <p class="card__text" style="font-size:var(--text-sm);margin-top:var(--space-md);">Reach Kelly at <a href="mailto:kelly@thewayagency.com">kelly@thewayagency.com</a>, call <a href="tel:+15024135335" style="white-space:nowrap;">(502) 413-5335 ext 3</a> or text <a href="sms:+15024135335" style="white-space:nowrap;">(502) 413-5335</a>.</p>
             <a href="/intake/?agent=kelly-mccallister" class="team-contact-btn">
@@ -444,7 +446,7 @@
           <div class="card team-card" id="jill-boone">
             <svg class="team-photo" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Jill Boone portrait placeholder"><circle cx="60" cy="60" r="60" fill="#173358"/><text x="60" y="60" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Montserrat, 'Segoe UI', sans-serif" font-size="38" font-weight="600" letter-spacing="2">JB</text></svg>
             <h3 class="card__title" style="font-size:var(--text-xl);">Jill Boone</h3>
-            <p style="font-size:var(--text-sm);font-weight:600;color:var(--gold);margin-bottom:var(--space-xs);">Licensed Agent</p>
+            <p class="team-role">Licensed Agent</p>
             <p class="team-experience">Licensed in KY, IN</p>
             <p class="card__text" style="font-size:var(--text-sm);margin-top:var(--space-md);">Reach Jill at <a href="mailto:jill@thewayagency.com">jill@thewayagency.com</a>, call <a href="tel:+15024135335" style="white-space:nowrap;">(502) 413-5335 ext 4</a> or text <a href="sms:+15024135335" style="white-space:nowrap;">(502) 413-5335</a>.</p>
             <a href="/intake/?agent=jill-boone" class="team-contact-btn">
