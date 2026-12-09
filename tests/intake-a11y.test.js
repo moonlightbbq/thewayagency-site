@@ -8,7 +8,10 @@
  *   - Every label on every step, product questions and vehicles included, names a
  *     control; each vehicle is a fieldset with a "Vehicle n" legend.
  *   - Nothing on the page is under 12 px; progress labels are legible in every state.
- *   - The hidden draft toast is visibility:hidden (no sliver, no focusable buttons).
+ *   - The hidden draft toast is visibility:hidden (no sliver, no focusable buttons),
+ *     and stacks its buttons under the text at every width.
+ *   - Picked states (tiles' toggles, bundle pills) are white on navy (>= 4.5:1), and
+ *     no link on the page is dimmed with opacity.
  *   - Icons are line SVGs, never emoji; the buttons are the site's .btn--primary.
  *
  *   node --test tests/          (npm test)
@@ -214,12 +217,76 @@ describe('A11Y-04 / UX-16: microtype, contrast and the hidden toast', () => {
     for (const c of HTML.match(/<!--[\s\S]*?-->/g)) assert.doesNotMatch(c, /<body\b|<\/head>/, c.slice(0, 60));
   });
 
-  test('layout guards: fields under a floated legend clear it; phones stack the toast buttons', () => {
+  test('layout guards: fields under a floated legend clear it; the toast stacks its buttons at every width', () => {
     // The vehicle's remove button is absolutely positioned, so "legend + *" would clear
     // nothing and the field grid would sit beside the full-width legend, off screen.
     assert.match(css, /\.vehicle-label ~ \* \{ clear: both \}/);
-    assert.match(css, /@media \(max-width: 480px\) \{\s*\.draft-toast \{ flex-wrap: wrap/);
+    // Beside the text, the uppercase site buttons squeezed "Resume your quote?" onto
+    // two lines at 481 px and up: the stack is the base rule, not a phone-only one.
+    const toast = /\.draft-toast \{([^}]*)\}/.exec(css)[1];
+    assert.match(toast, /flex-direction: column/);
+    assert.match(/\.draft-toast-actions \{([^}]*)\}/.exec(css)[1], /width: 100%/);
+    assert.match(/\.draft-toast-actions \.btn \{([^}]*)\}/.exec(css)[1], /flex: 1/);
     assert.match(/\.remove-vehicle \{([^}]*)\}/.exec(css)[1], /min-width: 32px; min-height: 32px/);
+  });
+
+  // WCAG relative luminance / contrast ratio of two #rrggbb colours.
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const baseCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'css', 'base.css'), 'utf8');
+  const colour = (v) => {
+    const m = /^var\(--([\w-]+)\)$/.exec(v.trim());
+    const hex = m ? new RegExp(`--${m[1]}:\\s*(#[0-9a-fA-F]{6})`).exec(baseCss)[1] : v.trim();
+    if (hex.toLowerCase() === '#fff') return '#ffffff';
+    assert.match(hex, /^#[0-9a-fA-F]{6}$/, `unresolved colour ${v}`);
+    return hex;
+  };
+  const decl = (sel, prop) => {
+    const esc = sel.replace(/[.#]/g, (c) => '\\' + c);
+    const body = new RegExp(`\\n\\s*${esc} \\{([^}]*)\\}`).exec(css);
+    assert.ok(body, `no rule ${sel}`);
+    const d = new RegExp(`(?:^|[;\\s])${prop}:\\s*([^;\\n}]+)`).exec(body[1]);
+    assert.ok(d, `${sel} has no ${prop}`);
+    return d[1];
+  };
+
+  test('picked states are white on a background of 4.5:1 or more (hover too)', () => {
+    for (const sel of ['.toggle-btn.active', '.bundle-pill.added']) {
+      const fg = colour(decl(sel, 'color')), bg = colour(decl(sel, 'background'));
+      assert.ok(ratio(fg, bg) >= 4.5, `${sel}: ${fg} on ${bg} is ${ratio(fg, bg).toFixed(2)}:1`);
+    }
+    const hover = colour(decl('.bundle-pill.added:hover', 'background'));
+    assert.ok(ratio('#ffffff', hover) >= 4.5, `.bundle-pill.added:hover ${hover}`);
+  });
+
+  test('no link is dimmed with opacity (it drops the link blue to 2.7:1)', () => {
+    const d = new JSDOM(HTML).window.document;
+    for (const a of d.querySelectorAll('a[style]')) {
+      assert.doesNotMatch(a.getAttribute('style'), /opacity/, a.id || a.textContent.trim());
+    }
+    for (const m of css.matchAll(/([^{}]*#quick-lead-link[^{}]*)\{([^}]*)\}/g)) {
+      assert.doesNotMatch(m[2], /opacity/, m[1].trim());
+    }
+  });
+
+  test('a bundle pill reports its picked state (aria-pressed) in step with the tile', async () => {
+    // The bundle banner shows for a product preselected from the URL.
+    const w = await loadIntake('?product=auto');
+    try {
+      const pill = () => w.document.querySelector('.bundle-pill[data-bpid="homeowners"]');
+      assert.ok(pill(), '?product=auto offers a homeowners bundle');
+      assert.equal(pill().getAttribute('aria-pressed'), 'false');
+      pill().click();
+      assert.equal(pill().getAttribute('aria-pressed'), 'true');
+      assert.ok(pill().classList.contains('added'));
+      assert.equal(tile(w, 'homeowners').getAttribute('aria-pressed'), 'true');
+      pill().click();
+      assert.equal(pill().getAttribute('aria-pressed'), 'false');
+    } finally { w.close(); }
   });
 
   test('step 1 paints at once: no entrance animation on the first card', () => {

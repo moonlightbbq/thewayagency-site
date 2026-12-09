@@ -464,14 +464,16 @@
     transition: all .2s;
   }
   .bundle-pill:hover { background: #dbeafe }
+  /* Picked = navy, like .toggle-btn.active: white on --blue is 3.2:1 (A11Y-04). */
   .bundle-pill.added {
-    background: var(--blue);
+    background: var(--navy);
     color: #fff;
-    border-color: var(--blue);
+    border-color: var(--navy);
   }
-  .bundle-pill.added:hover { background: #1565a0 }
+  .bundle-pill.added:hover { background: var(--navy-dark); border-color: var(--navy-dark) }
   [data-action]:active { transform: scale(0.97); }
-  #quick-lead-link:hover { opacity: 1 !important; text-decoration: underline !important; }
+  #quick-lead-link { font-size: 13px; color: var(--blue); text-decoration: none }
+  #quick-lead-link:hover, #quick-lead-link:focus-visible { text-decoration: underline }
   /* The short quote form (body.twa-intake-short, every visitor): submit from
      step 2. Steps 3 and 4 stay in the DOM (showStep() loops 1..4, the
      offline-replay and draft code read their fields); the short form just never
@@ -573,25 +575,22 @@
     box-shadow: 0 4px 20px rgba(0,0,0,.12);
     padding: 16px 20px;
     display: flex;
-    align-items: center;
-    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     z-index: 1000;
     max-width: 420px;
     width: calc(100% - 32px);
     transition: transform .35s ease-out, visibility 0s linear .35s;
   }
   .draft-toast.visible { transform: translateX(-50%) translateY(0); visibility: visible; transition: transform .35s ease-out, visibility 0s; }
-  .draft-toast-text { flex: 1; font-size: 13px; color: var(--navy); line-height: 1.5; }
+  .draft-toast-text { font-size: 13px; color: var(--navy); line-height: 1.5; }
   .draft-toast-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
-  .draft-toast-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .draft-toast-actions .btn { padding: .7rem 1rem; min-height: 44px; font-size: 12px }
-  /* Phones: the site's uppercase buttons need the full width, so they sit under the text. */
-  @media (max-width: 480px) {
-    .draft-toast { flex-wrap: wrap; gap: 12px; padding: 14px 16px }
-    .draft-toast-text { flex-basis: 100% }
-    .draft-toast-actions { width: 100% }
-    .draft-toast-actions .btn { flex: 1 }
-  }
+  /* Text on top, the two site buttons share the row below at every width: beside
+     the text, the uppercase buttons squeezed the title onto two lines. */
+  .draft-toast-actions { display: flex; gap: 8px; width: 100% }
+  .draft-toast-actions .btn { flex: 1; padding: .7rem 1rem; min-height: 44px; font-size: 12px }
+  @media (max-width: 480px) { .draft-toast { padding: 14px 16px } }
   .draft-saved-indicator {
     position: fixed;
     bottom: 16px;
@@ -857,7 +856,7 @@
       <button type="button" class="btn btn--primary" data-action="next-step" data-step="2">Continue to Quote Details</button>
     </div>
     <div style="text-align:center;margin-top:12px;">
-      <a href="#" id="quick-lead-link" data-action="quick-lead" style="font-size:13px;color:var(--blue);text-decoration:none;opacity:0.85;transition:opacity .15s;">or we reach out for next steps &rarr;</a>
+      <a href="#" id="quick-lead-link" data-action="quick-lead">or we reach out for next steps &rarr;</a>
     </div>
     <div id="turnstile-quick" style="position:absolute;left:-9999px;"></div>
     <!-- Short form only (CSS above): the submit. The business-name field moves in
@@ -2347,7 +2346,7 @@ function renderBundleBanner(pid) {
   msg.textContent = bundleMessage(pid, bundle);
 
   pills.innerHTML = bundle.products.map(p =>
-    `<button type="button" class="bundle-pill" data-bpid="${p}" data-action="toggle-bundle-pill" data-pid="${p}">+ ${PRODUCT_NAMES[p] || p}</button>`
+    `<button type="button" class="bundle-pill" data-bpid="${p}" data-action="toggle-bundle-pill" data-pid="${p}" aria-pressed="false">+ ${PRODUCT_NAMES[p] || p}</button>`
   ).join('');
 
   banner.classList.remove('hidden');
@@ -2375,6 +2374,7 @@ function syncBundlePills() {
     const pid = pill.dataset.bpid;
     const isSelected = selectedProducts.includes(pid);
     pill.classList.toggle('added', isSelected);
+    pill.setAttribute('aria-pressed', String(isSelected));
     pill.textContent = isSelected ? '\u2713 ' + (PRODUCT_NAMES[pid] || pid) : '+ ' + (PRODUCT_NAMES[pid] || pid);
     if (!isSelected) allAdded = false;
   });
