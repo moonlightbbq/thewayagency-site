@@ -541,7 +541,7 @@ ${renderHead_GTM()}
 ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
-
+  <main id="main">
   <section class="hero" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
@@ -552,7 +552,6 @@ ${renderNav()}
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <article class="product-content blog-content">
       ${featuredFigure}<div class="blog-meta">
         <span>${writtenBy}</span>
@@ -709,7 +708,7 @@ ${renderHead_GTM()}
 ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
-
+  <main id="main">
   <section class="hero" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
@@ -721,7 +720,6 @@ ${renderNav()}
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="blog-filter">

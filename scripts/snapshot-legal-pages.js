@@ -21,9 +21,15 @@ const LEGAL_PAGES = [
   'privacy-notice.html', 'ai-disclosure.html', 'information-security.html',
 ];
 
+// The page's own text: its <main> without the page hero. The hero (eyebrow,
+// H1 and subtitle) moved inside <main> so the skip link lands on the H1
+// (A11Y-08); before that it sat outside <main> and was never compared, and
+// the versions archived before the move still have it there. Leaving it out
+// keeps the comparison on the same text for old and new snapshots.
 const extractMain = (html) => {
   const m = html.match(/<main[\s\S]*?<\/main>/i);
-  return m ? m[0] : html;
+  const main = m ? m[0] : html;
+  return main.replace(/^(<main\b[^>]*>)\s*(?:<section class="hero\b[\s\S]*?<\/section>\s*)?/i, '$1\n');
 };
 
 function snapshotLegalPages({ buildDir, archiveDir } = {}) {
@@ -83,4 +89,4 @@ if (require.main === module) {
   snapshotLegalPages({ buildDir: process.argv[2] });
 }
 
-module.exports = { snapshotLegalPages, LEGAL_PAGES };
+module.exports = { snapshotLegalPages, extractMain, LEGAL_PAGES };

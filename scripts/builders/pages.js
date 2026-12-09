@@ -546,6 +546,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: config.hero.eyebrow,
@@ -557,7 +558,6 @@ ${renderHero({
   })}
 
 ${hubBreadcrumbs.html}
-  <main id="main">
 ${productSections}
 ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
     <section class="section">
@@ -775,6 +775,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: lineName,
@@ -787,7 +788,6 @@ ${renderHero({
   ${generateCarrierMarquee(carriers, lineKey)}
 
 ${breadcrumbs.html}
-  <main id="main">
     <article class="product-content">
       ${directAnswerSection}${healthHold ? `
       <p style="color:var(--slate);font-weight:300;font-style:italic;margin-bottom:var(--space-2xl);">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
@@ -922,6 +922,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${STATE_NAMES[city.state] || city.state}`,
@@ -937,7 +938,6 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-  <main id="main">
 ${renderHubTrustBar(STATE_NAMES[city.state] || city.state)}
 
     <section class="section">
@@ -1057,6 +1057,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${stateFull}`,
@@ -1072,7 +1073,6 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-  <main id="main">
 ${renderHubTrustBar(stateFull)}
 
     <section class="section">
@@ -1171,6 +1171,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Industry Specialty',
@@ -1187,7 +1188,6 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-  <main id="main">
     <section class="section">
       <div class="container container--narrow">
         <h2>What ${inameLc} typically need</h2>${coverageIntro}
@@ -1269,6 +1269,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Commercial Insurance',
@@ -1280,7 +1281,6 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="grid grid--3">
@@ -1363,6 +1363,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Our Carriers',
@@ -1376,7 +1377,6 @@ ${renderHero({
   })}
 
 ${breadcrumbs.html}
-  <main id="main">
     <section class="section">
       <div class="container container--narrow">
         ${ratingBadge}
@@ -1468,6 +1468,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Our Carriers',
@@ -1480,7 +1481,6 @@ ${renderHero({
     variant: 'compact',
   })}
 
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="section-header">

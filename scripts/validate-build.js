@@ -404,6 +404,22 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (!copyProblems) pass('Copy lint: no double periods, spaced hyphens or shouted words in visible copy');
 }
 
+// 7e1c. Landmarks (A11Y-08): the H1 and the hero sit inside <main id="main">, so
+// "Skip to main content" lands on the page title and the hero's quote, call and
+// text buttons. Rules: scripts/lib/landmarks.js (dependency-free).
+{
+  const { landmarkProblems } = require('./lib/landmarks');
+  let landmarkIssues = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    for (const p of landmarkProblems(fs.readFileSync(file, 'utf8'))) {
+      error(`Landmarks: ${rel}: ${p}`);
+      landmarkIssues++;
+    }
+  }
+  if (landmarkIssues === 0) pass('Landmarks: every page H1 and hero sits inside <main id="main">');
+}
+
 // 7e2. Google rating badge (TRUST-14): every badge names Google and links to the
 // listing, never the write-a-review form; the old "(N reviews)" badge text and
 // any unfilled badge marker are gone. The rating is read the way the build reads
