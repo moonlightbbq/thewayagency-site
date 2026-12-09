@@ -329,7 +329,17 @@ function intakeHref(relatedPage) {
 }
 
 // ─── Mid-Post CTA Injection ─────────────────
-function injectMidPostCTA(html, category, relatedPage) {
+/**
+ * The mid-post quote box, after the third H2. Its button is the one CTA system's
+ * primary (.btn btn--primary, 'Get a Quote', VIS-15). A post on a health topic
+ * (scripts/lib/health-hold.js, PR #63) keeps its pre-batch inline-styled
+ * 'Get a Free Quote' button until the health copy is signed off.
+ * @param {string} html
+ * @param {string} category
+ * @param {string} relatedPage
+ * @param {boolean} [healthHeld]
+ */
+function injectMidPostCTA(html, category, relatedPage, healthHeld = false) {
   const categoryLabels = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance', health: 'health insurance', life_health: 'life and health insurance' };
   const label = categoryLabels[category] || 'insurance';
   const href = intakeHref(relatedPage);
@@ -337,7 +347,9 @@ function injectMidPostCTA(html, category, relatedPage) {
       <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));--focus-ring:var(--white);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
         <p style="color:var(--white);font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-sm);">Need help with ${label}?</p>
         <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm);font-weight:300;margin-bottom:var(--space-lg);">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
-        <a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>
+        ${healthHeld
+          ? `<a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>`
+          : `<a href="${href}" class="btn btn--primary">Get a Quote</a>`}
       </div>`;
 
   // Insert after the 3rd H2 if possible
@@ -435,10 +447,11 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   // Mid-post CTA
   // Printed extensionless (/x.html 308s to /x); the front matter is not edited.
   const relatedPage = canonicalHref(sitePath(meta.related_page));
-  const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage);
-  // A health or Medicare post keeps its pre-batch CTA band ('Contact Us', no
-  // call + text pair) until PR #63: scripts/lib/health-hold.js.
+  // A health or Medicare post keeps its pre-batch CTAs (the mid-post 'Get a Free
+  // Quote' button, and the band's 'Contact Us' with no call + text pair) until
+  // PR #63: scripts/lib/health-hold.js.
   const healthHeld = isHealthHeldPost(meta, relatedPage);
+  const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage, healthHeld);
 
   // Featured image (optional front matter: image + image_alt). Site-relative
   // path in front matter; og/twitter need the absolute URL. Falls back to the

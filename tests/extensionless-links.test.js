@@ -44,7 +44,7 @@ describe('a generated blog post prints only extensionless internal URLs', () => 
   for (const related of ['/personal/auto.html', '/personal/auto']) {
     test(`related_page ${related}`, () => {
       const html = render({ related_page: related });
-      assert.match(html, /href="\/intake\/\?product=auto"[^>]*>Get a Free Quote</, 'mid-post CTA keeps the prefill');
+      assert.match(html, /<a href="\/intake\/\?product=auto" class="btn btn--primary">Get a Quote<\/a>/, 'mid-post CTA keeps the prefill');
       assert.match(html, /<a href="\/intake\/\?product=auto" class="btn btn--primary btn--lg">Get a Quote<\/a>/, 'bottom CTA keeps the prefill');
       assert.match(html, /<a href="\/personal\/auto" class="card"/, 'Related Coverage card is extensionless');
       assert.match(html, />Auto<\/h3>/, 'card title unchanged');

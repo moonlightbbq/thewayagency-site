@@ -10,7 +10,8 @@
  *   band ('Request a Coverage Review' / 'Request a Review' and the old
  *   phone / text / email row);
  * - generated blog posts on a health topic: the closing CTA band keeps
- *   'Contact Us' and gets no call + text pair.
+ *   'Contact Us' and gets no call + text pair, and the mid-post quote box keeps
+ *   its inline-styled 'Get a Free Quote' button.
  * The sitewide header, menu, footer, sticky bar, the <main> landmark and the
  * focus ring are not health copy and apply everywhere.
  *
@@ -20,8 +21,9 @@
  * /health/.
  *
  * REMOVE THIS FILE (its callers in scripts/builders/pages.js and
- * scripts/generate-blog.js, the .cta-banner .contact-methods rules in
- * src/css/leadgen.css and the hold tests in tests/cta-label.test.js) when the
+ * scripts/generate-blog.js, including injectMidPostCTA's held button, the
+ * .cta-banner .contact-methods rules in src/css/leadgen.css and the hold tests
+ * in tests/cta-label.test.js) when the
  * health copy is signed off, so those pages join the one CTA system.
  *
  * Dependency-free.

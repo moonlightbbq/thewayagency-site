@@ -11,8 +11,8 @@
  * - every health and Medicare page, until the licensed health signer acts on
  *   health copy (sage-server PR #63, scripts/lib/health-hold.js): the health
  *   line's heroes AND CTA bands, the Medicare guide's band, and the CTA band of
- *   every generated post on a health topic keep their pre-batch labels and
- *   contact markup;
+ *   every generated post on a health topic (and its mid-post 'Get a Free Quote'
+ *   box) keep their pre-batch labels and contact markup;
  * - the six legal pages' bands (inside their <main>: a change there needs a
  *   Version bump of the legal page) and the careers bands (hiring, not quotes).
  * quoteCtaLabel's "a"/"an" grammar (CONV-04) is still tested: the held health
@@ -259,6 +259,51 @@ describe('built pages', () => {
     assert.equal(count(read('build/login.html'), 'class="contact-pair"'), 1, 'login band');
   });
 
+  test('blog mid-post quote box: the system\'s "Get a Quote" button; health-topic posts held (PR #63)', () => {
+    const MID = /<p style="color:var\(--white\);font-size:var\(--text-xl\);font-weight:600;margin-bottom:var\(--space-sm\);">Need help with [^<]*\?<\/p>[\s\S]*?(<a [^>]*>[^<]*<\/a>)\s*<\/div>/;
+    const seen = { system: 0, held: [] };
+    for (const f of files) {
+      const r = rel(f);
+      const html = fs.readFileSync(f, 'utf8');
+      if (isHealthPage(r, html)) {
+        const m = MID.exec(html);
+        if (!m) continue;
+        seen.held.push(r);
+        assert.match(m[1], /^<a href="[^"]*" style="[^"]*text-transform:uppercase[^"]*">Get a Free Quote<\/a>$/, `${r}: held mid-post button`);
+        continue;
+      }
+      // The off-system button label anywhere outside the held health pages (the home
+      // hero's A/B arm sets its text from app.js, never in the built HTML). Title case
+      // is the button label; "Get a free quote" as a link inside a sentence is post copy.
+      assert.doesNotMatch(html, />\s*Get a Free Quote\s*</, `${r}: "Get a Free Quote" outside the health hold`);
+      const m = MID.exec(html);
+      if (!m) continue;
+      seen.system++;
+      assert.match(m[1], /^<a href="\/intake\/[^"]*" class="btn btn--primary">Get a Quote<\/a>$/, `${r}: ${m[1]}`);
+    }
+    assert.ok(seen.system > 40, `${seen.system} posts on the system button`);
+    assert.ok(seen.held.length >= 3, `${seen.held.length} held health posts`);
+  });
+
+  test('card links: "Learn more" / "Read article" only as a cue inside a whole-card link, never a bare link', () => {
+    // VIS-15 "make whole cards the link": the card is the <a>, so its accessible name
+    // is the card title and text; a lone "Learn more" link would be a generic name.
+    let n = 0;
+    for (const f of files) {
+      const r = rel(f);
+      const html = fs.readFileSync(f, 'utf8');
+      for (const m of html.matchAll(/<span class="card__link">\s*(Learn more|Read article)/g)) {
+        n++;
+        const before = html.slice(0, m.index);
+        const open = before.lastIndexOf('<a ');
+        assert.ok(open > before.lastIndexOf('</a>'), `${r}: "${m[1]}" outside a link`);
+        assert.match(html.slice(open, html.indexOf('>', open) + 1), /class="card\b/, `${r}: "${m[1]}" inside a link that is not the card`);
+      }
+      assert.doesNotMatch(html, /<a [^>]*>\s*(Learn more|Read article|Read more)\s*(<svg[\s\S]*?<\/svg>)?\s*<\/a>/i, `${r}: a bare generic link`);
+    }
+    assert.ok(n > 300, `${n} card cues`);
+  });
+
   test('claims page: one pair per intent (filing, then policy help); the hero keeps its claims call', () => {
     const html = read('build/about/claims.html');
     const pairs = [...html.matchAll(/<div class="contact-pair">/g)].length;
@@ -273,10 +318,23 @@ describe('built pages', () => {
 
 describe('CSS', () => {
   const css = read('src/css/components.css');
-  test('phones: full-width CTA buttons; the pair splits into two equal targets', () => {
+  test('phones: full-width CTA buttons (the held home hero excepted); the pair splits into two equal targets', () => {
     const m = /@media\(max-width:600px\)\{([\s\S]*?)\n\}/.exec(css.slice(css.indexOf('/* ── CTA groups')));
     assert.ok(m, 'phone block');
-    assert.match(m[1], /\.hero__actions \.btn,\.cta-banner__actions \.btn\{width:100%\}/);
+    const block = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.match(block, /\.cta-banner__actions\{flex-direction:column;align-items:stretch\}/);
+    assert.match(block, /\.cta-banner__actions \.btn\{width:100%\}/);
+    // Heroes stretch too, except the home hero held for hero-cta-v2 (D1): its own
+    // rule, so a browser without :has() drops only that rule.
+    const HELD = ':not(:has([data-ab-test="hero-cta"]))';
+    assert.ok(block.includes(`.hero__actions${HELD}{flex-direction:column;align-items:stretch}`), 'hero stack excludes the held hero');
+    assert.ok(block.includes(`.hero__actions${HELD} .btn{width:100%}`), 'hero buttons stretch except the held hero');
+    for (const [, prelude] of block.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      for (const sel of prelude.split(',').map((x) => x.trim())) {
+        if (sel.startsWith('.hero__actions')) assert.ok(sel.startsWith(`.hero__actions${HELD}`), `unscoped hero rule: ${sel}`);
+      }
+      if (prelude.includes(':has(')) assert.equal(prelude.split(',').length, 1, `a :has() selector shares a list: ${prelude}`);
+    }
     assert.match(m[1], /\.contact-pair__btn\{flex:1 1 0;min-width:0\}/);
     assert.match(css, /\.contact-pair__btn\{[^}]*min-height:44px/);
   });

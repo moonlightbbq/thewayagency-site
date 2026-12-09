@@ -186,7 +186,8 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
    primary "Get a Quote" button, at most one secondary outline button ("Review my
    coverage"), then the call + text pair: "Call or text (502) 413-5335" with two
    equal tap targets, the number shown once. Markup: shared-templates.js
-   renderContactPair. On phones every button is full width and the pair splits 50/50. ── */
+   renderContactPair. On phones every button is full width (the held home hero
+   excepted) and the pair splits 50/50. ── */
 .contact-pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-md);margin-top:var(--space-lg);position:relative}
 .contact-pair__label{font-size:var(--text-sm);font-weight:500;color:var(--navy)}
 .contact-pair__actions{display:flex;gap:var(--space-sm)}
@@ -200,8 +201,14 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .cta-banner__email{position:relative;margin:var(--space-md) auto 0;font-size:var(--text-sm);color:rgba(255,255,255,.75)}
 .cta-banner__email a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){
-  .hero__actions,.cta-banner__actions{flex-direction:column;align-items:stretch}
-  .hero__actions .btn,.cta-banner__actions .btn{width:100%}
+  /* The home hero's buttons (the hero-cta-v2 A/B test, owner decision D1) keep their
+     pre-batch auto width: a phone-only stretch would change the tested button's
+     prominence mid-test. Kept in its own rule: in a browser without :has() only this
+     rule is dropped, and the held hero stays as it was. */
+  .hero__actions:not(:has([data-ab-test="hero-cta"])){flex-direction:column;align-items:stretch}
+  .hero__actions:not(:has([data-ab-test="hero-cta"])) .btn{width:100%}
+  .cta-banner__actions{flex-direction:column;align-items:stretch}
+  .cta-banner__actions .btn{width:100%}
   .contact-pair{flex-direction:column;align-items:stretch;text-align:center}
   .hero .contact-pair{text-align:left}
   .contact-pair__btn{flex:1 1 0;min-width:0}
