@@ -2,7 +2,7 @@
 /**
  * Copy lint for built pages (site review 2026-12-08, VIS-14).
  *
- * Three typing slips the review found in visible copy, all of which came from
+ * The typing slips the review found in visible copy, all of which came from
  * data and templates rather than from one page:
  *   - double-period: "during a covered event.." (a summary cut that added a
  *     full stop to a sentence that already had one); an ellipsis is fine;
@@ -10,7 +10,10 @@
  *     for a dash). Site convention: no dash punctuation in running copy, so use
  *     a colon, comma, parentheses or a new sentence; a range takes an en dash
  *     with no spaces ("$50–$100");
- *   - shouted: "does NOT cover", "Bonds are NOT insurance" (caps for stress).
+ *   - shouted: "does NOT cover", "Bonds are NOT insurance" (caps for stress);
+ *   - em-dash: "compare options from multiple companies — including Geico —"
+ *     (the same no-dash convention: the carrier template mixed em dashes with
+ *     the spaced hyphens the rest of the site used).
  *
  * Out of scope, by decision rather than by accident:
  *   - blog/ posts (generated from src/blog/*.md and the frozen hand-made posts;
@@ -41,6 +44,7 @@ const RULES = [
   { id: 'double-period', re: /[A-Za-z0-9)"'’]\.\.(?!\.)/g },
   { id: 'spaced-hyphen', re: /[A-Za-z0-9,)%]\s+-\s+[A-Za-z0-9($]/g },
   { id: 'shouted', re: /\b(?:NOT|NEVER|ALWAYS|MUST|ONLY)\b/g },
+  { id: 'em-dash', re: /—/g },
 ];
 
 function decode(s) {

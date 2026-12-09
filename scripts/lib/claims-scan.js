@@ -120,7 +120,9 @@ const RULES = Object.freeze([
       /\b(?:save|saves|saving|savings of)\s+(?:you\s+)?(?:up to\s+|about\s+|roughly\s+|around\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
       /\bdiscounts?\s+(?:of\s+|typically range from\s+|range from\s+|ranging from\s+)(?:up to\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
       /\b\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)\s+(?:discount|price differences?|less than|cheaper|savings)\b/gi,
-      /\b(?:swing|cut|reduce|lower|drop)\s+(?:your\s+)?(?:premium|rate|cost)s?\s+by\s+(?:up to\s+)?\d+/gi,
+      // "cut their total premium by over 20 percent", "lowered your rate by $400":
+      // any form of the verb, up to three words before the noun, a hedge before the figure.
+      /\b(?:swing|cut|reduc|lower|drop|sav)\w*\s+(?:\w+\s+){0,3}(?:premium|rate|cost|bill)s?\s+by\s+(?:(?:over|up to|about|around|roughly|nearly|almost|more than)\s+)?\$?\d+/gi,
     ],
     skipFile: (rel) => rel === 'data/internal-links.json',
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
@@ -137,8 +139,13 @@ const RULES = Object.freeze([
   },
   {
     id: 'same-premium',
-    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it ("Same carrier, same premium")',
-    patterns: [/\bSame premium\b/g, /\balways the same (?:premium|price)\b/gi],
+    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it in the same sentence ("Same carrier, same premium", "for the carriers we represent", "the same policy")',
+    patterns: [
+      // Any case, unless the same sentence scopes it to the carrier or the policy.
+      // "Two policies at the same price can differ" compares policies, not channels.
+      /(?<!(?:same carrier|same policy|carriers we represent)[^.!?<]{0,200})(?<!\bat the )\bsame (?:premium|price)\b(?![^.!?<]{0,200}(?:same carrier|same policy|carriers we represent))/gi,
+      /\balways the same (?:premium|price)\b/gi,
+    ],
     softFile: (rel) => isBlogMarkdown(rel),
   },
   {

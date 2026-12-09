@@ -204,3 +204,106 @@ describe('the second priority market has one short name and its official one (CO
     for (const h of ['Our story', 'Our mission', 'Coverage in action']) assert.ok(src.includes(`<h2>${h}</h2>`), h);
   });
 });
+
+// Review round 1 of the facts batch: the gaps the two reviewers found.
+describe('facts batch, review round 1', () => {
+  const mainOf = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const headings = (html) => [...mainOf(html).matchAll(/<h([2-4])\b[^>]*>([\s\S]*?)<\/h\1>/g)]
+    .map((m) => text(m[2]).trim()).filter(Boolean);
+  // Names that keep their capitals in a sentence-case heading.
+  const PROPER = ['The Way Agency', '"The Way"', 'The Way', 'Personal Insurance', 'Commercial Insurance', 'Life & Health', 'Employee Benefits Division Leader',
+    'P&C Insurance Agent', 'Owensboro', 'Mt. Washington', 'Daviess County', 'Bullitt County', 'Kentucky', 'Indiana', 'Ohio', 'Tennessee', 'Google'];
+  const titleCaseWords = (h) => {
+    let s = h;
+    for (const p of PROPER) s = s.split(p).join(' ');
+    return s.split(/\s+/).slice(1).filter((w) => /^[A-Z][a-z]/.test(w) && !/^(?:KY|IN|OH|TN|I)$/.test(w));
+  };
+
+  test('heading case (DES-16): the touched pages use sentence case in <main>, rows included', () => {
+    assert.deepEqual(titleCaseWords('Multiple Quotes, One Call'), ['Quotes,', 'One', 'Call'], 'MUST-FAIL: the old home heading');
+    assert.deepEqual(titleCaseWords('Insurance in Mt. Washington & Bullitt County'), []);
+    const problems = [];
+    for (const rel of ['index.html', 'about/index.html', 'about/claims.html', 'about/careers.html', 'about/careers/intern.html',
+      'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html']) {
+      for (const h of headings(built(rel))) if (titleCaseWords(h).length) problems.push(`${rel}: "${h}"`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  test('home FAQ (COPY-08): the premium answer is scoped to the carrier, visible and in FAQPage JSON-LD', () => {
+    const html = built('index.html');
+    assert.doesNotMatch(html, /You pay the same premium whether you buy direct or through us/);
+    const scoped = 'For the carriers we represent, the premium is set by the carrier and filed with the state, so buying a policy through us costs no more than buying that same policy direct.';
+    assert.ok(text(mainOf(html)).includes(scoped), 'visible answer');
+    const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+      .find((j) => j['@type'] === 'FAQPage');
+    const answer = faq.mainEntity.find((q) => /cost more to use an independent agent/.test(q.name)).acceptedAnswer.text;
+    assert.ok(answer.includes(scoped), 'JSON-LD answer');
+  });
+
+  test('About case study (COPY-08): no savings figure, no "full market", no out-of-market city as the example', () => {
+    const t = text(mainOf(built('about/index.html')));
+    assert.doesNotMatch(t, /\d+\s*(?:%|percent)|shops the full market|family in Louisville|saved by bundling/);
+  });
+
+  test('product pages without a review of their own print no reviews section; the footer still carries the rating', () => {
+    const t = read('testimonials.json').testimonials;
+    const blocked = new Set(read('testimonials-blocklist.json').blocked || []);
+    const footerBadge = /review-badge--footer/.test(built('index.html'));
+    const problems = [];
+    for (const { line, p } of NON_HEALTH) {
+      if (t.some((r) => !blocked.has(r.id) && Array.isArray(r.products) && r.products.includes(p.id))) continue;
+      const html = built(`${line}/${p.slug}.html`);
+      if (/What Clients Say|Reviews from our clients|review-badge--section/.test(mainOf(html))) problems.push(`${p.id}: empty reviews section`);
+      if (footerBadge && !/review-badge--footer/.test(html)) problems.push(`${p.id}: footer badge missing`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  test('industry pages (VIS-04): intro and closing line come from data, one per industry, and no template sentence is left', () => {
+    const industries = read('landing-pages.json').industries;
+    for (const key of ['coverage_intro', 'cta_text']) {
+      const vals = industries.map((ind) => ind[key]);
+      assert.ok(vals.every((v) => typeof v === 'string' && v.length > 30), `${key} missing`);
+      assert.equal(new Set(vals).size, vals.length, `${key} repeats`);
+    }
+    for (const ind of industries) {
+      const t = text(built(`industries/${ind.slug}.html`));
+      assert.ok(t.includes(ind.coverage_intro.replace(/&/g, '&')), `${ind.slug}: intro`);
+      assert.ok(t.includes(ind.cta_text), `${ind.slug}: closing line`);
+      assert.doesNotMatch(t, /Based on our experience|specialize in your industry|build a program that matches|If something goes wrong, call or text us|We quote [a-z].* with the commercial carriers/, ind.slug);
+      // Claims help names this trade's own typical claim (the why_us texts are unique, tested above).
+      const claim = ind.why_us.find((w) => w.title === 'Help with a claim');
+      assert.ok(claim && t.includes(claim.text), `${ind.slug}: claim help`);
+      assert.match(t, new RegExp(`Tell us about your ${ind.business_noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} and`), `${ind.slug}: form subtext names the business`);
+    }
+  });
+
+  test('carrier pages (VIS-14): no em dash in the template sentence; copy lint catches one', () => {
+    assert.doesNotMatch(text(built('carriers/geico.html')), /—/);
+    assert.equal(copyLintProblems('<p>we compare options from multiple companies — including Geico — to find</p>', 'carriers/geico.html').length, 2, 'MUST-FAIL: the old sentence');
+  });
+
+  test('careers (COPY-08): "no production ceilings" only for the P&C role, and no unsourced growth superlative', () => {
+    const pcOnly = /no production ceilings/i;
+    const careers = built('about/careers.html');
+    const head = careers.slice(0, careers.indexOf('</head>'));
+    assert.doesNotMatch(head, pcOnly, 'careers meta speaks for every role');
+    // Once in the body: the P&C card.
+    assert.equal((text(mainOf(careers)).match(/no production ceilings/gi) || []).length, 1);
+    assert.match(text(mainOf(careers)), /P&C Insurance Agent Compensation with no production ceilings/);
+    for (const rel of ['about/careers.html', 'about/careers/intern.html', 'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html']) {
+      assert.doesNotMatch(text(built(rel)), /fast-growing|rapidly growing/i, rel);
+    }
+  });
+
+  test('claims page (COPY-09): the after-hours instruction is said twice at most (the step and the hours line)', () => {
+    const t = text(mainOf(built('about/claims.html')));
+    assert.ok((t.match(/after[- ]hours/gi) || []).length <= 2, t.match(/[^.]*after[- ]hours[^.]*\./gi).join('\n'));
+  });
+
+  test('dash rewrites (VIS-14) left no comma splice behind', () => {
+    const all = ['content-commercial.json', 'knowledge-base.json'].map((f) => fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')).join('\n');
+    for (const splice of ['bid on, undercovering', 'classifications, misclassifying', 'existing policy, adding a driver']) assert.ok(!all.includes(splice), splice);
+  });
+});

@@ -113,7 +113,10 @@ describe('built surfaces derive the states', () => {
     const ind = ctx.landingData.industries[0];
     const html = inject(pages.generateIndustryPage(ind, ctx), 'industry', ind);
     assert.ok(html.includes(`Insurance for ${pages.runningName(ind.name)} in Kentucky, Indiana, Ohio, and Tennessee.`)); // acronyms kept (COPY-11)
-    assert.ok(html.includes('across Kentucky, Indiana, Ohio, and Tennessee, here are'));
+    // The body's old "Based on our experience ... across <states>" line is now each
+    // industry's own coverage_intro (VIS-04, site review 2026-12); the states stay
+    // derived in the description above and the areaServed nodes below.
+    assert.ok(!html.includes('Based on our experience working with'));
     const served = [...html.matchAll(/"areaServed":\s*(\[[^\]]*\])/g)].map((m) => JSON.parse(m[1]).map((s) => s.name));
     assert.ok(served.length >= 1);
     for (const s of served) assert.deepEqual(s, ['Kentucky', 'Indiana', 'Ohio', 'Tennessee']);

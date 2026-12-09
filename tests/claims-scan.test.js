@@ -92,6 +92,12 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['comparative-dig', 'something a single-carrier agent simply cannot do.', 'data/content-personal.json'],
     ['comparative-dig', 'overcharges when reviewing policies written by single-carrier agents', 'data/content-personal.json'],
     ['same-premium', '<td>Same premium</td><td>Same premium</td>', 'src/pages/about/index.html'],
+    // review round 1: the unscoped home FAQ answer, lower case, in its JSON-LD and visible copy
+    ['same-premium', 'No. Insurance rates are set by the carriers, not the agent. You pay the same premium whether you buy direct or through us.', 'src/pages/index.html'],
+    ['same-premium', 'You always pay the same price with us.', 'data/knowledge-base.json'],
+    // review round 1: words between the verb and the noun, a hedge before the figure
+    ['savings-figure', 'By bundling with a single carrier, we cut their total premium by over 20 percent, and the new carrier offered broader coverage', 'src/pages/about/index.html'],
+    ['savings-figure', 'We lowered her auto rate by $400 a year.', 'data/landing-pages.json'],
     // COPY-18, AEO-13
     ['place-name', 'Insurance in Mt Washington, KY', 'data/landing-pages.json'],
     // VIS-03, COPY-11
@@ -136,6 +142,11 @@ describe('claims scan: honest text passes', () => {
     ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
     ['experience-mod arithmetic', 'a 0.90 mod means paying 90% of the premium at a 1.0 mod', 'data/content-commercial.json'],
     ['the scoped premium statement', 'Same carrier, same premium: buying a policy through us costs no more than buying that policy direct.', 'src/pages/about/index.html'],
+    ['the scoped home FAQ answer', 'No. For the carriers we represent, the premium is set by the carrier and filed with the state, so buying a policy through us costs no more than buying that same policy direct.', 'src/pages/index.html'],
+    ['the KB answer scoped to our carriers', 'For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency.', 'data/knowledge-base.json'],
+    ['same carrier, same policy', 'For the same policy from the same carrier, you pay the same premium whether you buy it direct or through us.', 'src/pages/index.html'],
+    ['two policies compared at one price', 'Two policies at the same price can have very different exclusion lists.', 'src/pages/index.html'],
+    ['a premium change with no figure', 'Moving both to one carrier lowered their total premium, and the new policy added better water backup protection.', 'src/pages/about/index.html'],
     ['a discount with no figure', 'Many carriers discount renters and auto bought together; the amount varies by carrier.', 'data/content-personal.json'],
     ['a held-link note quoting a post', "MKT-04 hub-to-post link held: the post says 'top-rated carriers' and 'save 10-15%'", 'data/internal-links.json'],
   ];

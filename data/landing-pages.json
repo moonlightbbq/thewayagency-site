@@ -1694,6 +1694,7 @@
       "slug": "hvac-contractors",
       "icon": "thermometer",
       "description": "HVAC contractors face unique risks: work in occupied buildings, refrigerant handling, equipment breakdowns, and employee injuries on ladders and rooftops.",
+      "coverage_intro": "Rooftop and ladder work, refrigerant handling and jobs in occupied buildings shape an HVAC company's coverage:",
       "typical_coverage": [
         "General liability",
         "Commercial auto",
@@ -1707,14 +1708,17 @@
       "why_us": [
         { "title": "Certificates for the job site", "text": "General contractors and property managers usually want a certificate naming them as additional insured before you start. Send us the request with the job details and we will issue it." },
         { "title": "Design work", "text": "If you size or design systems, ask us about professional liability. A general liability policy usually does not cover a design error." },
-        { "title": "Audit support", "text": "Workers comp and general liability premiums are often audited against your payroll or sales. We help you prepare so the audit reflects the work you actually do." }
-      ]
+        { "title": "Audit support", "text": "Workers comp and general liability premiums are often audited against your payroll or sales. We help you prepare so the audit reflects the work you actually do." },
+        { "title": "Help with a claim", "text": "If a refrigerant leak damages a customer's property or a technician is hurt on a ladder, call or text us. We help you report it and stay in touch with the adjuster." }
+      ],
+      "cta_text": "Send us your crew size, your vehicles and the insurance requirements in the contracts you bid, and we will quote a program that meets them."
     },
     {
       "name": "Electrical Contractors",
       "slug": "electrical-contractors",
       "icon": "zap",
       "description": "Electrical work carries inherent fire and injury risk. Proper insurance protects against property damage claims, worker injuries, and completed operations liability.",
+      "coverage_intro": "Fire risk, and wiring problems that can surface after a job is finished, shape an electrical contractor's coverage:",
       "typical_coverage": [
         "General liability with completed operations",
         "Workers compensation",
@@ -1728,14 +1732,17 @@
       "why_us": [
         { "title": "Limits that match the contract", "text": "Project owners and general contractors often ask for $1M/$2M general liability limits and additional insured status. We set the policy up to match the contract and issue the certificates." },
         { "title": "Completed operations", "text": "A wiring problem can surface months after the job is finished. We check that your general liability includes completed operations coverage for as long as your contracts require." },
-        { "title": "Design-build work", "text": "If you design as well as install, ask us about professional liability for the design side." }
-      ]
+        { "title": "Design-build work", "text": "If you design as well as install, ask us about professional liability for the design side." },
+        { "title": "Help with a claim", "text": "If a fire is traced back to wiring you installed, even months later, call or text us. We help you report it and gather the job records the carrier asks for." }
+      ],
+      "cta_text": "Send us the insurance requirements from your next contract and we will quote limits and endorsements that meet them."
     },
     {
       "name": "Plumbing Contractors",
       "slug": "plumbing-contractors",
       "icon": "droplets",
       "description": "Plumbing work creates water damage exposure that can far exceed the cost of the job itself. One burst pipe during a remodel can generate a six-figure claim.",
+      "coverage_intro": "Water damage shapes a plumbing business's coverage more than anything else. The core pieces:",
       "typical_coverage": [
         "General liability",
         "Workers compensation",
@@ -1749,14 +1756,17 @@
       "why_us": [
         { "title": "Water damage from your work", "text": "Some carriers restrict or exclude water damage for plumbers. We check that your general liability covers it, including after the job is done." },
         { "title": "Tools on the truck", "text": "Tools and equipment coverage protects what you carry between jobs; a general liability policy does not." },
-        { "title": "Certificates for the job site", "text": "When a general contractor or property manager asks for a certificate or additional insured status, send us the request and we will issue it." }
-      ]
+        { "title": "Certificates for the job site", "text": "When a general contractor or property manager asks for a certificate or additional insured status, send us the request and we will issue it." },
+        { "title": "Help with a claim", "text": "If a fitting fails and water damages a customer's home, call or text us as soon as you know. We help you file it and follow up with the carrier." }
+      ],
+      "cta_text": "Ask us to check how your current policy treats water damage, or start a new quote for your plumbing business."
     },
     {
       "name": "Roofing Contractors",
       "slug": "roofing-contractors",
       "icon": "home",
       "description": "Roofing is one of the highest-risk trades in insurance due to fall hazards, property damage exposure, and storm-chasing competition that drives up claims.",
+      "coverage_intro": "Falls, storm work and damage to the homes you work on shape a roofing company's coverage:",
       "typical_coverage": [
         "General liability",
         "Workers compensation (high rates)",
@@ -1770,14 +1780,17 @@
       "why_us": [
         { "title": "Workers comp classification", "text": "Roofing comp rates are among the highest of any trade, so each employee should be classed for the work they actually do. We review the classifications with you before the policy is written." },
         { "title": "Certificates for homeowners and contractors", "text": "Homeowners and general contractors often ask for proof of coverage before you start. We issue certificates when you need them." },
-        { "title": "Bonds for larger projects", "text": "When a project calls for a bid, performance or payment bond, we can place it alongside your insurance." }
-      ]
+        { "title": "Bonds for larger projects", "text": "When a project calls for a bid, performance or payment bond, we can place it alongside your insurance." },
+        { "title": "Help with a claim", "text": "If a crew member falls or rain gets in under a roof you have opened, call or text us. We help you report it and follow it through with the carrier." }
+      ],
+      "cta_text": "Tell us about your crew and the roofs you work on, and we will quote workers comp and liability classed for that work."
     },
     {
       "name": "General Contractors",
       "slug": "general-contractors",
       "icon": "hard-hat",
       "description": "General contractors coordinate subcontractors, manage project schedules, and bear ultimate responsibility for job site safety and completed work. Your insurance program needs to reflect that.",
+      "coverage_intro": "A general contractor answers for the whole job, subcontractors included, so the program is wider than a single trade's:",
       "typical_coverage": [
         "General liability",
         "Workers compensation",
@@ -1792,14 +1805,17 @@
       "why_us": [
         { "title": "Your subcontractors' coverage", "text": "An uninsured subcontractor can add to your own premium at audit. We tell you what to collect from each sub (a certificate and, where your contract calls for it, additional insured status)." },
         { "title": "Bonds for public work", "text": "Public projects need bid, performance and payment bonds. We can place them alongside your insurance program." },
-        { "title": "Builders risk", "text": "When you are responsible for the structure during construction, we quote builders risk for the project." }
-      ]
+        { "title": "Builders risk", "text": "When you are responsible for the structure during construction, we quote builders risk for the project." },
+        { "title": "Help with a claim", "text": "If a subcontractor's work causes damage or someone is hurt on your site, call or text us. We help you report it and collect the subcontractor's certificate for the carrier." }
+      ],
+      "cta_text": "Send us your next bid's insurance and bond requirements, and we will quote the program and bonds to meet them."
     },
     {
       "name": "Restaurants & Food Service",
       "slug": "restaurants",
       "icon": "utensils",
       "description": "Restaurants face a concentrated set of risks: slip-and-fall injuries, foodborne illness claims, liquor liability, employee injuries in kitchens, and property damage from grease fires.",
+      "coverage_intro": "Kitchens, customers and alcohol service shape a restaurant's coverage. The usual list:",
       "typical_coverage": [
         "General liability",
         "Commercial property",
@@ -1814,14 +1830,17 @@
       "why_us": [
         { "title": "Liquor liability", "text": "If you serve alcohol, your general liability policy usually excludes liquor liability. We quote it as its own coverage." },
         { "title": "Spoilage and equipment", "text": "Food lost to a power outage or a cooler breakdown needs its own coverage. We check that spoilage and equipment breakdown are on the policy if you need them." },
-        { "title": "Certificates for landlords and venues", "text": "Landlords and event venues often ask for proof of coverage. We issue certificates when you need them." }
-      ]
+        { "title": "Certificates for landlords and venues", "text": "Landlords and event venues often ask for proof of coverage. We issue certificates when you need them." },
+        { "title": "Help with a claim", "text": "If a customer slips, a grease fire closes the kitchen or a cooler fails overnight, call or text us. We help you report it and follow up while the carrier investigates." }
+      ],
+      "cta_text": "Tell us about your kitchen, your seating and whether you serve alcohol, and we will quote coverage for how your restaurant runs."
     },
     {
       "name": "Professional Services",
       "slug": "professional-services",
       "icon": "briefcase",
       "description": "Consultants, accountants, IT firms, real estate agents, and other professional service providers face errors and omissions exposure: a client claims your advice or work product caused them financial harm.",
+      "coverage_intro": "For a professional firm, the main risk is a client saying your advice or work cost them money, so the list starts with professional liability:",
       "typical_coverage": [
         "Professional liability (E&O)",
         "General liability",
@@ -1835,14 +1854,17 @@
       "why_us": [
         { "title": "Limits that match your contracts", "text": "Client contracts often ask for $1M in professional liability. We match your limits to what your contracts require." },
         { "title": "Claims-made coverage", "text": "Professional liability is usually written on a claims-made basis. When you change carriers, we check that your retroactive date carries over so past work stays covered." },
-        { "title": "Client data", "text": "If you keep client records or payment details, we quote cyber liability alongside your E&O." }
-      ]
+        { "title": "Client data", "text": "If you keep client records or payment details, we quote cyber liability alongside your E&O." },
+        { "title": "Help with a claim", "text": "If a client says your work cost them money, tell us promptly: a claims-made policy responds only when the claim is reported within the policy's terms. We help you report it and follow up with the carrier." }
+      ],
+      "cta_text": "Tell us what your client contracts require, and we will quote professional liability and the rest of your firm's program."
     },
     {
       "name": "Manufacturing",
       "slug": "manufacturing",
       "icon": "factory",
       "description": "Manufacturers face product liability, equipment breakdown, worker injury, and supply chain risks that general business policies don't fully address.",
+      "coverage_intro": "Products, machinery and shipments each need their own coverage. A manufacturer's list usually includes:",
       "typical_coverage": [
         "Product liability",
         "General liability",
@@ -1857,8 +1879,10 @@
       "why_us": [
         { "title": "Product liability that matches where you ship", "text": "If your products are sold outside Kentucky, your product liability coverage needs to match that distribution. We ask where your products go before we quote." },
         { "title": "Equipment breakdown and lost income", "text": "A breakdown on the line can stop production. Equipment breakdown and business income coverage can pay for the repair and the income lost while you are down." },
-        { "title": "Goods in transit", "text": "Inland marine coverage protects products and materials while they are on the road between your plant and your customers." }
-      ]
+        { "title": "Goods in transit", "text": "Inland marine coverage protects products and materials while they are on the road between your plant and your customers." },
+        { "title": "Help with a claim", "text": "If a product you made is blamed for an injury, or a breakdown stops the line, call or text us. We help you report it and pull together the records the carrier asks for." }
+      ],
+      "cta_text": "Tell us what you make and where it ships, and we will quote product liability and the rest of your program to match."
     }
   ]
 }

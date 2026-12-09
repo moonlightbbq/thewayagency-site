@@ -860,7 +860,7 @@
     {
       "id": "wc-contractor-classification",
       "question": "Can I classify workers as independent contractors to avoid workers comp?",
-      "answer": "States closely scrutinize contractor classifications, misclassifying employees as independent contractors can result in fines and back-payment of premiums. True independent contractors are generally exempt from workers comp requirements, but the test for who qualifies varies by state. The penalties for operating without required coverage are severe. We help you understand the rules in your state.",
+      "answer": "States closely scrutinize contractor classifications: misclassifying employees as independent contractors can result in fines and back-payment of premiums. True independent contractors are generally exempt from workers comp requirements, but the test for who qualifies varies by state. The penalties for operating without required coverage are severe. We help you understand the rules in your state.",
       "category": "commercial",
       "product": "workers-compensation",
       "related_products": [],
@@ -2444,7 +2444,7 @@
     {
       "id": "policy-endorsements",
       "question": "How does your agency handle policy endorsements?",
-      "answer": "An endorsement is a change to your existing policy, adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
+      "answer": "An endorsement is a change to your existing policy, such as adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
       "category": "general",
       "product": null,
       "tags": [

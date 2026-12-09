@@ -213,26 +213,15 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chos
 
 // Reviews on a product page (VIS-03): only reviews tagged with this product
 // (testimonials.json products[]), never the same line-level review on every
-// page. With none, the section shows the Google rating badge alone.
+// page. With none, no section at all: a reviews heading over a lone badge
+// promises reviews it does not show, and the footer badge already carries the
+// Google rating on every page.
 function generateProductReviews(testimonials, reviews, productId, blocked = []) {
   const blockedIds = new Set(blocked || []);
   const revs = (testimonials.testimonials || []).filter(t => !blockedIds.has(t.id)
     && Array.isArray(t.products) && t.products.includes(productId)).slice(0, 3);
-  if (revs.length) {
-    return generateTestimonials({ testimonials: revs }, reviews, '__product__', [], revs);
-  }
-  const badge = renderReviewBadge('section', reviews);
-  if (!badge) return '';
-  return `
-    <section class="section section--light">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-header__eyebrow">What Clients Say</p>
-          <h2>Reviews from our clients</h2>
-          ${badge}
-        </div>
-      </div>
-    </section>`;
+  if (!revs.length) return '';
+  return generateTestimonials({ testimonials: revs }, reviews, '__product__', [], revs);
 }
 
 // ─── Template Functions ─────────────────────────
@@ -1144,16 +1133,20 @@ function generateIndustryPage(ind, ctx) {
   const inameLc = esc(runningName(ind.name));
   const business = esc(ind.business_noun || 'business');
 
-  // "Why us", written per industry in data (VIS-04): no shared block, so a
-  // restaurant never reads about job sites or specialty trades.
+  // Every sentence a reader sees here is the industry's own, from data
+  // (VIS-04, COPY-11): the coverage intro, the "why us" points and the closing
+  // line. No shared block, so a restaurant never reads about job sites or
+  // specialty trades, and no line repeats word for word on eight pages. Claims
+  // help is one of the why_us points, with that trade's own typical claim.
   const whyUs = Array.isArray(ind.why_us) && ind.why_us.length ? `
         <h2>What we do for ${inameLc}</h2>
-${ind.why_us.map(w => `        <p><strong>${esc(w.title)}.</strong> ${esc(w.text)}</p>`).join('\n')}
-        <p><strong>Help with claims.</strong> If something goes wrong, call or text us and we will help you report it and follow up. Your insurance company investigates and decides the claim.</p>` : '';
+${ind.why_us.map(w => `        <p><strong>${esc(w.title)}.</strong> ${esc(w.text)}</p>`).join('\n')}` : '';
+  const coverageIntro = ind.coverage_intro ? `
+        <p>${esc(ind.coverage_intro)}</p>` : '';
 
   const indFormHtml = renderInlineForm(ind.slug, { industry: ind.slug, line: 'commercial' })
     .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${business}`))
-    .replace('%%FORM_SUBTEXT%%', 'Tell us about your business and we\'ll come back with coverage options from carriers that specialize in your industry.');
+    .replace('%%FORM_SUBTEXT%%', literal(`Tell us about your ${business} and we'll come back with options from the commercial carriers we represent.`));
 
   // One breadcrumb trail, printed and in JSON-LD (TECH-01).
   const crumbs = renderBreadcrumbs([
@@ -1197,15 +1190,13 @@ ${crumbs.html}
   <main id="main">
     <section class="section">
       <div class="container container--narrow">
-        <h2>What ${inameLc} typically need</h2>
-        <p>Based on our experience working with ${inameLc} across ${LICENSED_NAMES}, here are the coverage types you should have in place:</p>
+        <h2>What ${inameLc} typically need</h2>${coverageIntro}
         <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
             ${coverageList}
         </ul>
 
         <h2>Kentucky-specific requirements</h2>
         <p>${esc(ind.ky_notes)}</p>
-        <p>We quote ${inameLc} with the commercial carriers we represent, and we handle certificates of insurance, additional insured endorsements and audit support.</p>
 
 ${indFormHtml}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
@@ -1217,7 +1208,7 @@ ${whyUs}
 
 ${renderCTA({
       title: `Get coverage for your ${business}`,
-      text: "We'll build a program that matches your operations, contracts, and budget.",
+      text: ind.cta_text || '',
       buttons: [
         { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
@@ -1392,7 +1383,7 @@ ${breadcrumbs.html}
         ${productCards}
         ${strengthsList}
         <h2>How it works</h2>
-        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from multiple companies — including ${cname} — to find the best combination of coverage, service, and price for your specific situation.</p>
+        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from several of the companies we represent, ${cname} among them, and help you weigh coverage, service and price for your situation.</p>
         <p>You get the strength and backing of ${cname} with the personal service and advocacy of a local, independent agent.</p>
       </div>
     </section>
