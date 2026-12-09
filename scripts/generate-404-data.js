@@ -2,7 +2,8 @@
 /**
  * 404 Suggestions Data Generator
  * Scans products, landing pages, and blog posts to build a keyword→URL map
- * that a 404 page can use to suggest relevant content.
+ * that the 404 page uses to suggest relevant content (src/js/not-found.js,
+ * "Did you mean" on src/pages/404.html).
  *
  * Usage: node scripts/generate-404-data.js
  * Output: build/404-suggestions.json
@@ -39,8 +40,10 @@ try {
 }
 for (const [line, prods] of Object.entries(products)) {
   for (const p of prods) {
+    // Name, slug and id only. The first word of each common exclusion used to be
+    // added too ("intentional", "wear", "the"), which matched unrelated missing
+    // URLs to these pages on the 404 page (src/js/not-found.js, UX-13).
     const keywords = [p.name.toLowerCase(), p.slug.replace(/-/g, ' '), p.id];
-    if (p.common_exclusions) keywords.push(...p.common_exclusions.map(e => e.toLowerCase().split(' ')[0]));
     suggestions.push({ url: canonicalHref(p.url), title: p.name, keywords: [...new Set(keywords)] });
   }
 }
