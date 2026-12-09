@@ -115,12 +115,15 @@ function renderHubTrustBar(stateFull, ctx) {
     rating: HUB_RATING_LINE_APPROVED,
     licensedIn: stateFull,
     talkTitle: HUB_HOURS_TEXT,
+    talkOnPhones: true,
   })}`;
 }
 
-// The product pages that carry the proof strip under the hero: property and
-// casualty. Life and health pages wait for the licensed review of their copy.
-const PROOF_STRIP_LINES = new Set(['personal', 'commercial']);
+// The product pages that carry the proof strip under the hero. The strip says
+// nothing about a product (the Google rating, "Independent agency", call/text),
+// so life pages carry it too. Health pages do not: every page in the health
+// line, Medicare included, waits for the licensed health signer (PR #63).
+const PROOF_STRIP_LINES = new Set(['personal', 'commercial', 'life']);
 
 // ─── Breadcrumb Helper ──────────────────────────
 

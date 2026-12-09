@@ -139,7 +139,19 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .proof-strip__sub a,.proof-strip__count{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
 .proof-strip__sub a:hover,.review-badge__listing:hover .proof-strip__count{color:var(--blue)}
 .proof-strip__stars{color:#B7791F;letter-spacing:1px}
-@media(max-width:768px){.proof-strip__list{flex-direction:column;align-items:stretch;max-width:360px;padding:0 var(--space-lg);gap:var(--space-md)}.proof-strip__item{padding:0}.proof-strip__item+.proof-strip__item{border-left:0;border-top:1px solid var(--border);padding-top:var(--space-md)}}
+/* Tablets keep one row (tighter spacing). Phones get a short list, one line per item, so a product
+   page's opening answer is not pushed below the fold. The call/text item (tel and sms together) is
+   hidden on phones, where the sticky bar carries Call and Text; a hub keeps it for its hours */
+@media(max-width:900px){.proof-strip__list{padding:0 var(--space-lg)}.proof-strip__item{padding:0 var(--space-md)}}
+@media(max-width:640px){
+  .proof-strip{padding:12px 0}
+  .proof-strip__list{flex-direction:column;align-items:flex-start;gap:var(--space-sm);padding:0 var(--space-lg)}
+  .proof-strip__item{padding:0}
+  .proof-strip__item+.proof-strip__item{border-left:0}
+  .proof-strip__text{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:var(--space-sm)}
+  .proof-strip__item--talk{display:none}
+  .proof-strip--talk-on-phones .proof-strip__item--talk{display:flex}
+}
 
 /* ── Cards ──
    One surface recipe (12px radius, 1px border) and one hover, used only where the

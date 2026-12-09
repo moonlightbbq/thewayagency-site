@@ -3,8 +3,8 @@
  * the recent Google review cards. Both render from repo data only, so nothing
  * here can show a rating, a count or a quote the data does not hold.
  *
- * renderProofStrip(opts) is one strip, used on the home page, the personal and
- * commercial product pages and every city and county hub:
+ * renderProofStrip(opts) is one strip, used on the home page, the personal,
+ * commercial and life product pages and every city and county hub:
  *   - the Google rating: "<rating> on Google", the stars and "<count> reviews",
  *     linked to the Business Profile listing (never the review form). It reads
  *     scripts/lib/review-badge.js googleRating() output and renders nothing when
@@ -16,6 +16,13 @@
  *     agency's one number from data/locations.json.
  *   A hub may lead with its "Licensed in <state>" item.
  *
+ * On phones (640px and below, components.css) the strip is a short list, one
+ * line per item, so a product page's opening answer is not pushed below the
+ * fold. The call/text item is hidden there (tel and sms together, so the
+ * pairing holds): on phones the sticky bar (app.js initStickyMobileCTA, every
+ * page at 768px and below, shown once the reader scrolls) carries Call and Text.
+ * A hub keeps the item (talkOnPhones), because its title carries the office hours.
+ *
  * pickRecentReviews() chooses the home page's review cards from
  * data/testimonials.json, which scripts/update-reviews.js keeps in step with the
  * Google listing (the same sync that feeds the rating). Rules, in order:
@@ -26,6 +33,13 @@
  *     no machine translation;
  *   - 40 to 320 characters, so three sit level in a row;
  *   - newest first, at most three.
+ * The row refreshes itself: no one picks these cards. A review the scheduled
+ * sync (.github/workflows, update-reviews.js) appends to testimonials.json, with
+ * product_lines empty, can lead the home page from the next deploy when it
+ * passes the rules above. To keep a review off the site,
+ * add its id to testimonials-blocklist.json `blocked` (it then leaves the home
+ * row and every product page). Product pages still show only entries tagged
+ * with their product line (pages.js getTestimonialsForLine).
  * No quote is ever written or edited here: the text is printed as it is stored
  * (encoded by escHtml, which keeps a character reference such as &#39; intact).
  *
@@ -56,10 +70,10 @@ const ICON = {
   talk: '<svg class="proof-strip__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
 };
 
-function item(icon, title, sub) {
+function item(icon, title, sub, mod) {
   const subHtml = sub ? `<span class="proof-strip__sub">${sub}</span>` : '';
   return `
-        <li class="proof-strip__item">${icon}<span class="proof-strip__text"><strong class="proof-strip__title">${title}</strong>${subHtml}</span></li>`;
+        <li class="proof-strip__item${mod ? ` proof-strip__item--${mod}` : ''}">${icon}<span class="proof-strip__text"><strong class="proof-strip__title">${title}</strong>${subHtml}</span></li>`;
 }
 
 /**
@@ -69,6 +83,7 @@ function item(icon, title, sub) {
  * @param {boolean} [opts.rating=true]  false keeps the rating out (hubs, until D5)
  * @param {string} [opts.licensedIn]  a hub's state name: leads with "Licensed in <state>"
  * @param {string} [opts.talkTitle]  the call/text item's title
+ * @param {boolean} [opts.talkOnPhones=false]  keep the call/text item on phones (hubs: it names the hours)
  * @returns {string}
  */
 function renderProofStrip(opts) {
@@ -82,10 +97,10 @@ function renderProofStrip(opts) {
     items.push(`
         <li class="proof-strip__item"><a class="review-badge__listing" href="${esc(r.listingUrl)}" target="_blank" rel="noopener">${ICON.google}<span class="proof-strip__text"><strong class="proof-strip__title">${r.rating} on Google</strong><span class="proof-strip__sub"><span class="proof-strip__stars" aria-hidden="true">${renderStars(r.stars)}</span> <span class="proof-strip__count">${r.count} reviews</span></span></span></a></li>`);
   }
-  items.push(item(ICON.independent, 'Independent agency', '<a href="/carriers/">See the companies we quote</a>'));
+  items.push(item(ICON.independent, 'Independent agency', '<a href="/carriers/">Companies we quote</a>'));
   items.push(item(ICON.talk, esc(o.talkTitle || 'Call or text our team'),
-    `<a href="tel:${tel}">${esc(o.phone)}</a><span aria-hidden="true"> &middot; </span><a href="sms:${tel}">Text us</a>`));
-  return `<div class="proof-strip">
+    `<a href="tel:${tel}">${esc(o.phone)}</a><span aria-hidden="true"> &middot; </span><a href="sms:${tel}">Text us</a>`, 'talk'));
+  return `<div class="proof-strip${o.talkOnPhones ? ' proof-strip--talk-on-phones' : ''}">
       <ul class="proof-strip__list">${items.join('')}
       </ul>
     </div>`;

@@ -6,9 +6,14 @@
  * - The proof strip shows the Google rating only from googleRating() data (never
  *   stale, never the review form), "Independent agency" with the carriers link,
  *   and a call link paired with a text link on the agency's number. Hubs keep
- *   the rating out until the owner approves the hub rating line (D5).
+ *   the rating out until the owner approves the hub rating line (D5). It sits
+ *   under the hero on home, personal, commercial and life product pages and
+ *   hubs (never health); on phones it is a short list and leaves call/text to
+ *   the sticky bar, except on hubs, where that item names the hours.
  * - The home review cards come from data/testimonials.json by fixed rules:
  *   no blocked id, no savings, price or health talk, newest first, three at most.
+ *   No tag is needed, so a newly synced review can lead the row; the blocklist
+ *   keeps one off. The LOB card overlays keep 80% white text at 4.5:1.
  * - The About table has a caption, a corner <td>, row headers and a focusable
  *   scroll region, and lays out as one card per row on phones.
  *
@@ -42,7 +47,20 @@ const readBuild = (rel) => {
   assert.ok(fs.existsSync(f), `${rel}: npm test builds build/ first (tests/helpers/build-for-tests.js)`);
   return fs.readFileSync(f, 'utf8');
 };
-const stripOf = (html) => (html.match(/<div class="proof-strip">[\s\S]*?<\/ul>\s*<\/div>/) || [])[0] || '';
+const stripOf = (html) => (html.match(/<div class="proof-strip(?: [^"]*)?">[\s\S]*?<\/ul>\s*<\/div>/) || [])[0] || '';
+const CSS = () => fs.readFileSync(path.join(ROOT, 'src', 'css', 'components.css'), 'utf8');
+// The body of the first `@media(max-width:<px>px){...}` block that holds `needle`.
+const mediaBlock = (css, px, needle) => {
+  const re = new RegExp(`@media\\(max-width:${px}px\\)\\{`, 'g');
+  let m;
+  while ((m = re.exec(css))) {
+    let depth = 1; let i = re.lastIndex;
+    for (; i < css.length && depth; i++) { if (css[i] === '{') depth++; else if (css[i] === '}') depth--; }
+    const body = css.slice(re.lastIndex, i - 1);
+    if (body.includes(needle)) return body;
+  }
+  return '';
+};
 const text = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&middot;/g, '·').replace(/\s+/g, ' ').trim();
 
 describe('renderProofStrip', () => {
@@ -52,7 +70,7 @@ describe('renderProofStrip', () => {
     assert.ok(a, 'a rating link');
     assert.equal(a[1], LISTING, 'the listing, never the review form');
     assert.match(text(a[2]), /^4\.8 on Google (?:&#9733;){5} 27 reviews$/);
-    assert.match(html, /<a href="\/carriers\/">See the companies we quote<\/a>/);
+    assert.match(html, /<a href="\/carriers\/">Companies we quote<\/a>/);
     assert.match(html, /<a href="tel:\+15024135335">\(502\) 413-5335<\/a>/);
     assert.match(html, /<a href="sms:\+15024135335">Text us<\/a>/);
     assert.deepEqual(findUnpairedTelLinks(html), []);
@@ -75,6 +93,18 @@ describe('renderProofStrip', () => {
     const items = text(html).split(/(?=Licensed in|Independent agency|Call or text)/).map((s) => s.trim());
     assert.deepEqual(items.map((s) => s.split(' ').slice(0, 2).join(' ')), ['Licensed in', 'Independent agency', 'Call or']);
     assert.match(html, /Call or text Mon–Fri, 9–5 ET/);
+  });
+
+  test('the call/text item is marked so phones can drop it, unless the strip keeps it (hubs: the hours)', () => {
+    const plain = proof.renderProofStrip({ reviews: null, phone: PHONE });
+    assert.match(plain, /^<div class="proof-strip">/);
+    const talk = plain.match(/<li class="proof-strip__item proof-strip__item--talk">[\s\S]*?<\/li>/);
+    assert.ok(talk, 'the call/text item carries the talk modifier');
+    assert.match(talk[0], /href="tel:\+15024135335"/);
+    assert.match(talk[0], /href="sms:\+15024135335"/, 'tel and sms sit in the same item, so they hide and show together');
+    assert.equal((plain.match(/proof-strip__item--talk/g) || []).length, 1, 'only the call/text item');
+    const hub = proof.renderProofStrip({ reviews: null, phone: PHONE, talkOnPhones: true, talkTitle: 'Call or text Mon–Fri, 9–5 ET' });
+    assert.match(hub, /^<div class="proof-strip proof-strip--talk-on-phones">/);
   });
 
   test('a phone that is not a US number fails loudly', () => {
@@ -108,6 +138,19 @@ describe('pickRecentReviews', () => {
     T('low', '2026-12-07', OK, { rating: 3 }),
     T('yelp', '2026-12-07', OK, { source: 'yelp' }),
   ] };
+
+  test('the row refreshes itself: a newly synced, untagged review leads it until its id is blocked', () => {
+    // update-reviews.js appends entries with product_lines [] and no agent. The home row needs no tag
+    // (the product pages do); the blocklist is the way to keep a review off (update-reviews.js header).
+    const synced = T('new-sync', '2026-12-09', OK, { product_lines: [], products: [], agent: '' });
+    const withNew = { testimonials: [...data.testimonials, synced] };
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked']).map((t) => t.id), ['new-sync', 'd', 'c']);
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked', 'new-sync']).map((t) => t.id), ['d', 'c', 'b']);
+    const header = fs.readFileSync(path.join(ROOT, 'scripts', 'update-reviews.js'), 'utf8').split('*/')[0];
+    assert.doesNotMatch(header, /cards still render\s+\*?\s*only from entries tagged/, 'the old contract no longer holds for the home row');
+    assert.match(header.replace(/\s*\*\s*/g, ' '), /home page review row needs no tag/);
+    assert.match(header.replace(/\s*\*\s*/g, ' '), /testimonials-blocklist\.json `blocked`/);
+  });
 
   test('newest first, three at most, only entries that pass every rule', () => {
     assert.deepEqual(proof.pickRecentReviews(data, ['blocked']).map((t) => t.id), ['d', 'c', 'b']);
@@ -197,13 +240,14 @@ describe('the built site', () => {
     assert.doesNotMatch(src, /testimonial-card__author/, 'review cards come from data, never typed into the page');
   });
 
-  test('product pages: personal and commercial carry the strip, life and health do not', () => {
+  test('product pages: personal, commercial and life carry the strip, health does not', () => {
     const products = readData('products.json');
+    assert.ok((products.life || []).length, 'life product pages exist');
     for (const line of ['personal', 'commercial', 'life', 'health']) {
       for (const p of products[line] || []) {
         const html = readBuild(`${line}/${p.slug}.html`);
         const has = html.includes('<div class="proof-strip">');
-        assert.equal(has, line === 'personal' || line === 'commercial', `${line}/${p.slug}`);
+        assert.equal(has, line !== 'health', `${line}/${p.slug}`);
         if (has) {
           assert.ok(html.indexOf('<div class="proof-strip">') < html.indexOf('<main id="main">'), `${line}/${p.slug}: strip before the content`);
           assert.deepEqual(findUnpairedTelLinks(stripOf(html)), [], `${line}/${p.slug}`);
@@ -220,17 +264,69 @@ describe('the built site', () => {
       assert.match(s, /href="\/carriers\/"/);
       assert.deepEqual(findUnpairedTelLinks(s), []);
       if (!HUB_RATING_LINE_APPROVED) assert.doesNotMatch(s, /on Google|reviews/, `${slug}: rating waits on D5`);
+      assert.match(s, /^<div class="proof-strip proof-strip--talk-on-phones">/, `${slug}: the hours stay on phones`);
     }
   });
 
+  test('CSS: tablets keep the strip in one row; phones get a short list without the call/text item', () => {
+    const css = CSS();
+    assert.equal(mediaBlock(css, 768, '.proof-strip'), '', 'no 768px rule stacks the strip into a column');
+    const tablet = mediaBlock(css, 900, '.proof-strip');
+    assert.ok(tablet, 'a tablet rule for the strip');
+    assert.doesNotMatch(tablet, /flex-direction:column/, 'tablets keep one row');
+    const phone = mediaBlock(css, 640, '.proof-strip');
+    assert.ok(phone, 'a phone rule for the strip');
+    assert.match(phone, /\.proof-strip__text\{flex-direction:row;flex-wrap:wrap/, 'one line per item');
+    assert.match(phone, /\.proof-strip__item--talk\{display:none\}/, 'the sticky bar carries Call and Text on phones');
+    assert.match(phone, /\.proof-strip--talk-on-phones \.proof-strip__item--talk\{display:flex\}/, 'hubs keep their hours');
+    // The sticky bar that takes over on phones exists at every width the phone rule covers.
+    const app = fs.readFileSync(path.join(ROOT, 'src', 'js', 'app.js'), 'utf8');
+    const gate = app.match(/function initStickyMobileCTA\(\) \{\s*if \(window\.innerWidth > (\d+)\) return;/);
+    assert.ok(gate && Number(gate[1]) >= 640, 'the sticky Call/Text bar covers phones');
+    assert.match(app, /link\('tel:' \+ CONFIG\.phoneRaw[\s\S]{0,200}link\('sms:' \+ CONFIG\.phoneRaw/);
+  });
+
   test('CSS: the LOB cards have no empty photo area and the review row sizes to its cards', () => {
-    const css = fs.readFileSync(path.join(ROOT, 'src', 'css', 'components.css'), 'utf8');
+    const css = CSS();
     const lob = css.match(/\.lob-card\{[^}]*\}/)[0];
     assert.doesNotMatch(lob, /min-height:\s*[1-9]/);
     assert.match(css, /\.testimonial-grid\[data-count="1"\]\{[^}]*max-width/);
     assert.match(css, /\.btn-row\{[^}]*gap:12px/);
     assert.match(css, /@media\(max-width:480px\)\{\.btn-row\{flex-direction:column;align-items:stretch[^}]*\}\.btn-row \.btn\{width:100%\}\}/);
   });
+});
+
+describe('Home: the LOB card overlays keep white text readable now that it sits at the top (DES-13)', () => {
+  const css = CSS();
+  const base = fs.readFileSync(path.join(ROOT, 'src', 'css', 'base.css'), 'utf8');
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const token = (name) => hex(base.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`))[1]);
+  const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (x, y) => { const [a, b] = [lum(x), lum(y)].sort((m, n) => n - m); return (a + 0.05) / (b + 0.05); };
+  const mix = (x, y, t) => x.map((v, i) => v * (1 - t) + y[i] * t);
+  const WHITE = [255, 255, 255];
+
+  for (const card of ['personal', 'commercial', 'life']) {
+    test(`${card}: 80% white text is at 4.5:1 or more over every part of the card`, () => {
+      const bg = css.match(new RegExp(`\\.lob-card--${card}\\{background:linear-gradient\\(135deg,var\\(--([a-z-]+)\\) 0%,var\\(--([a-z-]+)\\) 100%\\)\\}`));
+      const ov = css.match(new RegExp(`\\.lob-card--${card}::before\\{background:linear-gradient\\(to top,([^}]*)\\)\\}`));
+      assert.ok(bg && ov, `${card}: the gradient and overlay rules`);
+      const stops = [...ov[1].matchAll(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g)].map((m) => ({ c: [+m[1], +m[2], +m[3]], a: +m[4] }));
+      assert.equal(stops.length, 2);
+      // Conservative: every overlay stop over every point of the base gradient.
+      for (const { c, a } of stops) {
+        for (let t = 0; t <= 1.0001; t += 0.05) {
+          const under = mix(token(bg[1]), token(bg[2]), t);
+          const surface = mix(under, c, a);
+          assert.ok(ratio(mix(surface, WHITE, 0.8), surface) >= 4.5, `${card}: rgba(${c},${a}) at ${t.toFixed(2)}`);
+        }
+      }
+      if (card === 'life') {
+        const [r, g, b] = stops[1].c;
+        assert.ok(g > r * 3 && g > b * 0.8, 'the Life & Health overlay stays a teal, not navy, so the card keeps its green');
+      }
+    });
+  }
 });
 
 describe('About: the comparison table and its buttons', () => {

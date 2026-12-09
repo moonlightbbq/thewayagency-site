@@ -26,9 +26,15 @@
  *     scripts/builders/pages.js interpolates these directly into HTML.
  *   - Provenance (TRUST-11): asks SAGE for up to 50 reviews (?limit=50) and
  *     stores each new entry's published_at (YYYY-MM-DD or null), date (the
- *     same, or '') and review_key (SAGE's stable, non-identifying key). The
- *     new fields change nothing on the pages: testimonial cards still render
- *     only from entries tagged with a product line (scripts/builders/pages.js).
+ *     same, or '') and review_key (SAGE's stable, non-identifying key).
+ *   - Where synced reviews show (BEN-04, DES-13): product pages render only
+ *     entries tagged with their product line (scripts/builders/pages.js), but
+ *     the home page review row needs no tag. It shows the three newest Google
+ *     reviews that pass scripts/lib/proof.js pickRecentReviews (rated 4 or 5,
+ *     dated, no price, savings or health talk, 40 to 320 characters), so a
+ *     review this script appends can appear on the home page from the next
+ *     deploy without anyone choosing it. To keep one off the site, add its id
+ *     to data/testimonials-blocklist.json `blocked`.
  *   - --backfill-provenance writes ONLY published_at, date and review_key onto
  *     entries already in testimonials.json, matched strictly (review_key, the
  *     synthetic id, or reviewer name plus the first 60 characters of text). An
