@@ -1005,31 +1005,41 @@
   }
 
   // ═══════════════════════════════════════════════
-  // 12. SCROLL ANIMATIONS
+  // 12. CARRIER STRIP (no scroll reveals)
   // ═══════════════════════════════════════════════
-  function initScrollAnimations() {
-    if (!FEATURES.intersectionObserver) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('animate-in'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    $$('.card, .step, .testimonial-card, .section-header, .lob-card').forEach(el => {
-      // Skip cards inside blog/product article content — they break grid layout
-      if (el.closest('.product-content, .blog-content')) return;
-      // Already on screen (or scrolled past): never hide what the visitor can see (PERF-04)
-      if (el.getBoundingClientRect().top < vh) return;
-      el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-      observer.observe(el);
+  // There is no fade-up-on-scroll: every section paints with the page, also for
+  // link previews, print, anchor jumps and screenshot tools (VIS-06, PERF-04).
+  //
+  // The carrier strip is a static, wrapped list in the markup. Motion is an
+  // enhancement this function adds only after it has shown the Pause button, so
+  // the strip never moves without a visible way to stop it (WCAG 2.2.2), and it
+  // stays still for anyone who asks for reduced motion (also if they switch the
+  // setting on later). The aria-hidden second copy only makes the loop seamless.
+  function initCarrierStrip() {
+    const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    $$('.carriers').forEach(function(strip) {
+      const btn = strip.querySelector('.carriers__toggle');
+      const track = strip.querySelector('.carriers__track');
+      if (!btn || !track) return;
+      const label = btn.firstChild; // the visible "Pause" / "Play" text node
+      function setPaused(paused) {
+        strip.classList.toggle('carriers--paused', paused);
+        if (label && label.nodeType === 3) label.nodeValue = paused ? 'Play' : 'Pause';
+      }
+      function apply() {
+        const still = !!(reduce && reduce.matches);
+        btn.hidden = still;
+        strip.classList.toggle('carriers--animated', !still);
+      }
+      btn.addEventListener('click', function() { setPaused(!strip.classList.contains('carriers--paused')); });
+      setPaused(false);
+      apply();
+      if (reduce) {
+        if (reduce.addEventListener) reduce.addEventListener('change', apply);
+        else if (reduce.addListener) reduce.addListener(apply);
+      }
     });
   }
-
-  const animStyle = document.createElement('style');
-  animStyle.textContent = `.animate-in { opacity: 1 !important; transform: translateY(0) !important; }
-    @media (prefers-reduced-motion: reduce) { .card, .step, .testimonial-card, .section-header, .lob-card { opacity: 1 !important; transform: none !important; transition: none !important; } }`;
-  document.head.appendChild(animStyle);
 
   // ═══════════════════════════════════════════════
   // 13. ENGAGEMENT ANALYTICS
@@ -2132,7 +2142,7 @@
     initClickTracking();
     initContactForm();
     initAnalytics();
-    initScrollAnimations();
+    initCarrierStrip();
     initEngagementTracking();
     initChatWidget();
     initAgentCard();
