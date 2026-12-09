@@ -13,7 +13,8 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { landmarkProblems } = require('../scripts/lib/landmarks');
+const { JSDOM } = require('jsdom');
+const { landmarkProblems, quickContactProblems } = require('../scripts/lib/landmarks');
 const { extractMain } = require('../scripts/snapshot-legal-pages');
 
 const ROOT = path.join(__dirname, '..');
@@ -67,6 +68,61 @@ describe('every page keeps its H1 and hero inside <main>', () => {
       assert.deepEqual(landmarkProblems(html), [], path.relative(ROOT, f));
     }
     assert.ok(withHero > 100, `${withHero} built pages have a hero`);
+  });
+});
+
+describe('floating contact controls sit in <aside aria-label="Quick contact">', () => {
+  test('quickContactProblems: outside fails, inside or the aside itself passes', () => {
+    assert.deepEqual(quickContactProblems('<div id="intake-help-float" class="intake-help-float">x</div>'),
+      ['the floating .intake-help-float is outside <aside aria-label="Quick contact">']);
+    assert.deepEqual(quickContactProblems('<aside id="intake-help-float" class="intake-help-float" aria-label="Quick contact">x</aside>'), []);
+    assert.deepEqual(quickContactProblems('<aside aria-label="Quick contact"><div class="sticky-cta sticky-cta--visible"></div></aside>'), []);
+    assert.deepEqual(quickContactProblems('<aside aria-label="Quick contact"></aside><button class="twa-cb-bubble"></button>'),
+      ['the floating .twa-cb-bubble is outside <aside aria-label="Quick contact">']);
+    assert.deepEqual(quickContactProblems('<style>.sticky-cta{}</style><a class="sticky-cta__link"></a>'), [], 'CSS and the bar\'s links are not the bar');
+  });
+
+  test('/intake/ help pill (src and build)', () => {
+    for (const rel of ['src/intake.html', 'build/intake/index.html']) {
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      assert.match(html, /<aside id="intake-help-float" class="intake-help-float" aria-label="Quick contact">/, rel);
+      assert.deepEqual(quickContactProblems(html), [], rel);
+    }
+  });
+
+  test('no built page writes a floating control outside the aside', () => {
+    for (const f of htmlFiles(path.join(ROOT, 'build'))) assert.deepEqual(quickContactProblems(fs.readFileSync(f, 'utf8')), [], path.relative(ROOT, f));
+  });
+
+  test('app.js puts the sticky bar and the chat bubble and panel in one Quick contact aside', async () => {
+    const APP = ['src/js/business-hours.js', 'src/js/attribution.js', 'src/js/app.js'].map((r) => fs.readFileSync(path.join(ROOT, r), 'utf8')).join('\n;\n');
+    const dom = new JSDOM(`<!DOCTYPE html><html><head></head><body>${NAV}<main id="main">${HERO}</main><footer class="footer"></footer></body></html>`, {
+      url: 'https://www.thewayagency.com/personal/auto', runScripts: 'outside-only', pretendToBeVisual: true,
+      beforeParse(w) {
+        Object.defineProperty(w, 'innerWidth', { value: 390, configurable: true });
+        w.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
+        w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+        w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+        w.scrollTo = () => {};
+      },
+    });
+    const w = dom.window;
+    w.eval(APP);
+    await new Promise((r) => (w.document.readyState === 'complete' ? r() : w.addEventListener('load', () => r())));
+    for (let i = 0; i < 20 && !w.document.querySelector('.twa-cb-bubble'); i++) await new Promise((r) => setTimeout(r, 25));
+    const asides = w.document.querySelectorAll('aside');
+    assert.equal(asides.length, 1, 'one aside');
+    const qc = asides[0];
+    assert.equal(qc.id, 'quick-contact');
+    assert.equal(qc.getAttribute('aria-label'), 'Quick contact');
+    assert.equal(qc.parentElement, w.document.body);
+    for (const sel of ['#stickyMobileCTA', '.twa-cb-bubble', '#twaChatPanel']) {
+      const el = w.document.querySelector(sel);
+      assert.ok(el, `${sel} rendered`);
+      assert.equal(el.closest('aside'), qc, `${sel} inside the aside`);
+    }
+    assert.equal(w.document.getElementById('stickyMobileCTA').getAttribute('role'), null, 'no region nested in the aside');
+    w.close();
   });
 });
 

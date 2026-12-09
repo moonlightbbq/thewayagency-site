@@ -1,6 +1,7 @@
 'use strict';
 /**
- * The page title and the hero sit inside <main> (A11Y-08).
+ * The page title and the hero sit inside <main>, and the floating contact
+ * controls inside <aside aria-label="Quick contact"> (A11Y-08).
  *
  * "Skip to main content" targets #main, and screen-reader users jump to the
  * main landmark. When the hero (the H1 and the hero's quote, call and text
@@ -45,4 +46,28 @@ function landmarkProblems(html) {
   return problems;
 }
 
-module.exports = { landmarkProblems };
+// The floating contact controls: the /intake/ help pill (static HTML), the
+// sticky call / text / quote bar and the chat bubble (app.js makes both at run
+// time inside the same aside; tests/landmarks.test.js drives app.js for those).
+const FLOATING = /<([a-z]+)\b[^>]*\bclass="(?:[^"]*\s)?(intake-help-float|sticky-cta|twa-cb-bubble)(?=["\s])/gi;
+const QUICK_CONTACT = /<aside\b[^>]*\baria-label="Quick contact"[^>]*>/gi;
+
+/**
+ * Floating contact controls written in a page's HTML must sit in (or be) an
+ * <aside aria-label="Quick contact">, so they are not outside every landmark
+ * (A11Y-08).
+ * @param {string} html
+ * @returns {string[]}
+ */
+function quickContactProblems(html) {
+  const text = blankRaw(html);
+  const asides = [...text.matchAll(QUICK_CONTACT)].map((m) => ({ open: m.index, close: text.indexOf('</aside>', m.index) }));
+  const problems = [];
+  for (const m of text.matchAll(FLOATING)) {
+    const inside = asides.some((a) => a.open <= m.index && (a.close < 0 || m.index < a.close));
+    if (!inside) problems.push(`the floating .${m[2]} is outside <aside aria-label="Quick contact">`);
+  }
+  return problems;
+}
+
+module.exports = { landmarkProblems, quickContactProblems };

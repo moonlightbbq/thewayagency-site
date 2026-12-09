@@ -72,6 +72,20 @@
 
   // ─── Utility ─────────────────────────────────
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  // The floating contact controls (the sticky call / text / quote bar, the chat
+  // bubble and panel) sit in one <aside aria-label="Quick contact">, so nothing
+  // on the page is outside a landmark (A11Y-08). Made on first use, so a page
+  // with no floating control has no empty landmark.
+  function quickContactRegion() {
+    var region = document.getElementById('quick-contact');
+    if (!region) {
+      region = document.createElement('aside');
+      region.id = 'quick-contact';
+      region.setAttribute('aria-label', 'Quick contact');
+      document.body.appendChild(region);
+    }
+    return region;
+  }
   function $$(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
   function createElement(tag, attrs, children) {
     const el = document.createElement(tag);
@@ -768,14 +782,12 @@
     const bar = document.createElement('div');
     bar.id = 'stickyMobileCTA';
     bar.className = 'sticky-cta';
-    bar.setAttribute('aria-label', 'Contact and quote');
-    bar.setAttribute('role', 'region');
     bar.append(
       link('tel:' + CONFIG.phoneRaw, 'sticky-cta__link', PHONE_D, 'Call'),
       link('sms:' + CONFIG.phoneRaw, 'sticky-cta__link', CHAT_D, 'Text'),
       link(stickyQuoteHref(), 'sticky-cta__link sticky-cta__link--primary', null, 'Get a Quote'),
     );
-    document.body.appendChild(bar);
+    quickContactRegion().appendChild(bar);
     let shown = false;
     window.addEventListener('scroll', () => {
       const shouldShow = window.scrollY > 400;
@@ -1386,8 +1398,9 @@
     panel.appendChild(inputBar);
     panel.appendChild(powered);
 
-    document.body.appendChild(panel);
-    document.body.appendChild(bubble);
+    var quickContact = quickContactRegion();
+    quickContact.appendChild(panel);
+    quickContact.appendChild(bubble);
 
     // ─── Message rendering ───────────────────────
     function formatChatText(text) {
