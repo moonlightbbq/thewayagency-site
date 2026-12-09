@@ -3359,6 +3359,13 @@
       "locked_slug": null,
       "locked_at": null,
       "reserved_at": "2026-12-05"
+    },
+    {
+      "date": "2027-01-06",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-09"
     }
   ],
   "coverage_targets": {
