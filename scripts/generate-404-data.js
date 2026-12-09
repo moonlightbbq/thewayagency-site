@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 404 Suggestions Data Generator
- * Scans products, landing pages, and blog posts to build a keyword→URL map
+ * Scans products, landing pages, blog posts and the hand-made pages to build a keyword→URL map
  * that the 404 page uses to suggest relevant content (src/js/not-found.js,
  * "Did you mean" on src/pages/404.html).
  *
@@ -31,6 +31,16 @@ function decodeHtmlText(s) {
     .replace(/&amp;/g, '&');
 }
 
+// Everyday names for a product that its name and slug do not carry, so a
+// guessed URL like "/homeowners" or "/car-insurance" finds the product page.
+// They go in "aliases", which src/js/not-found.js weighs like the page's slug:
+// another name for this page, not a word it merely mentions.
+const PRODUCT_ALIASES = {
+  home: ['homeowners', 'homeowner', 'house'],
+  auto: ['car'],
+  'workers-compensation': ['workers comp', 'work comp'],
+};
+
 // Products
 let products;
 try {
@@ -44,17 +54,43 @@ for (const [line, prods] of Object.entries(products)) {
     // added too ("intentional", "wear", "the"), which matched unrelated missing
     // URLs to these pages on the 404 page (src/js/not-found.js, UX-13).
     const keywords = [p.name.toLowerCase(), p.slug.replace(/-/g, ' '), p.id];
-    suggestions.push({ url: canonicalHref(p.url), title: p.name, keywords: [...new Set(keywords)] });
+    const entry = { url: canonicalHref(p.url), title: p.name, keywords: [...new Set(keywords)] };
+    if (PRODUCT_ALIASES[p.id]) entry.aliases = PRODUCT_ALIASES[p.id];
+    suggestions.push(entry);
   }
 }
 
-// Landing pages (cities)
+// Landing pages (cities, then county hubs)
+// A keyword with several words matches only when the missing URL has all of
+// them (src/js/not-found.js), so "washington county" (Johnson City, TN) does
+// not answer "/mount-washington". The bare county name ("bullitt") is added too,
+// unless it is also a word of one of our city names ("washington", "franklin"):
+// then only the full "... county" phrase points at that city.
 const landingData = JSON.parse(fs.readFileSync(path.join(DATA, 'landing-pages.json'), 'utf8'));
+const cityWords = new Set();
+for (const city of (landingData.cities || [])) {
+  for (const w of city.city.toLowerCase().split(/[^a-z0-9]+/)) if (w) cityWords.add(w);
+}
+function countyKeywords(countyName) {
+  const full = String(countyName || '').toLowerCase().trim();
+  if (!full) return [];
+  const bare = full.replace(/\s+county$/, '').trim();
+  const ambiguous = bare.split(/[^a-z0-9]+/).some(w => cityWords.has(w));
+  return bare && bare !== full && !ambiguous ? [full, bare] : [full];
+}
 for (const city of (landingData.cities || [])) {
   suggestions.push({
     url: `/insurance/${city.slug}`,
     title: `Insurance in ${city.city}, ${city.state}`,
-    keywords: [city.city.toLowerCase(), city.slug.replace(/-/g, ' '), city.county.toLowerCase()]
+    keywords: [...new Set([city.city.toLowerCase(), city.slug.replace(/-/g, ' '), ...countyKeywords(city.county)])]
+  });
+}
+for (const county of (landingData.counties || [])) {
+  const parent = (landingData.cities || []).find(c => c.slug === county.parent_city_slug);
+  suggestions.push({
+    url: `/insurance/${county.slug}`,
+    title: `Insurance in ${county.county_name}, ${county.state}`,
+    keywords: [...new Set([...countyKeywords(county.county_name), county.slug.replace(/-/g, ' '), ...(parent ? [parent.city.toLowerCase()] : [])])]
   });
 }
 
@@ -88,10 +124,29 @@ suggestions.push({ url: '/commercial/', title: 'Commercial Insurance', keywords:
 suggestions.push({ url: '/life/', title: 'Life Insurance', keywords: ['life', 'term life', 'whole life', 'annuity', 'disability', 'final expense'] });
 suggestions.push({ url: '/health/', title: 'Health Insurance', keywords: ['health', 'medicare', 'medicaid', 'individual health', 'group health', 'dental', 'vision'] });
 suggestions.push({ url: '/carriers/', title: 'Our Carriers', keywords: ['carriers', 'companies', 'providers'] });
-suggestions.push({ url: '/about/', title: 'About Us', keywords: ['about', 'team', 'agency'] });
+suggestions.push({ url: '/about/', title: 'About Us', keywords: ['about', 'agency'] });
 suggestions.push({ url: '/blog/', title: 'Insurance Blog', keywords: ['blog', 'articles', 'tips'] });
 suggestions.push({ url: '/intake/', title: 'Get a Quote', keywords: ['quote', 'apply', 'start'] });
 suggestions.push({ url: '/contact', title: 'Contact Us', keywords: ['contact', 'phone', 'email', 'call'] });
+
+// The About section, careers, client login and the legal pages, so "/claims",
+// "/team", "/careers/apply" or "/privacy-policy" find the page itself. Titles
+// are the pages' own <title>. Every URL here is a hand-made page in src/pages
+// (tests/not-found-page.test.js checks each suggestion URL is a built page).
+const SITE_PAGES = [
+  { url: '/about/claims', title: 'Claims Advocacy', keywords: ['claims', 'claim', 'accident'] },
+  { url: '/about/team', title: 'Our Insurance Team', keywords: ['team', 'staff', 'agents', 'people'] },
+  { url: '/about/locations', title: 'Locations We Serve', keywords: ['locations', 'location', 'areas', 'service area', 'office', 'offices'] },
+  { url: '/about/careers', title: 'Careers at The Way Agency', keywords: ['careers', 'jobs', 'job', 'hiring', 'employment'] },
+  { url: '/about/careers/apply', title: 'Apply to Join Our Team', keywords: ['job application', 'careers apply'] },
+  { url: '/about/community', title: 'Community Involvement', keywords: ['community', 'giving', 'sponsor', 'sponsorship'] },
+  { url: '/login', title: 'Client Login', keywords: ['login', 'log in', 'portal', 'account'] },
+  { url: '/privacy', title: 'Privacy Policy', keywords: ['privacy'] },
+  { url: '/privacy-notice', title: 'Privacy Notice', keywords: ['privacy'] },
+  { url: '/terms', title: 'Terms and Conditions', keywords: ['terms', 'conditions', 'terms of use', 'terms of service'] },
+  { url: '/disclosures', title: 'Disclosure Center', keywords: ['disclosures', 'disclosure', 'licenses', 'license', 'licensing'] },
+];
+for (const p of SITE_PAGES) suggestions.push(p);
 
 // Write output
 if (!fs.existsSync(BUILD)) fs.mkdirSync(BUILD, { recursive: true });

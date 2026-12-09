@@ -26,18 +26,29 @@ const nf = require('../src/js/not-found.js');
 // A small synthetic list in the shape scripts/generate-404-data.js writes.
 const LIST = [
   { url: '/personal/', title: 'Personal Insurance', keywords: ['personal', 'home', 'auto', 'renters'] },
-  { url: '/personal/auto', title: 'Auto Insurance', keywords: ['auto insurance', 'auto'] },
-  { url: '/personal/home', title: 'Home Insurance', keywords: ['home insurance', 'home'] },
+  { url: '/personal/auto', title: 'Auto Insurance', keywords: ['auto insurance', 'auto'], aliases: ['car'] },
+  { url: '/personal/classic-car', title: 'Classic Car Insurance', keywords: ['classic car insurance', 'classic car'] },
+  { url: '/personal/home', title: 'Home Insurance', keywords: ['home insurance', 'home'], aliases: ['homeowners', 'homeowner', 'house'] },
   { url: '/commercial/', title: 'Commercial Insurance', keywords: ['commercial', 'business', 'liability'] },
   { url: '/commercial/commercial-auto', title: 'Commercial Auto Insurance', keywords: ['commercial auto'] },
   { url: '/insurance/owensboro-ky', title: 'Insurance in Owensboro, KY', keywords: ['owensboro', 'owensboro ky', 'daviess'] },
   { url: '/insurance/mt-washington-ky', title: 'Insurance in Mt Washington, KY', keywords: ['mt washington', 'mt washington ky', 'bullitt'] },
   { url: '/insurance/louisville-ky', title: 'Insurance in Louisville, KY', keywords: ['louisville', 'louisville ky', 'jefferson'] },
+  { url: '/insurance/johnson-city-tn', title: 'Insurance in Johnson City, TN', keywords: ['johnson city', 'johnson city tn', 'washington county'] },
+  { url: '/blog/louisville-homeowners-tips', title: 'Insurance Tips for Louisville Homeowners', keywords: ['louisville', 'homeowners', 'tips'] },
+  { url: '/blog/homeowners-policy-flooding', title: "Why Your Homeowners Policy Won't Cover Flooding", keywords: ['homeowners', 'policy', 'flooding'] },
+  { url: '/blog/renters-landlord-policy', title: "Renters Insurance: What Your Landlord's Policy Doesn't Cover", keywords: ['renters', 'landlord', 'policy'] },
   { url: '/blog/', title: 'Insurance Blog', keywords: ['blog', 'articles', 'tips'] },
   { url: '/blog/after-car-accident-kentucky', title: 'What to Do After a Car Accident in Kentucky', keywords: ['after', 'accident', 'kentucky'] },
   { url: '/blog/personal-auto-wont-cover-work-driving', title: 'Why Personal Auto Will Not Cover Work Driving', keywords: ['personal', 'auto', 'wont', 'cover', 'work', 'driving'] },
   { url: '/intake/', title: 'Get a Quote', keywords: ['quote', 'apply', 'start'] },
   { url: '/contact', title: 'Contact Us', keywords: ['contact', 'phone', 'email', 'call'] },
+  { url: '/about/', title: 'About Us', keywords: ['about', 'agency'] },
+  { url: '/about/claims', title: 'Claims Advocacy', keywords: ['claims', 'claim', 'accident'] },
+  { url: '/about/team', title: 'Our Insurance Team', keywords: ['team', 'staff', 'agents', 'people'] },
+  { url: '/about/careers', title: 'Careers at The Way Agency', keywords: ['careers', 'jobs', 'job', 'hiring', 'employment'] },
+  { url: '/about/careers/apply', title: 'Apply to Join Our Team', keywords: ['job application', 'careers apply'] },
+  { url: '/privacy', title: 'Privacy Policy', keywords: ['privacy'] },
 ];
 const urls = (p) => nf.rank(p, LIST, 3).map((m) => m.url);
 
@@ -88,6 +99,13 @@ describe('404 page markup', () => {
     assert.match(PAGE, /\.nf__suggest\[hidden\]\{display:none\}/, 'the hidden attribute is not overridden by display');
   });
 
+  test('no invented brand mark: the nav logo is the brand moment until DES-09 ships a standalone mark', () => {
+    assert.doesNotMatch(PAGE, /nf__mark|skewX/);
+    const main = d.querySelector('main');
+    assert.equal(main.querySelectorAll('img').length, 0);
+    for (const svg of main.querySelectorAll('svg')) assert.ok(svg.classList.contains('nf__arrow'), 'only the link arrows are drawn');
+  });
+
   test('new copy has no em dashes', () => {
     const main = d.querySelector('main').textContent;
     assert.doesNotMatch(main, /—/);
@@ -113,6 +131,46 @@ describe('not-found.js matching', () => {
     assert.equal(urls('/quote')[0], '/intake/');
   });
 
+  test('a wrong letter case offers the page itself first (page URLs are case-sensitive)', () => {
+    assert.equal(urls('/Personal/Auto')[0], '/personal/auto');
+    assert.equal(urls('/PERSONAL/AUTO.html')[0], '/personal/auto');
+    assert.equal(urls('/Personal/')[0], '/personal/');
+    assert.equal(urls('/Contact')[0], '/contact');
+    assert.equal(urls('/About/Claims/')[0], '/about/claims');
+    assert.equal(urls('/about/team.php')[0], '/about/team', 'an old extension: the page itself, first');
+    assert.equal(urls('/about/team.htm')[0], '/about/team');
+  });
+
+  test('the About pages, careers and legal pages are found by their usual guesses', () => {
+    assert.equal(urls('/claims')[0], '/about/claims');
+    assert.equal(urls('/team')[0], '/about/team');
+    assert.equal(urls('/careers')[0], '/about/careers');
+    assert.equal(urls('/careers/apply')[0], '/about/careers/apply');
+    assert.ok(!urls('/careers/apply').includes('/intake/'), 'a careers URL never offers Get a Quote');
+    assert.equal(urls('/privacy-policy')[0], '/privacy');
+  });
+
+  test('weak words ("policy", "apply") count only next to a word that matched', () => {
+    assert.deepEqual(urls('/privacy-policy'), ['/privacy'], 'no blog post that only shares "policy"');
+    assert.deepEqual(urls('/policy'), []);
+    assert.deepEqual(urls('/apply'), [], 'a quote or a job: too ambiguous to guess');
+    assert.deepEqual(urls('/policies'), [], 'plural too');
+  });
+
+  test('a keyword of several words counts only as the whole phrase', () => {
+    const mw = urls('/mount-washington');
+    assert.equal(mw[0], '/insurance/mt-washington-ky');
+    assert.ok(!mw.includes('/insurance/johnson-city-tn'), '"washington county" (TN) does not answer Mount Washington');
+    assert.equal(urls('/washington-county')[0], '/insurance/johnson-city-tn', 'the whole phrase still finds it');
+  });
+
+  test('everyday product words find the product page first', () => {
+    assert.equal(urls('/homeowners')[0], '/personal/home');
+    assert.equal(urls('/homeowners-insurance')[0], '/personal/home');
+    assert.equal(urls('/car-insurance')[0], '/personal/auto');
+    assert.equal(urls('/classic-car')[0], '/personal/classic-car');
+  });
+
   test('an unknown page in a known section offers that section', () => {
     assert.deepEqual(urls('/personal/xyz'), ['/personal/']);
     assert.deepEqual(urls('/blog/xyz'), ['/blog/']);
@@ -136,6 +194,7 @@ describe('not-found.js matching', () => {
     const got = nf.rank('/auto', list, 3).map((m) => m.url);
     assert.ok(got.length <= 3);
     assert.ok(!got.includes('/auto'), 'the missing path itself is never offered');
+    assert.equal(nf.rank('/auto/', list, 3)[0].url, '/auto', 'a variant of a real page is that page, first');
     for (const u of got) assert.ok(nf.safePath(u), u);
     assert.equal(nf.safePath('//evil.example/x'), false);
     assert.equal(nf.safePath('javascript:alert(1)'), false);
@@ -194,6 +253,61 @@ describe('not-found.js on the page', () => {
     dom.window.eval(NF_SRC);
     await new Promise((r) => setTimeout(r, 20));
     assert.equal(dom.window.document.getElementById('nf-suggest').hidden, true);
+  });
+});
+
+describe('the built /404-suggestions.json (real site data)', () => {
+  // npm test builds build/ first (tests/helpers/build-for-tests.js; Y-97).
+  const file = path.join(ROOT, 'build', '404-suggestions.json');
+  const built = () => {
+    assert.ok(fs.existsSync(file), 'npm test builds build/ first; run tests/helpers/build-for-tests.js or node scripts/build.js');
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  };
+  const real = (p) => nf.rank(p, built(), 3).map((m) => m.url);
+
+  test('every suggestion is a safe same-site URL of a page the build wrote', () => {
+    const list = built();
+    assert.ok(list.length > 50);
+    const missing = [];
+    for (const s of list) {
+      assert.ok(nf.safePath(s.url), s.url);
+      assert.ok(typeof s.title === 'string' && s.title, s.url);
+      const rel = s.url.endsWith('/') ? s.url + 'index.html' : s.url + '.html';
+      if (!fs.existsSync(path.join(ROOT, 'build', rel))) missing.push(s.url);
+    }
+    assert.deepEqual(missing, []);
+  });
+
+  test('the About, careers, login and legal pages and the county hub are in it', () => {
+    const have = new Set(built().map((s) => s.url));
+    for (const u of ['/about/claims', '/about/team', '/about/locations', '/about/careers', '/about/careers/apply', '/login', '/privacy', '/terms', '/disclosures', '/insurance/daviess-county-ky']) {
+      assert.ok(have.has(u), u);
+    }
+  });
+
+  test('common wrong URLs get the right page first on the real data', () => {
+    assert.equal(real('/Personal/Auto')[0], '/personal/auto');
+    assert.equal(real('/personal/autoo')[0], '/personal/auto');
+    assert.equal(real('/claims')[0], '/about/claims');
+    assert.equal(real('/team')[0], '/about/team');
+    assert.equal(real('/about/team.php')[0], '/about/team');
+    assert.equal(real('/workers-comp')[0], '/commercial/workers-compensation');
+    assert.equal(real('/careers/apply')[0], '/about/careers/apply');
+    assert.equal(real('/privacy-policy')[0], '/privacy');
+    assert.equal(real('/homeowners')[0], '/personal/home');
+    assert.equal(real('/car-insurance')[0], '/personal/auto');
+    assert.equal(real('/owensboro')[0], '/insurance/owensboro-ky');
+    assert.equal(real('/daviess-county')[0], '/insurance/daviess-county-ky');
+    assert.equal(real('/mount-washington')[0], '/insurance/mt-washington-ky');
+    assert.equal(real('/business-insurance')[0], '/commercial/');
+  });
+
+  test('no off-market or unrelated guesses for those URLs', () => {
+    assert.ok(!real('/mount-washington').some((u) => /-tn$|-in$/.test(u)), 'no TN or IN page for Mount Washington');
+    assert.ok(!real('/careers/apply').includes('/intake/'));
+    for (const u of real('/privacy-policy')) assert.match(u, /privacy/, 'only privacy pages for /privacy-policy');
+    assert.deepEqual(real('/apply'), []);
+    assert.deepEqual(real('/this-page-does-not-exist'), []);
   });
 });
 
