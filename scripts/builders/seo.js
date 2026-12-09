@@ -8,6 +8,7 @@ const { renderReviewBadgeMarkers } = require('../lib/review-badge');
 const { renderStatBandMarkers } = require('../lib/stat-band');
 const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
 const { renderProofMarkers } = require('../lib/proof');
+const { applyHeadAssets } = require('../lib/head-assets');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -150,6 +151,9 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
       blocked: (testimonialsBlocklist && testimonialsBlocklist.blocked) || [],
       approved: (testimonialsBlocklist && testimonialsBlocklist.home_approved) || [],
     }, outputPath || 'a page');
+    // Self-hosted font, mark-only icons, per-section share card (SEO-11, DES-09,
+    // SEO-05): one rewrite for every page, hand-made or generated.
+    html = applyHeadAssets(html, outputPath);
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
