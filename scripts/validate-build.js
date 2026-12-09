@@ -395,7 +395,7 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
 // survive anywhere; otherwise every visible count and rating equals the data.
 // Dependency-free (CI runs this on Node 18): review-badge.js has no requires.
 {
-  const { googleRating } = require('./lib/review-badge');
+  const { googleRating, ratingTextProblems } = require('./lib/review-badge');
   let rating = null;
   try {
     rating = googleRating(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'locations.json'), 'utf8')).agency);
@@ -407,6 +407,9 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
     const rel = path.relative(BUILD, file).split(path.sep).join('/');
     if (/\(\d+\+? reviews?\)/.test(html)) { error(`Review badge: ${rel} still shows "(N reviews)" without naming Google`); badgeProblems++; }
     if (html.includes('render:review-badge')) { error(`Review badge: ${rel} has an unfilled review-badge marker`); badgeProblems++; }
+    if (html.includes('render:stat-band')) { error(`Stat band: ${rel} has an unfilled stat-band marker`); badgeProblems++; }
+    // Visible text too: a figure and its label in separate elements (DES-02, BEN-03).
+    for (const p of ratingTextProblems(html, rel, rating)) { error(`Review badge: ${p}`); badgeProblems++; }
     const counts = [...html.matchAll(/\b(\d[\d,]*)(\+?)\s+(?:Google\s+)?reviews?\b/gi)];
     const ratings = [...html.matchAll(/\b(\d\.\d)\s+on Google\b/g)];
     if (rating === null) {

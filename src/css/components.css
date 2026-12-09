@@ -156,6 +156,14 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .testimonial-card__source{font-size:var(--text-xs);color:var(--gray)}
 .testimonial-card__quote-mark{position:absolute;top:var(--space-lg);right:var(--space-xl);font-size:5rem;color:var(--light-bg);line-height:1;pointer-events:none;font-weight:600}
 
+/* ── Stat band (DES-02, BEN-03): figures rendered from data by scripts/lib/stat-band.js ── */
+.stat-band{display:grid;grid-template-columns:repeat(var(--stat-cols,3),minmax(0,1fr));gap:var(--space-xl);max-width:880px;margin:0 auto;text-align:center}
+.stat-band__value{font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px}
+.stat-band__label{font-size:var(--text-sm);font-weight:600;color:var(--charcoal);margin-bottom:2px}
+.stat-band__note{font-size:var(--text-sm);color:var(--slate);margin:0}
+.stat-band__note a{color:var(--navy);text-decoration:underline}
+@media(max-width:560px){.stat-band{grid-template-columns:1fr;gap:var(--space-lg)}}
+
 /* ── Steps ── */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2xl);counter-reset:step}
 .step{text-align:center;position:relative}

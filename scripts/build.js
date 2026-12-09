@@ -78,7 +78,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, renderHead_GTM, renderBody_GTM });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), renderHead_GTM, renderBody_GTM });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.
@@ -368,14 +368,39 @@ console.log('  ✓ Legal pages clean (em dashes / anchors)');
 {
   const { licensedStateProblemsInTree } = require('./lib/licensed-states-guard');
   const { licensedStates, healthLicensedStates } = require('./lib/licensed-states');
-  const { problems: stateProblems, files: stateFiles, usedRules } = licensedStateProblemsInTree(BUILD, licensedStates(), undefined, { health: healthLicensedStates() });
+  const { problems: stateProblems, files: stateFiles, usedRules, usedCountRules } = licensedStateProblemsInTree(BUILD, licensedStates(), undefined, { health: healthLicensedStates() });
   if (stateProblems.length) {
     console.error('\n✗ Licensed-states guard failed:');
     stateProblems.slice(0, 50).forEach((p) => console.error('  - ' + p));
     if (stateProblems.length > 50) console.error(`  ... and ${stateProblems.length - 50} more`);
     throw new Error(`Licensed-states guard failed (${stateProblems.length} issue(s)).`);
   }
-  console.log(`  ✓ Licensed states: ${stateFiles} built text files agree with data/entity.json (${usedRules.length} explicit exception rules used)`);
+  console.log(`  ✓ Licensed states: ${stateFiles} built text files agree with data/entity.json, lists and counts (${usedRules.length} list and ${usedCountRules.length} count exception rules used)`);
+}
+// 11a5. Guard: every Google rating and review count a built page shows equals
+//       the data the footer badge reads (googleRating), or none shows when that
+//       is null. Read from visible text, so a figure typed into one element and
+//       its label into the next ("5.0" / "Google Rating") is caught (DES-02, BEN-03).
+{
+  const { ratingTextProblems } = require('./lib/review-badge');
+  const ratingProblems = [];
+  let ratingFiles = 0;
+  const walkHtml = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkHtml(p); continue; }
+      if (!/\.html?$/i.test(e.name)) continue;
+      ratingFiles++;
+      ratingProblems.push(...ratingTextProblems(fs.readFileSync(p, 'utf8'), path.relative(BUILD, p).split(path.sep).join('/'), _reviews));
+    }
+  };
+  walkHtml(BUILD);
+  if (ratingProblems.length) {
+    console.error('\n✗ Google rating text guard failed:');
+    ratingProblems.slice(0, 50).forEach((p) => console.error('  - ' + p));
+    throw new Error(`Google rating text guard failed (${ratingProblems.length} issue(s)).`);
+  }
+  console.log(`  ✓ Google rating text: ${ratingFiles} built pages show only the data's rating and review count`);
 }
 // The Google rating badge renders only from a fresh sync with a listing URL (TRUST-14).
 if (_reviews) console.log(`  ✓ Review badge: "${_reviews.rating} on Google", ${_reviews.count} reviews, synced ${_reviews.syncedAt.slice(0, 10)}`);

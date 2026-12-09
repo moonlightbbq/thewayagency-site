@@ -5,6 +5,7 @@
 
 const { execSync } = require('child_process');
 const { renderReviewBadgeMarkers } = require('../lib/review-badge');
+const { renderStatBandMarkers } = require('../lib/stat-band');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -62,7 +63,7 @@ function injectNavContact(html, outputPath) {
   return html.slice(0, pos) + NAV_CONTACT_HTML + html.slice(pos);
 }
 
-function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, renderHead_GTM, renderBody_GTM }) {
+function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, renderHead_GTM, renderBody_GTM }) {
   const versionMeta = `<meta name="build-version" content="${buildVersion}">`;
   const versionComment = `<!-- build: ${buildVersion} | ${gitInfo.branch} | ${buildDate} -->`;
   const versionFooter = `<!-- build: ${buildVersion} -->`;
@@ -81,6 +82,10 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, render
     // the current data, or with nothing when the rating is missing or stale
     // (TRUST-14). Visible text only: the agency's own rating is never JSON-LD (SCHEMA-03).
     html = renderReviewBadgeMarkers(html, reviews, outputPath || 'a page');
+    // The About stat band: the licensed-state count from data/entity.json and the
+    // Google figures from the same googleRating() as the badge, never typed by hand
+    // (DES-02, BEN-03). Google figures drop out when the rating is null.
+    html = renderStatBandMarkers(html, { states: licensedStates, reviews }, outputPath || 'a page');
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
