@@ -256,6 +256,7 @@ const agency = locations.agency;
 const _reviews = require('./lib/review-badge').googleRating(agency);
 const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
 function renderFooter() { return _renderFooter(office, _reviews); }
+const { isHealthHeldPost } = require('./lib/health-hold');
 // The licensed states for the blog index subtitle: data/entity.json licensed_states.
 const LICENSED_NAMES = require('./lib/entity').stateNamesText(require('./lib/licensed-states').licensedStates(DATA), { oxford: false });
 
@@ -435,6 +436,9 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   // Printed extensionless (/x.html 308s to /x); the front matter is not edited.
   const relatedPage = canonicalHref(sitePath(meta.related_page));
   const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage);
+  // A health or Medicare post keeps its pre-batch CTA band ('Contact Us', no
+  // call + text pair) until PR #63: scripts/lib/health-hold.js.
+  const healthHeld = isHealthHeldPost(meta, relatedPage);
 
   // Featured image (optional front matter: image + image_alt). Site-relative
   // path in front matter; og/twitter need the absolute URL. Falls back to the
@@ -601,9 +605,10 @@ ${relatedPage ? `
         <p class="cta-banner__text">${esc(meta.cta_text || "We're here to help. Get a quote or request a coverage review.")}</p>
         <div class="cta-banner__actions">
           <a href="${intakeHref(relatedPage)}" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
+${healthHeld ? `          <a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a>
+        </div>` : `          <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
         </div>
-        ${renderContactPair()}
+        ${renderContactPair()}`}
       </div>
     </section>
   </main>

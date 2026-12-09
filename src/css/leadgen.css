@@ -308,7 +308,33 @@
   color: var(--blue);
 }
 
-/* ── CTA Banner contact row: replaced by .contact-pair in components.css (VIS-15) ── */
+/* ── CTA Banner contact row: replaced by .contact-pair in components.css (VIS-15).
+   Kept ONLY for the held health line pages until PR #63 (scripts/lib/health-hold.js);
+   delete these rules with the hold. ── */
+.cta-banner .contact-methods {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.cta-banner .contact-methods a {
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.cta-banner .contact-methods a:hover {
+  color: var(--cyan);
+}
+
+.cta-banner .contact-methods svg {
+  width: 16px;
+  height: 16px;
+}
 
 /* ── Badge / Pill ── */
 .badge {

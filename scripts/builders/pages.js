@@ -26,17 +26,16 @@ const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety
 // The call + text pair every CTA group ends with (VIS-15, UX-01).
 const { renderContactPair } = require('../shared-templates');
 
-// Health line heroes (/health/ and /health/*, Medicare included) stay as they
-// were until the licensed health signer acts on the health copy (sage-server
-// PR #63): their own quote label and no call + text pair. The sitewide chrome
-// (header, menu, footer, sticky bar) and the CTA band are not health copy.
-const HERO_HELD_LINES = new Set(['health']);
+// Health line pages (/health/ and /health/*, Medicare included) keep their
+// pre-batch hero AND closing CTA band until the licensed health signer acts on
+// the health copy (sage-server PR #63): see scripts/lib/health-hold.js.
+const { HEALTH_HELD_LINES } = require('../lib/health-hold');
 
 /**
  * Hero CTA label for a product or line name: "a" or "an" by the sound of the
  * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
  * takes "an" except before a "yoo" sound (Universal, Usage-based, Utility).
- * Used only by the held health heroes; every other hero reads "Get a Quote".
+ * Used only by the held health heroes (HEALTH_HELD_LINES); every other hero reads "Get a Quote".
  */
 function quoteCtaLabel(name) {
   const n = String(name);
@@ -314,11 +313,34 @@ function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, var
   </section>`;
 }
 
+// The CTA band's contact row as it was before the one CTA system (VIS-15), kept
+// only for the held health line pages (scripts/lib/health-hold.js). Do not use
+// it anywhere else; delete it with the hold.
+function renderHeldContactMethods(office) {
+  return `
+        <div class="contact-methods">
+          <a href="tel:+15024135335">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            ${esc(office.phone)}
+          </a>
+          <a href="sms:+15024135335">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Text us
+          </a>
+          <a href="mailto:${esc(office.email)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+        </div>`;
+}
+
 // title, text and the buttons are text (they carry data: product, city and
 // carrier names), encoded here. The buttons are the primary "Get a Quote" and at
 // most one secondary ("Review my coverage"); call and text come from the pair
 // below them, the number shown once (VIS-15), then a quiet email line.
-function renderCTA({ title, text, buttons, contactMethods }, office) {
+// held: a health line page (HEALTH_HELD_LINES) keeps the pre-batch phone / text /
+// email row, byte for byte, until PR #63 (scripts/lib/health-hold.js).
+function renderCTA({ title, text, buttons, contactMethods, held = false }, office) {
   const showContact = contactMethods !== false;
   return `    <section class="cta-banner">
       <div class="container">
@@ -326,9 +348,9 @@ function renderCTA({ title, text, buttons, contactMethods }, office) {
         <p class="cta-banner__text">${esc(text)}</p>
         <div class="cta-banner__actions">
 ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
-        </div>${showContact ? `
+        </div>${showContact ? (held ? renderHeldContactMethods(office) : `
         ${renderContactPair()}
-        <p class="cta-banner__email">Or email <a href="mailto:${esc(office.email)}">${esc(office.email)}</a></p>` : ''}
+        <p class="cta-banner__email">Or email <a href="mailto:${esc(office.email)}">${esc(office.email)}</a></p>`) : ''}
       </div>
     </section>`;
 }
@@ -342,7 +364,9 @@ ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.cla
 //   handler (app.js is deferred) to /intake/ with page context only, instead
 //   of a GET to this page's own URL carrying the typed values.
 // - data-ab-arm is inert until the CONV-06 A/B test exists.
-function renderInlineForm(formId, hiddenFields) {
+// - held: a health line page keeps the pre-batch "Get Quote" label until PR #63
+//   (scripts/lib/health-hold.js); every other form says "Get a Quote" (VIS-15).
+function renderInlineForm(formId, hiddenFields, { held = false } = {}) {
   const hiddenHtml = Object.entries(hiddenFields).map(([k, v]) =>
     `          <input type="hidden" name="${esc(k)}" value="${esc(v)}">`
   ).join('\n');
@@ -365,7 +389,7 @@ ${hiddenHtml}
                  intake.html / contact.html / apply.html / forrest-frank-2026.html. -->
             <input type="text" name="_hp_company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"
                    data-1p-ignore data-lpignore="true" data-form-type="other">
-            <button type="submit">Get a Quote</button>
+            <button type="submit">${held ? 'Get Quote' : 'Get a Quote'}</button>
           </form>
           <p style="font-size:11px;color:var(--slate,#64748b);margin-top:8px;text-align:center;">We never sell your data. <a href="/privacy" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
         </div>`;
@@ -554,10 +578,10 @@ ${renderHero({
     eyebrow: config.hero.eyebrow,
     title: config.hero.title,
     subtitle: config.hero.subtitle,
-    buttons: [{ href: `/intake/?line=${lineSlug}`, text: HERO_HELD_LINES.has(lineKey) ? quoteCtaLabel(config.hero.eyebrow) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?line=${lineSlug}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(config.hero.eyebrow) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
-    contact: !HERO_HELD_LINES.has(lineKey),
+    contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
 
 ${hubBreadcrumbs.html}
@@ -586,8 +610,9 @@ ${renderCTA({
     text: config.ctaText,
     buttons: [
       { href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
+      { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Coverage Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
     ],
+    held: HEALTH_HELD_LINES.has(lineKey),
   }, office)}
   </main>
 
@@ -748,7 +773,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   }, 2)}
   </script>${faqSchema}`;
 
-  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug })
+  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey) })
     .replace('%%FORM_HEADING%%', literal(`Let's find the right ${healthHold ? pname : esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
     .replace('%%FORM_SUBTEXT%%', healthHold
       ? 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.'
@@ -783,10 +808,10 @@ ${renderNav()}
 ${renderHero({
     eyebrow: lineName,
     title: esc(product.h1 || product.name),
-    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: HERO_HELD_LINES.has(lineKey) ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
-    contact: !HERO_HELD_LINES.has(lineKey),
+    contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
 
   ${generateCarrierMarquee(carriers, lineKey)}
@@ -820,9 +845,10 @@ ${renderCTA({
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
+      held: HEALTH_HELD_LINES.has(lineKey),
     }, office)}
   </main>
 
@@ -1532,5 +1558,5 @@ module.exports = {
   renderCTA,
   renderInlineForm,
   quoteCtaLabel,
-  HERO_HELD_LINES,
+  HEALTH_HELD_LINES,
 };

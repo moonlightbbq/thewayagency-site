@@ -8,8 +8,11 @@
  *
  * Held on purpose, and pinned here so the hold is explicit:
  * - the home hero, while the hero-cta-v2 A/B test runs (owner decision D1, UX-07);
- * - the health line's heroes and the Medicare guide's band, until the licensed
- *   health signer acts on health copy (sage-server PR #63);
+ * - every health and Medicare page, until the licensed health signer acts on
+ *   health copy (sage-server PR #63, scripts/lib/health-hold.js): the health
+ *   line's heroes AND CTA bands, the Medicare guide's band, and the CTA band of
+ *   every generated post on a health topic keep their pre-batch labels and
+ *   contact markup;
  * - the six legal pages' bands (inside their <main>: a change there needs a
  *   Version bump of the legal page) and the careers bands (hiring, not quotes).
  * quoteCtaLabel's "a"/"an" grammar (CONV-04) is still tested: the held health
@@ -27,7 +30,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { renderContactPair, CONTACT_PAIR_MARKER } = require('../scripts/shared-templates');
-const { renderHero, renderCTA, renderInlineForm, quoteCtaLabel, HERO_HELD_LINES } = require('../scripts/builders/pages');
+const { renderHero, renderCTA, renderInlineForm, quoteCtaLabel, HEALTH_HELD_LINES } = require('../scripts/builders/pages');
+const { isHealthHeldPost, isHealthPath } = require('../scripts/lib/health-hold');
 
 const OFFICE = { phone: '(502) 413-5335', email: 'hello@thewayagency.com' };
 const NUMBER = '(502) 413-5335';
@@ -73,6 +77,26 @@ describe('the call + text pair', () => {
     assert.doesNotMatch(band, /contact-methods/);
   });
 
+  test('renderCTA held (health line, PR #63): the pre-batch phone / text / email row, no pair', () => {
+    const band = renderCTA({ title: 'T', text: 'x', buttons: [{ href: '/intake/', text: 'Get a Quote' }], held: true }, OFFICE);
+    assert.equal(count(band, 'contact-pair'), 0);
+    assert.equal(count(band, 'cta-banner__email'), 0);
+    const row = /<div class="contact-methods">[\s\S]*?<\/div>/.exec(band);
+    assert.ok(row, 'the old contact row');
+    assert.deepEqual(hrefs(row[0]), ['tel:+15024135335', 'sms:+15024135335', 'mailto:hello@thewayagency.com']);
+    assert.match(row[0], /<\/svg>\s*\(502\) 413-5335\s*<\/a>[\s\S]*<\/svg>\s*Text us\s*<\/a>[\s\S]*<\/svg>\s*Email\s*<\/a>/);
+    assert.match(read('src/css/leadgen.css'), /\.cta-banner \.contact-methods \{/, 'its CSS stays while the hold does');
+  });
+
+  test('the health-topic predicate: feed-hold rule or a related page under /health/', () => {
+    assert.ok(isHealthPath('/health/medicare') && isHealthPath('/health/group-health.html') && isHealthPath('/health/'));
+    assert.ok(!isHealthPath('/healthy-home') && !isHealthPath('/personal/home') && !isHealthPath(''));
+    assert.ok(isHealthHeldPost({ slug: 'medicare-open-enrollment-2027' }, ''));
+    assert.ok(isHealthHeldPost({ slug: 'x', category: 'life_health' }, ''));
+    assert.ok(isHealthHeldPost({ slug: 'what-to-ask-before-renewing', title: 'Renewal questions' }, '/health/group-health'));
+    assert.ok(!isHealthHeldPost({ slug: 'winter-storm', title: 'Winter storms', category: 'personal' }, '/personal/home'));
+  });
+
   test('quoteCtaLabel (held health heroes): the right article (CONV-04)', () => {
     assert.equal(quoteCtaLabel('Health Insurance'), 'Get a Health Insurance Quote');
     assert.equal(quoteCtaLabel('Individual Health'), 'Get an Individual Health Quote');
@@ -84,6 +108,7 @@ describe('the call + text pair', () => {
 
   test('the inline form button says "Get a Quote"', () => {
     assert.match(renderInlineForm('x', {}), /<button type="submit">Get a Quote<\/button>/);
+    assert.match(renderInlineForm('x', {}, { held: true }), /<button type="submit">Get Quote<\/button>/, 'held health line form (PR #63)');
   });
 });
 
@@ -91,6 +116,17 @@ describe('built pages', () => {
   const MEDICARE_GUIDE = 'blog/medicare-enrollment-guide.html';
   const files = htmlFiles(path.join(ROOT, 'build'));
   const rel = (f) => path.relative(path.join(ROOT, 'build'), f).split(path.sep).join('/');
+  // Health pages, found without scripts/lib/health-hold.js (so a gap in its rule
+  // fails here): every page under health/, and every blog page whose band quotes
+  // a health product or line, or whose file name names a health topic.
+  const HEALTH_PRODUCTS = new Set(JSON.parse(read('data/products.json')).health.map((p) => p.id));
+  const healthBlog = (r, html) => {
+    if (!r.startsWith('blog/')) return false;
+    if (/\b(medicare|medicaid|kynect|health)\b/.test(r.replace(/[-/.]/g, ' '))) return true;
+    const q = /class="cta-banner"[\s\S]*?href="\/intake\/\?(product|line)=([a-z0-9-]+)"/.exec(html);
+    return Boolean(q && (q[1] === 'line' ? q[2] === 'health' : HEALTH_PRODUCTS.has(q[2])));
+  };
+  const isHealthPage = (r, html) => r.startsWith('health/') || healthBlog(r, html);
 
   test('no contact-pair marker is left unfilled', () => {
     for (const f of files) assert.equal(fs.readFileSync(f, 'utf8').includes(CONTACT_PAIR_MARKER), false, rel(f));
@@ -125,8 +161,10 @@ describe('built pages', () => {
     for (const f of files) {
       const r = rel(f);
       if (!/^(personal|commercial|life|health|insurance|industries|carriers|blog)\//.test(r)) continue;
-      if (MEDICARE_GUIDE === r) continue; // held: see the health test below
-      for (const band of bandsOf(fs.readFileSync(f, 'utf8'))) {
+      const html = fs.readFileSync(f, 'utf8');
+      if (isHealthPage(r, html)) continue; // held: see the health test below
+      assert.doesNotMatch(html, /<button type="submit">Get Quote<\/button>/, `${r}: inline form says "Get a Quote"`);
+      for (const band of bandsOf(html)) {
         n++;
         const labels = buttonLabels(band);
         assert.equal(labels[0], 'Get a Quote', r);
@@ -151,7 +189,7 @@ describe('built pages', () => {
   });
 
   test('health line and the Medicare guide are held (PR #63): their own quote label, no new pair', () => {
-    assert.deepEqual([...HERO_HELD_LINES], ['health']);
+    assert.deepEqual([...HEALTH_HELD_LINES], ['health']);
     let n = 0;
     for (const f of files) {
       const r = rel(f);
@@ -173,16 +211,46 @@ describe('built pages', () => {
     assert.equal(count(band, 'contact-pair'), 0);
   });
 
+  test('every health page keeps its pre-batch CTA band (PR #63): health line and health-topic posts', () => {
+    const seen = { line: [], blog: [] };
+    for (const f of files) {
+      const r = rel(f);
+      const html = fs.readFileSync(f, 'utf8');
+      if (!isHealthPage(r, html) || r === MEDICARE_GUIDE) continue;
+      for (const band of bandsOf(html)) {
+        assert.equal(count(band, 'contact-pair'), 0, `${r}: no new pair in a held band`);
+        assert.equal(count(band, 'Review my coverage'), 0, `${r}: no new label in a held band`);
+        const labels = buttonLabels(band);
+        if (r.startsWith('health/')) {
+          seen.line.push(r);
+          assert.deepEqual(labels, ['Get a Quote', r === 'health/index.html' ? 'Request a Coverage Review' : 'Request a Review'], r);
+          assert.deepEqual(hrefs(/<div class="contact-methods">[\s\S]*?<\/div>/.exec(band)[0]), ['tel:+15024135335', 'sms:+15024135335', 'mailto:hello@thewayagency.com'], r);
+          if (html.includes('class="inline-quote-form"')) assert.match(html, /<button type="submit">Get Quote<\/button>/, `${r}: held form label`);
+        } else {
+          seen.blog.push(r);
+          assert.deepEqual(labels, ['Get a Quote', 'Contact Us'], r);
+          assert.doesNotMatch(band, /href="(tel|sms):/, `${r}: no call/text added to a held post`);
+        }
+      }
+    }
+    assert.ok(seen.line.length >= 8, `${seen.line.length} health line bands`);
+    for (const slug of ['medicare-open-enrollment-2027', 'medicare-enrollment-guide-louisville-2026', 'group-health-insurance-small-business-kentucky']) {
+      assert.ok(seen.blog.includes(`blog/${slug}.html`), `${slug} held`);
+    }
+  });
+
   test('every other "Get a Quote" band ends with the pair; "Contact Us" only where the system is held', () => {
     const LEGAL = ['privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security'].map((n) => `${n}.html`);
     const CAREERS = /^about\/careers(\.html|\/(intern|pc-insurance-agent|employee-benefits-leader)\.html)$/;
     let n = 0;
     for (const f of files) {
       const r = rel(f);
-      for (const band of bandsOf(fs.readFileSync(f, 'utf8'))) {
+      const html = fs.readFileSync(f, 'utf8');
+      const held = isHealthPage(r, html);
+      for (const band of bandsOf(html)) {
         const labels = buttonLabels(band);
-        if (labels.includes('Contact Us')) assert.ok(LEGAL.includes(r) || CAREERS.test(r), `${r}: "Contact Us" in a band`);
-        if (labels[0] !== 'Get a Quote' || LEGAL.includes(r) || r === MEDICARE_GUIDE) continue;
+        if (labels.includes('Contact Us')) assert.ok(LEGAL.includes(r) || CAREERS.test(r) || held, `${r}: "Contact Us" in a band`);
+        if (labels[0] !== 'Get a Quote' || LEGAL.includes(r) || held) continue;
         n++;
         assert.equal(count(band, 'class="contact-pair"'), 1, `${r}: band without the pair`);
       }
