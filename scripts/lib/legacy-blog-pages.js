@@ -27,19 +27,19 @@
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': '50590317dcd409e8491b326685f3278d95ea7b9c69b7b043553d8b809dfe672e',
-  'bundling-home-auto.html': 'a03372c4d7c0188211ae5b93f812c5c4d0ebc94ed7c5075d30039d89332cbedd',
-  'cyber-safety.html': 'c7e4dcf4600e6c4cdc459b91de07361bf7883796ad01d4e576cb3f665515c852',
-  'earthquake-insurance.html': '2bec712dfe5d787a1936399c0f815643d444aef8979b0d2083412b54310dc9e6',
-  'home-vs-landlord-insurance.html': '5e6ddaa4836e6f306ad2f373bf35afd3777f8c0eacf5052b85d7d669750ed47f',
+  'after-car-accident-kentucky.html': '943efd9e50bc9311d003ffa0909ca1750958a7abea91fb4096c557ca78baa85f',
+  'bundling-home-auto.html': '821abd3dd380b12b533331da62c16901e8b73d567fb48046886e27119b7c4c8b',
+  'cyber-safety.html': '623db8baa364d5563ed922c74658109cf16dabfaee15fa39db2976910256996d',
+  'earthquake-insurance.html': 'e2e89ff0c01e7447c20610fbba75fabbe29f4390c5146efd6f64b606cf85c7e6',
+  'home-vs-landlord-insurance.html': 'e7ce5f6164d8962dfbe1da6ad9f8c3b8657fa020fe5cd491b8dbbed5d1e50558',
   'index.html': '14b3863e69652da5fdf393ce187f2cc02a1a50a0cfe17b14966aab795c278257',
-  'landlord-insurance.html': '9d7681ca7ee4fe5f455b28f0093b24eaacef5ae884d719e69d0328b2b6bba90e',
+  'landlord-insurance.html': '5ac8f69bb283a89142f92daf5bf5578c38ec0cb5f4202e7277faca3226a32a18',
   'medicare-enrollment-guide.html': 'c9c511e92e105a289fa1996238cc4e80f5ede4951ccb2a1c173adf0d95ccac28',
-  'pet-insurance-guide.html': 'dcb5dbbb323e959d22e547c14ea7890636ba97165f9223c8ab818d5896ce6101',
-  'tornado-season.html': 'a8d4cc3be588461fc840b53a4ed1dd592f028eec07dcd4ab2f443e88b5a5be76',
-  'understanding-deductibles.html': 'e57b34134682ba2155b8d77ca3a4aa0c8450ee4dbce2e46534ec5567f242a35b',
-  'winter-storm.html': 'bcad236aac696eb0e16cb3a1f318ba4476862eb52bbeb941ee76b57e2060c94f',
-  'workers-comp-kentucky.html': 'cf9c42c41499acb9b7e9ddc9ae6d6c43f2807337daf645cf26d887c6a4c1e84e',
+  'pet-insurance-guide.html': '96bc9ab9c89f73cc299469d8b960975f25301c70d198fd82e181b1f3bf5c4809',
+  'tornado-season.html': '0e96826418840f48847c046abe5008efac1ce97a9bac8b42a2e9740c97e6b101',
+  'understanding-deductibles.html': '520a3f465e08eb29514dbf653abc4e734e65a59b64d191fb166ced45939073d4',
+  'winter-storm.html': '3574d641cfbf9d9634dfb71d63a84929243142c545c75bb93cced5ff81e974c0',
+  'workers-comp-kentucky.html': '77c226a0a352f7eaef09adceff3c44bd028e721a354e3373c99c55e7fda9ca7d',
 });
 
 /** sha256 hex of a page's text, CRLF read as LF. */
