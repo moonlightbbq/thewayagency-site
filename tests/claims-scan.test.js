@@ -29,10 +29,12 @@ const ROOT = path.join(__dirname, '..');
 // lands. An entry that no longer matches anything passes, so keeping or
 // dropping a held commit never breaks this test.
 const PENDING = [
-  { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'push back on the carrier', max: 1, until: 'TRUST-13 industry-page copy, claims PR-5 (owner plus E&O or counsel)' },
-  { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'We work for you, not the insurance company', max: 1, until: 'TRUST-13, claims PR-5' },
   { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'a person picks up', max: 1, until: 'TRUST-13 / D12, claims PR-5' },
   { rule: 'office', file: 'src/intake.html', match: 'A local agent serving', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
+  { rule: 'stock-phrase', file: 'data/content-health.json', match: 'not just', max: 1, until: 'health copy waits for the licensed health signer (PR #63); VIS-03 site review 2026-12' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'not just', max: 1, until: 'the product template keeps its health-page pull-line (healthHold) until the licensed health signer reviews health copy (PR #63); VIS-03' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'someone in your corner', max: 1, until: 'healthHold pull-line, as above' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'No pressure, no jargon', max: 1, until: 'healthHold form subtext, as above' },
   { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
@@ -88,6 +90,11 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['comparative-dig', 'something a single-carrier agent simply cannot do.', 'data/content-personal.json'],
     ['comparative-dig', 'overcharges when reviewing policies written by single-carrier agents', 'data/content-personal.json'],
     ['same-premium', '<td>Same premium</td><td>Same premium</td>', 'src/pages/about/index.html'],
+    // VIS-03, COPY-11
+    ['stock-phrase', "We're not just selling insurance.", 'scripts/builders/pages.js'],
+    ['stock-phrase', 'More than policies. We build relationships.', 'src/pages/index.html'],
+    ['stock-phrase', 'and have someone in your corner when it matters most.', 'scripts/builders/pages.js'],
+    ['stock-phrase', 'No pressure, no jargon, just clear answers.', 'scripts/builders/pages.js'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -117,6 +124,7 @@ describe('claims scan: honest text passes', () => {
     ['a signed review line in a post', 'Reviewed by Test Reviewer A on December 1, 2025', 'src/blog/example-post.md'],
     ['the claims page first step (COPY-09)', 'Make sure everyone is safe (call 911 if anyone is hurt) and report the loss promptly. During business hours, call or text us.', 'src/pages/about/claims.html'],
     ['the decide-later advice (COPY-09)', 'If you are not sure whether a loss is worth a claim, ask us before deciding.', 'data/content-personal.json'],
+    ['a factual "more than" figure', 'More than 15 square miles of Daviess County land sit in flood-prone areas.', 'data/landing-pages.json'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
     ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
@@ -264,14 +272,18 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
     assert.deepEqual(problems, []);
   });
 
-  test('product pages: no review box, no cross-line carrier strip, testimonials only from their own line', () => {
+  test('product pages: no review box, no cross-line carrier strip, testimonials only from their own product (their own line on health pages)', () => {
     const intermediaries = ['BTIS', 'CRC Group', 'ISC', 'RPS'];
     const blocked = new Set(ctx.testimonialsBlocklist.blocked || []);
     const problems = [];
     for (const [lineKey, lineName] of [['personal', 'Personal Insurance'], ['commercial', 'Commercial Insurance'], ['life', 'Life Insurance'], ['health', 'Health Insurance']]) {
-      const wanted = ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id)
+      const lineWanted = ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id)
         && ((t.product_lines || []).includes(lineKey) || ((lineKey === 'life' || lineKey === 'health') && (t.product_lines || []).includes('life_health')))).slice(0, 3);
       for (const product of ctx.products[lineKey] || []) {
+        // VIS-03: a product page shows only reviews tagged with its product;
+        // health pages keep the line rule until the health copy review (PR #63).
+        const wanted = lineKey === 'health' ? lineWanted
+          : ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id) && Array.isArray(t.products) && t.products.includes(product.id)).slice(0, 3);
         const html = pages.generateProductPage(product, lineName, lineKey, lineKey, ctx);
         const rel = `build/${lineKey}/${product.slug}.html`;
         if (/Reviewed by|Last reviewed|years experience/.test(html)) problems.push(`${rel}: review box`);
@@ -281,7 +293,10 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         if (cards !== wanted.length) problems.push(`${rel}: ${cards} testimonial cards, expected ${wanted.length}`);
         // Printed as encoded text (scripts/lib/html-safety.js escHtml, L7b-02).
         for (const t of wanted) if (!html.includes(escHtml(t.text))) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
-        for (const p of scanHtml(html, rel)) problems.push(`${rel}: ${p}`);
+        for (const p of scanHtml(html, rel)) {
+          if (lineKey === 'health' && p.startsWith('stock-phrase ')) continue; // held health copy (PR #63)
+          problems.push(`${rel}: ${p}`);
+        }
       }
     }
     assert.deepEqual(problems, []);

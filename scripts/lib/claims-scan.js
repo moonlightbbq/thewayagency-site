@@ -141,6 +141,17 @@ const RULES = Object.freeze([
     patterns: [/\bSame premium\b/g, /\balways the same (?:premium|price)\b/gi],
     softFile: (rel) => isBlogMarkdown(rel),
   },
+  {
+    id: 'stock-phrase',
+    why: 'stock lines repeated across the site read as generated copy (VIS-03, COPY-11): say the specific thing instead; a warning only in blog posts',
+    patterns: [
+      /\bnot just\b/gi,
+      /\bMore than (?:[a-z]+ ){0,2}[a-z]+\. We\b/g,
+      /\bsomeone in your corner\b/gi,
+      /\bNo pressure, no jargon\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
 ]);
 
 function isBlogMarkdown(rel) {

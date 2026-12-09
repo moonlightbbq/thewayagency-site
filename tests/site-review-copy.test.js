@@ -1,0 +1,120 @@
+/**
+ * Site review 2026-12-08, copy batch: the template tells and copy errors stay
+ * fixed (COPY-11, VIS-03, VIS-04, VIS-14).
+ *
+ *   - product pages: no italic "We're not just selling insurance" pull-line,
+ *     headings name the coverage the way a person writes it ("RV insurance",
+ *     "general liability insurance", "surety bonds"), the closing band is the
+ *     product's own (content-*.json closer), and reviews are the product's own;
+ *   - industry pages: the "why us" block is written per industry in data, so
+ *     no restaurant or firm reads about job sites or specialty trades;
+ *   - hub cards: a one-sentence summary never ends "..";
+ *   - health pages are held as they are (health copy waits for the licensed
+ *     health signer, PR #63).
+ *
+ * Reads data, the builders, and the build npm test makes first.
+ *   node --test tests/site-review-copy.test.js
+ */
+'use strict';
+const { test, describe } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const BUILD = path.join(ROOT, 'build');
+const pages = require('../scripts/builders/pages');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+const built = (rel) => fs.readFileSync(path.join(BUILD, rel), 'utf8');
+const text = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+
+const products = read('products.json');
+const rich = Object.assign({}, read('content-personal.json'), read('content-commercial.json'), read('content-life.json'));
+const NON_HEALTH = ['personal', 'commercial', 'life'].flatMap((line) => (products[line] || []).map((p) => ({ line, p })));
+
+describe('card summaries (VIS-14)', () => {
+  test('summaryLead keeps whole sentences and ends with one full stop', () => {
+    assert.equal(pages.summaryLead('Covers the building during a covered event.', 2), 'Covers the building during a covered event.');
+    assert.equal(pages.summaryLead('One. Two. Three.', 2), 'One. Two.');
+    assert.equal(pages.summaryLead('Pays if you die during the term (typically 10, 20, or 30 years). The most affordable type. No cash value.', 2),
+      'Pays if you die during the term (typically 10, 20, or 30 years). The most affordable type.');
+    assert.equal(pages.summaryLead('Parts A & B cover hospital care', 1), 'Parts A & B cover hospital care.');
+  });
+  test('MUST-FAIL before: the old cut printed ".." on a one-sentence summary', () => {
+    const s = 'Protects your business income lost during a covered event.';
+    assert.match(String(s).split('.').slice(0, 2).join('.') + '.', /\.\.$/);
+    assert.doesNotMatch(pages.summaryLead(s, 2), /\.\.$/);
+  });
+  test('the built line hubs print no ".." anywhere in visible text', () => {
+    for (const rel of ['personal/index.html', 'commercial/index.html', 'life/index.html']) {
+      assert.doesNotMatch(text(built(rel)), /\w\.\.(?!\.)/, rel);
+    }
+  });
+});
+
+describe('product pages name the coverage properly and close with their own line (COPY-11, VIS-03)', () => {
+  test('display names keep acronyms and add "insurance" where the product name leaves it off', () => {
+    assert.equal(pages.runningName('RV Insurance'), 'RV insurance');
+    assert.equal(pages.runningName('HVAC Contractors'), 'HVAC contractors');
+    assert.equal(pages.coverageName({ id: 'general-liability', name: 'General Liability' }), 'general liability insurance');
+    assert.equal(pages.coverageName({ id: 'final-expense', name: 'Final Expense' }), 'final expense insurance');
+    assert.equal(pages.coverageName({ id: 'bonds', name: 'Surety Bonds' }), 'surety bonds');
+    assert.equal(pages.coverageName({ id: 'annuities', name: 'Annuities' }), 'annuities');
+  });
+  test('every non-health product has its own closer, and no two are the same', () => {
+    const closers = NON_HEALTH.map(({ p }) => (rich[p.id] || {}).closer);
+    assert.ok(closers.every((c) => typeof c === 'string' && c.length > 30), 'a product without a closer');
+    assert.equal(new Set(closers).size, closers.length);
+  });
+  test('built non-health product pages: no pull-line, no slot-filled lower-case names, the closer in the band', () => {
+    const problems = [];
+    for (const { line, p } of NON_HEALTH) {
+      const rel = `${line}/${p.slug}.html`;
+      const t = text(built(rel));
+      if (/not just selling insurance|someone in your corner|No pressure, no jargon/.test(t)) problems.push(`${rel}: stock line`);
+      if (/\b(?:rv|hvac) insurance\b|right annuities|right final expense for|does NOT cover/.test(t)) problems.push(`${rel}: slot-filled heading`);
+      if (!t.includes(`Ready to talk about ${pages.coverageName(p)}? ${rich[p.id].closer.replace(/&/g, '&')}`)) problems.push(`${rel}: closer`);
+    }
+    assert.deepEqual(problems, []);
+  });
+  test('reviews on a product page are tagged with that product (none otherwise); health pages keep the line rule', () => {
+    const t = read('testimonials.json').testimonials;
+    const blocked = new Set(read('testimonials-blocklist.json').blocked || []);
+    for (const { line, p } of NON_HEALTH) {
+      const html = built(`${line}/${p.slug}.html`);
+      const want = t.filter((r) => !blocked.has(r.id) && Array.isArray(r.products) && r.products.includes(p.id)).slice(0, 3).length;
+      assert.equal((html.match(/class="testimonial-card"/g) || []).length, want, p.id);
+    }
+  });
+  test('held: health pages are unchanged by this batch (licensed health signer, PR #63)', () => {
+    const t = text(built('health/medicare.html'));
+    assert.match(t, /We're not just selling insurance\./);
+    assert.match(t, /Who needs medicare\?/);
+  });
+});
+
+describe('industry pages are written per industry (VIS-04)', () => {
+  const industries = read('landing-pages.json').industries;
+  const CONTRACTOR_ONLY = /\bjob ?site\b|\bspecialty trades?\b|\bsubcontractors?\b|\bon a job\b/i;
+  const CONTRACTORS = new Set(['hvac-contractors', 'electrical-contractors', 'plumbing-contractors', 'roofing-contractors', 'general-contractors']);
+  test('every industry has its own why-us points and business noun; no point repeats across industries', () => {
+    const seen = new Map();
+    for (const ind of industries) {
+      assert.ok(Array.isArray(ind.why_us) && ind.why_us.length >= 2, ind.slug);
+      assert.ok(typeof ind.business_noun === 'string' && ind.business_noun.length > 2, ind.slug);
+      for (const w of ind.why_us) {
+        assert.ok(!seen.has(w.text), `${ind.slug} repeats ${seen.get(w.text)}: ${w.text}`);
+        seen.set(w.text, ind.slug);
+      }
+    }
+  });
+  test('MUST-FAIL before: the shared block put contractor lines on every page; now non-contractor pages carry none', () => {
+    for (const ind of industries) {
+      const t = text(built(`industries/${ind.slug}.html`));
+      assert.doesNotMatch(t, /Why choose The Way Agency for|For specialty trades|push back on the carrier|generalist agencies/, ind.slug);
+      if (!CONTRACTORS.has(ind.slug)) assert.doesNotMatch(t, CONTRACTOR_ONLY, ind.slug);
+      assert.match(t, new RegExp(`Get coverage for your ${ind.business_noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), ind.slug);
+    }
+  });
+});

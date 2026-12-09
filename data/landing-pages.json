@@ -878,7 +878,7 @@
       "faqs": [
         {
           "question": "Do you handle insurance for new-construction homes in Fishers?",
-          "answer": "Yes. Newer construction typically qualifies for favorable rates and modern building-code credits, but accurate scheduling of upgraded finishes, additions, and outbuildings matters at quote time. We help Fishers homeowners ensure dwelling limits reflect current replacement cost, not just purchase price, and that pool, trampoline, and outbuilding liability exposures are properly covered."
+          "answer": "Yes. Newer construction typically qualifies for favorable rates and modern building-code credits, but accurate scheduling of upgraded finishes, additions, and outbuildings matters at quote time. We help Fishers homeowners ensure dwelling limits reflect current replacement cost rather than the purchase price, and that pool, trampoline, and outbuilding liability exposures are properly covered."
         },
         {
           "question": "Do you write cyber liability and tech-startup coverage for Launch Fishers companies?",
@@ -1696,7 +1696,13 @@
         "Professional liability (for design work)",
         "Completed operations coverage"
       ],
-      "ky_notes": "Kentucky requires workers comp for HVAC companies with 1+ employees. Most general contractors require subcontractors to carry at least $1M in GL coverage."
+      "ky_notes": "Kentucky requires workers comp for HVAC companies with 1+ employees. Most general contractors require subcontractors to carry at least $1M in GL coverage.",
+      "business_noun": "HVAC company",
+      "why_us": [
+        { "title": "Certificates for the job site", "text": "General contractors and property managers usually want a certificate naming them as additional insured before you start. Send us the request with the job details and we will issue it." },
+        { "title": "Design work", "text": "If you size or design systems, ask us about professional liability. A general liability policy usually does not cover a design error." },
+        { "title": "Audit support", "text": "Workers comp and general liability premiums are often audited against your payroll or sales. We help you prepare so the audit reflects the work you actually do." }
+      ]
     },
     {
       "name": "Electrical Contractors",
@@ -1711,7 +1717,13 @@
         "Umbrella liability",
         "Professional liability for design-build"
       ],
-      "ky_notes": "Kentucky electrical contractors must carry workers comp. Most project owners and GCs require $1M/$2M GL limits and additional insured status."
+      "ky_notes": "Kentucky electrical contractors must carry workers comp. Most project owners and GCs require $1M/$2M GL limits and additional insured status.",
+      "business_noun": "electrical contracting business",
+      "why_us": [
+        { "title": "Limits that match the contract", "text": "Project owners and general contractors often ask for $1M/$2M general liability limits and additional insured status. We set the policy up to match the contract and issue the certificates." },
+        { "title": "Completed operations", "text": "A wiring problem can surface months after the job is finished. We check that your general liability includes completed operations coverage for as long as your contracts require." },
+        { "title": "Design-build work", "text": "If you design as well as install, ask us about professional liability for the design side." }
+      ]
     },
     {
       "name": "Plumbing Contractors",
@@ -1726,7 +1738,13 @@
         "Completed operations",
         "Water damage liability"
       ],
-      "ky_notes": "Plumbing contractors in Kentucky need GL coverage that specifically includes water damage and completed operations. Many carriers restrict or exclude plumbing  -  we know which ones don't."
+      "ky_notes": "Plumbing contractors in Kentucky need GL coverage that specifically includes water damage and completed operations. Many carriers restrict or exclude plumbing  -  we know which ones don't.",
+      "business_noun": "plumbing business",
+      "why_us": [
+        { "title": "Water damage from your work", "text": "Some carriers restrict or exclude water damage for plumbers. We check that your general liability covers it, including after the job is done." },
+        { "title": "Tools on the truck", "text": "Tools and equipment coverage protects what you carry between jobs; a general liability policy does not." },
+        { "title": "Certificates for the job site", "text": "When a general contractor or property manager asks for a certificate or additional insured status, send us the request and we will issue it." }
+      ]
     },
     {
       "name": "Roofing Contractors",
@@ -1741,7 +1759,13 @@
         "Umbrella liability",
         "Surety bonds for larger projects"
       ],
-      "ky_notes": "Workers comp rates for roofing in Kentucky are among the highest of any trade. We shop across specialty carriers to find competitive rates. Most roofing companies need $1M/$2M GL minimums."
+      "ky_notes": "Workers comp rates for roofing in Kentucky are among the highest of any trade. We shop across specialty carriers to find competitive rates. Most roofing companies need $1M/$2M GL minimums.",
+      "business_noun": "roofing company",
+      "why_us": [
+        { "title": "Workers comp classification", "text": "Roofing comp rates are among the highest of any trade, so each employee should be classed for the work they actually do. We review the classifications with you before the policy is written." },
+        { "title": "Certificates for homeowners and contractors", "text": "Homeowners and general contractors often ask for proof of coverage before you start. We issue certificates when you need them." },
+        { "title": "Bonds for larger projects", "text": "When a project calls for a bid, performance or payment bond, we can place it alongside your insurance." }
+      ]
     },
     {
       "name": "General Contractors",
@@ -1757,7 +1781,13 @@
         "Surety bonds (bid, performance, payment)",
         "Subcontractor default insurance"
       ],
-      "ky_notes": "Kentucky GCs bidding on public projects need surety bonds. Most commercial projects require $1M/$2M GL, $1M auto, and statutory workers comp."
+      "ky_notes": "Kentucky GCs bidding on public projects need surety bonds. Most commercial projects require $1M/$2M GL, $1M auto, and statutory workers comp.",
+      "business_noun": "contracting business",
+      "why_us": [
+        { "title": "Your subcontractors' coverage", "text": "An uninsured subcontractor can add to your own premium at audit. We tell you what to collect from each sub (a certificate and, where your contract calls for it, additional insured status)." },
+        { "title": "Bonds for public work", "text": "Public projects need bid, performance and payment bonds. We can place them alongside your insurance program." },
+        { "title": "Builders risk", "text": "When you are responsible for the structure during construction, we quote builders risk for the project." }
+      ]
     },
     {
       "name": "Restaurants & Food Service",
@@ -1773,7 +1803,13 @@
         "Business income coverage",
         "Hired and non-owned auto"
       ],
-      "ky_notes": "Kentucky restaurants serving alcohol need separate liquor liability coverage. Food trucks need commercial auto plus GL. Workers comp is required."
+      "ky_notes": "Kentucky restaurants serving alcohol need separate liquor liability coverage. Food trucks need commercial auto plus GL. Workers comp is required.",
+      "business_noun": "restaurant",
+      "why_us": [
+        { "title": "Liquor liability", "text": "If you serve alcohol, your general liability policy usually excludes liquor liability. We quote it as its own coverage." },
+        { "title": "Spoilage and equipment", "text": "Food lost to a power outage or a cooler breakdown needs its own coverage. We check that spoilage and equipment breakdown are on the policy if you need them." },
+        { "title": "Certificates for landlords and venues", "text": "Landlords and event venues often ask for proof of coverage. We issue certificates when you need them." }
+      ]
     },
     {
       "name": "Professional Services",
@@ -1788,7 +1824,13 @@
         "Business owner's policy (BOP)",
         "Directors and officers (for firms)"
       ],
-      "ky_notes": "Many professional licenses in Kentucky require E&O coverage. Client contracts frequently require $1M professional liability limits."
+      "ky_notes": "Many professional licenses in Kentucky require E&O coverage. Client contracts frequently require $1M professional liability limits.",
+      "business_noun": "firm",
+      "why_us": [
+        { "title": "Limits that match your contracts", "text": "Client contracts often ask for $1M in professional liability. We match your limits to what your contracts require." },
+        { "title": "Claims-made coverage", "text": "Professional liability is usually written on a claims-made basis. When you change carriers, we check that your retroactive date carries over so past work stays covered." },
+        { "title": "Client data", "text": "If you keep client records or payment details, we quote cyber liability alongside your E&O." }
+      ]
     },
     {
       "name": "Manufacturing",
@@ -1804,7 +1846,13 @@
         "Business income and extra expense",
         "Inland marine (goods in transit)"
       ],
-      "ky_notes": "Kentucky manufacturers with distribution outside the state need product liability coverage that matches their distribution footprint. Workers comp rates vary significantly by manufacturing type."
+      "ky_notes": "Kentucky manufacturers with distribution outside the state need product liability coverage that matches their distribution footprint. Workers comp rates vary significantly by manufacturing type.",
+      "business_noun": "manufacturing business",
+      "why_us": [
+        { "title": "Product liability that matches where you ship", "text": "If your products are sold outside Kentucky, your product liability coverage needs to match that distribution. We ask where your products go before we quote." },
+        { "title": "Equipment breakdown and lost income", "text": "A breakdown on the line can stop production. Equipment breakdown and business income coverage can pay for the repair and the income lost while you are down." },
+        { "title": "Goods in transit", "text": "Inland marine coverage protects products and materials while they are on the road between your plant and your customers." }
+      ]
     }
   ]
 }
