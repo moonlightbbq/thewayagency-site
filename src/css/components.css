@@ -342,6 +342,12 @@ div.lob-card:hover{transform:none;box-shadow:none}
 @media(max-width:900px){.process{grid-template-columns:1fr;gap:var(--space-xl)}}
 @media(max-width:480px){.process__step{grid-template-columns:2.5rem minmax(0,1fr)}.process__step::before{font-size:var(--text-2xl)}}
 
+/* ── Home: Areas we serve. The licence sentence's team link sits in running text: underlined, not marked by colour
+   alone (WCAG 1.4.1), in navy like the other in-text links on home (.process__step a), because --blue on this
+   background is 3:1. The sitewide link colour waits on D8; A11Y-12's in-text rule would cover the underline too. ── */
+.areas__intro a{color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.areas__intro a:hover{color:var(--blue-dark)}
+
 /* ── Home: Our standard (BEN-11). The About page's conduct promise as a pull quote with the
    three promises beside it; left-aligned, so the page stops repeating one centred block ── */
 .standard__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}

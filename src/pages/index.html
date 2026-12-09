@@ -190,9 +190,10 @@
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
-      <!-- BEN-02: the H1 is the offer, the subtitle the proof (independent, local first, call or text). True facts only. -->
-      <h1 class="hero__title hero__title--sentence" data-i18n="hero.title">Local agents who shop several insurance companies for you</h1>
-      <p class="hero__subtitle" data-i18n="hero.subtitle">An independent agency for families and businesses in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio, and Tennessee. Call or text a licensed agent, and we compare the insurance companies we're appointed with to find what fits.</p>
+      <!-- BEN-02: the H1 is the offer, the subtitle the proof (independent, the two towns first, call or text). True facts only:
+           every staff member holds a KY licence (data/team.json). No person is described as local (RW-D10, LOCAL-05; claims-scan local-agent rule). -->
+      <h1 class="hero__title hero__title--sentence" data-i18n="hero.title">Licensed agents who shop several insurance companies for you</h1>
+      <p class="hero__subtitle" data-i18n="hero.subtitle">An independent agency for families and businesses in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee. Call or text us with a question, or get a quote online.</p>
       <!-- Held while the hero-cta-v2 A/B test runs (owner decision D1, UX-07): these two
            buttons stay as they are. When the test ends, "Learn About Us" gives way to the
            call + text pair (UX-01; tests/cta-label.test.js). -->
@@ -303,7 +304,7 @@
         <div class="section-header">
           <p class="section-header__eyebrow">Areas we serve</p>
           <h2 id="areas-we-serve-title">Insurance help in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee</h2>
-          <p>The Way Agency is an independent insurance agency licensed in Kentucky, Indiana, Ohio and Tennessee. We serve families and businesses in Owensboro and Daviess County, Mt. Washington and Bullitt County, and clients elsewhere in Kentucky, Indiana, Ohio and Tennessee. We do not operate a public storefront. We work with clients by phone, text and email.</p>
+          <p class="areas__intro">The Way Agency is an independent insurance agency licensed in Kentucky, Indiana, Ohio and Tennessee. Each agent's licensed states are listed on our <a href="/about/team">team page</a>. We serve families and businesses in Owensboro and Daviess County, Mt. Washington and Bullitt County, and clients elsewhere in Kentucky, Indiana, Ohio and Tennessee. We do not operate a public storefront. We work with clients by phone, text and email.</p>
         </div>
         <div class="grid grid--2 grid--narrow">
           <a href="/insurance/owensboro-ky" class="card">
@@ -329,7 +330,7 @@
         <div class="process">
           <div class="process__intro">
             <h2 id="how-it-works-title">The Way insurance gets done</h2>
-            <p>We're an independent agency, appointed with several insurance companies, so we can compare them for you instead of selling you one company's policy.</p>
+            <p>Independent means you are not tied to one insurance company. If your needs or your price change at renewal, we can move you to another company without you changing agents.</p>
             <p class="process__note">We respond within one business day <span class="process__hours">(Mon–Fri, 9:00 AM – 5:00 PM)</span>.</p>
           </div>
           <ol class="process__steps">
