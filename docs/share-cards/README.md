@@ -2,7 +2,7 @@
 
 `cards.html` is the source of the nine 1200x630 share cards in
 `src/assets/images/share/`. Each `<div class="card" id="card-<family>">` is one card:
-navy, the TWA logo (the mark in colour plus the white wordmark), the section name in
+navy, the TWA reverse logo (`logo-horizontal-white.png`, all white, as in the site footer), the section name in
 Montserrat 600, `thewayagency.com`, the mark as a large device, and a blue/cyan/green
 band. No photos, no claims: the only words are the section name (home: the site's own
 H1, "The Way Insurance Gets Done").

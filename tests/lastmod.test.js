@@ -50,6 +50,63 @@ describe('content hash', () => {
   });
 });
 
+describe('content region: the hero before <main> counts, site chrome does not', () => {
+  const site = (hero, main, { nav = '<a href="/personal/">Personal</a>', footer = '<p>Mon-Fri</p>' } = {}) => `<!doctype html><html><head><title>T</title></head><body>
+<a class="skip-link" href="#main">Skip to main content</a><nav class="nav" id="nav"><ul><li>${nav}</li></ul><nav class="sub"><a href="/x">X</a></nav></nav>
+<section class="hero"><h1>${hero}</h1><nav aria-label="Breadcrumb"><a href="/">Home</a></nav></section><main id="main">${main}</main><footer class="footer">${footer}</footer></body></html>`;
+
+  test('an edit to the hero (H1, intro, breadcrumbs) moves the hash', () => {
+    assert.notEqual(L.contentHash(site('Three States', '<p>Body</p>')), L.contentHash(site('Four States', '<p>Body</p>')));
+    assert.equal(L.contentText(site('Four States', '<p>Body</p>')), 'T Four States Home Body');
+  });
+
+  test('the site nav (nested navs included), the skip link and the footer do not', () => {
+    const base = L.contentHash(site('Hero', '<p>Body</p>'));
+    assert.equal(L.contentHash(site('Hero', '<p>Body</p>', { nav: '<a href="/life/">Life</a>' })), base);
+    assert.equal(L.contentHash(site('Hero', '<p>Body</p>', { footer: '<p>Mon-Sat</p>' })), base);
+  });
+
+  test('a page without the site nav counts from <main>', () => {
+    const bare = (hero) => `<title>T</title><body><section>${hero}</section><main><p>Body</p></main></body>`;
+    assert.equal(L.contentHash(bare('One')), L.contentHash(bare('Two')));
+    assert.equal(L.contentText(bare('One')), 'T Body');
+  });
+});
+
+describe('blocks that are not the page\'s own words', () => {
+  const guides = (...posts) => `<section class="link-block" data-links="guides" aria-label="Guides"><h2>Guides</h2><ul class="link-list">${posts.map((p) => `<li><a href="/blog/${p}">${p}</a></li>`).join('')}</ul></section>`;
+  const body = (extra) => `<h1>Life insurance</h1><p>Term and whole life.</p>${extra}<p>Call us.</p>`;
+
+  test('a Guides list gaining a post (a blog publish) does not move the hash', () => {
+    assert.equal(L.contentHash(page('/life/', body(guides('a')))), L.contentHash(page('/life/', body(guides('a', 'b')))));
+    assert.equal(L.contentHash(page('/life/', body(guides('a')))), L.contentHash(page('/life/', body(''))));
+    const local = '<section class="link-block local-help" data-links="local-help"><h2>Local help</h2><p>Owensboro</p></section>';
+    assert.equal(L.contentHash(page('/life/', body(local))), L.contentHash(page('/life/', body(''))));
+  });
+
+  test('review cards and the hub rating line (weekly sync) do not move it', () => {
+    const card = (who) => `<div class="testimonial-card"><span class="testimonial-card__quote-mark">&ldquo;</span><div class="testimonial-card__stars"><svg></svg></div><p class="testimonial-card__text">Great help</p><p class="testimonial-card__author">${who}</p></div>`;
+    assert.equal(L.contentHash(page('/', body(card('A. Client')))), L.contentHash(page('/', body(card('B. Client') + card('C. Client')))));
+    const rating = (n) => `<p class="hub-rating">Rated 4.9 on Google from ${n} reviews · <a href="https://g.example">Read the reviews on Google</a></p>`;
+    assert.equal(L.contentHash(page('/insurance/owensboro-ky', body(rating(33)))), L.contentHash(page('/insurance/owensboro-ky', body(rating(34)))));
+  });
+
+  test('a block is removed whole, nested elements included, and the words after it still count', () => {
+    const badge = (n) => `<div class="review-badge review-badge--section"><div class="inner"><div>${n} reviews</div></div><span>4.9</span></div>`;
+    assert.equal(L.contentText(page('/x', `<p>Before</p>${badge(33)}<p>After</p>`)), 'SYNTHETIC Before After');
+    assert.notEqual(L.contentHash(page('/x', `${badge(33)}<p>After</p>`)), L.contentHash(page('/x', `${badge(33)}<p>After, edited</p>`)));
+  });
+
+  test('only the exact class token on the listed tag; an unclosed block is left in', () => {
+    assert.match(L.contentText(page('/x', '<section class="link-blocks"><p>Kept</p></section>')), /Kept/);
+    assert.match(L.contentText(page('/x', '<section data-class="link-block"><p>Kept</p></section>')), /Kept/);
+    assert.match(L.contentText(page('/x', '<div class="link-block"><p>Kept</p></div>')), /Kept/);
+    assert.match(L.contentText(page('/x', '<section class="hero"><p>Kept</p></section>')), /Kept/);
+    assert.equal(L.stripBlocks('<p>A</p><section class="link-block"><p>B</p>', 'section', 'link-block'), '<p>A</p><section class="link-block"><p>B</p>');
+    assert.deepEqual(L.NOT_CONTENT.map((b) => `${b.tag}.${b.cls}`), ['div.review-badge', 'p.hub-rating', 'div.testimonial-card', 'section.link-block']);
+  });
+});
+
 describe('recorded dates', () => {
   const html = page('/about/', '<p>About us</p>');
   const manifest = { pages: { '/about/': { lastmod: '2026-10-03', hash: L.contentHash(html) } } };
@@ -161,6 +218,20 @@ describe('data/lastmod.json and the build', () => {
     assert.ok(routes.includes('/') && routes.includes('/insurance/owensboro-ky') && routes.includes('/insurance/mt-washington-ky'));
     assert.ok(!routes.includes('/blog/'), '/blog/ dates itself from its newest post');
     for (const r of own) assert.ok(!routes.includes(r), r);
+  });
+
+  // The guard that keeps coverage from eroding: a change to a page's words, a
+  // new page or a removed one fails CI until the same change records the date it
+  // ships (the date of the change, so honest; the build never picks one).
+  test('every sitemap page that states no date has a current record (refresh with lastmod-manifest.js)', () => {
+    const { manifestPages } = require('../scripts/lastmod-manifest');
+    const pages = manifestPages(BUILD);
+    const stale = pages.filter((p) => !L.recordedLastmod(manifest, p.route, p.html)).map((p) => p.route);
+    const gone = Object.keys(manifest.pages).filter((r) => !pages.some((p) => p.route === r));
+    assert.deepEqual({ stale, gone }, { stale: [], gone: [] },
+      'data/lastmod.json is out of date for these routes. Record the day the change ships: '
+      + 'node scripts/build.js && node scripts/lastmod-manifest.js --date YYYY-MM-DD --write '
+      + '(without --write it prints the new file to stdout).');
   });
 
   test('pages that state no date get none from anywhere but a matching record', () => {

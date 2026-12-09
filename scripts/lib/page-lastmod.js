@@ -17,16 +17,30 @@
  * stamps its own time. Refresh the file with scripts/lastmod-manifest.js after a
  * content change (it sets the date you give it on the pages whose hash moved).
  *
- * What counts as content: the page <title> plus the visible text of <main>
- * (tags, scripts, styles and comments removed, entities decoded, whitespace
- * collapsed). Markup, class, link-form and head changes do not move the hash; a
- * word that a visitor reads does. The Google rating badge is left out: its
- * review count changes with each weekly sync, which is not an edit to the page.
+ * What counts as content: the page <title> plus the visible text from the end
+ * of the site navigation (<nav id="nav">) to the end of <main>, so the hero
+ * (H1, intro, breadcrumbs), which most templates put just before <main>, counts
+ * too; a page without that nav counts from <main>. Tags, scripts, styles and
+ * comments are removed, entities decoded, whitespace collapsed. Markup, class, link-form and head changes do not move the hash; a
+ * word that a visitor reads does. NOT_CONTENT lists the blocks inside <main>
+ * that are left out because they change without anyone editing the page: the
+ * Google rating and review cards (the weekly review sync) and the generated
+ * link blocks (a "Guides" list gains a link when a blog post publishes). Each is
+ * removed whole, nested elements included. Leaving a block out can only keep an
+ * older date; it never makes a date newer than the page's last real edit.
+ *
+ * Keeping it current: tests/lastmod.test.js fails while any page's record is
+ * missing or stale, so the change that edits a page also records its date:
+ *   node scripts/build.js && node scripts/lastmod-manifest.js --date <the day it ships> --write
+ * (in the sandbox, which runs on a copy: redirect stdout into data/lastmod.json
+ * instead of --write).
  *
  * The first dates (2026-12-09) came from the site's own history: every
  * first-parent commit of main from 2026-03-27 to 909f295 was built, and each
  * page's date is the commit date (UTC) of the last commit that changed its text
- * by this definition.
+ * by this definition (e.g. /about/locations: 2026-11-15, when its hero went from
+ * "Three States" to "Four States"; /life/ and /health/: 2026-05-16, as their
+ * 2026-10-03 change only added the generated Guides block).
  *
  * Dependency-free: validate-build.js loads it on Node 18 without npm ci.
  */
@@ -56,19 +70,87 @@ function decodeEntities(s) {
   });
 }
 
-/** The words a visitor reads on the page: <title> + the text of <main>. */
+/**
+ * Blocks inside <main> that are not the page's own words. Each entry is a tag
+ * and a class token; the element carrying that class is removed with
+ * everything inside it.
+ */
+const NOT_CONTENT = [
+  // Google rating badge (scripts/lib/review-badge.js): review count synced weekly.
+  { tag: 'div', cls: 'review-badge' },
+  // Hub rating line (scripts/builders/hub-proof.js): same weekly sync.
+  { tag: 'p', cls: 'hub-rating' },
+  // Review cards: generated pages fill them from data/testimonials.json, which
+  // the weekly review sync appends to.
+  { tag: 'div', cls: 'testimonial-card' },
+  // Generated navigation (scripts/builders/internal-links.js): "Guides" lists
+  // only the posts published in this build, so a blog publish changes it.
+  { tag: 'section', cls: 'link-block' },
+];
+
+/** The value of attribute `name` in an opening tag's attribute text, or null. */
+function attr(attrs, name) {
+  const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(attrs);
+  return m ? (m[1] !== undefined ? m[1] : m[2]) : null;
+}
+const hasClass = (attrs, cls) => (attr(attrs, 'class') || '').split(/\s+/).includes(cls);
+
+/** Index just past the </tag> that closes an element whose opening tag ends at `from` (nesting counted), or -1. */
+function elementEnd(src, tag, from) {
+  const edge = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+  edge.lastIndex = from;
+  let depth = 1;
+  let t;
+  while ((t = edge.exec(src))) {
+    depth += t[1] ? -1 : 1;
+    if (depth === 0) return edge.lastIndex;
+  }
+  return -1;
+}
+
+/** body with every <tag class="... cls ..."> element removed whole (nesting counted). */
+function stripBlocks(body, tag, cls) {
+  const open = new RegExp(`<${tag}\\b([^>]*)>`, 'gi');
+  let out = '';
+  let pos = 0;
+  let m;
+  while ((m = open.exec(body))) {
+    if (!hasClass(m[1], cls)) continue;
+    const end = elementEnd(body, tag, open.lastIndex);
+    if (end < 0) break; // never closed: leave the rest as it is
+    out += `${body.slice(pos, m.index)} `;
+    pos = end;
+    open.lastIndex = end;
+  }
+  return out + body.slice(pos);
+}
+
+/** The page's own part: from the end of the site nav (else from <main>) to </main>. */
+function contentRegion(src) {
+  const end = src.lastIndexOf('</main>');
+  let start = -1;
+  const nav = /<nav\b([^>]*)>/gi;
+  let m;
+  while ((m = nav.exec(src))) {
+    if (attr(m[1], 'id') !== 'nav') continue;
+    const e = elementEnd(src, 'nav', nav.lastIndex);
+    if (e >= 0 && e < end) start = e;
+    break;
+  }
+  if (start < 0) start = src.search(/<main[\s>]/i);
+  return start >= 0 && end > start ? src.slice(start, end) : src;
+}
+
+/** The words a visitor reads on the page: <title> + the hero and <main> (contentRegion). */
 function contentText(html) {
   const src = String(html);
   const title = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(src) || [null, ''])[1];
-  const start = src.search(/<main[\s>]/i);
-  const end = src.lastIndexOf('</main>');
-  let body = start >= 0 && end > start ? src.slice(start, end) : src;
+  let body = contentRegion(src);
   body = body
     .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-    // The Google rating badge (scripts/lib/review-badge.js): synced weekly, not an edit.
-    .replace(/<div class="review-badge\b[^"]*"[^>]*>[\s\S]*?<\/div>/g, ' ')
-    .replace(/<[^>]+>/g, ' ');
+    .replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, ' ');
+  for (const { tag, cls } of NOT_CONTENT) body = stripBlocks(body, tag, cls);
+  body = body.replace(/<[^>]+>/g, ' ');
   return decodeEntities(`${title} \n ${body}`).replace(/[\s ]+/g, ' ').trim();
 }
 
@@ -133,6 +215,9 @@ function refreshManifest(manifest, pages, date) {
 module.exports = {
   MANIFEST_PATH,
   FIRST_DAY,
+  NOT_CONTENT,
+  stripBlocks,
+  contentRegion,
   contentText,
   contentHash,
   decodeEntities,
