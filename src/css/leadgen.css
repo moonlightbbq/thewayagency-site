@@ -502,6 +502,10 @@
 button.sticky-cta__link { font-family: inherit; line-height: inherit; cursor: pointer; -webkit-appearance: none; appearance: none }
 .sticky-cta__link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px }
 .sticky-cta__link--primary:focus-visible { outline-color: var(--white) }
+/* The bar is built on phones and tablets (app.js FLOAT_MOBILE_MAX). Wider than
+   that (a tablet turned to landscape, a window made wider) it hides and the
+   chat bubble takes over, so one chat launcher shows at any width. */
+@media (min-width: 769px) { .sticky-cta { display: none } }
 /* Four items on a phone: icons sit over their labels so "Get a Quote" keeps one line. */
 @media (max-width: 479px) {
   .sticky-cta--with-chat { gap: 6px; padding-left: 12px; padding-right: 12px }

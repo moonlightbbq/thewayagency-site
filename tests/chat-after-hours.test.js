@@ -8,8 +8,9 @@
  * chatbot_opened is pushed only after a click.
  *
  * The teaser never covers the hero (site review 2026-12: UX-12, BEN-16, VIS-07,
- * DES-15): it shows only on wider screens (on a phone the chat is docked in the
- * sticky bar), only once the visitor has scrolled past the hero, once per visit,
+ * DES-15): it shows only on wide, tall screens with a mouse (on a phone the chat
+ * is docked in the sticky bar; a phone on its side or a touch-only tablet gets no
+ * pill over its content), only once the visitor has scrolled past the hero, once per visit,
  * as a <button>, and the bubble carries no fake "unread" dot.
  *
  * Drives the real scripts, concatenated as the build does (business-hours.js +
@@ -31,14 +32,16 @@ const AFTER_HOURS = '2026-10-04T02:00:00Z'; // Sat 22:00 ET (21:00 CT)
 const IN_HOURS = '2026-10-06T16:00:00Z'; // Tue 12:00 ET
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function loadApp({ url = 'https://www.thewayagency.com/insurance/owensboro-ky', body = '', width = 1366, now = AFTER_HOURS, session = {} } = {}) {
+async function loadApp({ url = 'https://www.thewayagency.com/insurance/owensboro-ky', body = '', width = 1366, height = 900, touch = false, now = AFTER_HOURS, session = {} } = {}) {
   const dom = new JSDOM(`<!DOCTYPE html><html><head></head><body><section class="hero"><h1 class="hero__title">t</h1></section>${body}</body></html>`, {
     url, runScripts: 'outside-only', pretendToBeVisual: true,
     beforeParse(w) {
       for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
       Object.defineProperty(w, 'innerWidth', { value: width, configurable: true });
+      Object.defineProperty(w, 'innerHeight', { value: height, configurable: true });
       w.fetch = (u) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(String(u).includes('/api/status') ? { chatEnabled: true } : {}) });
-      w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+      // touch: a touch-only screen, as '(hover: none) and (pointer: coarse)' reports it.
+      w.matchMedia = (q) => ({ matches: touch && /hover:\s*none/.test(q) && /pointer:\s*coarse/.test(q), addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
       w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
       w.scrollTo = () => {};
       const D = w.Date;
@@ -128,6 +131,30 @@ describe('after-hours chat', () => {
       } finally { w.close(); }
     });
   }
+
+  for (const [name, opts] of [
+    ['a phone on its side (844x390)', { width: 844, height: 390 }],
+    ['a large phone on its side (932x430)', { width: 932, height: 430 }],
+    ['a touch-only tablet in landscape (1180x820)', { width: 1180, height: 820, touch: true }],
+  ]) {
+    test(`${name}: no teaser pill over the content`, async () => {
+      const w = await loadApp(opts);
+      try {
+        scrollTo(w, 1200);
+        await sleep(50);
+        assert.equal(teaser(w), false);
+        assert.equal(panelOpen(w), false);
+      } finally { w.close(); }
+    });
+  }
+
+  test('the teaser CSS stays hidden on narrow, short and touch-only screens too (after a resize or rotation)', async () => {
+    const w = await loadApp();
+    try {
+      const css = [...w.document.querySelectorAll('style')].map((s) => s.textContent).join('');
+      assert.match(css, /@media\(max-width:768px\),\(max-height:500px\),\(hover:none\) and \(pointer:coarse\)\{\.twa-cb-teaser\{display:none\}\}/);
+    } finally { w.close(); }
+  });
 
   for (const [name, opts] of [
     ['/contact', { url: 'https://www.thewayagency.com/contact', body: '<form id="contactForm"><input id="c_fname"></form>' }],

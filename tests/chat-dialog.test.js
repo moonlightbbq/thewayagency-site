@@ -10,7 +10,11 @@
  *   message (welcome, reply, error, confirmation) is said once through a polite
  *   live region.
  * - On a phone the chat docks into the sticky bar as a fourth item, so no bubble
- *   floats over the page; a template without the bar's stylesheet keeps the bubble.
+ *   floats over the page; a template without the bar's stylesheet keeps the
+ *   bubble, but only once the page has scrolled past the first viewport. Above
+ *   the breakpoint the bar hides and the bubble is the one launcher, also after
+ *   a resize. Escape closes the side panel only while focus is the chat's.
+ * - A phone on its side (a short viewport) gets the full-screen, modal panel.
  * - While a fixed layer shows at the bottom, <html> gets scroll-padding-bottom
  *   so keyboard focus is never hidden under it, and the page gets bottom padding
  *   equal to the bar.
@@ -36,11 +40,12 @@ const IN_HOURS = '2026-10-06T16:00:00Z'; // Tue 12:00 ET: no after-hours teaser
 const BAR_CSS = '<style>.sticky-cta{position:fixed;bottom:0;left:0;right:0}</style>';
 
 /** reply: SAGE's streamed answer to a posted message; 'fail' answers HTTP 500. */
-async function loadApp({ url = 'https://www.thewayagency.com/personal/auto', width = 1366, head = '', body = '', reply = 'Thanks! We can help.' } = {}) {
+async function loadApp({ url = 'https://www.thewayagency.com/personal/auto', width = 1366, height = 900, head = '', body = '', reply = 'Thanks! We can help.' } = {}) {
   const dom = new JSDOM(`<!DOCTYPE html><html><head>${head}</head><body><main><section class="hero"><h1>t</h1><a id="heroCta" href="/intake/">Get a Quote</a></section>${body}</main></body></html>`, {
     url, runScripts: 'outside-only', pretendToBeVisual: true,
     beforeParse(w) {
       Object.defineProperty(w, 'innerWidth', { value: width, configurable: true });
+      Object.defineProperty(w, 'innerHeight', { value: height, configurable: true });
       w.TextDecoder = TextDecoder;
       w.fetch = (u) => {
         const s = String(u);
@@ -79,6 +84,57 @@ function scrollTo(w, y) {
   Object.defineProperty(w, 'scrollY', { value: y, configurable: true });
   w.dispatchEvent(new w.Event('scroll'));
 }
+function resizeTo(w, width, height = w.innerHeight) {
+  Object.defineProperty(w, 'innerWidth', { value: width, configurable: true });
+  Object.defineProperty(w, 'innerHeight', { value: height, configurable: true });
+  w.dispatchEvent(new w.Event('resize'));
+}
+
+/**
+ * jsdom's getComputedStyle skips @media rules, so this works out an element's
+ * `display` from the chat's injected stylesheet the way a browser would at a
+ * given viewport: media queries (min/max-width, max-height, hover/pointer)
+ * evaluated, then specificity, then source order. Enough for the chat's own
+ * selectors (classes, tags, :not()).
+ */
+function mediaMatches(text, { width, height, touch = false }) {
+  return text.split(',').some((q) => q.trim().split(/\s+and\s+/).every((f) => {
+    const m = f.replace(/[()\s]/g, '').match(/^([\w-]+):(.+)$/);
+    if (!m) return false;
+    const [, k, v] = m;
+    if (k === 'max-width') return width <= parseFloat(v);
+    if (k === 'min-width') return width >= parseFloat(v);
+    if (k === 'max-height') return height <= parseFloat(v);
+    if (k === 'hover') return v === 'none' ? touch : !touch;
+    if (k === 'pointer') return v === 'coarse' ? touch : !touch;
+    return false; // prefers-reduced-motion and the like: off
+  }));
+}
+function specificity(sel) {
+  const ids = (sel.match(/#[\w-]+/g) || []).length;
+  const cls = (sel.match(/\.[\w-]+|:(?!not\()[\w-]+|\[[^\]]*\]/g) || []).length;
+  const tags = (sel.match(/(?:^|[\s>+~(])[a-z][\w-]*/g) || []).length;
+  return ids * 10000 + cls * 100 + tags;
+}
+function displayAt(w, el, viewport) {
+  let best = null;
+  let order = 0;
+  const walk = (rules, active) => {
+    for (const r of rules) {
+      if (r.media) { walk(r.cssRules, active && mediaMatches(r.media.mediaText, viewport)); continue; }
+      if (!r.selectorText || !r.style || !r.style.display) continue;
+      order++;
+      for (const sel of r.selectorText.split(',')) {
+        if (/:(hover|focus|focus-visible|active)\b/.test(sel) || !el.matches(sel.trim())) continue;
+        const rank = specificity(sel.trim()) * 1e4 + order;
+        if (active && (!best || rank >= best.rank)) best = { rank, display: r.style.display };
+      }
+    }
+  };
+  for (const sheet of w.document.styleSheets) walk(sheet.cssRules, true);
+  return best ? best.display : 'inline';
+}
+const bubbleDisplay = (w, vp) => displayAt(w, $(w, '.twa-cb-bubble'), vp);
 
 describe('chat dialog semantics (A11Y-09)', () => {
   test('the panel is a dialog named by its header; the bubble says what it controls', async () => {
@@ -120,6 +176,35 @@ describe('chat dialog semantics (A11Y-09)', () => {
       assert.equal(isOpen(w), false);
       assert.equal(b.getAttribute('aria-expanded'), 'false');
       assert.equal(w.document.activeElement, b, 'focus was lost on close');
+    } finally { w.close(); }
+  });
+
+  test('desktop: with focus moved on into the page, Escape leaves the side panel open and focus where it is', async () => {
+    const w = await loadApp();
+    try {
+      $(w, '.twa-cb-bubble').click();
+      const cta = $(w, '#heroCta');
+      cta.focus();
+      esc(w);
+      assert.equal(isOpen(w), true, 'Escape meant for the page closed the chat');
+      assert.equal(w.document.activeElement, cta, 'focus was pulled to the bubble');
+      // Back in the panel, Escape closes it again.
+      input(w).focus();
+      esc(w);
+      assert.equal(isOpen(w), false);
+      assert.equal(w.document.activeElement, $(w, '.twa-cb-bubble'));
+    } finally { w.close(); }
+  });
+
+  test('desktop: the close button does not move focus that has left the chat', async () => {
+    const w = await loadApp();
+    try {
+      $(w, '.twa-cb-bubble').click();
+      const cta = $(w, '#heroCta');
+      cta.focus();
+      $(w, '.twa-cb-close').click(); // a mouse click: focus stays on the page link
+      assert.equal(isOpen(w), false);
+      assert.equal(w.document.activeElement, cta);
     } finally { w.close(); }
   });
 
@@ -187,9 +272,13 @@ describe('phone layout: chat docked in the sticky bar (DES-15, UX-12, VIS-07)', 
       assert.equal(chat.getAttribute('aria-expanded'), 'false');
       assert.ok(bar.classList.contains('sticky-cta--with-chat'));
       assert.ok(w.document.documentElement.classList.contains('twa-cb-docked'));
-      // The rule that hides the bubble is scoped to the docked class and the phone breakpoint.
+      // Docked: no bubble at the phone breakpoint, scrolled or not; the bubble is back above it.
+      assert.equal(bubbleDisplay(w, { width: 390, height: 844 }), 'none');
+      scrollTo(w, 900);
+      assert.equal(bubbleDisplay(w, { width: 390, height: 844 }), 'none');
+      assert.equal(bubbleDisplay(w, { width: 768, height: 1024 }), 'none');
+      assert.equal(bubbleDisplay(w, { width: 1000, height: 800 }), 'flex');
       const css = [...w.document.querySelectorAll('style')].map((s) => s.textContent).join('');
-      assert.match(css, /@media\(max-width:768px\)\{html\.twa-cb-docked \.twa-cb-bubble\{display:none\}\}/);
       assert.doesNotMatch(css, /\.twa-cb-bubble\{bottom:calc\(80px/, 'the bubble no longer floats 80 px up over the page');
     } finally { w.close(); }
   });
@@ -221,11 +310,87 @@ describe('phone layout: chat docked in the sticky bar (DES-15, UX-12, VIS-07)', 
     } finally { w.close(); }
   });
 
-  test('a template whose bar is not styled as a fixed bar keeps the bubble (no dock)', async () => {
+  test('a template whose bar is not styled as a fixed bar keeps the bubble, but never in the first viewport', async () => {
     const w = await loadApp({ width: 390 });
     try {
       assert.equal($(w, '#stickyMobileCTA .sticky-cta__link--chat'), null);
       assert.equal(w.document.documentElement.classList.contains('twa-cb-docked'), false);
+      const phone = { width: 390, height: 844 };
+      assert.equal(bubbleDisplay(w, phone), 'none', 'bubble over the first viewport on a page without the bar');
+      scrollTo(w, 300);
+      assert.equal(bubbleDisplay(w, phone), 'none');
+      scrollTo(w, 900);
+      assert.equal(bubbleDisplay(w, phone), 'flex', 'the bubble shows past the first viewport, like the bar');
+      scrollTo(w, 0);
+      assert.equal(bubbleDisplay(w, phone), 'none');
+      // Wider screens: the bubble from the start.
+      assert.equal(bubbleDisplay(w, { width: 1366, height: 900 }), 'flex');
+    } finally { w.close(); }
+  });
+
+  test('the reveal uses the bar\'s own scroll threshold', () => {
+    const src = read('src/js/app.js');
+    assert.match(src, /const FLOAT_REVEAL_Y = 400;/);
+    assert.match(src, /window\.scrollY > FLOAT_REVEAL_Y;\n\s+if \(shouldShow && !shown\)/, 'the sticky bar reveals at FLOAT_REVEAL_Y');
+    assert.match(src, /classList\.toggle\('twa-cb-reveal', window\.scrollY > FLOAT_REVEAL_Y\)/);
+  });
+
+  test('above the breakpoint the bar hides, so one chat launcher shows at any width', () => {
+    const app = read('src/js/app.js');
+    const max = Number(app.match(/const FLOAT_MOBILE_MAX = (\d+);/)[1]);
+    const css = read('src/css/leadgen.css');
+    assert.match(css, new RegExp(`@media \\(min-width: ${max + 1}px\\) \\{ \\.sticky-cta \\{ display: none \\} \\}`));
+  });
+
+  test('phone page widened past the breakpoint (tablet turned): the bar stops reserving space and the bubble takes over', async () => {
+    const w = await loadApp({ width: 390, head: BAR_CSS });
+    try {
+      scrollTo(w, 900);
+      assert.equal(w.document.body.style.paddingBottom, '64px');
+      resizeTo(w, 1000, 700);
+      assert.equal(w.document.body.style.paddingBottom, '', 'padding for a bar that is hidden');
+      assert.equal(bubbleDisplay(w, { width: 1000, height: 700 }), 'flex');
+      resizeTo(w, 390, 844);
+      assert.equal(w.document.body.style.paddingBottom, '64px');
+      assert.equal(bubbleDisplay(w, { width: 390, height: 844 }), 'none');
+    } finally { w.close(); }
+  });
+
+  test('chat open while the viewport changes: modal on a phone, not modal on a wide screen', async () => {
+    const w = await loadApp({ width: 390, head: BAR_CSS });
+    try {
+      scrollTo(w, 900);
+      $(w, '#stickyMobileCTA .sticky-cta__link--chat').click();
+      assert.equal(panel(w).getAttribute('aria-modal'), 'true');
+      resizeTo(w, 1000, 700);
+      assert.equal(isOpen(w), true);
+      assert.equal(panel(w).hasAttribute('aria-modal'), false);
+      assert.equal($(w, 'main').hasAttribute('inert'), false);
+      assert.equal(w.document.body.style.overflow, '');
+      assert.equal($(w, '#stickyMobileCTA').style.display, '');
+      assert.equal(w.document.activeElement, input(w), 'focus stays in the panel');
+      // And back: focus left out in the page comes into the modal dialog.
+      $(w, '#heroCta').focus();
+      resizeTo(w, 390, 844);
+      assert.equal(panel(w).getAttribute('aria-modal'), 'true');
+      assert.ok($(w, 'main').hasAttribute('inert'));
+      assert.equal(w.document.activeElement, input(w));
+    } finally { w.close(); }
+  });
+
+  test('a phone on its side (short viewport) gets the full-screen panel, modal, with its header on screen', async () => {
+    const w = await loadApp({ width: 844, height: 390 });
+    try {
+      $(w, '.twa-cb-bubble').click();
+      assert.equal(panel(w).getAttribute('aria-modal'), 'true');
+      assert.ok($(w, 'main').hasAttribute('inert'));
+      esc(w);
+      assert.equal(isOpen(w), false);
+      assert.equal($(w, 'main').hasAttribute('inert'), false);
+      const css = [...w.document.querySelectorAll('style')].map((s) => s.textContent).join('');
+      assert.match(css, /@media\(max-width:768px\),\(max-height:500px\)\{\.twa-cb-panel\.open\{position:fixed;top:0;left:0;right:0;bottom:0;/);
+      // Between 500 and 586 px tall the floating panel still fits under the top.
+      assert.match(css, /\.twa-cb-panel\{[^}]*height:480px;[^}]*max-height:calc\(100dvh - 106px\)/);
     } finally { w.close(); }
   });
 
