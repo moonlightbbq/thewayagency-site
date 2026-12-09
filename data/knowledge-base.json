@@ -205,7 +205,7 @@
     {
       "id": "auto-teen-driver",
       "question": "How much does it cost to add a teen driver to my auto insurance?",
-      "answer": "Adding a teen driver typically increases your annual premium by $1,500 to $3,500. Many carriers offer a good student discount (usually for a B average or better). Completing a state-approved driver training course also helps. We shop multiple carriers because teen driver surcharges vary significantly  -  some carriers are much more competitive for households with young drivers.",
+      "answer": "Adding a teen driver typically increases your annual premium by $1,500 to $3,500. Many carriers offer a good student discount (usually for a B average or better). Completing a state-approved driver training course also helps. We shop multiple carriers because teen driver surcharges vary significantly: some carriers are much more competitive for households with young drivers.",
       "category": "personal",
       "product": "auto",
       "related_products": [],
@@ -299,7 +299,7 @@
     {
       "id": "renters-how-much-coverage",
       "question": "How much renters insurance coverage do I need?",
-      "answer": "Most renters need $20,000 to $50,000 in personal property coverage. Walk through your rental and add up what it would cost to replace everything  -  furniture, electronics, clothing, kitchenware. People usually underestimate by 30-50%. Also choose at least $100,000 in liability coverage; $300,000 is better and costs only a few dollars more per month.",
+      "answer": "Most renters need $20,000 to $50,000 in personal property coverage. Walk through your rental and add up what it would cost to replace everything: furniture, electronics, clothing, kitchenware. People usually underestimate by 30-50%. Also choose at least $100,000 in liability coverage; $300,000 is better and costs only a few dollars more per month.",
       "category": "personal",
       "product": "renters",
       "related_products": [],
@@ -329,7 +329,7 @@
     {
       "id": "umbrella-who-needs",
       "question": "Do I need umbrella insurance?",
-      "answer": "Umbrella insurance is recommended for anyone with significant assets to protect  -  homeowners, landlords, and anyone whose net worth exceeds their auto and home liability limits. A $1M umbrella policy typically costs $200 to $400 per year, which is one of the best values in insurance for the amount of protection it provides.",
+      "answer": "Umbrella insurance is recommended for anyone with significant assets to protect: homeowners, landlords, and anyone whose net worth exceeds their auto and home liability limits. A $1M umbrella policy typically costs $200 to $400 per year, which is one of the best values in insurance for the amount of protection it provides.",
       "category": "personal",
       "product": "umbrella",
       "tags": [
@@ -361,7 +361,7 @@
     {
       "id": "umbrella-landlord",
       "question": "Do I need umbrella insurance if I rent out property?",
-      "answer": "Yes, landlords are strongly recommended to carry umbrella insurance. A tenant or visitor injury lawsuit can easily exceed your landlord policy's liability limits. Even one rental property increases your liability exposure significantly. A $1M umbrella policy covering your rental properties typically costs $300-$500 per year  -  far less than a single legal judgment.",
+      "answer": "Yes, landlords are strongly recommended to carry umbrella insurance. A tenant or visitor injury lawsuit can easily exceed your landlord policy's liability limits. Even one rental property increases your liability exposure significantly. A $1M umbrella policy covering your rental properties typically costs $300-$500 per year, far less than a single legal judgment.",
       "category": "personal",
       "product": "umbrella",
       "related_products": [
@@ -495,7 +495,7 @@
     {
       "id": "boat-navigational-territory",
       "question": "What navigational territory do I need on my boat insurance?",
-      "answer": "Most boat policies let you define a navigational territory  -  the waterways where you plan to use your boat. If you boat on rivers or lakes that border multiple states, make sure your policy covers navigation in all relevant states. Liability coverage of at least $300,000 is recommended, especially on waterways with heavy commercial barge traffic. Also consider towing and fuel spill liability coverage.",
+      "answer": "Most boat policies let you define a navigational territory: the waterways where you plan to use your boat. If you boat on rivers or lakes that border multiple states, make sure your policy covers navigation in all relevant states. Liability coverage of at least $300,000 is recommended, especially on waterways with heavy commercial barge traffic. Also consider towing and fuel spill liability coverage.",
       "category": "personal",
       "product": "boat",
       "related_products": [
@@ -512,7 +512,7 @@
     {
       "id": "boat-requirements",
       "question": "Is boat insurance required?",
-      "answer": "Most states do not require boat insurance by law. However, marinas require it for docking privileges, and lenders require it if you finance your boat. Even without a legal requirement, carrying at least liability coverage is essential  -  a boating accident causing injury can result in lawsuits exceeding $100,000. Policies for small boats start as low as $200 per year.",
+      "answer": "Most states do not require boat insurance by law. However, marinas require it for docking privileges, and lenders require it if you finance your boat. Even without a legal requirement, carrying at least liability coverage is essential: a boating accident causing injury can result in lawsuits exceeding $100,000. Policies for small boats start as low as $200 per year.",
       "category": "personal",
       "product": "boat",
       "related_products": [],
@@ -527,7 +527,7 @@
     {
       "id": "classic-car-agreed-value",
       "question": "What is agreed value coverage for classic cars?",
-      "answer": "Agreed value means you and the insurance company agree on your vehicle's worth when the policy is written. If the car is totaled, you receive that full agreed amount with no depreciation  -  unlike standard auto policies that pay only actual cash value. You will need an appraisal or documentation supporting the value. This is the most important feature of classic car insurance.",
+      "answer": "Agreed value means you and the insurance company agree on your vehicle's worth when the policy is written. If the car is totaled, you receive that full agreed amount with no depreciation, unlike standard auto policies that pay only actual cash value. You will need an appraisal or documentation supporting the value. This is the most important feature of classic car insurance.",
       "category": "personal",
       "product": "classic-car",
       "related_products": [],
@@ -605,7 +605,7 @@
     {
       "id": "pet-pre-existing",
       "question": "Does pet insurance cover pre-existing conditions?",
-      "answer": "No. Pet insurance does not cover pre-existing conditions  -  any illness or injury that occurred or showed symptoms before coverage started. This is why enrolling your pet when they are young and healthy gives you the broadest coverage. Some carriers distinguish between curable and incurable pre-existing conditions, potentially covering curable ones after a symptom-free waiting period.",
+      "answer": "No. Pet insurance does not cover pre-existing conditions: any illness or injury that occurred or showed symptoms before coverage started. This is why enrolling your pet when they are young and healthy gives you the broadest coverage. Some carriers distinguish between curable and incurable pre-existing conditions, potentially covering curable ones after a symptom-free waiting period.",
       "category": "personal",
       "product": "pet",
       "related_products": [],
@@ -680,7 +680,7 @@
     {
       "id": "gl-vs-professional-liability",
       "question": "What is the difference between general liability and professional liability insurance?",
-      "answer": "General liability covers bodily injury and property damage  -  someone slips in your office or you damage a client's property. Professional liability (E&O) covers financial harm from your professional services  -  bad advice, missed deadlines, or errors in your work. A consulting firm needs both: GL for physical risks at their office and professional liability for their consulting work.",
+      "answer": "General liability covers bodily injury and property damage: someone slips in your office or you damage a client's property. Professional liability (E&O) covers financial harm from your professional services: bad advice, missed deadlines, or errors in your work. A consulting firm needs both: GL for physical risks at their office and professional liability for their consulting work.",
       "category": "commercial",
       "product": "general-liability",
       "related_products": [
@@ -697,7 +697,7 @@
     {
       "id": "gl-certificate-of-insurance",
       "question": "What is a certificate of insurance and how do I get one?",
-      "answer": "A certificate of insurance (COI) is a one-page document proving you have active coverage. Landlords, general contractors, and clients frequently request one before allowing you to work. We can issue COIs same-day at no charge  -  just tell us who needs to be listed and any specific requirements. Additional insured endorsements may be needed and are usually included at no extra cost.",
+      "answer": "A certificate of insurance (COI) is a one-page document proving you have active coverage. Landlords, general contractors, and clients frequently request one before allowing you to work. We can issue COIs same-day at no charge: just tell us who needs to be listed and any specific requirements. Additional insured endorsements may be needed and are usually included at no extra cost.",
       "category": "commercial",
       "product": "general-liability",
       "related_products": [],
@@ -764,7 +764,7 @@
     {
       "id": "cp-tenant-vs-owner",
       "question": "Do I need commercial property insurance if I lease my business space?",
-      "answer": "Yes, even if you do not own the building. Your landlord's policy covers the building structure but not your business contents  -  equipment, inventory, furniture, and improvements you have made to the space. You need a commercial property or BOP policy for your business personal property. Most leases also require you to carry liability coverage and name the landlord as additional insured.",
+      "answer": "Yes, even if you do not own the building. Your landlord's policy covers the building structure but not your business contents: equipment, inventory, furniture, and improvements you have made to the space. You need a commercial property or BOP policy for your business personal property. Most leases also require you to carry liability coverage and name the landlord as additional insured.",
       "category": "commercial",
       "product": "commercial-property",
       "related_products": [
@@ -782,7 +782,7 @@
     {
       "id": "cp-equipment-breakdown",
       "question": "Does commercial property insurance cover equipment breakdown?",
-      "answer": "Standard commercial property policies cover equipment damaged by external events like fire or theft, but not mechanical or electrical breakdown. An equipment breakdown endorsement (also called boiler and machinery) covers sudden equipment failures  -  HVAC systems, refrigeration, electrical panels, and production equipment. For restaurants, manufacturers, and any business dependent on specialized equipment, this endorsement is essential and typically costs $200-$500 per year.",
+      "answer": "Standard commercial property policies cover equipment damaged by external events like fire or theft, but not mechanical or electrical breakdown. An equipment breakdown endorsement (also called boiler and machinery) covers sudden equipment failures: HVAC systems, refrigeration, electrical panels, and production equipment. For restaurants, manufacturers, and any business dependent on specialized equipment, this endorsement is essential and typically costs $200-$500 per year.",
       "category": "commercial",
       "product": "commercial-property",
       "related_products": [],
@@ -860,7 +860,7 @@
     {
       "id": "wc-contractor-classification",
       "question": "Can I classify workers as independent contractors to avoid workers comp?",
-      "answer": "States closely scrutinize contractor classifications  -  misclassifying employees as independent contractors can result in fines and back-payment of premiums. True independent contractors are generally exempt from workers comp requirements, but the test for who qualifies varies by state. The penalties for operating without required coverage are severe. We help you understand the rules in your state.",
+      "answer": "States closely scrutinize contractor classifications, misclassifying employees as independent contractors can result in fines and back-payment of premiums. True independent contractors are generally exempt from workers comp requirements, but the test for who qualifies varies by state. The penalties for operating without required coverage are severe. We help you understand the rules in your state.",
       "category": "commercial",
       "product": "workers-compensation",
       "related_products": [],
@@ -875,7 +875,7 @@
     {
       "id": "wc-experience-modifier",
       "question": "What is a workers comp experience modifier (mod rate)?",
-      "answer": "Your experience modification rate (EMR or mod) compares your business's claims history to similar businesses in your industry. A mod of 1.0 is average. Below 1.0 means fewer claims than average and lower premiums. Above 1.0 means more claims and higher premiums. A strong safety program that reduces workplace injuries can lower your mod significantly  -  a 0.80 mod means paying 80% of the workers comp premium at a 1.0 mod.",
+      "answer": "Your experience modification rate (EMR or mod) compares your business's claims history to similar businesses in your industry. A mod of 1.0 is average. Below 1.0 means fewer claims than average and lower premiums. Above 1.0 means more claims and higher premiums. A strong safety program that reduces workplace injuries can lower your mod significantly: a 0.80 mod means paying 80% of the workers comp premium at a 1.0 mod.",
       "category": "commercial",
       "product": "workers-compensation",
       "related_products": [],
@@ -891,7 +891,7 @@
     {
       "id": "wc-cost-how-calculated",
       "question": "How is workers compensation premium calculated?",
-      "answer": "Workers comp premiums are calculated by multiplying your payroll (per $100) by your industry classification rate, then by your experience modifier. For example, an office worker classification might be $0.30 per $100 of payroll, while a roofing contractor might be $15+ per $100. Accurate employee classification is critical  -  misclassification can result in audit surprises or overpayment.",
+      "answer": "Workers comp premiums are calculated by multiplying your payroll (per $100) by your industry classification rate, then by your experience modifier. For example, an office worker classification might be $0.30 per $100 of payroll, while a roofing contractor might be $15+ per $100. Accurate employee classification is critical: misclassification can result in audit surprises or overpayment.",
       "category": "commercial",
       "product": "workers-compensation",
       "related_products": [],
@@ -924,7 +924,7 @@
     {
       "id": "cyber-small-business",
       "question": "Does a small business need cyber insurance?",
-      "answer": "If your business stores customer data  -  names, emails, payment information, health records  -  a data breach can cost tens of thousands of dollars in notification costs, legal fees, and regulatory fines. Cyber insurance covers these costs. Policies for small businesses typically start around $500 per year. While not legally required in most states, it is effectively required if you handle sensitive data or are subject to contractual obligations.",
+      "answer": "If your business stores customer data (names, emails, payment information, health records), a data breach can cost tens of thousands of dollars in notification costs, legal fees, and regulatory fines. Cyber insurance covers these costs. Policies for small businesses typically start around $500 per year. While not legally required in most states, it is effectively required if you handle sensitive data or are subject to contractual obligations.",
       "category": "commercial",
       "product": "cyber",
       "tags": [
@@ -938,7 +938,7 @@
     {
       "id": "cyber-ransomware",
       "question": "Does cyber insurance cover ransomware attacks?",
-      "answer": "Yes, most cyber insurance policies cover ransomware attacks, including the cost of forensic investigation, data recovery, business income lost during the attack, and in some cases, the ransom payment itself. Coverage for ransom payments varies by carrier and policy  -  some require prior approval before payment. Having a cyber policy also gives you access to a breach response team that can help contain the attack quickly.",
+      "answer": "Yes, most cyber insurance policies cover ransomware attacks, including the cost of forensic investigation, data recovery, business income lost during the attack, and in some cases, the ransom payment itself. Coverage for ransom payments varies by carrier and policy: some require prior approval before payment. Having a cyber policy also gives you access to a breach response team that can help contain the attack quickly.",
       "category": "commercial",
       "product": "cyber",
       "related_products": [],
@@ -969,7 +969,7 @@
     {
       "id": "cyber-requirements",
       "question": "Are there industries that require cyber insurance?",
-      "answer": "Healthcare businesses subject to HIPAA, financial services firms, and businesses handling credit card data under PCI-DSS standards face the highest regulatory risk from data breaches. While most states do not require cyber insurance for all businesses, contractual requirements are increasingly common  -  many clients and vendors now require cyber coverage as a condition of doing business. Government contracts often mandate it as well.",
+      "answer": "Healthcare businesses subject to HIPAA, financial services firms, and businesses handling credit card data under PCI-DSS standards face the highest regulatory risk from data breaches. While most states do not require cyber insurance for all businesses, contractual requirements are increasingly common: many clients and vendors now require cyber coverage as a condition of doing business. Government contracts often mandate it as well.",
       "category": "commercial",
       "product": "cyber",
       "related_products": [],
@@ -985,7 +985,7 @@
     {
       "id": "bonds-contractor",
       "question": "What surety bond do I need as a contractor?",
-      "answer": "Many states and local jurisdictions require contractors to obtain a surety bond to get licensed. The bond amount varies by license type  -  general contractors typically need a $5,000-$25,000 bond, while specialty trades may require different amounts. The bond guarantees you will follow state regulations and complete contracted work. You pay a premium of 1-5% of the bond amount annually, based on your credit and financial strength.",
+      "answer": "Many states and local jurisdictions require contractors to obtain a surety bond to get licensed. The bond amount varies by license type: general contractors typically need a $5,000-$25,000 bond, while specialty trades may require different amounts. The bond guarantees you will follow state regulations and complete contracted work. You pay a premium of 1-5% of the bond amount annually, based on your credit and financial strength.",
       "category": "commercial",
       "product": "bonds",
       "related_products": [
@@ -1002,7 +1002,7 @@
     {
       "id": "bonds-how-different",
       "question": "How is a surety bond different from insurance?",
-      "answer": "Insurance pays claims and absorbs the loss. A surety bond pays the claim but then comes back to you for reimbursement  -  it is a guarantee, not a transfer of risk. If a bond claim is paid, you owe the bonding company the full amount. Bonds protect the public or project owner, not you. This is why bond underwriting focuses heavily on your credit, finances, and ability to repay.",
+      "answer": "Insurance pays claims and absorbs the loss. A surety bond pays the claim but then comes back to you for reimbursement: it is a guarantee, not a transfer of risk. If a bond claim is paid, you owe the bonding company the full amount. Bonds protect the public or project owner, not you. This is why bond underwriting focuses heavily on your credit, finances, and ability to repay.",
       "category": "commercial",
       "product": "bonds",
       "related_products": [],
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "br-who-buys",
-      "question": "Who should purchase builders risk insurance  -  the contractor or property owner?",
+      "question": "Who should purchase builders risk insurance: the contractor or property owner?",
       "answer": "Either party can purchase builders risk, and the construction contract should specify who is responsible. Property owners often purchase it to ensure continuous coverage that transitions into their permanent property policy. General contractors may carry an annual builders risk policy covering multiple projects. We recommend the contract clearly define who provides it to avoid gaps or double coverage.",
       "category": "commercial",
       "product": "builders-risk",
@@ -1049,7 +1049,7 @@
     {
       "id": "br-renovation",
       "question": "Do I need builders risk insurance for a home renovation?",
-      "answer": "Yes, if the renovation is significant  -  typically $50,000 or more in project value, or if it involves structural changes. Your existing homeowners policy may provide limited renovation coverage, but it usually has gaps for materials stored on-site, theft of building supplies, and damage during construction. A builders risk policy fills these gaps for the duration of the project, usually costing 1-4% of the total project value.",
+      "answer": "Yes, if the renovation is significant: typically $50,000 or more in project value, or if it involves structural changes. Your existing homeowners policy may provide limited renovation coverage, but it usually has gaps for materials stored on-site, theft of building supplies, and damage during construction. A builders risk policy fills these gaps for the duration of the project, usually costing 1-4% of the total project value.",
       "category": "commercial",
       "product": "builders-risk",
       "related_products": [
@@ -1066,7 +1066,7 @@
     {
       "id": "br-what-covered",
       "question": "What does builders risk insurance cover during construction?",
-      "answer": "Builders risk covers the structure under construction, building materials on-site and in transit, temporary structures like scaffolding, and installed fixtures and equipment  -  against perils like fire, wind, theft, and vandalism. It does not cover faulty workmanship, employee injuries, or damage to existing structures. Coverage begins at project start and ends at completion, occupancy, or policy expiration, whichever comes first.",
+      "answer": "Builders risk covers the structure under construction, building materials on-site and in transit, temporary structures like scaffolding, and installed fixtures and equipment: against perils like fire, wind, theft, and vandalism. It does not cover faulty workmanship, employee injuries, or damage to existing structures. Coverage begins at project start and ends at completion, occupancy, or policy expiration, whichever comes first.",
       "category": "commercial",
       "product": "builders-risk",
       "related_products": [
@@ -1101,7 +1101,7 @@
     {
       "id": "se-alcohol",
       "question": "Does special event insurance cover alcohol-related incidents?",
-      "answer": "Standard event liability policies cover injuries from alcohol-related incidents, but only if alcohol is served by licensed bartenders  -  not self-serve. If you are serving alcohol, the policy requires host liquor liability coverage, which is included in most event policies when you disclose alcohol service on the application. If you are selling alcohol, you need a separate liquor liability policy, which is more expensive.",
+      "answer": "Standard event liability policies cover injuries from alcohol-related incidents, but only if alcohol is served by licensed bartenders, not self-serve. If you are serving alcohol, the policy requires host liquor liability coverage, which is included in most event policies when you disclose alcohol service on the application. If you are selling alcohol, you need a separate liquor liability policy, which is more expensive.",
       "category": "commercial",
       "product": "special-event",
       "related_products": [],
@@ -1586,7 +1586,7 @@
     {
       "id": "annuities-types",
       "question": "What are the different types of annuities?",
-      "answer": "Fixed annuities guarantee a set interest rate for a defined period  -  safe and predictable. Fixed indexed annuities earn interest linked to a market index (like the S&P 500) with a floor protecting against losses. Variable annuities invest in sub-accounts similar to mutual funds with higher growth potential but more risk. Each type serves different retirement goals based on your risk tolerance and income needs.",
+      "answer": "Fixed annuities guarantee a set interest rate for a defined period: safe and predictable. Fixed indexed annuities earn interest linked to a market index (like the S&P 500) with a floor protecting against losses. Variable annuities invest in sub-accounts similar to mutual funds with higher growth potential but more risk. Each type serves different retirement goals based on your risk tolerance and income needs.",
       "category": "life",
       "product": "annuities",
       "related_products": [
@@ -1604,7 +1604,7 @@
     {
       "id": "annuities-retirement-income",
       "question": "How do annuities provide retirement income?",
-      "answer": "Annuities convert a lump sum into guaranteed periodic payments  -  monthly, quarterly, or annually. You can choose payments for a set period (period certain) or for life (lifetime income). Lifetime income annuities eliminate the risk of outliving your savings. Payments can begin immediately (immediate annuity) or at a future date (deferred annuity). Understanding how annuity income interacts with your other retirement income and state tax rules is an important part of retirement planning.",
+      "answer": "Annuities convert a lump sum into guaranteed periodic payments: monthly, quarterly, or annually. You can choose payments for a set period (period certain) or for life (lifetime income). Lifetime income annuities eliminate the risk of outliving your savings. Payments can begin immediately (immediate annuity) or at a future date (deferred annuity). Understanding how annuity income interacts with your other retirement income and state tax rules is an important part of retirement planning.",
       "category": "life",
       "product": "annuities",
       "related_products": [],
@@ -1637,7 +1637,7 @@
     {
       "id": "disability-short-vs-long",
       "question": "What is the difference between short-term and long-term disability?",
-      "answer": "Short-term disability covers you for 3 to 6 months after a brief waiting period (usually 7-14 days). Long-term disability begins after 90-180 days and can pay benefits for years or until age 65. Most people need both: short-term covers the gap until long-term kicks in. If budget is limited, prioritize long-term disability  -  a multi-year inability to work is the bigger financial threat. Long-term disability costs 1-3% of your annual income.",
+      "answer": "Short-term disability covers you for 3 to 6 months after a brief waiting period (usually 7-14 days). Long-term disability begins after 90-180 days and can pay benefits for years or until age 65. Most people need both: short-term covers the gap until long-term kicks in. If budget is limited, prioritize long-term disability: a multi-year inability to work is the bigger financial threat. Long-term disability costs 1-3% of your annual income.",
       "category": "life",
       "product": "disability",
       "related_products": [
@@ -1655,7 +1655,7 @@
     {
       "id": "final-expense-vs-whole-life",
       "question": "What is the difference between final expense and traditional whole life insurance?",
-      "answer": "Final expense is a type of whole life insurance with smaller face amounts ($5,000-$25,000) and simplified underwriting  -  usually just health questions, no medical exam. Traditional whole life offers higher coverage amounts ($50,000+) but requires full medical underwriting. Final expense is designed specifically to cover funeral costs ($7,000-$12,000 on average), outstanding medical bills, and small debts, making it accessible for seniors or those with health issues.",
+      "answer": "Final expense is a type of whole life insurance with smaller face amounts ($5,000-$25,000) and simplified underwriting: usually just health questions, no medical exam. Traditional whole life offers higher coverage amounts ($50,000+) but requires full medical underwriting. Final expense is designed specifically to cover funeral costs ($7,000-$12,000 on average), outstanding medical bills, and small debts, making it accessible for seniors or those with health issues.",
       "category": "life",
       "product": "final-expense",
       "related_products": [
@@ -1788,7 +1788,7 @@
     {
       "id": "bundling-discounts",
       "question": "Can I save money by bundling my insurance policies?",
-      "answer": "Yes. Most carriers offer a multi-policy discount when you bundle home and auto or combine other lines of coverage; the amount varies by carrier, so we quote it bundled and unbundled. Bundling also simplifies management  -  one carrier, one bill, and one agent to call. We compare bundled pricing against standalone policies from different carriers to make sure bundling is actually saving you money, because sometimes the best rates come from splitting policies across carriers.",
+      "answer": "Yes. Most carriers offer a multi-policy discount when you bundle home and auto or combine other lines of coverage; the amount varies by carrier, so we quote it bundled and unbundled. Bundling also simplifies management: one carrier, one bill, and one agent to call. We compare bundled pricing against standalone policies from different carriers to make sure bundling is actually saving you money, because sometimes the best rates come from splitting policies across carriers.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1832,7 +1832,7 @@
     {
       "id": "cyber-data-breach-steps",
       "question": "What should I do if my business has a data breach?",
-      "answer": "First, contact your cyber insurance carrier immediately — they have breach response teams on call. Most states have data breach notification laws that require you to notify affected individuals without unreasonable delay. Your cyber policy typically covers forensic investigation, legal counsel, notification costs, and credit monitoring for affected customers.",
+      "answer": "First, contact your cyber insurance carrier immediately: they have breach response teams on call. Most states have data breach notification laws that require you to notify affected individuals without unreasonable delay. Your cyber policy typically covers forensic investigation, legal counsel, notification costs, and credit monitoring for affected customers.",
       "category": "commercial",
       "product": "cyber",
       "tags": [
@@ -1846,7 +1846,7 @@
     {
       "id": "bonds-vs-insurance",
       "question": "What is the difference between a surety bond and insurance?",
-      "answer": "Insurance protects you from losses. A surety bond protects the party you are doing business with — it guarantees you will fulfill your obligations. If you fail to perform, the bond company pays the claim and then comes back to you for reimbursement. Contractors, notaries, and licensed professionals commonly need surety bonds.",
+      "answer": "Insurance protects you from losses. A surety bond protects the party you are doing business with: it guarantees you will fulfill your obligations. If you fail to perform, the bond company pays the claim and then comes back to you for reimbursement. Contractors, notaries, and licensed professionals commonly need surety bonds.",
       "category": "commercial",
       "product": "bonds",
       "tags": [
@@ -1987,7 +1987,7 @@
     {
       "id": "general-agent-cost",
       "question": "Does it cost more to use an independent insurance agent?",
-      "answer": "No. Independent agents are paid by the insurance carriers through commissions, not by you. For the carriers an agent represents, the premium is the same whether you buy directly from the carrier or through an agent — rates are filed with the state. The difference is that we do the shopping, comparison, and advocacy for you at no additional cost.",
+      "answer": "No. Independent agents are paid by the insurance carriers through commissions, not by you. For the carriers an agent represents, the premium is the same whether you buy directly from the carrier or through an agent: rates are filed with the state. The difference is that we do the shopping, comparison, and advocacy for you at no additional cost.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2014,8 +2014,8 @@
     },
     {
       "id": "bundling-when-not",
-      "question": "When should I NOT bundle my insurance?",
-      "answer": "Bundling is not always the cheapest option. If one carrier is significantly cheaper for your auto but average for your home, splitting policies across two carriers may save you more than the bundle discount. We always run both scenarios — bundled and split — to show you the real numbers before you decide.",
+      "question": "When should I not bundle my insurance?",
+      "answer": "Bundling is not always the cheapest option. If one carrier is significantly cheaper for your auto but average for your home, splitting policies across two carriers may save you more than the bundle discount. We always run both scenarios (bundled and split) to show you the real numbers before you decide.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2029,7 +2029,7 @@
     {
       "id": "boat-ky-requirements",
       "question": "Is boat insurance required by law?",
-      "answer": "Most states do not require boat insurance by law, but your lender will require it if you are financing a boat. Even without a loan, boat insurance is strongly recommended — a boating accident can cause serious injuries and property damage, and your homeowners or auto policy does not cover watercraft liability.",
+      "answer": "Most states do not require boat insurance by law, but your lender will require it if you are financing a boat. Even without a loan, boat insurance is strongly recommended: a boating accident can cause serious injuries and property damage, and your homeowners or auto policy does not cover watercraft liability.",
       "category": "personal",
       "product": "boat",
       "tags": [
@@ -2056,7 +2056,7 @@
     {
       "id": "boat-towing-salvage",
       "question": "Does boat insurance cover towing and salvage?",
-      "answer": "Most boat insurance policies include or offer towing and on-water assistance coverage. Salvage coverage — which pays to recover a sunken or grounded boat — is typically included but may have sublimits. Towing costs on major rivers and lakes can run $500-$2,000, so this coverage is worth having.",
+      "answer": "Most boat insurance policies include or offer towing and on-water assistance coverage. Salvage coverage (which pays to recover a sunken or grounded boat) is typically included but may have sublimits. Towing costs on major rivers and lakes can run $500-$2,000, so this coverage is worth having.",
       "category": "personal",
       "product": "boat",
       "tags": [
@@ -2098,7 +2098,7 @@
     {
       "id": "classic-car-daily-driver",
       "question": "Can I use classic car insurance on a daily driver?",
-      "answer": "No. Classic car insurance (agreed value policies from carriers like Hagerty or American Modern) requires limited use — typically under 5,000 miles per year, no commuting, and storage in a garage. If you drive your classic car daily, you need a standard auto policy. Classic car insurance is designed for collector vehicles driven occasionally.",
+      "answer": "No. Classic car insurance (agreed value policies from carriers like Hagerty or American Modern) requires limited use: typically under 5,000 miles per year, no commuting, and storage in a garage. If you drive your classic car daily, you need a standard auto policy. Classic car insurance is designed for collector vehicles driven occasionally.",
       "category": "personal",
       "product": "classic-car",
       "tags": [
@@ -2112,7 +2112,7 @@
     {
       "id": "classic-car-agreed-value",
       "question": "What is agreed value coverage for classic cars?",
-      "answer": "Agreed value means you and the carrier set the vehicle's value when the policy starts, based on appraisals and market data. If the car is totaled, you receive the full agreed amount — no depreciation. This is critical for classic cars because their value often exceeds what standard auto insurance would pay based on book value.",
+      "answer": "Agreed value means you and the carrier set the vehicle's value when the policy starts, based on appraisals and market data. If the car is totaled, you receive the full agreed amount: no depreciation. This is critical for classic cars because their value often exceeds what standard auto insurance would pay based on book value.",
       "category": "personal",
       "product": "classic-car",
       "tags": [
@@ -2140,7 +2140,7 @@
     {
       "id": "professional-liability-vs-gl",
       "question": "What is the difference between professional liability and general liability?",
-      "answer": "General liability covers bodily injury and property damage — someone slips in your office or you damage a client's property. Professional liability (E&O) covers financial losses from your professional services — bad advice, missed deadlines, errors in work product. Most service businesses need both, because they cover completely different types of claims.",
+      "answer": "General liability covers bodily injury and property damage: someone slips in your office or you damage a client's property. Professional liability (E&O) covers financial losses from your professional services: bad advice, missed deadlines, errors in work product. Most service businesses need both, because they cover completely different types of claims.",
       "category": "commercial",
       "product": "professional-liability",
       "tags": [
@@ -2312,7 +2312,7 @@
     {
       "id": "annuities-when-makes-sense",
       "question": "When does an annuity make sense?",
-      "answer": "Annuities make the most sense when you have maxed out other tax-advantaged retirement accounts (401k, IRA) and want additional tax-deferred savings, or when you want guaranteed lifetime income in retirement. They are not ideal for everyone — they have surrender charges if you withdraw early, and the fees on variable annuities can be high. We help you evaluate whether an annuity fits your overall retirement plan.",
+      "answer": "Annuities make the most sense when you have maxed out other tax-advantaged retirement accounts (401k, IRA) and want additional tax-deferred savings, or when you want guaranteed lifetime income in retirement. They are not ideal for everyone: they have surrender charges if you withdraw early, and the fees on variable annuities can be high. We help you evaluate whether an annuity fits your overall retirement plan.",
       "category": "life",
       "product": "annuities",
       "tags": [
@@ -2400,7 +2400,7 @@
     {
       "id": "data-portability",
       "question": "What happens to my data if I switch agencies?",
-      "answer": "Your policy data belongs to you and your carrier, not to us. If you choose to move to another agency, your carrier transfers your policy records to the new agent. We will provide any documentation you need to make the transition smooth. We never hold your data hostage — our goal is to earn your business through service, not lock-in.",
+      "answer": "Your policy data belongs to you and your carrier, not to us. If you choose to move to another agency, your carrier transfers your policy records to the new agent. We will provide any documentation you need to make the transition smooth. We never hold your data hostage: our goal is to earn your business through service, not lock-in.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2414,7 +2414,7 @@
     {
       "id": "rate-comparison-process",
       "question": "How do independent agents compare rates from multiple carriers?",
-      "answer": "We have direct appointments with the insurance companies listed on our carriers page. When you request a quote, we submit your information to multiple carriers simultaneously and compare the results side by side. We look at more than just price — we evaluate coverage terms, deductible options, carrier financial strength, and claims reputation to give you a complete picture.",
+      "answer": "We have direct appointments with the insurance companies listed on our carriers page. When you request a quote, we submit your information to multiple carriers simultaneously and compare the results side by side. We look at more than just price: we evaluate coverage terms, deductible options, carrier financial strength, and claims reputation to give you a complete picture.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2444,7 +2444,7 @@
     {
       "id": "policy-endorsements",
       "question": "How does your agency handle policy endorsements?",
-      "answer": "An endorsement is a change to your existing policy — adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
+      "answer": "An endorsement is a change to your existing policy, adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
       "category": "general",
       "product": null,
       "tags": [

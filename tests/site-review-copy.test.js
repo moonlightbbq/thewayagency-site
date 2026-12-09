@@ -24,6 +24,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const BUILD = path.join(ROOT, 'build');
 const pages = require('../scripts/builders/pages');
+const { copyLintProblems, staleHeld, HELD } = require('../scripts/lib/copy-lint');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 const built = (rel) => fs.readFileSync(path.join(BUILD, rel), 'utf8');
 const text = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
@@ -116,5 +117,41 @@ describe('industry pages are written per industry (VIS-04)', () => {
       if (!CONTRACTORS.has(ind.slug)) assert.doesNotMatch(t, CONTRACTOR_ONLY, ind.slug);
       assert.match(t, new RegExp(`Get coverage for your ${ind.business_noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), ind.slug);
     }
+  });
+});
+
+describe('copy lint over built pages (VIS-14)', () => {
+  test('MUST-FAIL: each slip the review found is caught', () => {
+    const page = (body) => `<html><head><meta name="description" content="x"></head><body>${body}</body></html>`;
+    assert.equal(copyLintProblems(page('<p>Protects income lost during a covered event..</p>'), 'commercial/index.html').length, 1);
+    assert.equal(copyLintProblems(page('<p>help you understand your coverage  -  at no extra cost</p>'), 'index.html').length, 1);
+    assert.equal(copyLintProblems(page('<li>Bonds are NOT insurance</li>'), 'commercial/bonds.html').length, 1);
+    assert.equal(copyLintProblems('<meta name="description" content="Page not found - The Way Agency.">', '404.html').length, 1);
+  });
+  test('allowed: ellipses, en-dash ranges, hyphenated words, acronyms, comments and scripts', () => {
+    const html = '<p>Wait...</p><p>$50–$100 a year, a 10-year-old roof, HVAC and E&amp;O, Mon-Fri</p><!-- a - b --><script>x = a - b;</script>';
+    assert.deepEqual(copyLintProblems(html, 'index.html'), []);
+  });
+  test('scope: blog, health and compliance pages are left to their own lanes', () => {
+    const bad = '<p>coverage  -  at no extra cost..</p>';
+    for (const rel of ['blog/x.html', 'health/medicare.html', 'privacy.html', 'terms.html']) assert.deepEqual(copyLintProblems(bad, rel), [], rel);
+  });
+  test('the built site is clean, and every held string still matches its page', () => {
+    const problems = [];
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (e.name.endsWith('.html')) problems.push(...copyLintProblems(fs.readFileSync(p, 'utf8'), path.relative(BUILD, p).split(path.sep).join('/')));
+      }
+    };
+    walk(BUILD);
+    assert.deepEqual(problems, []);
+    assert.deepEqual(staleHeld((rel) => { try { return built(rel); } catch (_) { return null; } }), []);
+    assert.ok(HELD.every((h) => h.reason && h.reason.includes('PR #63')));
+  });
+  test('validate-build runs the copy lint', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'scripts', 'validate-build.js'), 'utf8');
+    assert.match(src, /copyLintProblems\(fs\.readFileSync\(file, 'utf8'\), rel\)/);
   });
 });

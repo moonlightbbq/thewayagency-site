@@ -388,6 +388,22 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (pairingProblems === 0) pass(`Call/text pairing: every tel: link has an sms: peer to +15024135335 (${used.size} listed exemptions in use); ${navPages} menus carry the pair`);
 }
 
+// Copy lint (site review 2026-12-08, VIS-14): no ".." after a sentence, no
+// spaced hyphen standing in for a dash, no shouted NOT in visible copy.
+// Blog, health and compliance pages are out of scope (scripts/lib/copy-lint.js).
+{
+  const { copyLintProblems, staleHeld } = require('./lib/copy-lint');
+  let copyProblems = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    for (const p of copyLintProblems(fs.readFileSync(file, 'utf8'), rel)) { error(`Copy lint: ${p}`); copyProblems++; }
+  }
+  for (const h of staleHeld((rel) => { try { return fs.readFileSync(path.join(BUILD, rel), 'utf8'); } catch (_) { return null; } })) {
+    error(`Copy lint: HELD entry no longer matches its page, remove it: ${h}`); copyProblems++;
+  }
+  if (!copyProblems) pass('Copy lint: no double periods, spaced hyphens or shouted words in visible copy');
+}
+
 // 7e2. Google rating badge (TRUST-14): every badge names Google and links to the
 // listing, never the write-a-review form; the old "(N reviews)" badge text and
 // any unfilled badge marker are gone. The rating is read the way the build reads
