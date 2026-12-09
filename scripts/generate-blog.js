@@ -296,7 +296,7 @@ function generateTOC(html) {
 
   const tocItems = headings.map(h => {
     const indent = h.level === 3 ? 'padding-left:var(--space-lg);' : '';
-    return `<li style="${indent}margin-bottom:4px;"><a href="#${h.id}" style="color:var(--slate);text-decoration:none;font-size:var(--text-sm);font-weight:${h.level === 2 ? '500' : '300'};">${h.text}</a></li>`;
+    return `<li style="${indent}margin-bottom:4px;"><a href="#${h.id}" style="color:var(--slate);text-decoration:none;font-size:var(--text-sm);font-weight:${h.level === 2 ? '500' : '400'};">${h.text}</a></li>`;
   }).join('\n          ');
 
   const tocHtml = `
@@ -346,7 +346,7 @@ function injectMidPostCTA(html, category, relatedPage, healthHeld = false) {
   const ctaHtml = `
       <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));--focus-ring:var(--white);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
         <p style="color:var(--white);font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-sm);">Need help with ${label}?</p>
-        <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm);font-weight:300;margin-bottom:var(--space-lg);">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
+        <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm);font-weight:400;margin-bottom:var(--space-lg);">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
         ${healthHeld
           ? `<a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>`
           : `<a href="${href}" class="btn btn--primary">Get a Quote</a>`}
@@ -544,7 +544,7 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
   <link rel="stylesheet" href="/src/css/leadgen.css">
@@ -559,7 +559,7 @@ ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
   <main id="main">
-  <section class="hero" style="min-height:35vh;">
+  <section class="hero hero--article" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
@@ -687,7 +687,7 @@ function generateBlogIndex(allPosts, postsMeta) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -749,7 +749,7 @@ ${renderNav()}
           </div>
         </div>
         <h2 class="sr-only">All articles</h2>
-        <div class="grid grid--3" id="blogGrid">${cards}
+        <div class="grid grid--3 grid--flow" id="blogGrid">${cards}
         </div>
         <p id="blogNoResults" style="display:none;text-align:center;color:var(--slate);padding:var(--space-2xl) 0;">No articles found. Try a different search or category.</p>
       </div>

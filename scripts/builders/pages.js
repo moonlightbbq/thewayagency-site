@@ -121,9 +121,11 @@ function renderBreadcrumbs(items) {
       return `<a href="${link(item.url, 'breadcrumb')}">${esc(item.name)}</a>`;
     }
     return `<span>${esc(item.name)}</span>`;
-  }).join(' <span style="color:var(--gray);margin:0 4px;">›</span> ');
+  }).join(' <span class="breadcrumb__sep" aria-hidden="true">›</span> ');
 
-  const html = `    <nav aria-label="Breadcrumb" style="max-width:var(--max-width);margin:0 auto;padding:var(--space-md) var(--space-xl);font-size:var(--text-sm);color:var(--slate);">
+  // Styled by .breadcrumb (components.css): the page container's left edge, so
+  // it lines up with the logo, the hero copy and the reading column (VIS-10).
+  const html = `    <nav aria-label="Breadcrumb" class="breadcrumb">
       ${htmlItems}
     </nav>`;
 
@@ -156,22 +158,52 @@ function getCarriersForLine(carriers, lineKey) {
   return rows.filter(c => c.type !== 'intermediary');
 }
 
-function generateCarrierMarquee(carriers, lineKey) {
-  const lineCarriers = getCarriersForLine(carriers, lineKey);
-  if (!lineCarriers.length) return '';
-  const carrierItems = lineCarriers.map(c =>
-    `<span class="carriers__logo">${esc(c.name)}</span>`
-  ).join('\n          ');
+// The carrier strip (A11Y-06, VIS-13). One list that names each carrier once;
+// the second copy only makes the scroll loop seamless, so it is aria-hidden and
+// hidden by CSS until app.js (initCarrierStrip) starts the motion. app.js shows
+// the Pause button before anything moves, and never animates under reduced
+// motion, so without JS the strip is a static, wrapped list. src/pages/index.html
+// carries the same markup by hand (tests/visual-system.test.js keeps them in step).
+function renderCarrierStrip(names) {
+  if (!names.length) return '';
+  const setA = names.map(n => `<li class="carriers__logo">${esc(n)}</li>`).join('\n          ');
+  const setB = names.map(n => `<li class="carriers__logo" aria-hidden="true">${esc(n)}</li>`).join('\n          ');
   return `
-    <section class="carriers">
-      <p class="carriers__label">Insurance companies we're appointed with</p>
-      <div style="overflow:hidden;">
-        <div class="carriers__track">
-          ${carrierItems}
-          ${carrierItems}
-        </div>
+    <section class="carriers" aria-labelledby="carriers-label">
+      <div class="carriers__head">
+        <p class="carriers__label" id="carriers-label">Insurance companies we're appointed with</p>
+        <button type="button" class="carriers__toggle" hidden>Pause<span class="sr-only"> the carrier list</span></button>
+      </div>
+      <div class="carriers__viewport">
+        <ul class="carriers__track" role="list">
+          ${setA}
+          ${setB}
+        </ul>
       </div>
     </section>`;
+}
+
+function generateCarrierMarquee(carriers, lineKey) {
+  return renderCarrierStrip(getCarriersForLine(carriers, lineKey).map(c => c.name));
+}
+
+// Column count that leaves the fewest empty slots in the last row (VIS-09):
+// 4 and 8 cards fill four columns, 3, 6 and 9 fill three. What is left over is
+// centred by the grid CSS (base.css), never left as a lone card on the left.
+function balancedGridClass(n) {
+  if (n <= 2) return 'grid--2';
+  const empty = (c) => (c - (n % c)) % c;
+  return empty(4) < empty(3) ? 'grid--4' : 'grid--3';
+}
+
+// A closing card for a product grid: not sure what you need? Call or text.
+// Every call link is paired with a text link (agency rule).
+function renderHelpCard(office) {
+  return `          <div class="card card--help">
+            <h3 class="card__title">Not sure which coverage you need?</h3>
+            <p class="card__text">Call or text us. We'll ask a few questions and point you to the right coverage.</p>
+            <p class="card__actions"><a href="tel:+15024135335">Call ${esc(office.phone)}</a> <a href="sms:+15024135335">Text us</a></p>
+          </div>`;
 }
 
 function getTestimonialsForLine(testimonials, lineKey, blocked = []) {
@@ -282,7 +314,7 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">${cssBlock}${schema ? (schema.includes('<script') ? `
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">${cssBlock}${schema ? (schema.includes('<script') ? `
   ${schema}` : `
   <script type="application/ld+json">
   ${schema}
@@ -391,7 +423,7 @@ ${hiddenHtml}
                    data-1p-ignore data-lpignore="true" data-form-type="other">
             <button type="submit">${held ? 'Get Quote' : 'Get a Quote'}</button>
           </form>
-          <p style="font-size:11px;color:var(--slate,#64748b);margin-top:8px;text-align:center;">We never sell your data. <a href="/privacy" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
+          <p class="inline-quote-note">We never sell your data. <a href="/privacy">Privacy Policy</a></p>
         </div>`;
 }
 
@@ -478,7 +510,7 @@ function generateHubPage(lineKey, ctx) {
   const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
   function productCard(p) {
-    return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
+    return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card">
             <h3 class="card__title">${esc(p.name)}</h3>
             <p class="card__text">${esc(summaryLead(p.summary, 2))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
@@ -503,6 +535,9 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
     </section>`;
     }).join('\n');
   } else {
+    // A lone last card (13 personal products in rows of three) is closed out
+    // with the call-or-text help card, so the last row reads as designed (VIS-09).
+    const helpCard = lineProducts.length % 3 === 1 ? `\n${renderHelpCard(office)}` : '';
     productSections = `
     <section class="section">
       <div class="container">
@@ -512,13 +547,13 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
           <p>${config.sectionDesc}</p>
         </div>
         <div class="grid grid--3">
-${lineProducts.map(p => productCard(p)).join('\n')}
+${lineProducts.map(p => productCard(p)).join('\n')}${helpCard}
         </div>
       </div>
     </section>`;
   }
 
-  const crossSellCards = config.crossSell.map(cs => `          <a href="${cs.href}" class="card" style="text-decoration:none;text-align:center;">
+  const crossSellCards = config.crossSell.map(cs => `          <a href="${cs.href}" class="card">
             <h3 class="card__title">${cs.title}</h3>
             <p class="card__text">${cs.text}</p>
             <span class="card__link">${cs.label} ${arrowSvg}</span>
@@ -588,7 +623,7 @@ ${hubBreadcrumbs.html}
 ${productSections}
 ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
     <section class="section">
-      <div class="container container--narrow">${renderGuides(config.canonical, ctx, 'Guides')}${renderLocalHelp()}
+      <div class="container container--reading">${renderGuides(config.canonical, ctx, 'Guides')}${renderLocalHelp()}
       </div>
     </section>
 
@@ -599,7 +634,7 @@ ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
           <p class="section-header__eyebrow">Also Available</p>
           <h2>Need other coverage?</h2>
         </div>
-        <div class="grid grid--2" style="max-width:800px;margin:0 auto;">
+        <div class="grid ${balancedGridClass(config.crossSell.length)}">
 ${crossSellCards}
         </div>
       </div>
@@ -638,8 +673,8 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const displayFaqs = allFaqs.slice(0, 5);
 
   const directAnswerSection = rc.direct_answer ? `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(rc.direct_answer)}</p>` : `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(product.summary)}</p>`;
+      <p class="lead">${esc(rc.direct_answer)}</p>` : `
+      <p class="lead">${esc(product.summary)}</p>`;
 
   // Health pages keep their copy as it is: health and Medicare copy waits for
   // the licensed health signer (PR #63). Everything below that changes wording
@@ -742,14 +777,14 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
       <p><a href="/${lineSlug}/">Browse all ${lineName} options</a></p>` : '';
 
   const crossSellSection = `
-      <section class="section section--light" style="margin-top:var(--space-2xl);">
+      <section class="section section--light">
         <div class="container">
           <div class="section-header">
             <p class="section-header__eyebrow">Also Available</p>
             <h2>Need other coverage?</h2>
           </div>
-          <div class="grid grid--2" style="max-width:800px;margin:0 auto;">
-            ${otherLines.map(line => `<a href="${line.link}" class="card" style="text-decoration:none;text-align:center;">
+          <div class="grid ${balancedGridClass(otherLines.length)}">
+            ${otherLines.map(line => `<a href="${line.link}" class="card">
               <h3 class="card__title">${line.name}</h3>
               <p class="card__text">${line.text}</p>
               <span class="card__link">${line.label} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -814,12 +849,11 @@ ${renderHero({
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
 
-  ${generateCarrierMarquee(carriers, lineKey)}
-
 ${breadcrumbs.html}
+  ${generateCarrierMarquee(carriers, lineKey)}
     <article class="product-content">
       ${directAnswerSection}${healthHold ? `
-      <p style="color:var(--slate);font-weight:300;font-style:italic;margin-bottom:var(--space-2xl);">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
+      <p class="product-note">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
       ${whoNeedsSection}
       ${coversSection}
       ${doesntCoverSection}
@@ -969,18 +1003,20 @@ ${crumbs.html}
 ${renderHubTrustBar(STATE_NAMES[city.state] || city.state)}
 
     <section class="section">
-      <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
+      <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
         <h2>Why ${esc(city.city)} families and businesses choose The Way Agency</h2>
 ${renderContext(city)}${renderHubCarriers(city, ctx)}
 
         <h2>Insurance options in ${esc(city.city)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-          return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
-          <a href="/personal/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/commercial/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/life/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/health/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          // A direct child of the reading column, so it breaks out to the full
+          // container width instead of crushing four cards into 736px (DES-07, VIS-08).
+          return `<div class="grid grid--4 grid--spaced">
+          <a href="/personal/" class="card"><h3 class="card__title">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/commercial/" class="card"><h3 class="card__title">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/life/" class="card"><h3 class="card__title">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/health/" class="card"><h3 class="card__title">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
         </div>`;
         })()}
 
@@ -991,7 +1027,7 @@ ${faqAccordion}${renderGuides(`/insurance/${city.slug}`, ctx, 'Local guides')}${
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(city.city)}.</p>
         <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
+        <p class="text-sm text-muted">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
       </div>
     </section>
 
@@ -1101,18 +1137,20 @@ ${crumbs.html}
 ${renderHubTrustBar(stateFull)}
 
     <section class="section">
-      <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
+      <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
         <h2>Why ${esc(countyName)} families and businesses choose The Way Agency</h2>
 ${renderContext(county)}${renderHubCarriers(county, ctx)}
 
         <h2>Insurance options in ${esc(countyName)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-          return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
-          <a href="/personal/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/commercial/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/life/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/health/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          // A direct child of the reading column, so it breaks out to the full
+          // container width instead of crushing four cards into 736px (DES-07, VIS-08).
+          return `<div class="grid grid--4 grid--spaced">
+          <a href="/personal/" class="card"><h3 class="card__title">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/commercial/" class="card"><h3 class="card__title">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/life/" class="card"><h3 class="card__title">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/health/" class="card"><h3 class="card__title">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
         </div>`;
         })()}
 
@@ -1123,7 +1161,7 @@ ${faqAccordion}${renderGuides(`/insurance/${county.slug}`, ctx, 'Local guides')}
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(countyName)}.</p>
         <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
+        <p class="text-sm text-muted">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
       </div>
     </section>
 
@@ -1205,13 +1243,12 @@ ${renderHero({
       { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
     minHeight: '38vh',
-    bgStyle: 'background:linear-gradient(135deg, #0F2240 0%, #173358 40%, #2680B5 100%);',
     variant: 'compact',
   })}
 
 ${crumbs.html}
     <section class="section">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         <h2>What ${inameLc} typically need</h2>${coverageIntro}
         <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
             ${coverageList}
@@ -1259,8 +1296,8 @@ function generateIndustriesIndex(industries, ctx) {
     { name: 'Commercial Insurance', url: '/commercial/' },
     { name: 'Industries' },
   ]);
-  const cards = (industries || []).map((ind) => `          <a href="${safeUrl(`/industries/${ind.slug}`, 'industry slug')}" class="card" style="text-decoration:none;">
-            <h2 class="card__title" style="font-size:var(--text-xl);">${esc(ind.name)}</h2>
+  const cards = (industries || []).map((ind) => `          <a href="${safeUrl(`/industries/${ind.slug}`, 'industry slug')}" class="card">
+            <h2 class="card__title">${esc(ind.name)}</h2>
             <p class="card__text">${esc(firstSentence(ind.description))}</p>
             <span class="card__link">${esc(ind.name)} insurance ${arrowSvg}</span>
           </a>`).join('\n');
@@ -1304,10 +1341,10 @@ ${renderHero({
 ${crumbs.html}
     <section class="section">
       <div class="container">
-        <div class="grid grid--3">
+        <div class="grid ${balancedGridClass((industries || []).length)}">
 ${cards}
         </div>
-        <p style="text-align:center;margin-top:var(--space-xl);"><a href="/commercial/">All commercial insurance coverages</a></p>
+        <p class="section-link"><a href="/commercial/">All commercial insurance coverages</a></p>
       </div>
     </section>
 
@@ -1345,9 +1382,9 @@ function generateCarrierPage(carrier, line, ctx) {
 
   const productCards = linkedProducts.length > 0 ? `
         <h2>Coverage lines we place with ${cname}</h2>
-        <div class="grid grid--3" style="margin:var(--space-lg) 0 var(--space-2xl);">
-${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-lg);">${esc(p.name)}</h3>
+        <div class="grid ${balancedGridClass(linkedProducts.length)} grid--spaced">
+${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card card--compact">
+            <h3 class="card__title">${esc(p.name)}</h3>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n')}
         </div>` : '';
@@ -1399,7 +1436,7 @@ ${renderHero({
 
 ${breadcrumbs.html}
     <section class="section">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         ${ratingBadge}
         ${productCards}
         ${strengthsList}
@@ -1458,14 +1495,14 @@ function generateCarriersIndex(carriers, ctx) {
 
   // Ratings are not printed (see generateCarrierPage); the card text is the
   // description's first sentence without cutting "U.S." short.
-  const featuredCards = featured.map(c => `          <a href="${safeUrl(`/carriers/${c.slug}`, 'carrier slug')}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-xl);">${esc(c.name)}</h3>
+  const featuredCards = featured.map(c => `          <a href="${safeUrl(`/carriers/${c.slug}`, 'carrier slug')}" class="card">
+            <h3 class="card__title">${esc(c.name)}</h3>
             <p class="card__text">${esc(firstSentence(c.description))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n');
 
   const standardList = standard.map(c => {
-    return `<li style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border);">${esc(c.name)}</li>`;
+    return `<li>${esc(c.name)}</li>`;
   }).join('\n            ');
 
   return `<!DOCTYPE html>
@@ -1508,17 +1545,17 @@ ${renderHero({
           <p class="section-header__eyebrow">Featured Carriers</p>
           <h2>Companies we work with most</h2>
         </div>
-        <div class="grid grid--3">
+        <div class="grid ${balancedGridClass(featured.length)}">
 ${featuredCards}
         </div>
       </div>
     </section>
 
     <section class="section section--light">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         <h2>All carriers we represent</h2>
-        <p style="color:var(--slate);margin-bottom:var(--space-xl);">In addition to our featured partners, we have access to these carriers for specialty and standard risks:</p>
-        <ul style="list-style:none;padding:0;">
+        <p>In addition to our featured partners, we have access to these carriers for specialty and standard risks:</p>
+        <ul class="name-list">
             ${standardList}
         </ul>
       </div>
@@ -1553,6 +1590,8 @@ module.exports = {
   generateCarrierPage,
   generateCarriersIndex,
   generateIndustriesIndex,
+  renderCarrierStrip,
+  balancedGridClass,
   renderHead,
   renderHero,
   renderCTA,
