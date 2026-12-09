@@ -106,6 +106,13 @@ describe('desktop header utility bar (UX-01, BEN-08, BEN-10)', () => {
     assert.doesNotMatch(intake, /has-nav-utility|class="nav__utility"/);
     const claims = read('build/about/claims.html');
     assert.match(claims, /<section class="section" id="policy-help">/);
+    // E&O: the policy-change route says a change takes effect only once confirmed in
+    // writing (the rule in ai-disclosure.html and terms.html), before the contact pair.
+    const policyHelp = /<section class="section" id="policy-help">([\s\S]*?)<\/section>/.exec(claims)[1];
+    const confirm = policyHelp.indexOf('A change is not in effect until we or your insurance company confirm it to you in writing.');
+    assert.ok(confirm > policyHelp.indexOf('Policy changes:'), 'confirmation sentence after the policy-change bullet');
+    assert.ok(confirm < policyHelp.indexOf('class="contact-pair"'), 'confirmation sentence before the contact pair');
+    assert.match(read('build/ai-disclosure.html'), /confirms, or guarantees insurance coverage unless confirmed in writing by the insurance carrier or The Way Agency/, 'the source rule is still on the site');
     assert.ok(fs.existsSync(path.join(ROOT, 'build/contact.html')));
   });
 
