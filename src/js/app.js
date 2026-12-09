@@ -1430,7 +1430,7 @@
       '.twa-cb-action-btn.secondary{background:#f1f5f9;color:#173358;border:1px solid #e2e8f0}',
       '.twa-cb-action-btn.secondary:hover{background:#e2e8f0}',
       '.twa-cb-action-btn:disabled{opacity:.6;cursor:not-allowed}',
-      '.twa-cb-powered{text-align:center;font-size:11px;color:#64748b;padding:4px 0 8px;flex-shrink:0}',
+      '.twa-cb-powered{text-align:center;font-size:12px;color:#64748b;padding:4px 0 8px;flex-shrink:0}',
       '.twa-cb-verify{align-self:center;max-width:100%}',
       '.twa-cb-verify-msg{margin:0 0 6px;font-size:13px;color:#475569;text-align:center}',
       '.twa-cb-verify-msg:empty{display:none}',

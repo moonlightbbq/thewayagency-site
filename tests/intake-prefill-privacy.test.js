@@ -211,7 +211,8 @@ describe('source order and masks', () => {
     assert.ok(scrubAt > 0, 'no twa-url-scrub in <head>');
     assert.equal(head.search(/<script\b/), head.lastIndexOf('<script', scrubAt), 'another <script> precedes the scrub');
     assert.ok(scrubAt < head.search(/<link[^>]+rel="stylesheet"/), 'the scrub must precede the first stylesheet');
-    assert.ok(scrubAt < head.indexOf(ATTR_TAG), 'the scrub must precede attribution.js');
+    // attribution.js now sits at the end of <body> (UX-11/SEO-03), still after the scrub.
+    assert.ok(HTML.indexOf(ATTR_TAG) > scrubAt, 'the scrub must precede attribution.js');
     assert.ok(head.indexOf('<meta charset="UTF-8">') < scrubAt, 'keep <meta charset> first');
   });
 

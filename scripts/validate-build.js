@@ -339,7 +339,7 @@ for (const file of htmlFiles) {
     if (!/\sdefer\b/.test(tag)) { error(`app.js is not deferred in ${rel}`); turnstileIssues++; }
   }
 }
-if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js deferred everywhere');
+if (turnstileIssues === 0) pass('Turnstile only on widget pages, on demand (deferred loader); app.js deferred everywhere');
 
 // 7e. Call-and-text pairing (CONV-04; CONTENT_RULES rule 3). Every tel: link has
 // an sms: peer in its parent or grandparent, both go to +15024135335 (third-party
@@ -502,6 +502,43 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (!intake.includes('function ensureIntakeMaps(') || /\(async function loadIntakeGoogleMaps\(/.test(intake) || /<script[^>]+src="https:\/\/maps\.googleapis\.com/.test(intake)) {
     error('Intake: Google Maps must load on demand from showStep() (ensureIntakeMaps), not at page load');
   } else pass('Intake: Google Maps loads only after step 1');
+}
+
+// 7h. /intake/ paints step 1 without waiting on a script (UX-11/SEO-03): no external
+// script in <head> that is neither async nor defer. And every <label> on the page,
+// the ones its script renders included, names a control (A11Y-03): it has for= or
+// wraps its input.
+{
+  const p = path.join(BUILD, 'intake', 'index.html');
+  const intake = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  const head = (intake.match(/<head>[\s\S]*?<\/head>/) || [''])[0];
+  const blocking = (head.match(/<script\b[^>]*\ssrc=[^>]*>/g) || []).filter((t) => !/\s(async|defer)\b/.test(t));
+  if (blocking.length) error(`Intake: render-blocking script in <head>: ${blocking.join(' ')}`);
+  else pass('Intake: no render-blocking script in <head>');
+  const bare = [];
+  for (const m of intake.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)) {
+    if (/\sfor=/.test(m[1]) || /<(input|select|textarea)\b/.test(m[2])) continue;
+    bare.push(m[0].slice(0, 80));
+  }
+  if (bare.length) error(`Intake: ${bare.length} <label> without for= or a wrapped control: ${bare.slice(0, 3).join(' | ')}`);
+  else pass('Intake: every <label> names its control');
+}
+
+// 7i. The GTM noscript is injected after the first "<body": a comment that names
+// <body> takes it instead, and its "-->" spills the comment's tail onto the page.
+{
+  let spilled = 0;
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const at = html.indexOf('<!-- Google Tag Manager (noscript) -->');
+    if (at < 0) continue;
+    const bodyAt = html.search(/<body\b[^>]*>/);
+    const before = html.slice(0, at);
+    if (bodyAt < 0 || bodyAt > at || before.lastIndexOf('<!--') > before.lastIndexOf('-->')) {
+      error(`GTM noscript injected outside <body> or inside a comment in ${path.relative(BUILD, file)}`); spilled++;
+    }
+  }
+  if (spilled === 0) pass('GTM noscript sits in <body> on every page');
 }
 
 // 7h. Nav logo is the right-sized asset with dimensions (PERF-08): the 1979x390

@@ -105,7 +105,15 @@ describe('Turnstile loads only where a widget renders', () => {
     }
   });
 
-  test('/intake/ is unchanged: its widget renders at step 4', () => {
-    assert.match(read('src/intake.html'), /<script src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js\?render=explicit" defer><\/script>/);
+  test('/intake/ loads Turnstile on demand too, and nothing in its <head> blocks the first paint', () => {
+    const intake = read('src/intake.html');
+    assert.doesNotMatch(intake, /<script\b[^>]*challenges\.cloudflare\.com\/turnstile/);
+    assert.match(intake, /<script src="\/src\/js\/turnstile-on-demand\.js" defer><\/script>/);
+    const head = intake.slice(0, intake.indexOf('</head>'));
+    assert.doesNotMatch(head, /<script\b[^>]*\ssrc=/, 'no external script in <head>');
+    // attribution.js still runs before the main script (the A/B assignment needs TWA).
+    const attr = intake.indexOf('<script src="/src/js/attribution.js"></script>');
+    assert.ok(attr > intake.indexOf('</head>'));
+    assert.ok(attr < intake.indexOf('const SAGE_API'));
   });
 });
