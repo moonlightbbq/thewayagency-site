@@ -320,6 +320,9 @@ div.lob-card:hover{transform:none;box-shadow:none}
 .step:not(:last-child)::after{content:'';position:absolute;top:28px;left:calc(50% + 36px);width:calc(100% - 72px + var(--space-2xl));height:2px;background:var(--border)}
 @media(max-width:768px){.steps{grid-template-columns:1fr;gap:var(--space-xl)}.step:not(:last-child)::after{display:none}}
 
+/* ── A sentence H1 (BEN-02: the home offer, the About line) sets a size smaller than a two-word slogan ── */
+.hero__title--sentence{font-size:clamp(2.125rem,4.4vw,3.5rem);line-height:1.12;max-width:760px;text-wrap:balance}
+
 /* ── CTA Banner ── */
 .cta-banner{background:var(--navy);padding:var(--space-3xl) 0;text-align:center;position:relative;overflow:hidden}
 .cta-banner p{margin-left:auto;margin-right:auto}
