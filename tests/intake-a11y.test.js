@@ -331,3 +331,63 @@ describe('DES-08: line icons and the site buttons', () => {
     assert.doesNotMatch(HTML, /\.btn-primary \{/);
   });
 });
+
+// Integration round (site review 2026-12-10): the intake tiles use the site's own
+// product-to-icon map in data/products.json, and no glyph stands for two products.
+describe('DES-08: product icons follow data/products.json', () => {
+  // intake product id -> data/products.json product id (bop, farm_ranch and other have no page)
+  const SITE_ID = {
+    homeowners: 'home', auto: 'auto', umbrella: 'umbrella', renters: 'renters', condo: 'condo',
+    term_life: 'term-life', whole_life: 'whole-life', final_expense: 'final-expense', annuities: 'annuities',
+    flood: 'flood', motorcycle: 'motorcycle', boat: 'boat', rv: 'rv', earthquake: 'earthquake', pet: 'pet',
+    medicare: 'medicare', medicaid: 'medicaid', individual_health: 'individual-health', family_health: 'family-health',
+    group_health: 'group-health', supplemental_health: 'supplemental-health', dental_vision: 'dental-vision',
+    disability: 'disability', cgl: 'general-liability', commercial_auto: 'commercial-auto',
+    workers_comp: 'workers-compensation', cyber: 'cyber', eo: 'professional-liability', bonds: 'bonds',
+    builders_risk: 'builders-risk', dwelling_fire: 'dwelling_fire', commercial_property: 'commercial-property',
+    special_event: 'special-event',
+  };
+  const NO_PAGE = ['bop', 'farm_ranch', 'other'];
+  const products = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'products.json'), 'utf8'));
+  const siteIcon = {};
+  for (const list of Object.values(products)) if (Array.isArray(list)) for (const p of list) siteIcon[p.id] = p.icon;
+
+  test('every tile with a product page uses that page\'s icon from products.json', async () => {
+    const w = await loadIntake();
+    try {
+      const icons = w.eval('INTAKE_ICONS');
+      for (const p of w.eval('PRODUCTS')) {
+        if (NO_PAGE.includes(p.id)) continue;
+        assert.ok(SITE_ID[p.id], `${p.id}: map it to its data/products.json id`);
+        assert.equal(p.icon, siteIcon[SITE_ID[p.id]], `${p.id}: products.json gives ${SITE_ID[p.id]} "${siteIcon[SITE_ID[p.id]]}"`);
+        assert.ok(icons[p.icon], `${p.id}: no glyph drawn for ${p.icon}`);
+      }
+    } finally { w.close(); }
+  });
+
+  test('no glyph is used for two products, in the intake or in products.json', async () => {
+    const w = await loadIntake();
+    try {
+      const PRODUCTS = w.eval('PRODUCTS');
+      const seen = new Map();
+      for (const p of PRODUCTS) {
+        assert.ok(!seen.has(p.icon), `${p.id} reuses ${p.icon} from ${seen.get(p.icon)}`);
+        seen.set(p.icon, p.id);
+      }
+      const icons = w.eval('INTAKE_ICONS');
+      const drawn = new Map();
+      for (const p of PRODUCTS) {
+        const d = icons[p.icon];
+        assert.ok(!drawn.has(d), `${p.id} draws the same shape as ${drawn.get(d)}`);
+        drawn.set(d, p.id);
+      }
+      assert.ok(!PRODUCTS.some((p) => p.icon === 'building-2'), 'the Business Information card glyph is no product\'s');
+      assert.match(HTML, /qcard\('business', 'Business Information', 'building-2'/);
+    } finally { w.close(); }
+    const bySite = new Map();
+    for (const [id, icon] of Object.entries(siteIcon)) {
+      assert.ok(!bySite.has(icon), `products.json: ${id} reuses ${icon} from ${bySite.get(icon)}`);
+      bySite.set(icon, id);
+    }
+  });
+});
