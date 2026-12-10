@@ -198,7 +198,6 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont
   color: var(--text);
   background: var(--white);
   -webkit-text-size-adjust: 100%;
-  outline: none;
   transition: border-color .2s, box-shadow .2s;
   -webkit-appearance: none;
 }
@@ -381,6 +380,12 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont
 }
 .skip-link{position:absolute;top:-40px;left:0;background:#1a6fb5;color:#fff;padding:8px 16px;z-index:9999;transition:top .2s}
 .skip-link:focus{top:0}
+/* A11Y-05: one visible focus ring (the components.css rule; this page loads no
+   components.css). Navy on light surfaces, white on the dark header. Fields keep
+   their border glow and get the ring too: never suppress the outline. */
+:focus-visible{outline:2px solid var(--focus-ring,#173358);outline-offset:2px}
+.site-header,.skip-link{--focus-ring:#fff}
+.skip-link:focus-visible{outline-offset:-6px}
 </style>
 </head>
 <body>

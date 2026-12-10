@@ -42,6 +42,8 @@
       --ff-gold-soft:#F0C765; --ff-mut:#9DB0CC; --ff-ink:#EAF2FB; --ff-line:rgba(255,255,255,.12);
     }
     body{ background:#081428; }
+    /* Dark page: the site focus ring (navy) is cyan here (A11Y-05). */
+    main{ --focus-ring:var(--ff-cyan); }
 
     .ff-hero{ position:relative; overflow:hidden;
       padding:calc(var(--nav-height, 72px) + 64px) 20px 84px;
@@ -85,7 +87,7 @@
     .ff-card input[type=text], .ff-card input[type=email], .ff-card input[type=tel], .ff-card textarea{
       background:rgba(8,16,32,.6); border:1px solid rgba(255,255,255,.15); border-radius:11px; color:#fff; }
     .ff-card input::placeholder, .ff-card textarea::placeholder{ color:#6f83a3; }
-    .ff-card input:focus, .ff-card textarea:focus{ outline:none; border-color:var(--ff-cyan); box-shadow:0 0 0 3px rgba(32,188,238,.2); }
+    .ff-card input:focus, .ff-card textarea:focus{ outline:2px solid var(--ff-cyan); outline-offset:2px; border-color:var(--ff-cyan); box-shadow:0 0 0 3px rgba(32,188,238,.2); }
     .ff-card .form-privacy{ color:var(--ff-mut); }
     .ff-card .form-privacy a{ color:var(--ff-cyan-light); }
 
@@ -186,9 +188,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -310,9 +314,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -326,7 +331,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

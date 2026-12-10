@@ -72,6 +72,20 @@
 
   // ─── Utility ─────────────────────────────────
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  // The floating contact controls (the sticky call / text / quote bar, the chat
+  // bubble and panel) sit in one <aside aria-label="Quick contact">, so nothing
+  // on the page is outside a landmark (A11Y-08). Made on first use, so a page
+  // with no floating control has no empty landmark.
+  function quickContactRegion() {
+    var region = document.getElementById('quick-contact');
+    if (!region) {
+      region = document.createElement('aside');
+      region.id = 'quick-contact';
+      region.setAttribute('aria-label', 'Quick contact');
+      document.body.appendChild(region);
+    }
+    return region;
+  }
   function $$(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
   function createElement(tag, attrs, children) {
     const el = document.createElement(tag);
@@ -768,14 +782,12 @@
     const bar = document.createElement('div');
     bar.id = 'stickyMobileCTA';
     bar.className = 'sticky-cta';
-    bar.setAttribute('aria-label', 'Contact and quote');
-    bar.setAttribute('role', 'region');
     bar.append(
       link('tel:' + CONFIG.phoneRaw, 'sticky-cta__link', PHONE_D, 'Call'),
       link('sms:' + CONFIG.phoneRaw, 'sticky-cta__link', CHAT_D, 'Text'),
       link(stickyQuoteHref(), 'sticky-cta__link sticky-cta__link--primary', null, 'Get a Quote'),
     );
-    document.body.appendChild(bar);
+    quickContactRegion().appendChild(bar);
     let shown = false;
     window.addEventListener('scroll', () => {
       const shouldShow = window.scrollY > 400;
@@ -1307,13 +1319,16 @@
     // ─── Styles (all inline via <style> tag) ─────
     var style = document.createElement('style');
     style.textContent = [
-      '.twa-cb-bubble{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));right:20px;z-index:1002;width:56px;height:56px;border-radius:50%;background:#173358;color:#fff;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s;-webkit-tap-highlight-color:transparent}',
+      '.twa-cb-bubble{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));right:20px;z-index:1002;width:56px;height:56px;border-radius:50%;background:#173358;color:#fff;--focus-ring:#fff;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s;-webkit-tap-highlight-color:transparent}',
       '.twa-cb-bubble:hover{transform:scale(1.08)}',
       '.twa-cb-panel{position:fixed;bottom:86px;right:20px;z-index:1003;width:360px;height:480px;max-width:calc(100% - 40px);background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden}',
       '.twa-cb-panel.open{display:flex}',
       '@media(max-width:767px){.twa-cb-panel.open{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;max-width:100%;border-radius:0;z-index:1003}.twa-cb-bubble{bottom:calc(80px + env(safe-area-inset-bottom, 0px))}.twa-cb-input{padding-bottom:env(safe-area-inset-bottom, 0px)}.twa-cb-action-btn{padding:14px 20px;font-size:15px;min-height:48px}.twa-cb-powered{display:none}}',
       '@media(max-width:767px) and (max-height:500px){.twa-cb-header{padding:8px 16px;font-size:14px}.twa-cb-msg{padding:6px 10px;font-size:13px}.twa-cb-input input{padding:8px 14px}}',
-      '.twa-cb-header{background:linear-gradient(135deg,#173358,#1a4a7a);color:#fff;padding:14px 16px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}',
+      '.twa-cb-header{background:linear-gradient(135deg,#173358,#1a4a7a);color:#fff;--focus-ring:#fff;padding:14px 16px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}',
+      // Focus ring (A11Y-05): the header sets --focus-ring to white for the site ring (components.css);
+      // the bubble floats over light and dark sections alike, so its white ring sits inset, inside the navy circle.
+      '.twa-cb-bubble:focus-visible{outline-offset:-6px}',
       '.twa-cb-close{background:none;border:none;color:#fff;cursor:pointer;font-size:22px;padding:10px;line-height:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}',
       '.twa-cb-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}',
       '.twa-cb-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.5;word-wrap:break-word;white-space:pre-wrap}',
@@ -1326,7 +1341,8 @@
       '.twa-cb-typing span:nth-child(3){animation-delay:.4s}',
       '@keyframes twaCbBounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}',
       '.twa-cb-input{display:flex;border-top:1px solid #e2e8f0;flex-shrink:0}',
-      '.twa-cb-input input{flex:1;border:none;padding:12px 14px;font-size:16px;outline:none;background:transparent}',
+      '.twa-cb-input input{flex:1;border:none;padding:12px 14px;font-size:16px;background:transparent}',
+      '.twa-cb-input input:focus-visible{outline:2px solid #173358;outline-offset:-3px}',
       '.twa-cb-input button{background:none;border:none;padding:0 14px;cursor:pointer;color:#1a6fb5;font-size:18px}',
       '.twa-cb-input button:disabled{color:#cbd5e1;cursor:not-allowed}',
       '.twa-cb-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px;align-self:flex-start;max-width:85%}',
@@ -1382,8 +1398,9 @@
     panel.appendChild(inputBar);
     panel.appendChild(powered);
 
-    document.body.appendChild(panel);
-    document.body.appendChild(bubble);
+    var quickContact = quickContactRegion();
+    quickContact.appendChild(panel);
+    quickContact.appendChild(bubble);
 
     // ─── Message rendering ───────────────────────
     function formatChatText(text) {
@@ -1970,39 +1987,42 @@
   // FOOTER ACCORDION (mobile)
   // ═══════════════════════════════════════════════
   function initFooterAccordion() {
-    // Mobile: each footer heading is a disclosure button for its link list, and a
-    // collapsed list leaves the tab order (PERF-07; max-height:0 alone left its
-    // links focusable). Desktop: plain headings, lists always open.
+    // Mobile: each footer heading keeps its heading role and holds a disclosure
+    // button (aria-expanded, aria-controls) for its link list; a collapsed list
+    // is hidden, so its links leave the tab order (PERF-07). role=button on the
+    // h2 itself took the four headings out of the outline (A11Y-13). Desktop:
+    // plain headings, lists always open. The button exists only on mobile and is
+    // unwrapped again when the window grows past 768 px.
     const headings = $$('.footer__heading');
     if (!headings.length) return;
     headings.forEach(function(heading, i) {
       const list = heading.nextElementSibling;
       if (!list || !list.classList.contains('footer__link-list')) return;
       if (!list.id) list.id = 'footer-list-' + (i + 1);
+      let button = null;
+      let open = false;
       function sync() {
         const mobile = window.innerWidth <= 768;
-        const open = heading.classList.contains('footer__heading--open');
-        if (mobile) {
-          heading.setAttribute('role', 'button');
-          heading.setAttribute('tabindex', '0');
-          heading.setAttribute('aria-expanded', open ? 'true' : 'false');
-          heading.setAttribute('aria-controls', list.id);
-          if (open) list.removeAttribute('inert'); else list.setAttribute('inert', '');
+        if (mobile && !button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'footer__toggle';
+          button.setAttribute('aria-controls', list.id);
+          while (heading.firstChild) button.appendChild(heading.firstChild);
+          heading.appendChild(button);
+          button.addEventListener('click', function() { open = !open; sync(); });
+        } else if (!mobile && button) {
+          while (button.firstChild) heading.insertBefore(button.firstChild, button);
+          heading.removeChild(button);
+          button = null;
+        }
+        if (button) {
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          list.hidden = !open;
         } else {
-          ['role', 'tabindex', 'aria-expanded', 'aria-controls'].forEach(function(a) { heading.removeAttribute(a); });
-          list.removeAttribute('inert');
+          list.hidden = false;
         }
       }
-      function toggleList() {
-        if (window.innerWidth > 768) return;
-        heading.classList.toggle('footer__heading--open');
-        sync();
-      }
-      heading.addEventListener('click', toggleList);
-      heading.addEventListener('keydown', function(e) {
-        if (window.innerWidth > 768) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleList(); }
-      });
       window.addEventListener('resize', sync, { passive: true });
       sync();
     });

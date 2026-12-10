@@ -34,6 +34,7 @@
   .portal-header {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 40%, var(--blue-dark) 100%);
     position: relative; overflow: hidden;
+    --focus-ring: #fff; /* white focus ring on the navy header (A11Y-05) */
   }
   .portal-header::after {
     content: ''; position: absolute; inset: 0;
@@ -116,7 +117,7 @@
   .portal-form .form-group textarea {
     width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
     border-radius: var(--border-radius); font-size: 16px; font-family: var(--font-body);
-    color: var(--charcoal); background: var(--white); outline: none;
+    color: var(--charcoal); background: var(--white);
     transition: border-color .2s, box-shadow .2s; -webkit-appearance: none;
   }
   .portal-form .form-group input:focus,
@@ -247,7 +248,7 @@
   .history-sort {
     padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--border-radius);
     font-size: var(--text-xs); font-family: var(--font-body); font-weight: 500;
-    color: var(--slate); background: var(--white); cursor: pointer; outline: none;
+    color: var(--slate); background: var(--white); cursor: pointer;
   }
   .history-count { font-size: var(--text-sm); color: var(--gray); font-weight: 300 }
 

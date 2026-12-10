@@ -235,7 +235,7 @@ strong{font-weight:600}
 .form-group{margin-bottom:var(--space-lg)}
 .form-group label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--navy);margin-bottom:var(--space-xs)}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--border-radius);font-family:var(--font-body);font-size:var(--text-base);font-weight:300;color:var(--charcoal);background:var(--white);transition:border-color var(--transition-fast)}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(48,151,211,.12)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(48,151,211,.12)}
 .form-group textarea{min-height:120px;resize:vertical}
 .form-privacy{font-size:var(--text-xs);color:var(--gray);margin-top:var(--space-md);line-height:1.6}
 .form-privacy a{color:var(--blue);text-decoration:underline}
@@ -332,7 +332,6 @@ strong{font-weight:600}
 }
 
 .inline-quote-form input:focus {
-  outline: none;
   border-color: var(--blue);
   box-shadow: 0 0 0 3px rgba(48, 151, 211, 0.1);
 }
@@ -721,6 +720,60 @@ strong{font-weight:600}
 }
 
 .container--narrow h2{margin-top:var(--space-2xl)}
+/* chrome:start ── Header utility bar, focus ring and footer. The six compliance pages carry
+   their own inline CSS and repeat this block verbatim (tests/site-chrome.test.js). */
+
+/* Focus (A11Y-05): one ring everywhere, 2px with a 2px gap, in the colour of
+   --focus-ring: navy by default (12.7:1 on white). A dark surface sets
+   --focus-ring to white (4.3:1 on the lightest hero blue, 15.9:1 on navy-dark) and
+   everything inside it inherits that; a light card inside a dark surface sets it
+   back. Every rule that paints a dark background either sets --focus-ring or is
+   listed with its reason in tests/site-chrome.test.js. Form fields keep the ring:
+   no rule may remove the outline. */
+:focus-visible{outline:2px solid var(--focus-ring,var(--navy));outline-offset:2px}
+.hero,.section--navy,.cta-banner,.footer,.nav__utility{--focus-ring:var(--white)}
+/* The skip link is a navy box over whatever the header shows (the navy utility bar
+   on wide screens, white below): its ring is white and inset, inside the box. */
+.skip-link{--focus-ring:var(--white)}
+.skip-link:focus-visible{outline-offset:-6px}
+
+/* Header utility bar (UX-01, BEN-08, BEN-10): client help, Contact and the call +
+   text pair above the main row, 969 px and wider. The build marks <html> with
+   .has-nav-utility on the pages that carry the bar (scripts/builders/seo.js);
+   there --nav-height grows with it, so the hero offset, scroll padding and anchors
+   follow. A page with the nav but no bar (the /intake/ quote flow) keeps 76px. */
+.nav__utility{display:none}
+@media(min-width:969px){
+  html.has-nav-utility{--nav-height:112px}
+  .has-nav-utility .nav{display:flex;flex-direction:column}
+  .has-nav-utility .nav__inner{width:100%;height:auto;flex:1 1 auto}
+  .nav__utility{display:block;flex:0 0 36px;background:var(--navy-dark);font-size:13px;line-height:1.2}
+  .nav__utility-inner{max-width:var(--max-width);height:100%;margin:0 auto;padding:0 var(--space-xl);display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg)}
+  .nav__utility-group{display:flex;align-items:center;gap:var(--space-lg);margin:0;max-width:none}
+  .nav__utility-label{color:rgba(255,255,255,.75);font-weight:500;margin-right:calc(var(--space-sm) - var(--space-lg))}
+  .nav__utility a{display:inline-flex;align-items:center;gap:6px;min-height:24px;color:var(--white);font-weight:500;text-decoration:none}
+  .nav__utility a:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+  .nav__utility svg{flex-shrink:0}
+}
+
+/* Footer licence and legal-entity line (A11Y-07): 13px at 8.4:1 on navy-dark. */
+.footer__license{max-width:var(--max-width);margin:var(--space-md) auto 0;padding:0 var(--space-xl);font-size:13px;line-height:1.6;color:rgba(255,255,255,.7)}
+
+/* Footer groups on narrow screens (A11Y-13): app.js puts a disclosure button inside
+   each h2 (the heading stays a heading) and hides a collapsed list. Without app.js
+   the lists stay open. */
+.footer__link-list[hidden]{display:none}
+.footer__link-list a{min-height:24px}
+.footer__toggle{display:flex;width:100%;min-height:44px;justify-content:space-between;align-items:center;padding:var(--space-sm) 0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.footer__toggle::after{content:'+';font-size:var(--text-lg);font-weight:300;letter-spacing:0;color:rgba(255,255,255,.7)}
+.footer__toggle[aria-expanded="true"]{border-bottom-color:transparent}
+.footer__toggle[aria-expanded="true"]::after{content:'\2212'}
+@media(max-width:768px){
+  .footer__heading{margin-bottom:0}
+  .footer__heading + .footer__link-list{padding-bottom:var(--space-md)}
+  .footer__license{text-align:center;padding-left:var(--space-md);padding-right:var(--space-md)}
+}
+/* chrome:end */
 </style>
 
   <!-- Open Graph -->
@@ -806,9 +859,11 @@ strong{font-weight:600}
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -817,8 +872,8 @@ strong{font-weight:600}
       <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
-  <section class="hero" style="min-height:38vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><p class="hero__eyebrow">Disclosure Center</p><h1 class="hero__title">Information Security Statement</h1><p class="hero__subtitle">How we safeguard your information and respond to security events.</p></div><div class="hero__accent"></div></section>
   <main id="main">
+  <section class="hero" style="min-height:38vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><p class="hero__eyebrow">Disclosure Center</p><h1 class="hero__title">Information Security Statement</h1><p class="hero__subtitle">How we safeguard your information and respond to security events.</p></div><div class="hero__accent"></div></section>
     <section class="section">
       <div class="container container--narrow">
         <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-xl);">
@@ -919,9 +974,10 @@ strong{font-weight:600}
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -935,7 +991,7 @@ strong{font-weight:600}
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

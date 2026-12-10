@@ -254,8 +254,9 @@ const office = locations.offices[0];
 const agency = locations.agency;
 // The Google rating or null (stale, missing or no listing URL): TRUST-14.
 const _reviews = require('./lib/review-badge').googleRating(agency);
-const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM } = require('./shared-templates');
+const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
 function renderFooter() { return _renderFooter(office, _reviews); }
+const { isHealthHeldPost } = require('./lib/health-hold');
 // The licensed states for the blog index subtitle: data/entity.json licensed_states.
 const LICENSED_NAMES = require('./lib/entity').stateNamesText(require('./lib/licensed-states').licensedStates(DATA), { oxford: false });
 
@@ -328,15 +329,27 @@ function intakeHref(relatedPage) {
 }
 
 // ─── Mid-Post CTA Injection ─────────────────
-function injectMidPostCTA(html, category, relatedPage) {
+/**
+ * The mid-post quote box, after the third H2. Its button is the one CTA system's
+ * primary (.btn btn--primary, 'Get a Quote', VIS-15). A post on a health topic
+ * (scripts/lib/health-hold.js, PR #63) keeps its pre-batch inline-styled
+ * 'Get a Free Quote' button until the health copy is signed off.
+ * @param {string} html
+ * @param {string} category
+ * @param {string} relatedPage
+ * @param {boolean} [healthHeld]
+ */
+function injectMidPostCTA(html, category, relatedPage, healthHeld = false) {
   const categoryLabels = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance', health: 'health insurance', life_health: 'life and health insurance' };
   const label = categoryLabels[category] || 'insurance';
   const href = intakeHref(relatedPage);
   const ctaHtml = `
-      <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
+      <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));--focus-ring:var(--white);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
         <p style="color:var(--white);font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-sm);">Need help with ${label}?</p>
         <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm);font-weight:300;margin-bottom:var(--space-lg);">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
-        <a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>
+        ${healthHeld
+          ? `<a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>`
+          : `<a href="${href}" class="btn btn--primary">Get a Quote</a>`}
       </div>`;
 
   // Insert after the 3rd H2 if possible
@@ -434,7 +447,11 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   // Mid-post CTA
   // Printed extensionless (/x.html 308s to /x); the front matter is not edited.
   const relatedPage = canonicalHref(sitePath(meta.related_page));
-  const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage);
+  // A health or Medicare post keeps its pre-batch CTAs (the mid-post 'Get a Free
+  // Quote' button, and the band's 'Contact Us' with no call + text pair) until
+  // PR #63: scripts/lib/health-hold.js.
+  const healthHeld = isHealthHeldPost(meta, relatedPage);
+  const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage, healthHeld);
 
   // Featured image (optional front matter: image + image_alt). Site-relative
   // path in front matter; og/twitter need the absolute URL. Falls back to the
@@ -541,7 +558,7 @@ ${renderHead_GTM()}
 ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
-
+  <main id="main">
   <section class="hero" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
@@ -552,7 +569,6 @@ ${renderNav()}
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <article class="product-content blog-content">
       ${featuredFigure}<div class="blog-meta">
         <span>${writtenBy}</span>
@@ -602,8 +618,10 @@ ${relatedPage ? `
         <p class="cta-banner__text">${esc(meta.cta_text || "We're here to help. Get a quote or request a coverage review.")}</p>
         <div class="cta-banner__actions">
           <a href="${intakeHref(relatedPage)}" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a>
+${healthHeld ? `          <a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a>
+        </div>` : `          <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
         </div>
+        ${renderContactPair()}`}
       </div>
     </section>
   </main>
@@ -709,7 +727,7 @@ ${renderHead_GTM()}
 ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
-
+  <main id="main">
   <section class="hero" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
@@ -721,7 +739,6 @@ ${renderNav()}
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="blog-filter">
@@ -806,8 +823,8 @@ ${renderNav()}
         <p class="cta-banner__text">We're happy to answer questions about your coverage, even if you're not a client yet.</p>
         <div class="cta-banner__actions">
           <a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Ask a Question</a>
         </div>
+        ${renderContactPair()}
       </div>
     </section>
   </main>

@@ -114,9 +114,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -125,16 +127,19 @@
       <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <main id="main">
   <section class="hero" style="min-height:35vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content">
     <h1 class="hero__title">Claims support</h1>
     <p class="hero__subtitle" style="max-width:560px;">Filing a claim can feel overwhelming. You are not going through it alone. We're here to help you get started.</p>
-    <div style="margin-top:var(--space-lg);display:flex;gap:var(--space-md);flex-wrap:wrap;justify-content:center;">
+    <!-- Deliberately claims-specific (VIS-15 exception): a claim is the one task where the call
+         itself is the primary action, so the hero says what the call is for. The rest of the
+         page uses the shared call + text pair, once per intent: filing, then policy help. -->
+    <div class="hero__actions hero__actions--equal">
       <a href="tel:+15024135335" class="btn btn--primary btn--lg">Call to File a Claim</a>
       <a href="sms:+15024135335" class="btn btn--outline-white btn--lg">Text Us</a>
     </div>
   </div><div class="hero__accent"></div></section>
 
-  <main id="main">
     <!-- ════════ YOUR GUIDE THROUGH THE PROCESS ════════ -->
     <section class="section section--linen">
       <div class="container">
@@ -203,27 +208,37 @@
 
     <!-- ════════ READY TO FILE ════════ -->
     <section class="section section--linen">
-      <div class="container" style="max-width:640px;text-align:center;">
+      <div class="container text-center" style="max-width:640px;">
         <div class="section-header">
           <p class="section-header__eyebrow">Ready to File?</p>
           <h2>We are a phone call away</h2>
         </div>
-        <p style="font-size:var(--text-base);color:var(--slate);line-height:1.7;margin-bottom:var(--space-xl);">Whether it is a fender bender, storm damage or something more serious, call or text us during business hours and we will help you get started.</p>
-        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-xl);">
-          <a href="tel:+15024135335" style="display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--white);border:2px solid var(--blue);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:var(--text-base);transition:background .15s,transform .15s;" onmouseenter="this.style.background='var(--light-bg)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.background='';this.style.transform=''">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            (502) 413-5335
-          </a>
-          <a href="sms:+15024135335" style="display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--white);border:2px solid var(--blue);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:var(--text-base);transition:background .15s,transform .15s;" onmouseenter="this.style.background='var(--light-bg)';this.style.transform='translateY(-2px)'" onmouseleave="this.style.background='';this.style.transform=''">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Text (502) 413-5335
-          </a>
-        </div>
-        <p style="font-size:var(--text-sm);color:var(--stone);">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM &middot; After-hours claims can be reported directly to your carrier. We will follow up the next business day.</p>
+        <p style="font-size:var(--text-base);color:var(--slate);line-height:1.7;">Whether it is a fender bender, storm damage or something more serious, call or text us during business hours and we will help you get started. Not sure if you should file? Call or text us and we will help you think it through. No obligation.</p>
+        <!--render:contact-pair-->
+        <p style="font-size:var(--text-sm);color:var(--stone);margin-top:var(--space-xl);">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM &middot; After-hours claims can be reported directly to your carrier. We will follow up the next business day.</p>
       </div>
     </section>
 
-    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Not sure if you should file?</h2><p class="cta-banner__text">Call us and we will help you think through it. No obligation.</p><div class="cta-banner__actions"><a href="tel:+15024135335" class="btn btn--primary btn--lg">Call Us</a><a href="sms:+15024135335" class="btn btn--outline-white btn--lg">Text Us</a><a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a></div></div></section>
+    <!-- ════════ ALREADY A CLIENT (BEN-10: the header's "Policy changes & ID cards" link) ════════ -->
+    <section class="section" id="policy-help">
+      <div class="container" style="max-width:720px;">
+        <div class="section-header">
+          <p class="section-header__eyebrow">Already a Client?</p>
+          <h2>Policy changes, ID cards and billing questions</h2>
+          <p>Text or call us, and tell us your name and which policy it is about.</p>
+        </div>
+        <ul class="job-checklist">
+          <li><strong>Policy changes:</strong> adding or removing a car, a driver or a property, a new address, or a different coverage or deductible.</li>
+          <li><strong>ID cards and proof of insurance:</strong> a copy of your auto ID card, or proof of coverage for a lender or a landlord.</li>
+          <li><strong>Bills and payments:</strong> a question about a bill, or where to make a payment.</li>
+        </ul>
+        <!-- E&O: a requested change is not coverage until confirmed in writing. Same rule as
+             ai-disclosure.html and terms.html; no response-time promise here (pending owner decision). -->
+        <p class="policy-help__confirm"><strong>A change is not in effect until we or your insurance company confirm it to you in writing.</strong> Until then, your policy stays as it is.</p>
+        <!--render:contact-pair-->
+      </div>
+    </section>
+
   </main>
   <footer class="footer">
     <div class="footer__grid">
@@ -289,9 +304,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -305,7 +321,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <script src="/src/js/app.js" defer></script>
 </body>

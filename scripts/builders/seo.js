@@ -6,6 +6,7 @@
 const { execSync } = require('child_process');
 const { renderReviewBadgeMarkers } = require('../lib/review-badge');
 const { renderStatBandMarkers } = require('../lib/stat-band');
+const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -36,12 +37,63 @@ function createVersionInfo(ROOT) {
 // Mobile-menu call + text pair (CONV-04, CONTENT_RULES rule 3; above-the-fold
 // Step 6.2). Rendered into the HTML for every page with the site nav, so it no
 // longer depends on app.js (which used to inject a tel:-only link at load).
-// components.css shows it only inside the mobile menu; the desktop header pair is
-// the "contact-pair" A/B test (Step 9), not this.
+// components.css shows it only inside the mobile menu; on desktop the header's
+// utility bar (NAV_UTILITY_HTML, below) carries the call + text pair.
 const NAV_CONTACT_HTML = '<div class="nav__contact">'
   + '<a href="tel:+15024135335" class="nav__phone"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>Call (502) 413-5335</span></a>'
   + '<a href="sms:+15024135335" class="nav__phone nav__phone--text"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span>Text</span></a>'
   + '</div>';
+
+const PHONE_SVG = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const TEXT_SVG = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+// Desktop header utility bar (UX-01, BEN-08, BEN-10, UX-14): a route for
+// existing clients (claims, policy changes, ID cards) on the left; Contact and
+// the call + text pair on the right, the number shown once. Every link goes to a
+// page that exists (/about/claims and its #policy-help section, /contact) or to
+// the agency's one number. Hidden at 968 px and below, where the menu carries
+// the pair (NAV_CONTACT_HTML) and the sticky bar adds Call / Text / Get a Quote.
+// Rendered into every page with the site nav, the frozen blog pages included,
+// so no page copy can drift.
+const NAV_UTILITY_HTML = '<div class="nav__utility"><div class="nav__utility-inner">'
+  + '<p class="nav__utility-group"><span class="nav__utility-label">Clients:</span>'
+  + '<a href="/about/claims">File a claim</a>'
+  + '<a href="/about/claims#policy-help">Policy changes &amp; ID cards</a></p>'
+  + '<p class="nav__utility-group"><a href="/contact">Contact</a>'
+  + `<a href="tel:+15024135335">${PHONE_SVG}Call (502) 413-5335</a>`
+  + `<a href="sms:+15024135335">${TEXT_SVG}Text us</a></p>`
+  + '</div></div>';
+
+// Class on <html> of every page that carries the bar. components.css keys the
+// taller header (--nav-height 112px at 969 px and wider) on it, so a page with
+// the nav but no bar (the /intake/ quote flow) keeps the 76px header.
+const NAV_UTILITY_ROOT_CLASS = 'has-nav-utility';
+
+/** Add `cls` to the document's <html> tag (keeping any class it has). */
+function addRootClass(html, cls, outputPath) {
+  const m = /<html\b([^>]*)>/i.exec(html);
+  if (!m) throw new Error(`nav__utility: ${outputPath || 'a page'} has no <html> tag to mark with ${cls}`);
+  const attrs = m[1];
+  const c = /\sclass="([^"]*)"/.exec(attrs);
+  const next = c
+    ? (c[1].split(/\s+/).includes(cls) ? attrs : attrs.replace(c[0], ` class="${(c[1] + ' ' + cls).trim()}"`))
+    : `${attrs} class="${cls}"`;
+  return html.slice(0, m.index) + `<html${next}>` + html.slice(m.index + m[0].length);
+}
+
+/**
+ * Insert NAV_UTILITY_HTML as the first row of the site nav (the
+ * <nav class="nav" id="nav"> that holds #navLinks) and mark <html> with
+ * NAV_UTILITY_ROOT_CLASS. A page with the menu but not that nav element fails
+ * the build rather than ship without the bar.
+ */
+function injectNavUtility(html, outputPath) {
+  if (!html.includes('id="navLinks"') || html.includes('class="nav__utility"')) return html;
+  const m = /<nav class="nav" id="nav"[^>]*>/.exec(html);
+  if (!m || m.index > html.indexOf('id="navLinks"')) throw new Error(`nav__utility: ${outputPath || 'a page'} has #navLinks but no <nav class="nav" id="nav"> around it`);
+  const at = m.index + m[0].length;
+  return addRootClass(html.slice(0, at) + '\n      ' + NAV_UTILITY_HTML + html.slice(at), NAV_UTILITY_ROOT_CLASS, outputPath);
+}
 
 /**
  * Insert NAV_CONTACT_HTML right before the menu's "Get a Quote" button
@@ -86,6 +138,9 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     // Google figures from the same googleRating() as the badge, never typed by hand
     // (DES-02, BEN-03). Google figures drop out when the rating is null.
     html = renderStatBandMarkers(html, { states: licensedStates, reviews }, outputPath || 'a page');
+    // Hand-made pages mark where a CTA group's call + text pair goes (VIS-15):
+    // one copy of the markup, scripts/shared-templates.js renderContactPair.
+    html = html.split(CONTACT_PAIR_MARKER).join(renderContactPair());
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
@@ -103,6 +158,7 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
       }
     }
     html = injectNavContact(html, outputPath);
+    html = injectNavUtility(html, outputPath);
     // The menu toggle names the panel it controls and starts collapsed (PERF-07);
     // app.js keeps aria-expanded in step.
     html = html.replace(/<button class="nav__toggle" id="navToggle"([^>]*)>/g, (tag, rest) => {
@@ -131,4 +187,4 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
   };
 }
 
-module.exports = { getGitInfo, createVersionInfo, createInjectVersion, injectNavContact, NAV_CONTACT_HTML, isNoTagPage };
+module.exports = { getGitInfo, createVersionInfo, createInjectVersion, injectNavContact, injectNavUtility, NAV_CONTACT_HTML, NAV_UTILITY_HTML, NAV_UTILITY_ROOT_CLASS, isNoTagPage };

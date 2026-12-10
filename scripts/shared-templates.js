@@ -17,6 +17,25 @@ const { escHtml: esc } = require('./lib/html-safety');
 const { stateCodesText } = require('./lib/entity');
 const { licensedStates } = require('./lib/licensed-states'); // the footer's licence line: data/entity.json
 
+// The call + text pair of every CTA group (VIS-15, UX-01, BEN-08): "Call or text
+// (502) 413-5335" with two equal tap targets, the number shown once, both links
+// to the agency's one number and no prefilled text body (CONTENT_RULES rule 3).
+// It sits under the primary button in heroes and CTA bands (components.css
+// .contact-pair). Hand-made pages write the marker CONTACT_PAIR_MARKER and the
+// build fills it (scripts/builders/seo.js), so there is one copy of the markup.
+const CONTACT_PAIR_MARKER = '<!--render:contact-pair-->';
+const CONTACT_PHONE_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const CONTACT_TEXT_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+function renderContactPair() {
+  return '<div class="contact-pair">'
+    + '<span class="contact-pair__label">Call or text (502) 413-5335</span>'
+    + '<span class="contact-pair__actions">'
+    + `<a class="contact-pair__btn" href="tel:+15024135335" aria-label="Call (502) 413-5335">${CONTACT_PHONE_SVG}Call</a>`
+    + `<a class="contact-pair__btn" href="sms:+15024135335" aria-label="Text (502) 413-5335">${CONTACT_TEXT_SVG}Text</a>`
+    + '</span></div>';
+}
+
 function renderNav() {
   return `  <nav class="nav" id="nav">
     <div class="nav__inner">
@@ -83,9 +102,11 @@ function renderNav() {
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -174,9 +195,10 @@ ${renderServiceAreasColumn()}
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
         </div>
       </div>
@@ -189,7 +211,7 @@ ${renderServiceAreasColumn()}
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in ${stateCodesText(licensedStates(), { conj: '&amp;' })}. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in ${stateCodesText(licensedStates(), { conj: '&amp;' })}. Way Associates, Inc dba The Way Agency.</p>
   </footer>`;
 }
 
@@ -220,4 +242,4 @@ function renderScripts() {
   <script src="/src/js/app.js" defer></script>`;
 }
 
-module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS };
+module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, CONTACT_PAIR_MARKER };
