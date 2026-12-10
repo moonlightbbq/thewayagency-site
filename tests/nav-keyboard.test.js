@@ -175,7 +175,7 @@ describe('anchors and headings in CSS and templates', () => {
     const main = html.slice(html.indexOf('<main'));
     const levels = [...main.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
     assert.ok(levels.indexOf(3) > levels.indexOf(2) && levels.indexOf(2) >= 0, levels.join(','));
-    assert.match(main, /<h2 class="blog-index__heading" id="blogAllTitle">All articles<\/h2>[\s\S]*?<div class="grid grid--3 grid--flow blog-grid" id="blogGrid">/);
+    assert.match(main, /<h2 class="blog-index__heading" id="blogAllTitle">All articles<\/h2>[\s\S]*?<div class="grid grid--3 grid--flow" id="blogGrid">/);
   });
 
   test('the build adds aria-controls/aria-expanded to every menu toggle once', () => {

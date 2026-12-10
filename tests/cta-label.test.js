@@ -260,7 +260,8 @@ describe('built pages', () => {
   });
 
   test('blog mid-post quote box: the system\'s "Get a Quote" button; health-topic posts held (PR #63)', () => {
-    const MID = /<p style="color:var\(--white\);font-size:var\(--text-xl\);font-weight:600;margin-bottom:var\(--space-sm\);">Need help with [^<]*\?<\/p>[\s\S]*?(<a [^>]*>[^<]*<\/a>)\s*<\/div>/;
+    // The blog batch (DES-11, VIS-17) moved the box into .blog-inline-cta; its first link is the quote button.
+    const MID = /<div class="blog-inline-cta">\s*<p class="blog-inline-cta__title">(?:Need help with|Questions about) [^<]*\?<\/p>[\s\S]*?<p class="blog-inline-cta__actions">(<a [^>]*>[^<]*<\/a>)/;
     const seen = { system: 0, held: [] };
     for (const f of files) {
       const r = rel(f);
@@ -301,7 +302,9 @@ describe('built pages', () => {
       }
       assert.doesNotMatch(html, /<a [^>]*>\s*(Learn more|Read article|Read more)\s*(<svg[\s\S]*?<\/svg>)?\s*<\/a>/i, `${r}: a bare generic link`);
     }
-    assert.ok(n > 300, `${n} card cues`);
+    // About 170 since the blog batch (DES-11, VIS-16) dropped the "Read article" cue from the
+    // index cards and turned each post's related-article cards into a list.
+    assert.ok(n > 150, `${n} card cues`);
   });
 
   test('claims page: one pair per intent (filing, then policy help); the hero keeps its claims call', () => {

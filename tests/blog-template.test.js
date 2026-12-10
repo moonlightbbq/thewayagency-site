@@ -26,12 +26,12 @@ const { JSDOM } = require('jsdom');
 
 const {
   markdownToHtml, parseFrontMatter, generateBlogPost, generateBlogIndex,
-  injectMidPostCTA, midPostCtaOffset, sitePath,
+  injectMidPostCTA, midPostCtaOffset, sitePath, sentenceCaseTopic,
 } = require('../scripts/generate-blog');
 const {
   postCategory, featuredLocalPosts, localPlace, updatedDate, CATEGORIES, lineOfCluster,
 } = require('../scripts/lib/blog-taxonomy');
-const { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, legacyPageProblem } = require('../scripts/lib/legacy-blog-pages');
+const { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, LEGACY_BLOG_AUTHORS, legacyPageProblem } = require('../scripts/lib/legacy-blog-pages');
 const { blogHtmlProblems } = require('../scripts/lib/blog-html-guard');
 const { relatedBlockedProblems } = require('../scripts/lib/link-structure-check');
 
@@ -90,7 +90,8 @@ describe('VIS-17: the mid-post CTA sits between sections', () => {
   test('a non-health post names its topic and place, and pairs Call with Text to the office', () => {
     const out = injectMidPostCTA(sections(4), 'personal', '/personal/flood', { place: 'Owensboro' });
     assert.match(out, /Questions about flood insurance in Owensboro\?/);
-    assert.match(out, /href="\/intake\/\?product=flood"[^>]*>Get a Free Quote</);
+    // The CTA system's button (chrome batch VIS-15): "Get a Free Quote" stays only on held health posts.
+    assert.match(out, /href="\/intake\/\?product=flood" class="btn btn--primary">Get a Quote</);
     assert.match(out, /href="sms:\+15024135335"/);
     assert.match(out, /href="tel:\+15024135335"/);
     assert.match(injectMidPostCTA(sections(4), 'commercial', ''), /Questions about business insurance\?/);
@@ -109,6 +110,15 @@ describe('VIS-17: the mid-post CTA sits between sections', () => {
       assert.match(out, /Get a free quote from an independent agent\. We compare the insurance companies we represent for you\./);
       assert.doesNotMatch(out, /tel:|sms:|Questions about/);
     }
+  });
+
+  test('a CTA topic reads as running text: "workers\' compensation", "final expense insurance", acronyms kept', () => {
+    assert.equal(sentenceCaseTopic('Workers Compensation'), "workers' compensation");
+    assert.equal(sentenceCaseTopic('Final Expense'), 'final expense insurance');
+    assert.equal(sentenceCaseTopic('Flood Insurance'), 'flood insurance');
+    assert.equal(sentenceCaseTopic('RV Insurance'), 'RV insurance');
+    const out = injectMidPostCTA(sections(4), 'commercial', '', { tags: ['workers-compensation'] });
+    assert.match(out, /Questions about workers&#39; compensation\?/);
   });
 });
 
@@ -148,6 +158,20 @@ describe('DES-11: the post template', () => {
     assert.match(html, /<h3 class="card__title"[^>]*>Flood Insurance<\/h3>/);
     assert.match(html, /<a href="\/blog\/\?category=personal"[^>]*>Personal<\/a>/);
     assert.match(html, /<meta property="article:section" content="personal">/);
+  });
+
+  test('"Related coverage" and "Related articles": one section shape, one heading level and size, on generated and hand-made posts', () => {
+    const html = generateBlogPost(base, BODY, []);
+    assert.match(html, /<section class="post-related">\s*<h2 class="post-related__heading">Related coverage<\/h2>\s*<div class="related-posts">[\s\S]*?<\/div>\s*<\/section>/);
+    assert.doesNotMatch(html, /<h2 style="[^"]*">Related/);
+    for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
+      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      const page = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
+      assert.match(page, /<section class="post-related">\s*<h2 class="post-related__heading">(Related coverage|Related articles|Keep reading)<\/h2>/, file);
+      assert.doesNotMatch(page, /<h2 style="[^"]*">(Related|Keep reading)/, file);
+    }
+    const css = fs.readFileSync(path.join(ROOT, 'src/css/blog.css'), 'utf8');
+    assert.match(css, /\.blog-content \.post-related__heading\{font-size:var\(--text-2xl\);/);
   });
 
   test('the hand-made pages: no grey CTA box above the banner, product cards labelled "Related coverage" (the Medicare guide waits on the health review)', () => {
@@ -295,7 +319,7 @@ describe('VIS-16: every post in a category, local guides first', () => {
   test('localPlace: one priority market or none', () => {
     const opts = { priorityHubs, hubLabels: internal.hub_labels };
     assert.equal(localPlace(['/insurance/owensboro-ky.html'], opts), 'Owensboro');
-    assert.equal(localPlace(['/insurance/shepherdsville-ky.html', '/insurance/mt-washington-ky.html'], opts), 'Mt Washington');
+    assert.equal(localPlace(['/insurance/shepherdsville-ky.html', '/insurance/mt-washington-ky.html'], opts), 'Mt. Washington');
     assert.equal(localPlace(['/insurance/mt-washington-ky.html', '/insurance/owensboro-ky.html'], opts), '', 'two markets: no one place');
     assert.equal(localPlace(['/insurance/owensboro-ky.html', '/insurance/louisville-ky.html'], opts), '');
     assert.equal(localPlace([], opts), '');
@@ -361,6 +385,31 @@ describe('the built blog (npm test builds build/ first)', () => {
       const html = fs.readFileSync(path.join(BUILT, f), 'utf8');
       const article = (html.match(/<article[\s\S]*<\/article>/) || [''])[0];
       assert.equal(orphanItems(article).length, 0, `${f}: orphan <li>`);
+    }
+  });
+
+  test('every card on the built index names its post\'s byline author (a team member, or the agency)', () => {
+    const index = fs.readFileSync(path.join(BUILT, 'index.html'), 'utf8');
+    const d = new JSDOM(index).window.document;
+    const cards = [...d.querySelectorAll('#blogGrid .blog-card')];
+    let members = 0;
+    for (const c of cards) {
+      const slug = c.getAttribute('href').replace(/^\/blog\//, '');
+      const post = fs.readFileSync(path.join(BUILT, `${slug}.html`), 'utf8');
+      const by = /Written by (?:<a href="\/about\/team(?:#[a-z0-9-]+)?"[^>]*>([^<]+)<\/a>|(The Way Agency))/.exec(post);
+      assert.ok(by, `${slug}: no byline`);
+      const name = by[1] || by[2];
+      if (by[1]) members++;
+      const shown = c.querySelector('.blog-card__meta span').textContent.trim();
+      assert.equal(shown, name, `${slug}: the card says ${shown}, the post ${name}`);
+    }
+    assert.ok(members >= 11, `${members} cards by a team member`);
+    for (const file of Object.keys(LEGACY_BLOG_AUTHORS)) assert.ok(LEGACY_BLOG_PAGES[file], file);
+  });
+
+  test('no built post asks "Questions about workers compensation?" without the apostrophe', () => {
+    for (const f of fs.readdirSync(BUILT).filter((x) => x.endsWith('.html'))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(BUILT, f), 'utf8'), /Questions about workers compensation/i, f);
     }
   });
 });

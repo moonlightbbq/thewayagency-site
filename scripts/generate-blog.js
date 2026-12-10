@@ -430,8 +430,15 @@ function productNameFromTags(tags) {
   return '';
 }
 
+// Product names that read wrong once lower-cased word by word.
+const TOPIC_OVERRIDES = Object.freeze({
+  'Workers Compensation': "workers' compensation",
+  'Final Expense': 'final expense insurance',
+});
+
 /** A product name in sentence case for running text ('Flood Insurance' -> 'flood insurance', RV kept). */
 function sentenceCaseTopic(name) {
+  if (Object.prototype.hasOwnProperty.call(TOPIC_OVERRIDES, name)) return TOPIC_OVERRIDES[name];
   return String(name).split(' ').map((w) => (/^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(' ');
 }
 
@@ -751,7 +758,8 @@ ${tocHtml}
       ${enhancedBody}
       ${faqSection}
 ${relatedPage ? `
-      <h2 style="margin-top:var(--space-2xl);">Related coverage</h2>
+      <section class="post-related">
+      <h2 class="post-related__heading">Related coverage</h2>
       <div class="related-posts">
         <a href="${esc(relatedPage)}" class="card" style="text-decoration:none;">
           <h3 class="card__title" style="font-size:var(--text-xl);">${esc(productNameFor(relatedPage) || relatedPage.replace(/^\/(personal|commercial|life|health)\//, '').replace(/\.html$/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))}</h3>
@@ -759,6 +767,7 @@ ${relatedPage ? `
           <span class="card__link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </a>
       </div>
+      </section>
 ` : ''}
     </article>
 
@@ -815,9 +824,11 @@ function generateBlogIndex(entries, { featured = [] } = {}) {
   const dateLine = (p) => (p.updated
     ? `Updated <time datetime="${esc(p.updated)}">${esc(monthYear(p.updated))}</time>`
     : `<time datetime="${esc(String(p.publish_date).slice(0, 10))}">${esc(monthYear(p.publish_date))}</time>`);
+  // Every card names the author its post's byline names: a team member, or
+  // the agency when no member wrote it.
   const authorLine = (p) => (p.author
     ? `${p.author.photo ? `<img class="blog-card__avatar" src="${esc(p.author.photo)}" alt="" width="28" height="28" loading="lazy">` : ''}<span>${esc(p.author.name)}</span><span aria-hidden="true">·</span>`
-    : '');
+    : `<span>${esc(contentGuard.AGENCY_AUTHOR)}</span><span aria-hidden="true">·</span>`);
 
   const cards = entries.map((p) => `
           <a href="/blog/${esc(p.slug)}" class="card blog-card" data-category="${esc(p.category)}" data-title="${esc(String(p.title || '').toLowerCase())}" data-desc="${esc(String(p.description || '').toLowerCase())}">
@@ -913,8 +924,7 @@ ${renderNav()}
     </div>
     <div class="hero__accent"></div>
   </section>
-
-  <main id="main">${featuredHtml}
+${featuredHtml}
     <section class="section blog-archive" aria-labelledby="blogAllTitle">
       <div class="container">
         <div class="blog-archive__head">
@@ -927,7 +937,7 @@ ${renderNav()}
             <button type="button" class="blog-filter__pill blog-filter__pill--active" data-category="" aria-pressed="true">All <span class="blog-filter__count">${entries.length}</span></button>${filterPills}
           </div>
         </div>
-        <div class="grid grid--3 grid--flow blog-grid" id="blogGrid">${cards}
+        <div class="grid grid--3 grid--flow" id="blogGrid">${cards}
         </div>
         <p id="blogNoResults" class="blog-archive__empty" hidden>No articles found. Try a different search or category.</p>
         <div class="blog-more">
@@ -1042,7 +1052,7 @@ ${renderScripts()}
 // when this file is the program: `node scripts/generate-blog.js`, as
 // scripts/builders/blog-helpers.js runs it. (A top-level return is legal in a
 // CommonJS module.)
-module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags };
+module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
 if (require.main !== module) return;
 
 // ─── Build ──────────────────────────────────
@@ -1103,7 +1113,7 @@ const { shownDate } = require('./lib/display-date');
 const {
   renderDecision, reviewSecret, isReviewerKey, reviewWordingWarnings, describeWordingWarning,
 } = require('./lib/review-credit');
-const { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES } = require('./lib/legacy-blog-pages');
+const { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, LEGACY_BLOG_AUTHORS } = require('./lib/legacy-blog-pages');
 const { rankRelated } = require('./lib/related-posts');
 
 const RENDER_TODAY = new Date().toISOString().split('T')[0]; // YYYY-MM-DD, as the publisher
@@ -1366,7 +1376,11 @@ const calendar = calendarEntries.calendar;
     const indexEntries = allPublishedFiltered.map((p) => {
       const fm = fmBySlug.get(p.slug) || {};
       const cal = calendarEntries.bySlug.get(p.slug) || {};
-      const author = fm.slug ? contentGuard.bylineAuthor(fm, REVIEW_TEAM) : null;
+      // A hand-made page has no front matter: its byline's author is the
+      // frozen one in legacy-blog-pages.js, resolved through team.json the same way.
+      const legacyAuthor = LEGACY_BLOG_AUTHORS[`${p.slug}.html`];
+      const author = fm.slug ? contentGuard.bylineAuthor(fm, REVIEW_TEAM)
+        : (legacyAuthor ? contentGuard.bylineAuthor({ author_slug: legacyAuthor }, REVIEW_TEAM) : null);
       return {
         ...p,
         category: postCategory(fm, cal, { legacy: LEGACY_BLOG_CATEGORIES[`${p.slug}.html`] || '', clusters: TAXONOMY_CLUSTERS }),

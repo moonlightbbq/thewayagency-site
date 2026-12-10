@@ -27,19 +27,19 @@
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': 'd06d0eb3896c15297aa468c685dbcfcbce86bc20c4b8c411d5a8e71608d16b0a',
-  'bundling-home-auto.html': 'a1536687c1a6e3907b266cabc3ada458e6daf923fb250b8c9cb8b03f46a4852d',
-  'cyber-safety.html': 'fed0b43789e19044564330c16f9f1ce612206a4c7010cee6475d16d15ee4f645',
-  'earthquake-insurance.html': '1670cf57ead7d95e139bd1ae6074c0e145bb3c2cfa9c852080b130f73e9b48ae',
-  'home-vs-landlord-insurance.html': '5172bb34aa6760367cac6442c2efb023ddb34d3aca61ec7642a1860d8a310854',
+  'after-car-accident-kentucky.html': 'afc4c0aac4bdea9c5e947bd54e1b0189d46140090d0e5a65952889cf1bec8d3c',
+  'bundling-home-auto.html': 'f6e1de94aa63c8661d50456eb006b791b0f68a1df00bd7717689637b986a8beb',
+  'cyber-safety.html': '13d41eae112c0a1fd8891a666ba91fba44010dd1723be6fcb73706a74c8f6386',
+  'earthquake-insurance.html': '82d6b925d999333ce036061ae44cb1e769f8d1f6a948a19f8fdd7433e8bc494f',
+  'home-vs-landlord-insurance.html': 'f7e76965ba1569d510a7d30156d84f717b36467ef9184759fff59095f9df214a',
   'index.html': '14b3863e69652da5fdf393ce187f2cc02a1a50a0cfe17b14966aab795c278257',
-  'landlord-insurance.html': 'f916ed2a90c4b523204229b3bb5310e1d0f06c812a3e301158200247813def04',
+  'landlord-insurance.html': 'd6ad7b2986e31351d62fc868e555b5bd3cae9a50a87ab58616c4ab25c40e24eb',
   'medicare-enrollment-guide.html': 'c9c511e92e105a289fa1996238cc4e80f5ede4951ccb2a1c173adf0d95ccac28',
-  'pet-insurance-guide.html': '78ec088cdf99867e666464552b9e70033949ec552007383a95d25f64ce258592',
-  'tornado-season.html': '29f226388496717b05ee1172d9cb695f65c0a0d56fe8d103f39a18ca0e8cbfb5',
-  'understanding-deductibles.html': '988cc8628dbf412c860c8bedb8d455757c25892ec268aa09b5d08ef3db5cef33',
-  'winter-storm.html': 'b2856603aa26f21154ca2c86de2a5caf0aae96065c0f548329ee8392e11c0527',
-  'workers-comp-kentucky.html': '6acd193cebf59dd10feea270c9a306f0b4456f8a2679102a98000f71f359fdc7',
+  'pet-insurance-guide.html': 'a78ce7319f23ed6a3cd44071089f7fd967b4ce234b632b438963ce16f9d0f428',
+  'tornado-season.html': '9cd8c2b63504d984f91cbad0e4ccbf92470f3de22d68f2078b45f63b9367d66f',
+  'understanding-deductibles.html': 'a5e334ac426611e08fe179e912d4632eb902a4483d369ea33341620ea3e55f92',
+  'winter-storm.html': 'decf36bb0bde5d3589fa2857348cc3abbb9728a5e17949ed976b26aad7019dcb',
+  'workers-comp-kentucky.html': '9078aafde2a0af1955fa3636cc84a8519f4ea20c0c18c7e16dd2e66dfd4a1dac',
 });
 
 // Each hand-made page's category for the blog index filters (VIS-16): the
@@ -59,6 +59,24 @@ const LEGACY_BLOG_CATEGORIES = Object.freeze({
   'understanding-deductibles.html': 'personal',
   'winter-storm.html': 'personal',
   'workers-comp-kentucky.html': 'commercial',
+});
+
+// Each hand-made page's author, as its byline names them (data/team.json
+// slugs), so its card on the blog index names the same person (VIS-16). The
+// Medicare guide's held byline names Sheilia Royal without an anchor.
+const LEGACY_BLOG_AUTHORS = Object.freeze({
+  'after-car-accident-kentucky.html': 'audrey-lillpop',
+  'bundling-home-auto.html': 'audrey-lillpop',
+  'cyber-safety.html': 'kelly-mccallister',
+  'earthquake-insurance.html': 'kelly-mccallister',
+  'home-vs-landlord-insurance.html': 'sheilia-royal',
+  'landlord-insurance.html': 'sheilia-royal',
+  'medicare-enrollment-guide.html': 'sheilia-royal',
+  'pet-insurance-guide.html': 'audrey-lillpop',
+  'tornado-season.html': 'audrey-lillpop',
+  'understanding-deductibles.html': 'kelly-mccallister',
+  'winter-storm.html': 'audrey-lillpop',
+  'workers-comp-kentucky.html': 'kelly-mccallister',
 });
 
 /** sha256 hex of a page's text, CRLF read as LF. */
@@ -83,4 +101,4 @@ function legacyPageProblem(file, content) {
   return null;
 }
 
-module.exports = { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, legacyPageHash, legacyPageProblem };
+module.exports = { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, LEGACY_BLOG_AUTHORS, legacyPageHash, legacyPageProblem };

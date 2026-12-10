@@ -232,6 +232,7 @@ describe('focus indicators (A11Y-05)', () => {
     '.lob-card--personal': 'the card is the link; its ring sits on the light section around it',
     '.lob-card--commercial': 'the card is the link; its ring sits on the light section around it',
     '.blog-filter__pill--active': 'the pill is the button; its ring sits on the light page',
+    '.blog-feature--lead': 'the card is the link; its ring sits on the light page around it',
     '.loc-state-badge': 'a label; nothing focusable inside',
     '.agent-card__avatar-initials': 'initials; nothing focusable inside',
     '.producer-card__avatar-initials': 'initials; nothing focusable inside',
@@ -316,8 +317,10 @@ describe('focus indicators (A11Y-05)', () => {
     assert.match(css, /\n\.skip-link\{--focus-ring:var\(--white\)\}\n\.skip-link:focus-visible\{outline-offset:-6px\}/);
     assert.match(read('src/partner.html'), /\.portal-header \{[^}]*--focus-ring: #fff;/);
     assert.match(read('src/css/blog.css'), /\.blog-content \.stat-highlight\{[^}]*--focus-ring:var\(--white\)\}/);
-    // The generated posts' mid-post quote box is an inline style.
-    assert.match(read('scripts/generate-blog.js'), /<div style="background:linear-gradient\(135deg,var\(--navy-dark\),var\(--navy\)\);--focus-ring:var\(--white\);/);
+    // The generated posts' mid-post quote box is a light box since the blog batch (VIS-17):
+    // white with a navy rule, so the shared navy ring shows on it; no inline navy box is left.
+    assert.match(read('src/css/blog.css'), /\.blog-inline-cta\{[^}]*background:var\(--white\)/);
+    assert.doesNotMatch(read('scripts/generate-blog.js'), /<div style="background:linear-gradient\(135deg,var\(--navy-dark\),var\(--navy\)\)/);
     // The dark giveaway pages recolour the ring through the same variable.
     assert.match(read('src/pages/forrest-frank-2026.html'), /\n\s*main\{ --focus-ring:var\(--ff-cyan\); \}/);
     assert.match(read('src/pages/snowball-2026.html'), /\n\s*main\{ --focus-ring:var\(--sb-gold\); \}/);
