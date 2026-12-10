@@ -7,6 +7,7 @@ const { execSync } = require('child_process');
 const { renderReviewBadgeMarkers } = require('../lib/review-badge');
 const { renderStatBandMarkers } = require('../lib/stat-band');
 const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
+const { renderProofMarkers } = require('../lib/proof');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -115,7 +116,7 @@ function injectNavContact(html, outputPath) {
   return html.slice(0, pos) + NAV_CONTACT_HTML + html.slice(pos);
 }
 
-function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, renderHead_GTM, renderBody_GTM }) {
+function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM }) {
   const versionMeta = `<meta name="build-version" content="${buildVersion}">`;
   const versionComment = `<!-- build: ${buildVersion} | ${gitInfo.branch} | ${buildDate} -->`;
   const versionFooter = `<!-- build: ${buildVersion} -->`;
@@ -141,6 +142,14 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     // Hand-made pages mark where a CTA group's call + text pair goes (VIS-15):
     // one copy of the markup, scripts/shared-templates.js renderContactPair.
     html = html.split(CONTACT_PAIR_MARKER).join(renderContactPair());
+    // The proof strip and the recent Google review cards (BEN-04, DES-13), from
+    // the same rating and data/testimonials.json; a marker the build has no
+    // data for throws (scripts/lib/proof.js).
+    html = renderProofMarkers(html, {
+      reviews, office, testimonials,
+      blocked: (testimonialsBlocklist && testimonialsBlocklist.blocked) || [],
+      approved: (testimonialsBlocklist && testimonialsBlocklist.home_approved) || [],
+    }, outputPath || 'a page');
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);

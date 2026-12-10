@@ -204,20 +204,9 @@
   </section>
 
 
-    <!-- ════════ TRUST BAR ════════ -->
-    <div class="trust-bar">
-      <div class="trust-bar__inner">
-        <div class="trust-bar__item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Independent Agency
-        </div>
-        <div class="trust-bar__divider"></div>
-        <div class="trust-bar__item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          KY, IN, OH &amp; TN
-        </div>
-      </div>
-    </div>
+    <!-- ════════ PROOF STRIP (BEN-04) ════════ -->
+    <!-- Filled at build from data/locations.json (rating, listing, phone): scripts/lib/proof.js -->
+    <!--render:proof:strip--><!--/render:proof:strip-->
 
     <!-- ════════ CARRIER LOGOS ════════ -->
     <!-- Same markup as renderCarrierStrip() in scripts/builders/pages.js: set A names each
@@ -292,16 +281,18 @@
             </div>
           </a>
 
-          <!-- Life & Health -->
-          <a href="/life/" class="lob-card lob-card--life">
+          <!-- Life & Health: two pages, so two links (DES-13: no stray link under the row) -->
+          <div class="lob-card lob-card--life">
             <div class="lob-card__content">
               <h3 class="lob-card__title">Life &amp; Health</h3>
               <p class="lob-card__text">Medicare, individual and group health, term and whole life, disability, and final expense.</p>
-              <span class="btn btn--outline-white">Explore Life &amp; Health</span>
+              <div class="lob-card__actions">
+                <a href="/life/" class="btn btn--outline-white">Explore Life</a>
+                <a href="/health/" class="btn btn--outline-white">Explore Health</a>
+              </div>
             </div>
-          </a>
+          </div>
         </div>
-        <p class="section-link"><a href="/health/">Health insurance options</a></p>
       </div>
     </section>
 
@@ -435,21 +426,8 @@
           <!--render:review-badge:section--><!--/render:review-badge:section-->
         </div>
 
-        <div class="grid" style="max-width:420px;margin:0 auto;">
-          <div class="testimonial-card">
-            <span class="testimonial-card__quote-mark">"</span>
-            <div class="testimonial-card__stars">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <p class="testimonial-card__text">I can't recommend Audrey at The Way Agency highly enough! From our very first conversation, she was knowledgeable, attentive, and committed to finding the best coverage for our needs.</p>
-            <p class="testimonial-card__author">Brian Osbourne</p>
-            <p class="testimonial-card__source">Google Review</p>
-          </div>
-        </div>
+        <!-- The newest Google reviews that pass the rules in scripts/lib/proof.js pickRecentReviews -->
+        <!--render:proof:reviews--><!--/render:proof:reviews-->
       </div>
     </section>
 

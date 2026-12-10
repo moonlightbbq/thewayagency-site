@@ -164,8 +164,10 @@
       <div class="container container--narrow" style="text-align:center;">
         <h2>Our mission</h2>
         <p style="font-size:var(--text-lg);color:var(--slate);line-height:1.8;max-width:640px;margin:0 auto var(--space-lg);">Our mission is simple: protect what matters most to you (your family, your home, your business) with coverage that fits your life and your budget.</p>
-        <a href="/about/team" class="btn btn--outline" style="margin-right:var(--space-sm);">Meet Our Team</a>
-        <a href="/intake/" class="btn btn--primary">Get a Quote</a>
+        <div class="btn-row">
+          <a href="/about/team" class="btn btn--outline">Meet Our Team</a>
+          <a href="/intake/" class="btn btn--primary">Get a Quote</a>
+        </div>
       </div>
     </section>
 
@@ -178,24 +180,26 @@
           <p style="max-width:600px;margin:var(--space-sm) auto 0;color:var(--slate);font-size:var(--text-base);line-height:1.6;">Not all ways to buy insurance are the same. Here is how the three main options compare.</p>
         </div>
 
-        <!-- Comparison table -->
-        <div style="max-width:900px;margin:var(--space-xl) auto 0;overflow-x:auto;">
-          <table style="width:100%;min-width:540px;border-collapse:collapse;font-size:var(--text-sm);text-align:left;">
-            <thead>
-              <tr>
-                <th style="padding:14px 16px;border-bottom:2px solid var(--border);color:var(--slate);font-weight:500;width:28%;"></th>
-                <th style="padding:14px 16px;border-bottom:2px solid var(--border);color:var(--slate);font-weight:500;width:24%;">Buy Direct</th>
-                <th style="padding:14px 16px;border-bottom:2px solid var(--border);color:var(--slate);font-weight:500;width:24%;">Captive Agent</th>
-                <th style="padding:14px 16px;border-bottom:2px solid var(--blue);color:var(--navy);font-weight:700;width:24%;background:rgba(26,111,181,0.04);border-radius:var(--radius-sm) var(--radius-sm) 0 0;">Independent Agent<br><span style="font-weight:500;font-size:var(--text-xs);color:var(--blue);">The Way Agency</span></th>
+        <!-- Comparison table: one card per row at 600px and below, the independent answer first (DES-12).
+             Explicit roles keep the table semantics when the phone layout sets display:block (A11Y-13). -->
+        <div class="compare-table__scroll" role="region" aria-labelledby="compare-caption" tabindex="0">
+          <table class="compare-table" role="table">
+            <caption id="compare-caption" class="sr-only">How buying direct, a captive agent and an independent agent compare</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <td role="cell"></td>
+                <th scope="col" role="columnheader">Buy Direct</th>
+                <th scope="col" role="columnheader">Captive Agent</th>
+                <th scope="col" role="columnheader" class="compare-table__us">Independent Agent<span class="compare-table__us-tag">The Way Agency</span></th>
               </tr>
             </thead>
-            <tbody>
-              <tr><td style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:500;color:var(--navy);">Carriers compared</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate);">1</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate);">1</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;">Multiple</td></tr>
-              <tr><td style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:500;color:var(--navy);">Personal guidance</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--stone);">Self-service</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate);">Yes, one company</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;">Yes</td></tr>
-              <tr><td style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:500;color:var(--navy);">Claims support</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--stone);">1-800 number</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate);">Your agent</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;">Your agent</td></tr>
-              <tr><td style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:500;color:var(--navy);">Annual reviews</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--stone);">No</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--slate);">Sometimes</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;">Every renewal</td></tr>
-              <tr><td style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:500;color:var(--navy);">Switch carriers easily</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--stone);">Start over</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);color:var(--stone);">Start over</td><td style="padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;">We handle it</td></tr>
-              <tr><td style="padding:12px 16px;font-weight:500;color:var(--navy);">Price</td><td style="padding:12px 16px;color:var(--slate);">Set by the carrier</td><td style="padding:12px 16px;color:var(--slate);">Set by the carrier</td><td style="padding:12px 16px;background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600;border-radius:0 0 8px 0;">Set by each carrier; we compare them</td></tr>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Carriers compared</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">1</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">1</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">Multiple</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Personal guidance</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">Self-service</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">Yes, one company</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">Yes</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Claims support</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">1-800 number</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">Your agent</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">Your agent</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Annual reviews</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">No</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">Sometimes</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">Every renewal</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Switch carriers easily</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">Start over</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">Start over</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">We handle it</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell"><span class="compare-table__label" aria-hidden="true">Buy direct</span><span class="compare-table__value">Set by the carrier</span></td><td role="cell"><span class="compare-table__label" aria-hidden="true">Captive agent</span><span class="compare-table__value">Set by the carrier</span></td><td role="cell" class="compare-table__us"><span class="compare-table__label" aria-hidden="true">Independent agent</span><span class="compare-table__value">Set by each carrier; we compare them</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -248,28 +252,28 @@
             <div class="icon-disc icon-disc--lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
-            <h4>People first</h4>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">People first</h3>
             <p>There is a person behind every policy. We listen well, communicate clearly, and serve with genuine care.</p>
           </div>
           <div style="text-align:center;padding:var(--space-lg);">
             <div class="icon-disc icon-disc--lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <h4>Integrity always</h4>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Integrity always</h3>
             <p>We recommend coverage we can stand behind. We do what is right, even when it is not the easiest option.</p>
           </div>
           <div style="text-align:center;padding:var(--space-lg);">
             <div class="icon-disc icon-disc--lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             </div>
-            <h4>Clarity and education</h4>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Clarity and education</h3>
             <p>Insurance can be confusing. We make it simple. We explain coverage in plain language and help clients feel confident.</p>
           </div>
           <div style="text-align:center;padding:var(--space-lg);">
             <div class="icon-disc icon-disc--lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
-            <h4>Service that lasts</h4>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Service that lasts</h3>
             <p>We stay engaged after the sale. We remain responsive through changes, renewals, questions, and claims.</p>
           </div>
         </div>

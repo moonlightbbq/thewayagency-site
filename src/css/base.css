@@ -28,6 +28,9 @@
   --blue-dark: #2680B5;
   --blue-light: #4AABDE;
   --cyan: #20BCEE;
+  /* One star colour for every rating rendering (strip, badge, review cards): a dark gold at
+     3:1 or more on white, the light panels and the navy footer. Inline copies use the hex. */
+  --star: #B7791F;
   --cyan-light: #5FD0F3;
   --green: #65C5B3;
   --green-light: #8AD4C7;
