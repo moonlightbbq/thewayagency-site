@@ -2,7 +2,7 @@
   "general-liability": {
     "closer": "Tell us what your business does, its payroll or sales, and what your contracts require, and we'll quote general liability to match.",
     "direct_answer": "General liability insurance covers your business when a third party (a customer, vendor, or passerby) suffers bodily injury or property damage because of your operations. It pays for medical bills, legal defense, and settlements so a single incident doesn't bankrupt your company. If someone slips on your shop floor or your crew damages a client's property on a job site, GL is the policy that responds.",
-    "who_needs_it": "Almost every business that interacts with the public or works on someone else's property needs general liability coverage. Commercial landlords require it before signing a lease. General contractors won't let subcontractors (HVAC techs, electricians, plumbers, roofers) on a job site without a certificate of insurance showing at least $1 million per occurrence. Restaurants, retail shops, and manufacturers all face slip-and-fall exposure daily. Even home-based businesses can face claims from delivery drivers or visiting clients. In our experience, the businesses that skip GL don't save money; they just transfer the risk to their personal assets. We shop the commercial carriers we represent to match the coverage to your actual operations.",
+    "who_needs_it": "Almost every business that interacts with the public or works on someone else's property needs general liability coverage. A commercial lease may require it, and a general contractor may ask for a certificate of insurance before you start work, with the limits set in the contract. Restaurants, retail shops, and manufacturers all face slip-and-fall exposure daily. Even home-based businesses can face claims from delivery drivers or visiting clients. Skipping GL does not remove the risk: a claim would be paid from the business's own money. We shop the commercial carriers we represent to match the coverage to your actual operations.",
     "what_it_covers": [
       "Bodily injury to customers, vendors, or visitors at your premises",
       "Property damage your business operations cause to others",
@@ -163,7 +163,7 @@
     "faqs": [
       {
         "question": "Is workers comp required for subcontractors?",
-        "answer": "Subcontractors with employees must carry their own workers comp. If a subcontractor without workers comp has an employee get injured on your job site, their claim can roll up to the general contractor's policy, increasing the GC's costs and experience mod. That's why most GCs require certificates of insurance from every sub before they set foot on the job."
+        "answer": "Subcontractors with employees must carry their own workers comp. If a subcontractor without workers comp has an employee get injured on your job site, their claim can roll up to the general contractor's policy, increasing the GC's costs and experience mod. That's why a GC may ask every sub for a certificate of insurance before they start."
       },
       {
         "question": "Can I exclude myself as an owner from workers comp?",

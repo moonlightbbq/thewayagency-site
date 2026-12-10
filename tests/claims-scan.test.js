@@ -199,6 +199,7 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['contract-generalisation', 'Many client contracts require proof of E&O coverage before you can start work.', 'data/content-commercial.json'],
     ['contract-generalisation', 'Many client contracts and vendor agreements now require cyber coverage as a condition of doing business.', 'data/content-commercial.json'],
     ['contract-generalisation', 'Most commercial leases and contracts require it.', 'data/products.json'],
+    ['contract-generalisation', "General contractors won't let subcontractors (HVAC techs, electricians, plumbers, roofers) on a job site without a certificate of insurance showing at least $1 million per occurrence.", 'data/content-commercial.json'],
     ['contract-generalisation', 'Not required by law for all businesses, but required by most commercial leases, vendor contracts, and government permits.', 'data/products.json'],
   ];
   for (const [rule, text, file] of cases) {

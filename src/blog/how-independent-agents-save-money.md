@@ -98,7 +98,7 @@ When renewal comes around, we review your coverage again and reshop if it makes 
 
 We are an [independent insurance agency](/about/) based in Owensboro, Kentucky, licensed in Kentucky, Indiana, and Tennessee. Our [team](/about/team.html) has deep experience across personal, commercial, and specialty lines, and we take the time to understand your situation before recommending coverage.
 
-Because we can quote more than one company, we can look for the right fit whether you need auto insurance in Owensboro, homeowners coverage in Mt. Washington, or a commercial package for your business anywhere in the region.
+Because we can quote [more than one company](/carriers/), we can look for the right fit whether you need auto insurance in Owensboro, homeowners coverage in Mt. Washington, or a commercial package for your business anywhere in the region.
 
 ### FAQ: Do independent agents charge fees?
 
@@ -106,7 +106,7 @@ We add no fee for our help. The carrier sets the premium. Our advice and help wi
 
 ### FAQ: How many insurance companies do independent agents represent?
 
-The number varies by agency. The Way Agency quotes [the companies listed here](/carriers/) across personal, commercial, and specialty lines. This allows us to compare rates and coverage options from multiple companies for every client.
+The number varies by agency. The Way Agency quotes the companies on our Carriers page, across personal, commercial, and specialty lines. This allows us to compare rates and coverage options from multiple companies for every client.
 
 ### FAQ: Can an independent agent help me if I already have insurance?
 
