@@ -128,3 +128,33 @@ describe('page type', () => {
     });
   }
 });
+
+// Integration round (site review 2026-12-10): app.js builds the bar on every page with
+// the site menu, so every such page loads the sheet that styles it (leadgen.css). /404
+// and the six compliance pages used to load no leadgen.css: the bar sat unstyled at the
+// end of the page and the chat could not dock into it at phone width.
+describe('every page that gets the sticky bar loads its styles', () => {
+  test('/404 and the compliance pages link leadgen.css after components.css', () => {
+    for (const n of ['404', 'privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security']) {
+      const html = read(`src/pages/${n}.html`);
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/components\.css">\s*<link rel="stylesheet" href="\/src\/css\/leadgen\.css">/, n);
+    }
+  });
+  test('built pages with the site menu and app.js all load leadgen.css', () => {
+    const BUILD = path.join(ROOT, 'build');
+    const misses = [];
+    const walk = (d) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) { if (e.name !== 'src') walk(p); continue; }
+        if (!e.name.endsWith('.html')) continue;
+        const html = fs.readFileSync(p, 'utf8');
+        if (!html.includes('id="navLinks"') || !/<script[^>]+src="\/src\/js\/app(?:\.min)?\.js/.test(html)) continue;
+        if (!/href="\/src\/css\/leadgen(?:\.min)?\.css/.test(html)) misses.push(path.relative(BUILD, p));
+      }
+    };
+    walk(BUILD);
+    assert.deepEqual(misses, []);
+  });
+});
