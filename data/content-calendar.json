@@ -2914,7 +2914,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "approved",
+      "status": "published",
       "source": "queue-lock",
       "locked_at": "2026-10-03",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Seasonality set to year-round (research tagged it medicare-enrollment, which does not fit a small-group health topic). Overlaps the live group-health-insurance-small-business-kentucky post in subject; keep this one focused on groups under 10 employees. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-14 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-09 after the normal licensed review and shows 2026-10-14 (display_date).",
@@ -2980,7 +2980,9 @@
       "approved_date": "2026-12-09",
       "approved_publish_date": "2026-12-09",
       "approved_via": "silence",
-      "approval_mac": "JLU79TVfG8ey6eRCAxzwovcH20X1W-cdQlFWxaSIPNk"
+      "approval_mac": "JLU79TVfG8ey6eRCAxzwovcH20X1W-cdQlFWxaSIPNk",
+      "credited_sha256": "0536c9c62336092a394edc46f236a692f6b425688d817aa4e4b22abd539efc7e",
+      "credit_mac": "T79GJYTgJagYjklI8SqrwSGqbYS7i1HZpAK5vzisdDY"
     },
     {
       "publish_date": "2026-12-12",
@@ -3076,7 +3078,10 @@
       "reviewer_slug": "sheilia-royal",
       "review_sent_date": "2026-11-28",
       "consent_notice": "2026-12-12:sheilia@thewayagency.com:11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9",
-      "reminder_sent": true
+      "reminder_sent": true,
+      "final_reminder_dates": [
+        "2026-12-10"
+      ]
     },
     {
       "publish_date": "2026-12-19",
