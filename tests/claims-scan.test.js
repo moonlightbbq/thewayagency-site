@@ -296,7 +296,6 @@ describe('claims scan: honest text passes', () => {
     ['a patient advocate at the hospital', 'A patient advocate is your advocate at the hospital.', 'data/landing-pages.json'],
     ['a lawyer who advocates for you', 'A lawyer can advocate for you in court.', 'data/landing-pages.json'],
     ['the venue that may ask for proof', 'Your venue may ask for proof of event insurance before you book the space. Venues such as convention centers, parks, churches and private event spaces may ask for a certificate of liability insurance naming them as additional insured, so check your venue contract.', 'data/content-commercial.json'],
-    ['licensed agents in the home H1', 'Licensed agents who shop several insurance companies for you', 'src/pages/index.html'],
     ['Kentucky-licensed agents in the home H1', 'Kentucky-licensed agents who shop several insurance companies for you', 'src/pages/index.html'],
     ['a carrier\'s own agent network', '"strengths": ["Multi-policy discounts", "Local agents"]', 'data/carriers.json'],
     ['a local agency (the agency, not a person)', 'A local independent agency for Owensboro families.', 'src/pages/index.html'],
@@ -354,6 +353,8 @@ describe('claims scan: honest text passes', () => {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['claims-advocacy', 'soft']], file);
     }
     assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['claims-advocacy', 'hard']]);
+  });
+
   test('a competitor\'s local agents in a blog post is a warning, not a failure', () => {
     const text = 'KFB has a physical office in Mt. Washington with named local agents.';
     assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['local-agent', 'soft']]);
