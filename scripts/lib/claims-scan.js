@@ -261,7 +261,7 @@ const RULES = Object.freeze([
       // require E&O / cyber coverage": the contract in hand decides.
       /\b(?:Most|Many)\s+(?:client\s+|customer\s+|vendor\s+)?(?:contracts|agreements)\b[^.!?"]{0,60}?\brequire\b/gi,
     ],
-    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
+    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial|products)\.json$/.test(rel),
   },
   {
     id: 'same-premium',
