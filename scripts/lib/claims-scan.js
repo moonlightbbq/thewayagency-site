@@ -257,6 +257,9 @@ const RULES = Object.freeze([
       // locations)": the venue contract decides, so say "your venue may ask".
       /\b(?:Most|Nearly every|Almost every|Virtually every)\s+(?:event\s+)?(?:venues?|locations|event spaces?)\b[^.!?"]{0,100}?\brequires?\b/gi,
       /\brequired by (?:most|nearly all|almost all) (?:event\s+)?(?:venues|locations|event spaces)\b/gi,
+      // Stage 10 review r3: "Many client contracts (and vendor agreements) now
+      // require E&O / cyber coverage": the contract in hand decides.
+      /\b(?:Most|Many)\s+(?:client\s+|customer\s+|vendor\s+)?(?:contracts|agreements)\b[^.!?"]{0,60}?\brequire\b/gi,
     ],
     softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
   },

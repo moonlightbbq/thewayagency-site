@@ -60,7 +60,7 @@ Both models help with claims, and in both the carrier's adjuster decides what a 
 
 With a captive agent, your agent is your single point of contact and works inside one company's claims process.
 
-With us, we help you report the claim and follow up with the carrier. If you are unhappy with how a carrier handled things, we can shop your coverage with other carriers at renewal.
+We help you report the claim and follow up with the carrier. If you are unhappy with how a carrier handled things, we can shop your coverage with other carriers at renewal.
 
 ## When Kentucky Farm Bureau is structurally the right fit
 

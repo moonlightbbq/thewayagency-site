@@ -195,6 +195,8 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['contract-generalisation', "Most venues require proof of event insurance before they'll let you book the space.", 'data/content-commercial.json'],
     ['contract-generalisation', 'Nearly every event venue (from convention centers to local parks, churches, and private event spaces) requires a certificate of liability insurance.', 'data/content-commercial.json'],
     ['contract-generalisation', 'Additional insured status for the venue (required by most locations)', 'data/content-commercial.json'],
+    ['contract-generalisation', 'Many client contracts require proof of E&O coverage before you can start work.', 'data/content-commercial.json'],
+    ['contract-generalisation', 'Many client contracts and vendor agreements now require cyber coverage as a condition of doing business.', 'data/content-commercial.json'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -266,7 +268,7 @@ describe('claims scan: honest text passes', () => {
     // follow-up round r1: a heading or a colon lead-in names the channel, the question does not
     ['an honest cost question under a heading that names an agent', '### Questions to ask your agent\n\n**Does an umbrella cost more than higher auto limits?** No. It adds a layer.', 'src/blog/example-post.md'],
     ['an honest deductible question under a heading that says independent', '## Independent advice\n\nDoes a higher deductible cost more? No. It costs less.', 'src/blog/example-post.md'],
-    ['an honest cost question after a colon lead-in', 'Ask your agent: does an umbrella cost more than higher auto limits? No.', 'src/blog/example-post.md'],
+    ['an honest cost question after a colon lead-in', 'Ask your agent: does an umbrella cost more than higher auto limits? No. The umbrella sits on top of your auto limits.', 'src/blog/example-post.md'],
     ['a state commissioner, NAIC and workers compensation', 'The Kentucky Commissioner of Insurance and the NAIC Commissioners set the rules, and workers compensation covers employees.', 'data/knowledge-base.json'],
     ['a commission that regulates insurance', 'The state insurance commission reviews complaints.', 'data/knowledge-base.json'],
     // review round 2: policyholders who are paid on commission, carrier underwriting rules
