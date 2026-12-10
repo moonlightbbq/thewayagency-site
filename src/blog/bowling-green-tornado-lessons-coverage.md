@@ -59,7 +59,7 @@ Filing a claim after a tornado is not like filing a claim after a fender bender.
 
 **Documentation made the difference.** Families who had home inventories, photos of their belongings, receipts, or video walkthroughs of their homes before the storm had much smoother claims experiences. Those who had nothing to show what they owned struggled to prove their losses.
 
-**Public adjusters entered the picture.** After major events, public adjusters and contractors show up offering to handle your claim for a percentage of the payout. Some are legitimate; others are not. Your insurance agent can help you navigate this and advocate on your behalf at no additional cost. That is part of what we do. If you want to understand the full claims process, read our guide on [what happens when you file a claim](/blog/what-happens-when-you-file-insurance-claim.html).
+**Public adjusters entered the picture.** After major events, public adjusters and contractors show up offering to handle your claim for a percentage of the payout. Some are legitimate; others are not. Talk to your insurance agent before you sign anything. We help you report the claim and follow up with the carrier, and we add no fee for that help. If you want to understand the full claims process, read our guide on [what happens when you file a claim](/blog/what-happens-when-you-file-insurance-claim.html).
 
 ## How to prepare now
 

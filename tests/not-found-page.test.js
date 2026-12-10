@@ -44,7 +44,7 @@ const LIST = [
   { url: '/intake/', title: 'Get a Quote', keywords: ['quote', 'apply', 'start'] },
   { url: '/contact', title: 'Contact Us', keywords: ['contact', 'phone', 'email', 'call'] },
   { url: '/about/', title: 'About Us', keywords: ['about', 'agency'] },
-  { url: '/about/claims', title: 'Claims Advocacy', keywords: ['claims', 'claim', 'accident'] },
+  { url: '/about/claims', title: 'Claims Support', keywords: ['claims', 'claim', 'accident'] },
   { url: '/about/team', title: 'Our Insurance Team', keywords: ['team', 'staff', 'agents', 'people'] },
   { url: '/about/careers', title: 'Careers at The Way Agency', keywords: ['careers', 'jobs', 'job', 'hiring', 'employment'] },
   { url: '/about/careers/apply', title: 'Apply to Join Our Team', keywords: ['job application', 'careers apply'] },

@@ -75,7 +75,7 @@ We meet our clients where they are. We do not have a flashy storefront. We come 
 
 When you work with an independent agent like us, you get access to [top-rated insurance carriers](/about/), not just one. That means we can find the right fit for your specific business, whether that is a national carrier with broad coverage options or a regional carrier that specializes in your industry.
 
-If your rates go up at renewal, we shop alternatives and bring you options. If you need a certificate of insurance for a new contract, we turn it around quickly. If you have a claim, we advocate for you with the carrier.
+If your rates go up at renewal, we shop alternatives and bring you options. If you need a certificate of insurance for a new contract, we turn it around quickly. If you have a claim, we help you report it and follow up with the carrier.
 
 We are not a call center. We are a local agency that knows the businesses and the communities we serve. If you are a local business owner looking for an agent who actually understands your work, [we would like to talk](/about/community.html).
 
@@ -85,7 +85,7 @@ We insure a wide range of small and mid-size businesses across Kentucky, Indiana
 
 ### FAQ: Why should a small business work with an independent insurance agent?
 
-An independent agent is not tied to one carrier. We shop your coverage across multiple insurance companies and find the best combination of price, coverage, and service for your specific situation. There is no extra cost for using an independent agent, as our compensation is paid by the carriers.
+An independent agent is not tied to one carrier. We shop your coverage across multiple insurance companies and find the best combination of price, coverage, and service for your specific situation. We add no fee for our help. The carrier sets the premium.
 
 ### FAQ: Does The Way Agency only serve businesses in Owensboro?
 

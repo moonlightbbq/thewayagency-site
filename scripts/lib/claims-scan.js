@@ -17,6 +17,12 @@
 const fs = require('fs');
 const path = require('path');
 
+// The buying channel named in a "Does it cost more ...? No." question
+// (channel-parity): an agent, agency or broker, "independent", buying direct
+// from the carrier, or the agency itself ("through us", "from you").
+const CHANNEL = String.raw`\b(?:agents?|agenc(?:y|ies)|brokers?|independent|(?:go(?:ing)?|buy(?:ing)?|purchas(?:e|ing)|straight)\s+direct(?:ly)?|direct(?:ly)?\s+(?:from|with|through|to)\s+(?:the\s+)?(?:carriers?|compan(?:y|ies)|insurers?)|direct writers?|through (?:us|you)|with us|use us|from (?:us|you))\b`;
+const COST_MORE = String.raw`\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b`;
+
 // Each pattern is global so every occurrence is reported.
 const RULES = Object.freeze([
   {
@@ -102,6 +108,21 @@ const RULES = Object.freeze([
     softFile: (rel) => isBlogMarkdown(rel),
   },
   {
+    id: 'claims-advocacy',
+    why: '"claims advocacy" and "an advocate in your corner" overpromise the agency\'s claims role (site review 2026-12 follow-up): say we help you report the claim and follow up with the carrier; a warning only in blog posts, the frozen blog pages and the topic research Hive writes into data/content-backlog.json',
+    patterns: [
+      /\bclaims? advocacy\b/gi,
+      /\bagent advocacy\b/gi,
+      /\badvocate in your corner\b/gi,
+      // Review round 3: "advocate for you" and "is your advocate" only with the
+      // agency (we, our team, an agent, an agency, a broker) as the subject and
+      // no "you" in between, so "He is your advocate in court" or "a patient
+      // advocate is your advocate at the hospital" passes.
+      /\b(?:we|our (?:team|agents?|agency|office)|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:advocates? (?:for you|on your behalf)|(?:act|acts|serve|serves) as your advocate|(?:be|is|are) your advocate)\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel) || rel === 'data/content-backlog.json',
+  },
+  {
     id: 'superlative',
     why: 'superlatives and vague carrier counts have no named source or date (COPY-08, AEO-11, TRUST-05); name the carriers from data/carriers.json instead; a warning only in blog posts',
     patterns: [
@@ -136,6 +157,10 @@ const RULES = Object.freeze([
       /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average|elevated|significant)\s+(?:rates?|share|percentage|numbers?)\s+of\s+uninsured\b/gi,
       /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average)\s+uninsured[- ](?:drivers?|motorists?)\s+rates?\b/gi,
       /\b(?:[Tt]he|[A-Z][a-z]+(?:'s|’s))\s+fastest[- ]growing\b/g,
+      // Follow-up round: "remains the number-one cause of motorcycle accidents",
+      // "the number one target for cyberattacks".
+      // Review round 2: "number 1" and "#1" too.
+      /(?:\bnumber[- ](?:one|1)|#1)\s+(?:cause|reason|target)s?\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -171,7 +196,19 @@ const RULES = Object.freeze([
       // says the same thing (never more than any other channel). Matches the
       // question and its answer across HTML markup, FAQPage JSON-LD and the
       // knowledge-base JSON, where only tags, keys and punctuation sit between them.
-      /\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+      // Follow-up round: only when the question names the buying channel (an
+      // agent, agency, broker, "independent", "direct" or "through us"), before
+      // or after the cost verb, so an honest "Does an umbrella cost more than
+      // higher auto limits? No." never fails a Hive publish. The channel and the
+      // cost verb sit on one line, and a colon ends the channel-first span, so a
+      // heading ("## Independent advice") or a lead-in ("Ask your agent:") above
+      // an honest cost question does not count as the question naming a channel.
+      // Review round 2: "with us", "use us" and "more expensive" too.
+      // Review round 3: "direct" counts only as a buying phrase ("buy direct",
+      // "direct from the carrier", "direct writer"), so "Does flood insurance cost
+      // more if you live directly on the river? No." passes; "through you",
+      // "from us" and "from you" name the agency as the channel too.
+      new RegExp(String.raw`(?:${CHANNEL}[^.?!<"\n:]{0,80}?${COST_MORE}[^?<\n]{0,120}|${COST_MORE}[^?<\n]{0,120}?${CHANNEL}[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s`, 'gi'),
     ],
   },
   {
@@ -183,6 +220,48 @@ const RULES = Object.freeze([
       /\bpolicies written by single-carrier agents\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'commission-talk',
+    why: 'the site does not explain how the agency is paid (no commission talk, site review 2026-12 follow-up): say "We add no fee for our help. The carrier sets the premium." as the knowledge base does; a warning only in blog posts, the frozen blog pages and the topic research Hive writes into data/content-backlog.json',
+    patterns: [
+      /\bthrough (?:agent |carrier )?commissions?\b/gi,
+      /\bcompensated by (?:the )?(?:insurance )?(?:carriers?|companies|insurers?)\b/gi,
+      /\b(?:we|agents?|independent agents?) (?:are|get) paid by (?:the )?(?:insurance )?(?:carriers?|companies|insurers?)\b/gi,
+      /\bour compensation (?:is|comes)\b/gi,
+      /\bcommissions? (?:are|is) built into\b/gi,
+      /\bpays? (?:us |the agent |the agency )?(?:a )?(?:smaller|larger|bigger|higher|lower) commissions?\b/gi,
+      // Review round 2: the agency (we, an agent, an agency, a broker) is the
+      // subject, and no "you" sits between it and the verb, so copy about a
+      // policyholder who is paid on commission ("If you are paid on commission,
+      // a disability policy ...", "a salesperson who gets commissions") passes.
+      /\b(?:we|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:earn|earns|earned|receive|receives|received|get|gets|got|make|makes|made|work|works|(?:(?:are|is|get|gets|were|was|be)\s+)?paid)\s+(?:on\s+|by\s+|a\s+|our\s+|their\s+)?commissions?\b/gi,
+      /\bpays?\s+(?:us|our|(?:the\s+|an?\s+)?(?:agents?|agenc(?:y|ies)|brokers?))\b[^.]{0,20}\bcommissions?\b/gi,
+    ],
+    // Review round 3: Hive writes topic research into data/content-backlog.json
+    // (it does not render), so a hard failure there could block Hive's own commit.
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel) || rel === 'data/content-backlog.json',
+  },
+  {
+    id: 'contract-generalisation',
+    why: 'an unsourced "Most project owners require $1M/$2M" or "Many professional licenses require E&O" generalisation reads as a rule (site review 2026-12 follow-up): state the Kentucky rule the repo sources (workers comp for employers with 1+ employees) and say we set limits to match what your contracts require; a failure in the hub, industry and commercial product data, a warning elsewhere (blog posts, other data) until that copy is cleaned up',
+    patterns: [
+      // Review round 2: a carrier's underwriting rule ("Most carriers require
+      // $300,000 underlying auto limits before they write an umbrella") is not a
+      // contract generalisation, so no word before "require" names an insurer.
+      /\b(?:Most|Many)\s+(?:(?!(?:carriers?|insurers?|underwriters?|insurance)\b)[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
+      /\b(?:Most|Many)\s+(?:professional\s+)?licen[cs]es\b[^.!?"]{0,60}?\brequire\b/gi,
+      /\b(?:contracts?|project owners|GCs|general contractors|licen[cs]es)\s+(?:frequently|typically|usually|often|commonly)\s+require\b/gi,
+      // Review round 3: "Most venues require proof of event insurance", "Nearly
+      // every event venue ... requires a certificate", "(required by most
+      // locations)": the venue contract decides, so say "your venue may ask".
+      /\b(?:Most|Nearly every|Almost every|Virtually every)\s+(?:event\s+)?(?:venues?|locations|event spaces?)\b[^.!?"]{0,100}?\brequires?\b/gi,
+      /\brequired by (?:most|nearly all|almost all) (?:event\s+)?(?:venues|locations|event spaces)\b/gi,
+      // Stage 10 review r3: "Many client contracts (and vendor agreements) now
+      // require E&O / cyber coverage": the contract in hand decides.
+      /\b(?:Most|Many)\s+(?:client\s+|customer\s+|vendor\s+)?(?:contracts|agreements)\b[^.!?"]{0,60}?\brequire\b/gi,
+    ],
+    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
   },
   {
     id: 'same-premium',
@@ -269,6 +348,8 @@ function sourceFiles(root) {
   walk('scripts/builders', (rel) => /\.js$/.test(rel));
   add('scripts/shared-templates.js');
   add('scripts/generate-blog.js');
+  // Review round 3: the 404 suggestions print their titles as link text.
+  add('scripts/generate-404-data.js');
   walk('src/blog', (rel) => isBlogMarkdown(rel));
   return out.sort();
 }

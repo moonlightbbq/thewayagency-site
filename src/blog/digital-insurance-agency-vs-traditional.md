@@ -64,7 +64,7 @@ None of this changes the underlying claims process — the carrier still has to 
 
 For all the advantages that technology brings, it does not replace the value of working with a real person who understands your situation. Software can pull quotes and send reminders, but it cannot sit across from you and explain why one policy is a better fit for your family than another. It cannot hear the concern in your voice when you are worried about whether your coverage is enough. It cannot use twenty years of experience to spot a gap that no algorithm would catch.
 
-The best modern agencies understand this. Technology is a tool, not a replacement. It handles the repetitive, time-consuming tasks — data entry, document management, scheduling, rate comparisons — so that your agent can spend their time on the work that actually requires a human: listening, advising, advocating for you during a claim, and building a relationship that lasts longer than a single policy term.
+The best modern agencies understand this. Technology is a tool, not a replacement. It handles the repetitive, time-consuming tasks — data entry, document management, scheduling, rate comparisons — so that your agent can spend their time on the work that actually requires a human: listening, advising, helping you through a claim, and building a relationship that lasts longer than a single policy term.
 
 This matters especially in the independent agency model. An independent agent already works for you rather than for a single carrier. When you add modern tools to that independence, you get an agent who can move quickly, compare broadly, and stay on top of your coverage without being slowed down by outdated processes.
 
