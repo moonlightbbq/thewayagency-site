@@ -13,7 +13,7 @@
 // The Google rating badge (TRUST-14).
 const { renderReviewBadge } = require('./lib/review-badge');
 // data/locations.json office fields are text (security lap 2026-11, L7b-02).
-const { escHtml: esc } = require('./lib/html-safety');
+const { escHtml: esc, safeUrl } = require('./lib/html-safety');
 const { stateCodesText } = require('./lib/entity');
 const { licensedStates } = require('./lib/licensed-states'); // the footer's licence line: data/entity.json
 
@@ -234,6 +234,79 @@ ${renderServiceAreasColumn()}
   </footer>`;
 }
 
+// ─── Hero (DES-04, VIS-02, BEN-15) ──────────────
+// One hero component in six families; each family has its own surface and its
+// own use of the brand device (components.css "Hero"), so page types read apart:
+//   home      navy, display type, the logo mark as a full-height supergraphic
+//   hub       navy, a local photo panel captioned with the place (`place`)
+//   product   light, the mark in a tile (line and product pages)
+//   industry  white, a navy panel cut at 45 degrees by the bands
+//   article   white article header, no art (blog posts)
+//   utility   light and compact, small bands at the right edge
+// .hero__media is the photo slot: a photo is added later as <img alt=""> inside
+// it (photography waits on the owner); without one the slot shows the device.
+// Hand-written pages (src/pages) use the same markup; tests/hero-families.test.js
+// holds every built page to it.
+const HERO_FAMILIES = ['home', 'hub', 'product', 'industry', 'article', 'utility'];
+// Light surfaces take the navy outline button where a dark hero has the white one.
+const LIGHT_HEROES = new Set(['product', 'industry', 'article', 'utility']);
+const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+// A hero button: the template's tel:/sms: links, else a checked site link.
+const heroButtonHref = (h) => (/^(?:tel|sms):\+?[0-9]+$/.test(String(h)) ? String(h) : safeUrl(h, 'hero button'));
+
+/**
+ * `title` is markup the caller builds (the template's <br> or the accent <span>);
+ * callers escape any data in it. eyebrow, eyebrowHref, eyebrowTrail, subtitle,
+ * place and the buttons are text and are encoded here. eyebrowTrail is a plain
+ * label after the (linked) eyebrow, behind a hidden "/": a link names the page
+ * it goes to, and the trail says where this page sits ("Blog / Personal
+ * Insurance"). A linked or trailed label sits in one .hero__eyebrow-text span.
+ *
+ * One CTA system (VIS-15, UX-01): after the buttons comes the shared call + text
+ * pair, so call and text are in the first viewport of every generated page.
+ * `contact: false` leaves it out (the held health pages, until PR #63).
+ */
+function renderHero({ family = 'utility', eyebrow, eyebrowHref, eyebrowTrail, eyebrowTrailHref, title, subtitle, buttons, place, contact = true } = {}) {
+  if (!HERO_FAMILIES.includes(family)) throw new Error(`renderHero: unknown hero family "${family}"`);
+  const light = LIGHT_HEROES.has(family);
+  const label = eyebrow ? (eyebrowHref ? `<a href="${safeUrl(eyebrowHref, 'hero eyebrow')}">${esc(eyebrow)}</a>` : esc(eyebrow)) : '';
+  // eyebrowTrailHref links the trail too (a post's category filter on the blog index, DES-11).
+  const trailText = eyebrowTrail && eyebrowTrailHref ? `<a href="${safeUrl(eyebrowTrailHref, 'hero eyebrow')}">${esc(eyebrowTrail)}</a>` : esc(eyebrowTrail || '');
+  const trail = label && eyebrowTrail ? `<span class="hero__eyebrow-sep" aria-hidden="true"> / </span>${trailText}` : '';
+  // The eyebrow is a flex row of two items, the mark and the label. A label with
+  // a link or a trail is wrapped in one .hero__eyebrow-text box: left bare, the
+  // link, the separator and the trail would each be a flex item and wrap in
+  // their own columns on a phone, instead of as one line of type.
+  const text = eyebrowHref || trail ? `<span class="hero__eyebrow-text">${label}${trail}</span>` : label;
+  const eyebrowHtml = label ? `\n      <p class="hero__eyebrow">${text}</p>` : '';
+  const subtitleHtml = subtitle ? `\n      <p class="hero__subtitle">${esc(subtitle)}</p>` : '';
+  const buttonClass = (c) => {
+    const cls = String(c || 'btn btn--primary btn--lg');
+    return light ? cls.replace(/\bbtn--outline-white\b/, 'btn--outline') : cls;
+  };
+  const buttonHtml = (b) => `<a href="${heroButtonHref(b.href)}" class="${esc(buttonClass(b.className))}">${esc(b.text)}</a>`;
+  // A call button followed by a text button is one unit (.hero__pair): when the
+  // row wraps, the pair moves to the next line together, so "Or Text" is never
+  // left alone, split from its "Call" partner.
+  const items = [];
+  for (let i = 0; i < (buttons || []).length; i++) {
+    const b = buttons[i], next = buttons[i + 1];
+    if (next && /^tel:/.test(String(b.href)) && /^sms:/.test(String(next.href))) {
+      items.push(`<span class="hero__pair">${buttonHtml(b)}${buttonHtml(next)}</span>`);
+      i++;
+    } else items.push(buttonHtml(b));
+  }
+  const buttonsHtml = items.length > 0 ? `\n      <div class="hero__actions">\n${items.map((h) => `        ${h}`).join('\n')}\n      </div>` : '';
+  const placeHtml = place ? `<p class="hero__place">${PIN_SVG}${esc(place)}</p>` : '';
+  const artHtml = family === 'article' ? '' : `\n    <div class="hero__art"><div class="hero__media"></div>${placeHtml}</div>`;
+  return `  <section class="hero hero--${family}">
+    <div class="hero__content">${eyebrowHtml}
+      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}${contact ? `\n      ${renderContactPair()}` : ''}
+    </div>${artHtml}
+  </section>`;
+}
+
 function renderHead_GTM() {
   // GTM head snippet + Microsoft Clarity — goes in <head> before </head>
   return `
@@ -261,4 +334,4 @@ function renderScripts() {
   <script src="/src/js/app.js" defer></script>`;
 }
 
-module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER };
+module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER, renderHero, HERO_FAMILIES };

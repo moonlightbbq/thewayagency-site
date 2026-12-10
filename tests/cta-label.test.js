@@ -49,7 +49,7 @@ function htmlFiles(dir) {
   return out;
 }
 // The hero section of a page (the first <section class="hero...">...</section>).
-const heroOf = (html) => { const m = /<section class="hero\b[\s\S]*?<div class="hero__accent"><\/div>\s*<\/section>/.exec(html); return m ? m[0] : null; };
+const heroOf = (html) => { const m = /<section class="hero\b[\s\S]*?<\/section>/.exec(html); return m ? m[0] : null; };
 const bandsOf = (html) => [...html.matchAll(/<section class="cta-banner">[\s\S]*?<\/section>/g)].map((m) => m[0]);
 const buttonLabels = (html) => [...html.matchAll(/<a [^>]*class="btn btn--[^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1].trim());
 

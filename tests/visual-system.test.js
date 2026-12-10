@@ -14,7 +14,7 @@
  *   DES-07, VIS-08           hub and carrier card grids break out of the reading column
  *   VIS-09                   one column only up to 600px; orphans centred or closed out
  *   VIS-19                   two radii plus full, one card hover, no inline JS hover
- *   A11Y-11                  line cards: no light gradient behind copy
+ *   A11Y-11                  line cards: no light gradient behind copy (flat navy)
  *   A11Y-12                  links in running text are underlined
  *   VIS-13, A11Y-06          carrier strip: read once, pause control, still without JS
  *                            or under reduced motion; breadcrumb above it
@@ -118,7 +118,8 @@ describe('type (DES-05, VIS-11, A11Y-14)', () => {
     // No template sizes its hero title on its own any more.
     assert.doesNotMatch(comp, /\.hero--compact \.hero__title\{[^}]*font-size/);
     assert.match(read('src/pages/index.html'), /<section class="hero hero--home">/);
-    assert.match(read('scripts/generate-blog.js'), /<section class="hero hero--article"/);
+    // Blog posts take the article hero from the shared renderer (DES-04, VIS-02).
+    assert.match(read('scripts/generate-blog.js'), /renderHero\(\{ family: 'article'/);
   });
 
   test('marketing pages load three Montserrat weights (400, 500, 600), never Light', () => {
@@ -299,7 +300,9 @@ describe('the life card copy never sits on a light gradient (A11Y-11)', () => {
   test('one dark recipe for every line card, 92% white copy, no green fade behind text', () => {
     const comp = noComments(read('src/css/components.css'));
     const card = comp.match(/\.lob-card\{([^}]*)\}/)[1];
-    assert.match(card, /linear-gradient\(135deg,var\(--navy-dark\) 0%,var\(--navy\) 50%,var\(--blue-dark\) 120%\)/);
+    // Flat navy since the direction batch (DES-04): no gradient at all behind the copy.
+    assert.match(card, /background:var\(--navy-dark\)/);
+    assert.doesNotMatch(card, /gradient/);
     assert.match(comp, /\.lob-card__text\{color:rgba\(255,255,255,\.92\)/);
     // Each line only sets its accent bar colour; the background is the shared dark recipe.
     for (const line of ['personal', 'commercial', 'life']) {
@@ -314,7 +317,7 @@ describe('the life card copy never sits on a light gradient (A11Y-11)', () => {
 describe('one left edge (DES-10, VIS-10)', () => {
   const comp = noComments(read('src/css/components.css'));
   test('the hero copy fills the container instead of shrinking to its text', () => {
-    assert.match(comp, /\.hero__content\{[^}]*width:100%;max-width:var\(--max-width\);margin:0 auto;padding:var\(--space-4xl\) var\(--gutter\)/);
+    assert.match(comp, /\.hero__content\{[^}]*width:100%;max-width:var\(--max-width\);margin:0 auto;padding:var\(--space-3xl\) var\(--gutter\)/);
   });
   test('nav, hero, breadcrumb, trust bar, footer and the container share one gutter', () => {
     assert.match(noComments(read('src/css/base.css')), /\.container\{[^}]*padding:0 var\(--gutter\)\}/);

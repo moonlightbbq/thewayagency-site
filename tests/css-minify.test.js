@@ -97,7 +97,23 @@ describe('minifyCss keeps math functions valid', () => {
     assert.deepEqual(badOperators('calc(var(--scroll-y,0) * -1)'), []);
   });
 
+  // minifyCss drops the whitespace before every ':', so a descendant combinator
+  // in front of a pseudo-class (`.a :is(ul)`) ships as a compound selector
+  // (`.a:is(ul)`) and stops matching. Sources write `.a ul:is(...)` instead.
+  test('the minifier merges a descendant combinator before a pseudo-class (why sources avoid one)', () => {
+    assert.equal(minifyCss('.a :is(ul){x:y}'), '.a:is(ul){x:y}');
+    assert.equal(minifyCss('.a ul:is(.b){x:y}'), '.a ul:is(.b){x:y}');
+  });
+
   for (const file of fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css'))) {
+    test(`no selector in ${file} has a descendant combinator right before a pseudo-class`, () => {
+      const css = fs.readFileSync(path.join(CSS_DIR, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const m of css.matchAll(/([^{}]+)\{/g)) {
+        const sel = m[1].trim();
+        if (sel.startsWith('@')) continue;
+        assert.doesNotMatch(sel, /[^\s,>+~(]\s+:/, `${file}: ${sel}`);
+      }
+    });
     test(`every calc/min/max/clamp in minified ${file} has whitespace around binary + and -`, () => {
       const min = minifyCss(fs.readFileSync(path.join(CSS_DIR, file), 'utf8'));
       for (const expr of mathExpressions(min)) {

@@ -256,7 +256,7 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chos
   return `
     <section class="section section--light">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--start">
           <p class="section-header__eyebrow">What Clients Say</p>
           <h2>Real reviews from real clients</h2>
           ${renderReviewBadge('section', reviews)}
@@ -341,28 +341,10 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
 </head>`;
 }
 
-// `title` is markup the caller builds (it may carry the template's <br> or the
-// accent <span>): callers escape any data in it. eyebrow, subtitle and the
-// buttons are text and are encoded here.
-// One CTA system (VIS-15, UX-01): the primary "Get a Quote" button, then the
-// call + text pair under it, so call and text are in the first viewport of
-// every generated page; never a separate Call button plus an "Or Text" button.
-function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant, contact = true }) {
-  const height = minHeight || '40vh';
-  const variantClass = variant ? ` hero--${variant}` : '';
-  const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${esc(eyebrow)}</p>` : '';
-  const subtitleHtml = subtitle ? `\n      <p class="hero__subtitle">${esc(subtitle)}</p>` : '';
-  const bgStyleAttr = bgStyle ? ` style="${bgStyle}"` : '';
-  const buttonsHtml = buttons && buttons.length > 0 ? `\n      <div class="hero__actions">\n${buttons.map(b => `        <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}\n      </div>` : '';
-  return `  <section class="hero${variantClass}" style="min-height:${height};">
-    <div class="hero__bg"${bgStyleAttr}></div>
-    <div class="hero__texture"></div>
-    <div class="hero__content">${eyebrowHtml}
-      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}${contact ? `\n      ${renderContactPair()}` : ''}
-    </div>
-    <div class="hero__accent"></div>
-  </section>`;
-}
+// The hero: scripts/shared-templates.js renderHero, one component in six families
+// (DES-04, VIS-02). Here: line and product pages are 'product', city and county
+// hubs 'hub', industry pages 'industry', the carrier pages 'utility'.
+const { renderHero } = require('../shared-templates');
 
 // The CTA band's contact row as it was before the one CTA system (VIS-15), kept
 // only for the held health line pages (scripts/lib/health-hold.js). Do not use
@@ -543,7 +525,7 @@ function generateHubPage(lineKey, ctx) {
       return `
     <section class="section${i % 2 === 1 ? ' section--light' : ''}">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--start">
           <p class="section-header__eyebrow">${group.eyebrow}</p>
           <h2>${group.title}</h2>
         </div>
@@ -560,7 +542,7 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
     productSections = `
     <section class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--start">
           <p class="section-header__eyebrow">${config.sectionEyebrow}</p>
           <h2>${config.sectionTitle}</h2>
           <p>${config.sectionDesc}</p>
@@ -633,8 +615,7 @@ ${renderHero({
     title: config.hero.title,
     subtitle: config.hero.subtitle,
     buttons: [{ href: `/intake/?line=${lineSlug}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(config.hero.eyebrow) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'product',
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
 ${renderLineProofStrip(lineKey, ctx)}
@@ -649,7 +630,7 @@ ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
     <!-- Cross-sell -->
     <section class="section section--light">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--start">
           <p class="section-header__eyebrow">Also Available</p>
           <h2>Need other coverage?</h2>
         </div>
@@ -798,7 +779,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const crossSellSection = `
       <section class="section section--light">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header section-header--start">
             <p class="section-header__eyebrow">Also Available</p>
             <h2>Need other coverage?</h2>
           </div>
@@ -863,8 +844,7 @@ ${renderHero({
     eyebrow: lineName,
     title: esc(product.h1 || product.name),
     buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'product',
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
 ${renderLineProofStrip(lineKey, ctx)}
@@ -1014,8 +994,9 @@ ${renderHero({
     buttons: [
       { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'hub',
+    // The photo panel's caption: where this hub is (data/landing-pages.json).
+    place: city.county ? `${city.county}, ${STATE_NAMES[city.state] || city.state}` : `${city.city}, ${STATE_NAMES[city.state] || city.state}`,
   })}
 
 ${crumbs.html}
@@ -1148,8 +1129,8 @@ ${renderHero({
     buttons: [
       { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'hub',
+    place: `${countyName}, ${stateFull}`,
   })}
 
 ${crumbs.html}
@@ -1261,15 +1242,14 @@ ${renderHero({
     buttons: [
       { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'industry',
   })}
 
 ${crumbs.html}
     <section class="section">
       <div class="container container--reading">
         <h2>What ${inameLc} typically need</h2>${coverageIntro}
-        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
+        <ul style="margin-bottom:var(--space-xl);">
             ${coverageList}
         </ul>
 
@@ -1353,8 +1333,7 @@ ${renderHero({
     title: 'Business insurance by industry',
     subtitle: 'Each page lists the coverage a business in that industry usually needs. Pick your industry to see its checklist.',
     buttons: [{ href: '/intake/?line=commercial', text: 'Get a Quote', className: 'btn btn--primary btn--lg' }],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'industry',
   })}
 
 ${crumbs.html}
@@ -1410,7 +1389,7 @@ ${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.i
 
   const strengthsList = (carrier.strengths || []).length > 0 ? `
         <h2>Why we recommend ${cname}</h2>
-        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
+        <ul style="margin-bottom:var(--space-xl);">
           ${carrier.strengths.map(s => `<li>${esc(s)}</li>`).join('\n          ')}
         </ul>` : '';
 
@@ -1449,8 +1428,7 @@ ${renderHero({
     buttons: [
       { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'utility',
   })}
 
 ${breadcrumbs.html}
@@ -1554,13 +1532,12 @@ ${renderHero({
     buttons: [
       { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
-    minHeight: '38vh',
-    variant: 'compact',
+    family: 'utility',
   })}
 
     <section class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--start">
           <p class="section-header__eyebrow">Featured Carriers</p>
           <h2>Companies we work with most</h2>
         </div>

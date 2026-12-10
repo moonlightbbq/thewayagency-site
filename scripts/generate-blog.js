@@ -291,7 +291,7 @@ const office = locations.offices[0];
 const agency = locations.agency;
 // The Google rating or null (stale, missing or no listing URL): TRUST-14.
 const _reviews = require('./lib/review-badge').googleRating(agency);
-const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
+const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair, renderHero } = require('./shared-templates');
 function renderFooter() { return _renderFooter(office, _reviews); }
 const { isHealthHeldPost } = require('./lib/health-hold');
 // data/content-taxonomy.json clusters: a post's category when nothing else names one.
@@ -720,18 +720,10 @@ ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
   <main id="main">
-  <section class="hero hero--article" style="min-height:35vh;">
-    <div class="hero__bg"></div>
-    <div class="hero__texture"></div>
-    <div class="hero__content">
-      <p class="hero__eyebrow"><a href="/blog/" style="color:var(--cyan);text-decoration:none;">Blog</a> <span aria-hidden="true">/</span> <a href="/blog/?category=${esc(category)}" style="color:var(--cyan);text-decoration:none;">${esc(categoryLabel(category))}</a></p>
-      <h1 class="hero__title">${esc(meta.title)}</h1>
-    </div>
-    <div class="hero__accent"></div>
-  </section>
+${renderHero({ family: 'article', eyebrow: 'Blog', eyebrowHref: '/blog/', eyebrowTrail: categoryLabel(category), eyebrowTrailHref: `/blog/?category=${category}`, title: esc(meta.title), contact: false })}
 
     <article class="product-content blog-content">
-      ${featuredFigure}<div class="blog-meta blog-meta--post">
+      <div class="blog-meta blog-meta--post">
         ${avatarHtml}<span class="blog-meta__text">
         <span>${writtenBy}</span>${hasReview ? `
         <span>Reviewed by ${reviewerLink}${meta.reviewer_title ? `, ${esc(meta.reviewer_title)}` : ''} on ${esc(fmtDate(meta.reviewed_date))}</span>` : ''}
@@ -756,7 +748,7 @@ ${renderNav()}
           Copy Link
         </button>
       </div>
-${tocHtml}
+      ${featuredFigure}${tocHtml}
       ${enhancedBody}
       ${faqSection}
 ${relatedPage ? `
@@ -918,16 +910,13 @@ ${renderBody_GTM()}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
   <main id="main">
-  <section class="hero" style="min-height:35vh;">
-    <div class="hero__bg"></div>
-    <div class="hero__texture"></div>
-    <div class="hero__content">
-      <p class="hero__eyebrow">Blog</p>
-      <h1 class="hero__title">Insurance insights<br>&amp; practical tips</h1>
-      <p class="hero__subtitle">Practical insurance guidance for ${LICENSED_NAMES} families and businesses. No jargon, no fluff.</p>
-    </div>
-    <div class="hero__accent"></div>
-  </section>
+${renderHero({
+    family: 'utility',
+    eyebrow: 'Blog',
+    title: 'Insurance insights<br>&amp; practical tips',
+    subtitle: `Practical insurance guidance for ${LICENSED_NAMES} families and businesses. No jargon, no fluff.`,
+    contact: false,
+  })}
 ${featuredHtml}
     <section class="section blog-archive" aria-labelledby="blogAllTitle">
       <div class="container">

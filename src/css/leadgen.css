@@ -68,8 +68,6 @@
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   white-space: nowrap;
   transition: all var(--transition-base);
   width: 100%;
@@ -241,8 +239,6 @@
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   transition: all var(--transition-base);
 }
 
@@ -485,11 +481,10 @@
   border: 1.5px solid rgba(255,255,255,0.3);
   border-radius: var(--border-radius);
   color: white;
-  font-size: var(--text-xs);
+  /* Set as written, at the small-text size (BEN-15): capitals are for labels. */
+  font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .sticky-cta__link--primary {
   flex: 1.4;
@@ -587,8 +582,6 @@ button.sticky-cta__link { font-family: inherit; line-height: inherit; cursor: po
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .exit-popup__privacy {
   font-size: var(--text-xs);

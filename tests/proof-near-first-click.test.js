@@ -327,7 +327,10 @@ describe('Home: the LOB cards keep white text readable now that it sits at the t
   // Stacked on the visual batch (DES-06): all three cards share one navy gradient and
   // mark their line with a 4px accent bar, so the check runs over that one gradient.
   test('92% white copy is at 4.5:1 or more over every part of the card gradient', () => {
-    const m = css.match(/\.lob-card\{[^}]*background:linear-gradient\(135deg,var\(--([a-z-]+)\) 0%,var\(--([a-z-]+)\) 50%,var\(--([a-z-]+)\) 120%\)/);
+    // The direction batch (DES-04) makes the card one flat colour; a flat card is checked as a
+    // gradient whose three stops are that colour.
+    const flat = css.match(/\.lob-card\{[^}]*background:var\(--([a-z-]+)\)\}/);
+    const m = flat ? [null, flat[1], flat[1], flat[1]] : css.match(/\.lob-card\{[^}]*background:linear-gradient\(135deg,var\(--([a-z-]+)\) 0%,var\(--([a-z-]+)\) 50%,var\(--([a-z-]+)\) 120%\)/);
     assert.ok(m, 'the .lob-card gradient');
     const [a, b, c] = [token(m[1]), token(m[2]), token(m[3])];
     assert.match(css, /\.lob-card__text\{color:rgba\(255,255,255,\.92\)/);

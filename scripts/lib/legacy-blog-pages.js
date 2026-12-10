@@ -21,25 +21,35 @@
  *
  * The hash is of the file with CRLF line endings read as LF, so a Windows
  * checkout builds the same.
+ *
+ * 2026-12 (site review DES-04, VIS-02): every page's hero wrapper moved to the
+ * shared hero markup (hero--article / hero--utility, no gradient layers). The
+ * hero text, the byline and the article are unchanged; the hashes below are
+ * of those markup-only edits. Round 2: the hero label of every post but the
+ * Medicare one became '<a href="/blog/">Blog</a> / <line>', the link back to
+ * the blog the generated posts carry (the line text itself is unchanged; the
+ * Medicare post waits on the licensed health signer, PR #63). Round 3: that
+ * label sits in one <span class="hero__eyebrow-text"> with a spaced separator,
+ * so it wraps as one line of type on a phone (markup only, same words).
  */
 'use strict';
 
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': 'afc4c0aac4bdea9c5e947bd54e1b0189d46140090d0e5a65952889cf1bec8d3c',
-  'bundling-home-auto.html': 'f6e1de94aa63c8661d50456eb006b791b0f68a1df00bd7717689637b986a8beb',
-  'cyber-safety.html': '13d41eae112c0a1fd8891a666ba91fba44010dd1723be6fcb73706a74c8f6386',
-  'earthquake-insurance.html': '82d6b925d999333ce036061ae44cb1e769f8d1f6a948a19f8fdd7433e8bc494f',
-  'home-vs-landlord-insurance.html': 'f7e76965ba1569d510a7d30156d84f717b36467ef9184759fff59095f9df214a',
-  'index.html': '14b3863e69652da5fdf393ce187f2cc02a1a50a0cfe17b14966aab795c278257',
-  'landlord-insurance.html': 'd6ad7b2986e31351d62fc868e555b5bd3cae9a50a87ab58616c4ab25c40e24eb',
-  'medicare-enrollment-guide.html': 'c9c511e92e105a289fa1996238cc4e80f5ede4951ccb2a1c173adf0d95ccac28',
-  'pet-insurance-guide.html': 'a78ce7319f23ed6a3cd44071089f7fd967b4ce234b632b438963ce16f9d0f428',
-  'tornado-season.html': '9cd8c2b63504d984f91cbad0e4ccbf92470f3de22d68f2078b45f63b9367d66f',
-  'understanding-deductibles.html': 'a5e334ac426611e08fe179e912d4632eb902a4483d369ea33341620ea3e55f92',
-  'winter-storm.html': 'decf36bb0bde5d3589fa2857348cc3abbb9728a5e17949ed976b26aad7019dcb',
-  'workers-comp-kentucky.html': '9078aafde2a0af1955fa3636cc84a8519f4ea20c0c18c7e16dd2e66dfd4a1dac',
+  'after-car-accident-kentucky.html': '2e9eaa33aad2603af8fe5dc0de6b01b66789c8a6463b37619ace338832234549',
+  'bundling-home-auto.html': 'afd3af7cb291e7f413458f7209145ade7d3f8672458d50caa51db3904c0f27f6',
+  'cyber-safety.html': '0635b56f21f7da643cc7f85031dd8829fc54c42dd20fbdfdcf007dbd34872f2d',
+  'earthquake-insurance.html': 'd6f1f2b50b89f94a11639c68cdc2ad6ce5e18f4b5e7263385a6f9742b15f6c8b',
+  'home-vs-landlord-insurance.html': 'b1d448a436825b4e7b4ad0353558e62f0700f3d34ea3bca72323602892d6eddd',
+  'index.html': 'edd68d38a138624ce59a1700ab9660658349c73d0421d6f8f76773ff27c36635',
+  'landlord-insurance.html': 'ac075d776e8784232e4bd38df3fe161515ef0d1b9d9852611bc5a61446dcabd6',
+  'medicare-enrollment-guide.html': '60469539f80e954ef82ddef19ef4ac90315a9f48c3eea47bdacc4cfc84523958',
+  'pet-insurance-guide.html': '573d46fad1854d61d49a60e8db0e8d81479345e763a3fe8fc49a731bbd3c7326',
+  'tornado-season.html': '5769adb1e59b5cdb584b5ff0cfd768f6caa039e1a05254b0bf0e638c456d26bf',
+  'understanding-deductibles.html': '8907c9b33d1872331b1a4a4a0c3ebbe14bd4bf3bd5f64157e82df43cd7cba40b',
+  'winter-storm.html': 'f3a0f44e2b16832d6556f6ec5d1868868f3b1ffb8ca4dba3e396d29c9e548cd4',
+  'workers-comp-kentucky.html': '92cc12bbd88662a2125a9076ef6e42cc7f2ef48697107559ee6017bfa2b8a4fc',
 });
 
 // Each hand-made page's category for the blog index filters (VIS-16): the

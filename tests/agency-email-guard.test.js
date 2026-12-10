@@ -29,7 +29,8 @@ describe('the claims page (Y-83; Y-88b: "We want claims called in")', () => {
   });
   test('claims are called or texted in: the call and text links stay', () => {
     assert.match(html, /<a href="tel:\+15024135335" class="btn btn--primary btn--lg">Call to File a Claim<\/a>/);
-    assert.match(html, /<a href="sms:\+15024135335" class="btn btn--outline-white btn--lg">Text Us<\/a>/);
+    // The utility hero is light (DES-04), so Text Us is the navy outline button.
+    assert.match(html, /<a href="sms:\+15024135335" class="btn btn--outline btn--lg">Text Us<\/a>/);
   });
 });
 

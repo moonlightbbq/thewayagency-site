@@ -17,7 +17,11 @@
 .blog-content ol > li::marker{color:var(--navy);font-weight:600}
 .blog-content blockquote{border-left:4px solid var(--cyan);margin:var(--space-xl) 0;padding:var(--space-lg) var(--space-xl);background:var(--light-bg);border-radius:0 var(--border-radius) var(--border-radius) 0;line-height:1.7}
 .blog-content blockquote p{margin-bottom:0}
-.blog-meta{font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--space-xl)}
+/* The byline closes the article header (hero--article): a hairline with the
+   brand mark set on its left end is the rule between header and body (DES-04). */
+.blog-meta{position:relative;font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--space-xl);padding-bottom:var(--space-lg);border-bottom:1px solid var(--border)}
+.blog-meta::after{content:'';position:absolute;left:0;bottom:calc(-.55rem - .5px);width:2.25rem;height:1.1rem;background:var(--white) var(--way-mark) no-repeat left center/contain;box-shadow:.5rem 0 0 var(--white)}
+.hero--article+main .blog-content{padding-top:var(--space-sm)}
 
 /* ── Post byline (DES-11): author photo, name, then the dates on one line ── */
 .blog-meta--post{display:flex;align-items:center;gap:.875rem;padding-bottom:var(--space-lg);margin-bottom:var(--space-lg);border-bottom:1px solid var(--border)}

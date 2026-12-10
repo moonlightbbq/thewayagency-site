@@ -9,14 +9,17 @@
    - Cyan is the action colour (cyan button, navy text). Blue is the link
      colour (its hue waits on owner decision D8; links in running text are
      underlined so they never rely on colour alone, A11Y-12).
-   - Green is the secondary accent (rules, the hero accent bar, small labels
-     in --green-dark).
+   - Green is the secondary accent (the arrow of the brand device, the
+     How-it-works path, small labels in --green-dark).
    - One cool neutral family: --text for running copy, --text-muted for
      meta, --border, --light-bg for alternate bands. The old warm linen and
      stone and the off-brand gold are retired (aliases below keep old
      markup on the cool family).
-   - Two gradients: the hero device (.hero__bg plus its accent bar, reused on
-     the home line cards) and the CTA band glow.
+   - One surface gradient: the CTA band glow. The heroes and home line cards are
+     flat surfaces that carry the brand device, the logo mark's 45-degree bars
+     and rising arrow (components.css "Brand device", DES-04).
+   - Capitals for small labels only (eyebrows, footer and carrier headings);
+     buttons and navigation are set as written (BEN-15).
    ═══════════════════════════════════════════════ */
 
 :root {
@@ -187,4 +190,5 @@ strong,b{font-weight:600}
   body { background: white; color: black; }
   a { color: black; text-decoration: underline; }
   .hero { background: none; color: black; min-height: auto; }
+  .hero__art { display: none; }
 }
