@@ -58,7 +58,7 @@ function renderLocalHelp() {
   return `
       <section class="link-block local-help" data-links="local-help" aria-labelledby="local-help-h">
         <h2 id="local-help-h">Local help</h2>
-        <p>We work with clients in <a href="/insurance/owensboro-ky">Owensboro and Daviess County</a>, <a href="/insurance/mt-washington-ky">Mt Washington and Bullitt County</a> and <a href="/about/locations">the other areas we serve</a>.</p>
+        <p>We work with clients in <a href="/insurance/owensboro-ky">Owensboro and Daviess County</a>, <a href="/insurance/mt-washington-ky">Mt. Washington and Bullitt County</a> and <a href="/about/locations">the other areas we serve</a>.</p>
       </section>`;
 }
 

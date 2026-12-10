@@ -26,6 +26,35 @@ const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety
 
 // ─── HTML Escape Helper ────────────────────────
 
+// A display name in running text: lower case, except words written in capitals
+// (acronyms such as HVAC, RV, E&O) and proper names listed here (COPY-11).
+const PROPER_WORDS = new Set(['Medicare', 'Medicaid', 'Kentucky', 'Indiana', 'Ohio', 'Tennessee']);
+function runningName(name) {
+  return String(name).split(/(\s+)/).map(w => (/^[A-Z0-9&]{2,}s?$/.test(w) || PROPER_WORDS.has(w) ? w : w.toLowerCase())).join('');
+}
+
+/**
+ * The first n sentences of a summary, ending in one full stop (VIS-14: cutting
+ * at every '.' and appending '.' printed "covered event.." on one-sentence
+ * summaries). A sentence ends at . ! or ? followed by a space and a capital.
+ */
+function summaryLead(text, n = 2) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  const lead = t.split(/(?<=[.!?])\s+(?=[A-Z(])/).slice(0, n).join(' ').trim();
+  return /[.!?]$/.test(lead) ? lead : `${lead}.`;
+}
+
+// Products named in the plural, and their singular for "the right ... for you".
+const PLURAL_PRODUCTS = new Set(['annuities', 'bonds']);
+const PRODUCT_SINGULAR = Object.freeze({ annuities: 'annuity', bonds: 'surety bond' });
+/** A product's name in running text: "general liability insurance", "RV insurance", "surety bonds". */
+function coverageName(product) {
+  const n = runningName(product.name);
+  if (/\binsurance$/i.test(n) || PLURAL_PRODUCTS.has(product.id)) return n;
+  return `${n} insurance`;
+}
+
 /**
  * Hero CTA label for a product or line name: "a" or "an" by the sound of the
  * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
@@ -157,8 +186,8 @@ function getTestimonialsForLine(testimonials, lineKey, blocked = []) {
 
 const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
 
-function generateTestimonials(testimonials, reviews, lineKey, blocked = []) {
-  const revs = getTestimonialsForLine(testimonials, lineKey, blocked);
+function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chosen = null) {
+  const revs = chosen || getTestimonialsForLine(testimonials, lineKey, blocked);
   if (!revs.length) return '';
   return `
     <section class="section section--light">
@@ -180,6 +209,19 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = []) {
         </div>
       </div>
     </section>`;
+}
+
+// Reviews on a product page (VIS-03): only reviews tagged with this product
+// (testimonials.json products[]), never the same line-level review on every
+// page. With none, no section at all: a reviews heading over a lone badge
+// promises reviews it does not show, and the footer badge already carries the
+// Google rating on every page.
+function generateProductReviews(testimonials, reviews, productId, blocked = []) {
+  const blockedIds = new Set(blocked || []);
+  const revs = (testimonials.testimonials || []).filter(t => !blockedIds.has(t.id)
+    && Array.isArray(t.products) && t.products.includes(productId)).slice(0, 3);
+  if (!revs.length) return '';
+  return generateTestimonials({ testimonials: revs }, reviews, '__product__', [], revs);
 }
 
 // ─── Template Functions ─────────────────────────
@@ -412,7 +454,7 @@ function generateHubPage(lineKey, ctx) {
   function productCard(p) {
     return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
             <h3 class="card__title">${esc(p.name)}</h3>
-            <p class="card__text">${esc(String(p.summary || '').split('.').slice(0, 2).join('.') + '.')}</p>
+            <p class="card__text">${esc(summaryLead(p.summary, 2))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`;
   }
@@ -571,35 +613,45 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
       <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(rc.direct_answer)}</p>` : `
       <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(product.summary)}</p>`;
 
-  // The product's name in running text, lower case and encoded.
-  const pname = esc(String(product.name).toLowerCase());
+  // Health pages keep their copy as it is: health and Medicare copy waits for
+  // the licensed health signer (PR #63). Everything below that changes wording
+  // (headings, the pull-line, the form subtext, the closer, reviews) skips them.
+  const healthHold = lineKey === 'health';
+  // The product's name in running text (COPY-11): a display name with its
+  // capitals kept ("RV insurance", not "rv insurance"), "insurance" added where
+  // the product name leaves it off ("general liability insurance"), plural
+  // where the product is plural ("surety bonds", "annuities").
+  const plural = !healthHold && PLURAL_PRODUCTS.has(product.id);
+  const pname = healthHold ? esc(String(product.name).toLowerCase()) : esc(coverageName(product));
+  const doesWord = plural ? 'do' : 'does';
 
   const whoNeedsSection = rc.who_needs_it ? `
       <h2>Who needs ${pname}?</h2>
       <p>${esc(rc.who_needs_it)}</p>` : (product.requirement ? `
-      <h2>Is ${pname} required?</h2>
+      <h2>${plural ? 'Are' : 'Is'} ${pname} required?</h2>
       <p>${esc(product.requirement)}</p>` : '');
 
   const coversSection = rc.what_it_covers && rc.what_it_covers.length > 0 ? `
-      <h2>What does ${pname} cover?</h2>
+      <h2>What ${doesWord} ${pname} cover?</h2>
       <ul class="coverage-list">
         ${rc.what_it_covers.map(c => `<li>${esc(c)}</li>`).join('\n        ')}
       </ul>` : '';
 
+  const notCoverHeading = healthHold ? `What ${pname} does NOT cover` : `What ${pname} ${doesWord} not cover`;
   const doesntCoverSection = (rc.what_it_doesnt_cover && rc.what_it_doesnt_cover.length > 0) ? `
-      <h2>What ${pname} does NOT cover</h2>
+      <h2>${notCoverHeading}</h2>
       <ul class="exclusion-list">
         ${rc.what_it_doesnt_cover.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : (product.common_exclusions && product.common_exclusions.length > 0 ? `
-      <h2>What ${pname} does NOT cover</h2>
+      <h2>${notCoverHeading}</h2>
       <ul class="exclusion-list">
         ${product.common_exclusions.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : '');
 
   const costSection = rc.cost_narrative ? `
-      <h2>What does ${pname} cost?</h2>
+      <h2>What ${doesWord} ${pname} cost?</h2>
       <p>${esc(rc.cost_narrative)}</p>` : (product.typical_cost_range ? `
-      <h2>What does ${pname} cost?</h2>
+      <h2>What ${doesWord} ${pname} cost?</h2>
       <p>
         In our experience: <strong>${esc(product.typical_cost_range)}</strong>.
         ${product.cost_factors ? 'Key factors that affect your premium include: ' + esc(product.cost_factors.join(', ')) + '.' : ''}
@@ -643,7 +695,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const relatedLinks = (product.related_products || []).map(rId => {
     const rp = allProducts.find(p => p.id === rId);
     if (!rp) return '';
-    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>  -  ${rp.summary ? esc(String(rp.summary).split('.')[0] + '.') : ''}</li>`;
+    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>${healthHold ? '  -  ' : ': '}${rp.summary ? esc(healthHold ? String(rp.summary).split('.')[0] + '.' : summaryLead(rp.summary, 1)) : ''}</li>`;
   }).filter(Boolean).join('\n        ');
 
   const allLines = {
@@ -694,8 +746,10 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   </script>${faqSchema}`;
 
   const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug })
-    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${pname} for you`))
-    .replace('%%FORM_SUBTEXT%%', 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.');
+    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${healthHold ? pname : esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
+    .replace('%%FORM_SUBTEXT%%', healthHold
+      ? 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.'
+      : 'Tell us a little about yourself and we\'ll come back with options for your situation.');
 
   const breadcrumbs = renderBreadcrumbs([
     { name: 'Home', url: '/' },
@@ -735,8 +789,8 @@ ${renderHero({
 ${breadcrumbs.html}
   <main id="main">
     <article class="product-content">
-      ${directAnswerSection}
-      <p style="color:var(--slate);font-weight:300;font-style:italic;margin-bottom:var(--space-2xl);">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>
+      ${directAnswerSection}${healthHold ? `
+      <p style="color:var(--slate);font-weight:300;font-style:italic;margin-bottom:var(--space-2xl);">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
       ${whoNeedsSection}
       ${coversSection}
       ${doesntCoverSection}
@@ -751,11 +805,15 @@ ${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIn
 
     ${crossSellSection}
 
-    ${generateTestimonials(testimonials, reviews, lineKey, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])}
+    ${healthHold
+      ? generateTestimonials(testimonials, reviews, lineKey, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])
+      : generateProductReviews(testimonials, reviews, product.id, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])}
 
 ${renderCTA({
-      title: `Ready to talk about ${product.name.toLowerCase()}?`,
-      text: "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure.",
+      title: `Ready to talk about ${healthHold ? product.name.toLowerCase() : coverageName(product)}?`,
+      text: healthHold
+        ? "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure."
+        : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: '/contact', text: 'Request a Review', className: 'btn btn--outline-white btn--lg' },
@@ -904,7 +962,7 @@ ${faqAccordion}${renderGuides(`/insurance/${city.slug}`, ctx, 'Local guides')}${
         <h2>How it works</h2>
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(city.city)}.</p>
-        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
+        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
         <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
       </div>
     </section>
@@ -1039,7 +1097,7 @@ ${faqAccordion}${renderGuides(`/insurance/${county.slug}`, ctx, 'Local guides')}
         <h2>How it works</h2>
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(countyName)}.</p>
-        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
+        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
         <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
       </div>
     </section>
@@ -1067,13 +1125,28 @@ function generateIndustryPage(ind, ctx) {
   const { office, renderNav, renderFooter, renderScripts } = ctx;
 
   const coverageList = (ind.typical_coverage || []).map(c => `<li>${esc(c)}</li>`).join('\n            ');
-  // The industry's name in running text: as written and lower case, encoded.
+  // The industry's name in running text: lower case except acronyms ("HVAC
+  // contractors", not "hvac contractors"), encoded. Its business in the
+  // singular comes from data (landing-pages.json business_noun: "restaurant",
+  // "firm"), never from chopping an "s" off the name (COPY-11, VIS-04).
   const iname = esc(ind.name);
-  const inameLc = esc(String(ind.name).toLowerCase());
+  const inameLc = esc(runningName(ind.name));
+  const business = esc(ind.business_noun || 'business');
+
+  // Every sentence a reader sees here is the industry's own, from data
+  // (VIS-04, COPY-11): the coverage intro, the "why us" points and the closing
+  // line. No shared block, so a restaurant never reads about job sites or
+  // specialty trades, and no line repeats word for word on eight pages. Claims
+  // help is one of the why_us points, with that trade's own typical claim.
+  const whyUs = Array.isArray(ind.why_us) && ind.why_us.length ? `
+        <h2>What we do for ${inameLc}</h2>
+${ind.why_us.map(w => `        <p><strong>${esc(w.title)}.</strong> ${esc(w.text)}</p>`).join('\n')}` : '';
+  const coverageIntro = ind.coverage_intro ? `
+        <p>${esc(ind.coverage_intro)}</p>` : '';
 
   const indFormHtml = renderInlineForm(ind.slug, { industry: ind.slug, line: 'commercial' })
-    .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${esc(String(ind.name).toLowerCase().replace(/s$/, ''))} business`))
-    .replace('%%FORM_SUBTEXT%%', 'Tell us about your business and we\'ll come back with coverage options from carriers that specialize in your industry.');
+    .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${business}`))
+    .replace('%%FORM_SUBTEXT%%', literal(`Tell us about your ${business} and we'll come back with options from the commercial carriers we represent.`));
 
   // One breadcrumb trail, printed and in JSON-LD (TECH-01).
   const crumbs = renderBreadcrumbs([
@@ -1087,10 +1160,10 @@ function generateIndustryPage(ind, ctx) {
 <html lang="en">
 ${renderHead({
     title: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
-    description: `Insurance for ${String(ind.name).toLowerCase()} in ${LICENSED_NAMES}. ${String(ind.description || '').split('.')[0]}. Get a quote.`,
+    description: `Insurance for ${runningName(ind.name)} in ${LICENSED_NAMES}. ${String(ind.description || '').split('.')[0]}. Get a quote.`,
     canonical: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     ogTitle: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
-    ogDescription: `Insurance for ${ind.name.toLowerCase()} in ${LICENSED_NAMES}. Get a quote.`,
+    ogDescription: `Insurance for ${runningName(ind.name)} in ${LICENSED_NAMES}. Get a quote.`,
     ogUrl: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     // The page's Service JSON-LD comes from schema-generator.js _buildIndustryService.
     schema: `<script type="application/ld+json">${crumbs.schema}</script>`,
@@ -1117,31 +1190,25 @@ ${crumbs.html}
   <main id="main">
     <section class="section">
       <div class="container container--narrow">
-        <h2>What ${inameLc} typically need</h2>
-        <p>Based on our experience working with ${inameLc} across ${LICENSED_NAMES}, here are the coverage types you should have in place:</p>
+        <h2>What ${inameLc} typically need</h2>${coverageIntro}
         <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
             ${coverageList}
         </ul>
 
         <h2>Kentucky-specific requirements</h2>
         <p>${esc(ind.ky_notes)}</p>
-        <p>We represent carriers including specialty markets for ${inameLc}, which means we can often find coverage that generalist agencies cannot. We also handle certificates of insurance, additional insured endorsements, and audit support.</p>
 
 ${indFormHtml}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
         <p><a href="/industries/">All industries we insure</a></p>
 
-        <h2>Why choose The Way Agency for ${inameLc} insurance?</h2>
-        <p><strong>Industry experience.</strong> We understand the specific risks, contract requirements, and coverage gaps that ${inameLc} face. We don't sell generic policies  -  we build programs that match real-world operations.</p>
-        <p><strong>Carrier access.</strong> As an independent agency, we access markets that captive agents and direct-to-carrier sites cannot. For specialty trades, this access is the difference between getting covered and getting declined.</p>
-        <p><strong>Certificate management.</strong> We handle COIs, additional insured requests, and evidence of coverage quickly. When you need a certificate for a job site by tomorrow morning, we make it happen.</p>
-        <p><strong>Claims advocacy.</strong> When something goes wrong on a job, we help you navigate the claims process and push back on the carrier when needed. We work for you, not the insurance company.</p>
+${whyUs}
       </div>
     </section>
 
 ${renderCTA({
-      title: `Get coverage for your ${String(ind.name).toLowerCase().replace(/s$/, '')} business`,
-      text: "We'll build a program that matches your operations, contracts, and budget.",
+      title: `Get coverage for your ${business}`,
+      text: ind.cta_text || '',
       buttons: [
         { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
@@ -1316,8 +1383,8 @@ ${breadcrumbs.html}
         ${productCards}
         ${strengthsList}
         <h2>How it works</h2>
-        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from multiple companies — including ${cname} — to find the best combination of coverage, service, and price for your specific situation.</p>
-        <p>You get the strength and backing of ${cname} with the personal service and advocacy of a local, independent agent.</p>
+        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from several of the companies we represent, ${cname} among them, and help you weigh coverage, service and price for your situation.</p>
+        <p>As your agent, we help you choose coverage with ${cname} and help you file and follow up on claims.</p>
       </div>
     </section>
 
@@ -1454,6 +1521,7 @@ ${renderScripts()}
 }
 
 module.exports = {
+  summaryLead, runningName, coverageName,
   quoteCtaLabel,
   getTestimonialsForLine,
   hubConfig,

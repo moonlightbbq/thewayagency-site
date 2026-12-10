@@ -153,4 +153,53 @@ function renderReviewBadgeMarkers(html, g, where = 'a page') {
   return out;
 }
 
-module.exports = { googleRating, renderReviewBadge, renderReviewBadgeMarkers, RATING_MAX_AGE_DAYS, VARIANTS };
+/** A page's visible text: no tags, comments, styles or scripts. */
+function visibleText(html) {
+  return String(html)
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&middot;|&#183;/g, '\u00b7')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+}
+
+// A Google rating or review count in visible text, however the markup splits
+// the figure from its label ("5.0</p><p>Google Rating" reads "5.0 Google Rating").
+const RATING_TEXT = [
+  /\b(\d\.\d)\s*(?:stars?\s+)?(?:on Google|Google rating|rating on Google|Google review rating)\b/gi,
+  /\bGoogle rating:?\s*(\d\.\d)\b/gi,
+];
+const COUNT_TEXT = [
+  /\b(\d[\d,]*)(\+?)\s+Google reviews?\b/gi,
+  /\b(\d[\d,]*)(\+?)\s+reviews? on Google\b/gi,
+];
+
+/**
+ * Every Google rating and review count a page shows must equal googleRating()
+ * (DES-02, BEN-03: the About band said "5.0 Google Rating" beside a 4.9 badge).
+ * With no usable rating (g null), no such figure may show at all.
+ * @returns {string[]} problems
+ */
+function ratingTextProblems(html, rel, g) {
+  const t = visibleText(html);
+  const problems = [];
+  for (const re of RATING_TEXT) {
+    re.lastIndex = 0;
+    for (const m of t.matchAll(re)) {
+      if (!g) problems.push(`${rel}: shows "${m[0]}" but there is no current Google rating (googleRating() is null)`);
+      else if (m[1] !== g.rating) problems.push(`${rel}: shows "${m[0]}" but the data says ${g.rating} (data/locations.json agency.google_rating)`);
+    }
+  }
+  for (const re of COUNT_TEXT) {
+    re.lastIndex = 0;
+    for (const m of t.matchAll(re)) {
+      if (!g) problems.push(`${rel}: shows "${m[0]}" but there is no current Google rating (googleRating() is null)`);
+      else if (m[2] || Number(m[1].replace(/,/g, '')) !== g.count) problems.push(`${rel}: shows "${m[0]}" but the data says ${g.count} reviews (data/locations.json agency.google_review_count)`);
+    }
+  }
+  return problems;
+}
+
+module.exports = { googleRating, renderReviewBadge, renderReviewBadgeMarkers, ratingTextProblems, RATING_MAX_AGE_DAYS, VARIANTS };

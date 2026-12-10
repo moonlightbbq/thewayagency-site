@@ -93,13 +93,135 @@ const RULES = Object.freeze([
       /\bWe work for you, not the insurance company\b/g,
       /\bhandled fairly\b/gi,
       /\blowball\b/gi,
+      // COPY-09: putting the agency ahead of safety and prompt notice, and
+      // dollar thresholds for not filing, can cost a policyholder a claim.
+      /\bcall us first\b/gi,
+      /\bnot worth filing\b/gi,
+      /\bensure (?:a )?fair settlement\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'superlative',
+    why: 'superlatives and vague carrier counts have no named source or date (COPY-08, AEO-11, TRUST-05); name the carriers from data/carriers.json instead; a warning only in blog posts',
+    patterns: [
+      /\btop[- ]rated\b/gi,
+      /\bbest[- ]in[- ]class\b/gi,
+      /\bdozens of (?:carriers|companies|insurance companies|insurers)\b/gi,
+      // Unsourced savings and ranking language (site review 2026-12, facts round 2):
+      // "often yields significant savings", "one of the most affordable and impactful",
+      // "among the highest of any trade".
+      /\b(?:significant|substantial|big|huge|major) savings\b/gi,
+      /\b(?:one of|among) the (?:most (?:affordable|impactful|cost-effective)|best values?)\b/gi,
+      /\bamong the (?:highest|lowest|cheapest) (?:of|in) (?:any|all)\b/gi,
+      /\b(?:highest|lowest|cheapest) of any (?:trade|industry|line|carrier)\b/gi,
+      // Integration review round 1: unsourced rankings of a trade or a place
+      // ("one of the highest-risk trades", "one of the fastest-growing
+      // communities", "one of the most affluent"), "(high rates)" in a coverage
+      // list, and "bring premiums down significantly".
+      /\b(?:one|some) of the (?:(?:highest|lowest)[- ]risk|riskiest|most dangerous)\b/gi,
+      /\b(?:one|some) of the fastest[- ](?:growing|population[- ]growth)\b/gi,
+      /\b(?:one|some) of the most (?:affluent|diverse|dangerous)\b/gi,
+      /\(high rates\)/gi,
+      /\b(?:premiums?|rates?|costs?) down significantly\b/gi,
+      // Integration review round 2: "one of the higher uninsured-driver rates in
+      // the region", "Kentucky's elevated uninsured-driver rate", "one of the
+      // highest-value purchases", "some of the highest accident rates".
+      /\b(?:one|some) of the (?:higher|highest|lower|lowest)\b/gi,
+      /\belevated\s+(?:[\w-]+\s+){0,2}rates?\b/gi,
+      // Integration review round 3: the same rankings in another word order
+      // ("the state's high rate of uninsured drivers", "Kentucky's above-average
+      // rate of uninsured drivers", "the fastest-growing community in the
+      // county", "one of Indiana's fastest-growing cities").
+      /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average|elevated|significant)\s+(?:rates?|share|percentage|numbers?)\s+of\s+uninsured\b/gi,
+      /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average)\s+uninsured[- ](?:drivers?|motorists?)\s+rates?\b/gi,
+      /\b(?:[Tt]he|[A-Z][a-z]+(?:'s|’s))\s+fastest[- ]growing\b/g,
+    ],
+    // internal-links.json notes quote a post's retracted wording to explain a held link.
+    skipFile: (rel) => rel === 'data/internal-links.json',
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'savings-figure',
+    why: 'savings and discount percentages have no source, date or scope (COPY-08, AEO-11, TRUST-10): say the amount varies by carrier and offer to quote it both ways; a warning only in blog posts',
+    patterns: [
+      /\b(?:save|saves|saving|savings of)\s+(?:you\s+)?(?:up to\s+|about\s+|roughly\s+|around\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
+      /\bdiscounts?\s+(?:of\s+|typically range from\s+|range from\s+|ranging from\s+)(?:up to\s+)?\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)/gi,
+      /\b\d+(?:\s*(?:–|-|to)\s*\d+)?\s*(?:%|percent)\s+(?:discount|price differences?|less than|cheaper|savings)\b/gi,
+      // "cut their total premium by over 20 percent", "lowered your rate by $400":
+      // any form of the verb, up to three words before the noun, a hedge before the figure.
+      /\b(?:swing|cut|reduc|lower|drop|sav)\w*\s+(?:\w+\s+){0,3}(?:premium|rate|cost|bill)s?\s+by\s+(?:(?:over|up to|about|around|roughly|nearly|almost|more than)\s+)?\$?\d+/gi,
+    ],
+    skipFile: (rel) => rel === 'data/internal-links.json',
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'rate-filing',
+    why: 'premiums are not "filed with the state" for every placement (surplus lines are not), so the premium line says the carrier sets it, as the home FAQ does (integration review round 1); a failure in blog posts too',
+    patterns: [/\bfiled with the state\b/gi],
+  },
+  {
+    id: 'channel-parity',
+    why: 'a premium is not the same through every channel for every carrier (some price their agency and direct business separately), so no page says it is "the same whether you buy" through us or direct, or answers "Does it cost more?" with a flat "No."; say the carrier sets the premium and we add no fee (integration review rounds 2 and 3); a failure in blog posts too',
+    patterns: [
+      /\bsame\b[^.!?<]{0,40}\bwhether you buy\b/gi,
+      /\bwhether you buy\b[^.!?<]{0,80}\bsame (?:premium|price|rate)\b/gi,
+      /\bSame carrier, same premium\b/gi,
+      // Integration review round 3: a flat "No." under "Does it cost more ...?"
+      // says the same thing (never more than any other channel). Matches the
+      // question and its answer across HTML markup, FAQPage JSON-LD and the
+      // knowledge-base JSON, where only tags, keys and punctuation sit between them.
+      /\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+    ],
+  },
+  {
+    id: 'comparative-dig',
+    why: 'digs at captive or single-carrier agents are unsupported comparative claims (COPY-08); say what we do instead; a warning only in blog posts',
+    patterns: [
+      // "a captive agent cannot offer <another company's program>" is the definition, not a dig.
+      /\b(?:single-carrier|generalist) (?:agents?|agenc(?:y|ies))\b[^.]{0,40}?\bcannot\b/gi,
+      /\bpolicies written by single-carrier agents\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'same-premium',
+    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it in the same sentence ("for the carriers we represent", "the same policy"); the channel claim is the channel-parity rule',
+    patterns: [
+      // Any case, unless the same sentence scopes it to the carrier or the policy.
+      // "Two policies at the same price can differ" compares policies, not channels.
+      /(?<!(?:same carrier|same policy|carriers we represent)[^.!?<]{0,200})(?<!\bat the )\bsame (?:premium|price)\b(?![^.!?<]{0,200}(?:same carrier|same policy|carriers we represent))/gi,
+      /\balways the same (?:premium|price)\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'stock-phrase',
+    why: 'stock lines repeated across the site read as generated copy (VIS-03, COPY-11): say the specific thing instead; a warning only in blog posts',
+    patterns: [
+      /\bnot just\b/gi,
+      /\bMore than (?:[a-z]+ ){0,2}[a-z]+\. We\b/g,
+      /\bsomeone in your corner\b/gi,
+      /\bNo pressure, no jargon\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'place-name',
+    why: 'one short form for the second priority market (COPY-18, AEO-13, DES-16): "Mt. Washington", with the official "Mount Washington" in the hub title, first sentence and schema; a warning only in blog posts',
+    patterns: [/\bMt Washington\b/g],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
   },
 ]);
 
 function isBlogMarkdown(rel) {
   return /^src\/blog\/[^/]+\.md$/.test(rel);
+}
+
+// The frozen hand-made blog pages (byte-pinned in scripts/lib/legacy-blog-pages.js):
+// the COPY-08 rules warn there, like a markdown post, until their own clean-up.
+function isFrozenBlogPage(rel) {
+  return /^src\/pages\/blog\/[^/]+\.html$/.test(rel);
 }
 
 /**

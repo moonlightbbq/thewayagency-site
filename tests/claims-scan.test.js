@@ -29,14 +29,16 @@ const ROOT = path.join(__dirname, '..');
 // lands. An entry that no longer matches anything passes, so keeping or
 // dropping a held commit never breaks this test.
 const PENDING = [
-  { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'push back on the carrier', max: 1, until: 'TRUST-13 industry-page copy, claims PR-5 (owner plus E&O or counsel)' },
-  { rule: 'claims-role', file: 'scripts/builders/pages.js', match: 'We work for you, not the insurance company', max: 1, until: 'TRUST-13, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'Before anything else', max: 1, until: 'TRUST-13 /about/claims copy, claims PR-5' },
   { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'a person picks up', max: 1, until: 'TRUST-13 / D12, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/index.html', match: 'handled fairly', max: 1, until: 'TRUST-13, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/about/index.html', match: 'lowball', max: 1, until: 'TRUST-13 / TRUST-15 case study, claims PR-5' },
-  { rule: 'claims-role', file: 'src/pages/index.html', match: 'we fight for you', max: 1, until: 'TRUST-13 homepage card, claims PR-5' },
   { rule: 'office', file: 'src/intake.html', match: 'A local agent serving', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
+  { rule: 'stock-phrase', file: 'data/content-health.json', match: 'not just', max: 1, until: 'health copy waits for the licensed health signer (PR #63); VIS-03 site review 2026-12' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'not just', max: 1, until: 'the product template keeps its health-page pull-line (healthHold) until the licensed health signer reviews health copy (PR #63); VIS-03' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'someone in your corner', max: 1, until: 'healthHold pull-line, as above' },
+  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'No pressure, no jargon', max: 1, until: 'healthHold form subtext, as above' },
+  { rule: 'place-name', file: 'scripts/builders/llms.js', match: 'Mt Washington', max: 2, until: 'the llms files wait on owner decision D1 (site review 2026-12); COPY-18' },
+  { rule: 'place-name', file: 'data/landing-pages.json', match: 'Mt Washington', max: 1, until: 'the Bullitt County Medicare FAQ answer waits for the licensed health signer (PR #63); COPY-18' },
+  { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
+  { rule: 'superlative', file: 'data/content-health.json', match: 'among the most affordable', max: 1, until: 'the supplemental health cost line: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
 function hard(findings) { return findings.filter((f) => f.severity === 'hard'); }
@@ -73,6 +75,75 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['claims-role', 'Before anything else, give us a call.', 'src/pages/about/claims.html'],
     ['claims-role', 'When you need to file a claim, we fight for you.', page],
     ['claims-role', 'we help you navigate the claims process and push back on the carrier when needed.', 'scripts/builders/pages.js'],
+    ['claims-role', 'Call us first and we will help you report your claim.', 'src/pages/about/claims.html'],
+    ['claims-role', 'claims under $2,000–$3,000 above your deductible are often not worth filing.', 'data/content-personal.json'],
+    ['claims-role', 'We advocate for you throughout the claims process to ensure fair settlement.', 'data/knowledge-base.json'],
+    // COPY-08, AEO-11 (site review 2026-12-08)
+    ['superlative', 'We represent top-rated carriers to make sure both boxes are checked.', 'data/content-personal.json'],
+    ['superlative', 'Personal insurance from top-rated carriers: home, auto, renters', 'data/seo.json'],
+    ['superlative', 'Best-in-class compensation at a fast-growing agency', 'src/pages/about/careers.html'],
+    ['superlative', 'we can compare rates and coverage from dozens of companies', 'data/knowledge-base.json'],
+    // facts round 2: savings and ranking language with no source
+    ['superlative', 'Because motorcycle rates vary dramatically between carriers, shopping across our carriers often yields significant savings.', 'data/content-personal.json'],
+    ['superlative', 'making it one of the most affordable and impactful insurance products available.', 'data/content-personal.json'],
+    ['superlative', 'Roofing comp rates are among the highest of any trade, so each employee should be classed', 'data/landing-pages.json'],
+    ['superlative', 'builders risk is one of the most cost-effective protections on any construction project.', 'data/content-commercial.json'],
+    ['superlative', 'which is one of the best values in insurance for the amount of protection it provides.', 'data/knowledge-base.json'],
+    // integration review round 1: rankings of a trade or a place, "(high rates)", "down significantly"
+    ['superlative', 'Roofing is one of the highest-risk trades in insurance due to fall hazards', 'data/landing-pages.json'],
+    ['superlative', 'Mount Washington (Mt. Washington) is one of the fastest-growing communities in Bullitt County', 'data/landing-pages.json'],
+    ['superlative', 'drives one of the fastest population-growth rates in Tennessee.', 'data/landing-pages.json'],
+    ['superlative', 'Carmel has grown into one of the most affluent communities in Indiana.', 'data/landing-pages.json'],
+    ['superlative', 'Louisville is one of the most diverse insurance markets in the state.', 'data/landing-pages.json'],
+    ['superlative', '"Workers compensation (high rates)"', 'data/landing-pages.json'],
+    ['superlative', 'Higher deductibles ($5,000 to $10,000) can bring premiums down significantly.', 'data/content-commercial.json'],
+    // integration review round 2: rankings with "higher" or "elevated", and the channel-parity claim
+    ['superlative', 'Kentucky has one of the higher uninsured-driver rates in the region, which makes UM/UIM especially important.', 'data/landing-pages.json'],
+    ['superlative', "we recommend higher limits given Kentucky's elevated uninsured-driver rate.", 'data/landing-pages.json'],
+    ['superlative', 'Kentucky has an elevated uninsured driver rate.', 'data/landing-pages.json'],
+    ['superlative', 'an umbrella policy is one of the highest-value purchases in insurance.', 'data/content-personal.json'],
+    ['superlative', 'Jet skis have some of the highest accident rates of any watercraft type', 'data/content-personal.json'],
+    ['channel-parity', 'Same carrier, same premium: the carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/about/index.html'],
+    ['channel-parity', 'No. The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/index.html'],
+    ['channel-parity', 'For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency.', 'data/knowledge-base.json'],
+    ['channel-parity', 'For the same policy from the same carrier, you pay the same premium whether you buy it direct or through us.', 'src/pages/index.html'],
+    ['channel-parity', 'Whether you buy direct or through an agent, you pay the same premium.', 'data/knowledge-base.json'],
+    // integration review round 3: the same rankings in another word order, and a flat "No." under "Does it cost more?"
+    ['superlative', "We recommend uninsured motorist coverage, given the state's high rate of uninsured drivers.", 'data/landing-pages.json'],
+    ['superlative', "we recommend significantly higher limits given Kentucky's above-average rate of uninsured drivers", 'data/landing-pages.json'],
+    ['superlative', 'Kentucky has a higher-than-average uninsured-driver rate.', 'data/landing-pages.json'],
+    ['superlative', '<a href="/insurance/mt-washington-ky">Mt. Washington</a> is the fastest-growing community in the county', 'data/landing-pages.json'],
+    ['superlative', "Fishers sits just northeast of Indianapolis and is one of Indiana's fastest-growing cities.", 'data/landing-pages.json'],
+    ['superlative', 'The fastest growing part of the county is along KY-44.', 'data/landing-pages.json'],
+    ['channel-parity', '<button class="faq-item__question" aria-expanded="false">\n  Does it cost more to use an independent agent?\n  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/></svg>\n</button>\n<div class="faq-item__answer">\n  <div class="faq-item__answer-inner">\n    <p>No. The carrier sets the premium, and we add no fee for our help.</p>', 'src/pages/index.html'],
+    ['channel-parity', '"name": "Does it cost more to use an independent agent?",\n  "acceptedAnswer": {\n    "@type": "Answer",\n    "text": "No. The carrier sets the premium, and we add no fee for our help."', 'src/pages/index.html'],
+    ['channel-parity', '"question": "Does it cost more to use an independent insurance agent?",\n      "answer": "No. Independent agents are paid by the carriers."', 'data/knowledge-base.json'],
+    ['channel-parity', '### Will I pay more if I buy through an agent?\n\nNo. The carrier sets the price.', 'src/blog/example-post.md'],
+    ['rate-filing', 'rates are filed with the state and don\'t vary by distribution channel.', 'src/blog/example-post.md'],
+    ['rate-filing', 'No. Insurance rates are set by the carriers and filed with the state.', 'data/knowledge-base.json'],
+    ['savings-figure', 'A newer roof alone can save 15–25% on premium with many carriers.', 'data/content-personal.json'],
+    ['savings-figure', 'Discounts typically range from 5 to 25 percent depending on the carrier', 'data/landing-pages.json'],
+    ['savings-figure', 'we regularly see 30–40% price differences between carriers', 'data/content-commercial.json'],
+    ['savings-figure', 'your credit score can swing your premium by 30–50%.', 'data/content-personal.json'],
+    ['savings-figure', 'often earns a multi-vehicle or multi-policy discount of 5–15%.', 'data/content-personal.json'],
+    ['savings-figure', 'often 40–60% less than a standard auto policy', 'data/content-personal.json'],
+    ['comparative-dig', 'we can often find coverage that generalist agencies cannot.', 'scripts/builders/pages.js'],
+    ['comparative-dig', 'something a single-carrier agent simply cannot do.', 'data/content-personal.json'],
+    ['comparative-dig', 'overcharges when reviewing policies written by single-carrier agents', 'data/content-personal.json'],
+    ['same-premium', '<td>Same premium</td><td>Same premium</td>', 'src/pages/about/index.html'],
+    // review round 1: the unscoped home FAQ answer, lower case, in its JSON-LD and visible copy
+    ['same-premium', 'No. Insurance rates are set by the carriers, not the agent. You pay the same premium whether you buy direct or through us.', 'src/pages/index.html'],
+    ['same-premium', 'You always pay the same price with us.', 'data/knowledge-base.json'],
+    // review round 1: words between the verb and the noun, a hedge before the figure
+    ['savings-figure', 'By bundling with a single carrier, we cut their total premium by over 20 percent, and the new carrier offered broader coverage', 'src/pages/about/index.html'],
+    ['savings-figure', 'We lowered her auto rate by $400 a year.', 'data/landing-pages.json'],
+    // COPY-18, AEO-13
+    ['place-name', 'Insurance in Mt Washington, KY', 'data/landing-pages.json'],
+    // VIS-03, COPY-11
+    ['stock-phrase', "We're not just selling insurance.", 'scripts/builders/pages.js'],
+    ['stock-phrase', 'More than policies. We build relationships.', 'src/pages/index.html'],
+    ['stock-phrase', 'and have someone in your corner when it matters most.', 'scripts/builders/pages.js'],
+    ['stock-phrase', 'No pressure, no jargon, just clear answers.', 'scripts/builders/pages.js'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -90,7 +161,7 @@ describe('claims scan: honest text passes', () => {
   const cases = [
     ['a restaurant walk-in cooler', 'If your walk-in cooler fails overnight and you lose $5,000 in perishable inventory', 'src/blog/insurance-restaurants-food-service-kentucky.md'],
     ['a third-party founding year', 'Kentucky Farm Bureau has served the Bluegrass since 1943.', 'src/blog/example-post.md'],
-    ['a job requirement on the careers pages', 'Lead our growing EB division. 10+ years experience.', 'src/pages/about/careers.html'],
+    ['a job requirement on the careers pages', 'Lead our Employee Benefits division. 10+ years experience.', 'src/pages/about/careers.html'],
     ['a job requirement on a careers sub-page', 'Requires 5 years experience in commercial lines.', 'src/pages/about/careers/pc-insurance-agent.html'],
     ['the mail-only statement', 'Mail only. We have no walk-in office; we work with clients by phone, text and email.', 'src/pages/contact.html'],
     ['the llms mailing label', '- Mailing address (mail only; no walk-in office): PO Box 187, Owensboro, KY 42302', 'scripts/builders/llms.js'],
@@ -100,13 +171,57 @@ describe('claims scan: honest text passes', () => {
     ['the signed review gate in the renderer', '<span>Reviewed by ${reviewerLink}</span>', 'scripts/generate-blog.js'],
     ['the blog README describing the gate', '- **"Reviewed by"** is never written here.', 'src/blog/README.md'],
     ['a signed review line in a post', 'Reviewed by Test Reviewer A on December 1, 2025', 'src/blog/example-post.md'],
+    ['the claims page first step (COPY-09)', 'Make sure everyone is safe (call 911 if anyone is hurt) and report the loss promptly. During business hours, call or text us.', 'src/pages/about/claims.html'],
+    ['the decide-later advice (COPY-09)', 'If you are not sure whether a loss is worth a claim, ask us before deciding.', 'data/content-personal.json'],
+    ['the short form with its period', 'Insurance in Mt. Washington, KY', 'data/landing-pages.json'],
+    ['the official name', 'Mount Washington (Mt. Washington) is a growing Bullitt County city', 'data/landing-pages.json'],
+    ['the roofing hero without a ranking', "Roofing crews work at height, in storm season and on other people's homes.", 'data/landing-pages.json'],
+    ['a plain coverage list item', '"Workers compensation"', 'data/landing-pages.json'],
+    ['a deductible that lowers the premium', 'Higher deductibles ($5,000 to $10,000) can lower the premium.', 'data/content-commercial.json'],
+    ['advice ranked by importance, not a factual ranking', 'Liability is one of the most important coverages on a policy.', 'data/knowledge-base.json'],
+    ['a factual "more than" figure', 'More than 15 square miles of Daviess County land sit in flood-prone areas.', 'data/landing-pages.json'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
+    ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
+    ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
+    ['experience-mod arithmetic', 'a 0.90 mod means paying 90% of the premium at a 1.0 mod', 'data/content-commercial.json'],
+    ['the premium answer (integration review round 3)', '<button class="faq-item__question">Does it cost more to use an independent agent?</button><div class="faq-item__answer"><p>We add no fee for our help. The carrier sets the premium, and we compare several carriers for you and help you understand your coverage.</p></div>', 'src/pages/index.html'],
+    ['the premium answer in FAQPage JSON-LD', '"name": "Does it cost more to use an independent agent?",\n  "acceptedAnswer": {\n    "@type": "Answer",\n    "text": "We add no fee for our help. The carrier sets the premium."', 'src/pages/index.html'],
+    ['a flat "No." to a question that is not about cost', '<h3>Does a standard home policy cover flood?</h3><p>No. Flood needs its own policy.</p>', 'data/content-personal.json'],
+    ['a cost question answered with what varies', 'Does a teen driver cost more to insure? Yes, usually, and the amount varies by carrier. No two carriers rate a teen the same way.', 'data/content-personal.json'],
+    ['a growing city with no ranking (integration review round 3)', '<a href="/insurance/mt-washington-ky">Mt. Washington</a> is a growing city with new construction along KY-44 and KY-480', 'data/landing-pages.json'],
+    ['uninsured motorist advice with no rate claim', 'We recommend uninsured and underinsured motorist coverage, because some drivers carry no insurance.', 'data/landing-pages.json'],
+    ['a hub line with no growth ranking', 'Fishers sits in southern Hamilton County just northeast of Indianapolis.', 'data/landing-pages.json'],
+    ['the plain uninsured-driver line', 'Some Kentucky drivers carry no insurance at all, which is why uninsured and underinsured motorist coverage matters for Owensboro residents.', 'data/landing-pages.json'],
+    ['a sourced seismic note', 'Henderson sits within the Wabash Valley seismic zone, which the USGS identifies as having elevated seismic risk relative to most of Kentucky.', 'data/landing-pages.json'],
+    ['the umbrella line without a ranking', 'an umbrella policy is worth pricing next to your home and auto liability limits.', 'data/content-personal.json'],
+    ['two policies compared at one price', 'Two policies at the same price can have very different exclusion lists.', 'src/pages/index.html'],
+    ['a premium change with no figure', 'Moving both to one carrier lowered their total premium, and the new policy added better water backup protection.', 'src/pages/about/index.html'],
+    ['a discount with no figure', 'Many carriers discount renters and auto bought together; the amount varies by carrier.', 'data/content-personal.json'],
+    ['a held-link note quoting a post', "MKT-04 hub-to-post link held: the post says 'top-rated carriers' and 'save 10-15%'", 'data/internal-links.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
       assert.deepEqual(rulesHit(text, file), [], `flagged: ${text}`);
     });
   }
+
+  test('COPY-08 copy is a warning in blog posts and the frozen blog pages, a failure elsewhere', () => {
+    const text = 'We represent top-rated carriers, and bundling can save 5-25%.';
+    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['superlative', 'soft'], ['savings-figure', 'soft']], file);
+    }
+    assert.deepEqual(scanText(text, 'data/content-personal.json').map((f) => [f.rule, f.severity]), [['superlative', 'hard'], ['savings-figure', 'hard']]);
+  });
+
+  test('a rate-filing claim fails in blog posts too (integration review round 1)', () => {
+    const text = 'For the carriers we represent, rates are filed with the state.';
+    assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['rate-filing', 'hard']]);
+  });
+
+  test('a channel-parity claim fails in blog posts too (integration review round 2)', () => {
+    const text = 'The carrier sets the premium, and it is the same whether you buy through us or direct.';
+    assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['channel-parity', 'hard']]);
+  });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {
     const text = 'Your agent can push back on the carrier for you.';
@@ -138,6 +253,7 @@ describe('claims scan: source mode', () => {
       assert.deepEqual(hard(findings).map((f) => `${f.rule} ${f.file}`).sort(), [
         'carrier-count data/landing-pages.json',
         'medicare-count data/landing-pages.json',
+        'superlative data/landing-pages.json',
         'tenure-1998 src/pages/about/index.html',
       ]);
       assert.deepEqual(findings.filter((f) => f.severity === 'soft').map((f) => `${f.rule} ${f.file}`), ['claims-role src/blog/a-post.md']);
@@ -221,7 +337,11 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
       const eyebrow = (html.match(/hero__eyebrow">([^<]*)</) || [])[1];
       if (eyebrow !== `Independent agency · Licensed in ${STATE[city.state]}`) problems.push(`${city.slug}: eyebrow "${eyebrow}"`);
       if (/twenty-five years|\b40\+/.test(html)) problems.push(`${city.slug}: tenure or count`);
-      for (const p of scanHtml(html, `build/insurance/${city.slug}.html`)) problems.push(`${city.slug}: ${p}`);
+      for (const p of scanHtml(html, `build/insurance/${city.slug}.html`)) {
+        // The held Bullitt County Medicare FAQ answer (PR #63), printed twice: the FAQ and its FAQPage schema.
+        if (city.slug === 'mt-washington-ky' && p === 'place-name "Mt Washington"' && html.includes('We help Mt Washington and Bullitt County clients compare Medicare')) continue;
+        problems.push(`${city.slug}: ${p}`);
+      }
     }
     for (const county of ctx.landingData.counties || []) {
       const html = pages.generateCountyPage(county, ctx);
@@ -232,14 +352,18 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
     assert.deepEqual(problems, []);
   });
 
-  test('product pages: no review box, no cross-line carrier strip, testimonials only from their own line', () => {
+  test('product pages: no review box, no cross-line carrier strip, testimonials only from their own product (their own line on health pages)', () => {
     const intermediaries = ['BTIS', 'CRC Group', 'ISC', 'RPS'];
     const blocked = new Set(ctx.testimonialsBlocklist.blocked || []);
     const problems = [];
     for (const [lineKey, lineName] of [['personal', 'Personal Insurance'], ['commercial', 'Commercial Insurance'], ['life', 'Life Insurance'], ['health', 'Health Insurance']]) {
-      const wanted = ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id)
+      const lineWanted = ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id)
         && ((t.product_lines || []).includes(lineKey) || ((lineKey === 'life' || lineKey === 'health') && (t.product_lines || []).includes('life_health')))).slice(0, 3);
       for (const product of ctx.products[lineKey] || []) {
+        // VIS-03: a product page shows only reviews tagged with its product;
+        // health pages keep the line rule until the health copy review (PR #63).
+        const wanted = lineKey === 'health' ? lineWanted
+          : ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id) && Array.isArray(t.products) && t.products.includes(product.id)).slice(0, 3);
         const html = pages.generateProductPage(product, lineName, lineKey, lineKey, ctx);
         const rel = `build/${lineKey}/${product.slug}.html`;
         if (/Reviewed by|Last reviewed|years experience/.test(html)) problems.push(`${rel}: review box`);
@@ -249,7 +373,12 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         if (cards !== wanted.length) problems.push(`${rel}: ${cards} testimonial cards, expected ${wanted.length}`);
         // Printed as encoded text (scripts/lib/html-safety.js escHtml, L7b-02).
         for (const t of wanted) if (!html.includes(escHtml(t.text))) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
-        for (const p of scanHtml(html, rel)) problems.push(`${rel}: ${p}`);
+        for (const p of scanHtml(html, rel)) {
+          if (lineKey === 'health' && p.startsWith('stock-phrase ')) continue; // held health copy (PR #63)
+          // The supplemental health cost line, held with the rest of the health copy (PR #63; PENDING above).
+          if (lineKey === 'health' && p === 'superlative "among the most affordable"') continue;
+          problems.push(`${rel}: ${p}`);
+        }
       }
     }
     assert.deepEqual(problems, []);

@@ -388,6 +388,22 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (pairingProblems === 0) pass(`Call/text pairing: every tel: link has an sms: peer to +15024135335 (${used.size} listed exemptions in use); ${navPages} menus carry the pair`);
 }
 
+// Copy lint (site review 2026-12-08, VIS-14): no ".." after a sentence, no
+// spaced hyphen standing in for a dash, no shouted NOT in visible copy.
+// Blog, health and compliance pages are out of scope (scripts/lib/copy-lint.js).
+{
+  const { copyLintProblems, staleHeld } = require('./lib/copy-lint');
+  let copyProblems = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    for (const p of copyLintProblems(fs.readFileSync(file, 'utf8'), rel)) { error(`Copy lint: ${p}`); copyProblems++; }
+  }
+  for (const h of staleHeld((rel) => { try { return fs.readFileSync(path.join(BUILD, rel), 'utf8'); } catch (_) { return null; } })) {
+    error(`Copy lint: HELD entry no longer matches its page, remove it: ${h}`); copyProblems++;
+  }
+  if (!copyProblems) pass('Copy lint: no double periods, spaced hyphens or shouted words in visible copy');
+}
+
 // 7e2. Google rating badge (TRUST-14): every badge names Google and links to the
 // listing, never the write-a-review form; the old "(N reviews)" badge text and
 // any unfilled badge marker are gone. The rating is read the way the build reads
@@ -395,7 +411,7 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
 // survive anywhere; otherwise every visible count and rating equals the data.
 // Dependency-free (CI runs this on Node 18): review-badge.js has no requires.
 {
-  const { googleRating } = require('./lib/review-badge');
+  const { googleRating, ratingTextProblems } = require('./lib/review-badge');
   let rating = null;
   try {
     rating = googleRating(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'locations.json'), 'utf8')).agency);
@@ -407,6 +423,9 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
     const rel = path.relative(BUILD, file).split(path.sep).join('/');
     if (/\(\d+\+? reviews?\)/.test(html)) { error(`Review badge: ${rel} still shows "(N reviews)" without naming Google`); badgeProblems++; }
     if (html.includes('render:review-badge')) { error(`Review badge: ${rel} has an unfilled review-badge marker`); badgeProblems++; }
+    if (html.includes('render:stat-band')) { error(`Stat band: ${rel} has an unfilled stat-band marker`); badgeProblems++; }
+    // Visible text too: a figure and its label in separate elements (DES-02, BEN-03).
+    for (const p of ratingTextProblems(html, rel, rating)) { error(`Review badge: ${p}`); badgeProblems++; }
     const counts = [...html.matchAll(/\b(\d[\d,]*)(\+?)\s+(?:Google\s+)?reviews?\b/gi)];
     const ratings = [...html.matchAll(/\b(\d\.\d)\s+on Google\b/g)];
     if (rating === null) {
