@@ -195,7 +195,15 @@ describe('footer licence line (A11Y-07)', () => {
 describe('focus indicators (A11Y-05)', () => {
   const css = read('src/css/components.css');
   // The containers the chrome block turns white (components.css, mirrored by the compliance pages).
-  const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.sticky-cta', '.nav__utility'];
+  const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.nav__utility'];
+
+  test('the sticky bar turns its ring white only where leadgen.css paints it navy (not on /404 or the compliance pages)', () => {
+    assert.ok(!darkRule().includes('.sticky-cta'), 'the shared rule would make the ring white on an unstyled bar');
+    const rule = /\n\.sticky-cta \{([^}]*)\}/.exec(read('src/css/leadgen.css'));
+    assert.ok(rule, 'the .sticky-cta rule in leadgen.css');
+    assert.match(rule[1], /background:\s*var\(--navy\)/);
+    assert.match(rule[1], /--focus-ring:\s*var\(--white\)/);
+  });
   const darkRule = () => {
     const m = /\n((?:\.[\w-]+,)*\.[\w-]+)\{--focus-ring:var\(--white\)\}/.exec(css);
     assert.ok(m, 'the dark-surface --focus-ring rule');

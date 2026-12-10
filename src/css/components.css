@@ -89,6 +89,8 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero__title{color:var(--white);max-width:700px;margin-bottom:var(--space-lg)}
 .hero__subtitle{font-size:var(--text-lg);font-weight:300;line-height:1.8;max-width:560px;color:rgba(255,255,255,.8);margin-bottom:var(--space-2xl)}
 .hero__actions{display:flex;gap:var(--space-md);flex-wrap:wrap}
+/* A pair of hero buttons at one width (the longer label sets it); phones stack them full width below. */
+@media(min-width:601px){.hero__actions--equal{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}}
 /* TEMPORARY, waits on owner decision D1 (end the homepage hero-cta-v2 test). That test
    swaps the hero button label when app.js runs, after first paint; the old fade hid the
    swap. Only the actions that contain the test's button keep the old 0.8 s fade, in
@@ -198,6 +200,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero .contact-pair__btn,.cta-banner .contact-pair__btn,.section--navy .contact-pair__btn{color:var(--white);border-color:rgba(255,255,255,.6)}
 .hero .contact-pair__btn:hover,.cta-banner .contact-pair__btn:hover,.section--navy .contact-pair__btn:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
 .cta-banner .contact-pair,.text-center .contact-pair{justify-content:center}
+.policy-help__confirm{font-size:var(--text-base);color:var(--slate);line-height:1.7;margin-top:var(--space-lg)}
 .cta-banner__email{position:relative;margin:var(--space-md) auto 0;font-size:var(--text-sm);color:rgba(255,255,255,.75)}
 .cta-banner__email a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){
@@ -334,7 +337,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
    listed with its reason in tests/site-chrome.test.js. Form fields keep the ring:
    no rule may remove the outline. */
 :focus-visible{outline:2px solid var(--focus-ring,var(--navy));outline-offset:2px}
-.hero,.section--navy,.cta-banner,.footer,.sticky-cta,.nav__utility{--focus-ring:var(--white)}
+.hero,.section--navy,.cta-banner,.footer,.nav__utility{--focus-ring:var(--white)}
 /* The skip link is a navy box over whatever the header shows (the navy utility bar
    on wide screens, white below): its ring is white and inset, inside the box. */
 .skip-link{--focus-ring:var(--white)}

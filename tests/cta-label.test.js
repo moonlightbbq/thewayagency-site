@@ -313,6 +313,17 @@ describe('built pages', () => {
     assert.doesNotMatch(html, /justify-content:center;margin-bottom:var\(--space-xl\);"><div class="contact-pair">/, 'no inline wrapper: .text-center centres the pair');
     assert.match(heroOf(html) || html, /<a href="tel:\+15024135335" class="btn btn--primary btn--lg">Call to File a Claim<\/a>/);
     assert.match(read('src/pages/about/claims.html'), /Deliberately claims-specific \(VIS-15 exception\)/);
+    // The hero pair joins the CTA system: one width, stacked full width on phones, no inline flex wrapper.
+    assert.match(heroOf(html) || html, /<div class="hero__actions hero__actions--equal">\s*<a href="tel:/);
+    assert.doesNotMatch(read('src/pages/about/claims.html'), /<p class="policy-help__confirm" style=/, 'the E&O line is styled by components.css');
+    assert.match(read('src/css/components.css'), /\.policy-help__confirm\{[^}]*font-size:var\(--text-base\)/);
+  });
+
+  test('hand-made blog bands that invite a coverage review keep "Review my coverage" as their secondary', () => {
+    for (const slug of ['after-car-accident-kentucky', 'tornado-season', 'understanding-deductibles', 'winter-storm']) {
+      const bands = bandsOf(read(`build/blog/${slug}.html`));
+      assert.ok(bands.some((b) => buttonLabels(b).join(' / ') === 'Get a Quote / Review my coverage'), slug);
+    }
   });
 });
 

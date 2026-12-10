@@ -456,6 +456,9 @@
   right: 0;
   z-index: 999;
   background: var(--navy);
+  /* White focus ring only where the bar is painted navy (this sheet). A page
+     without leadgen.css keeps the default navy ring on its unstyled bar. */
+  --focus-ring: var(--white);
   padding: var(--space-sm) var(--space-md);
   display: flex;
   gap: var(--space-sm);

@@ -27,7 +27,7 @@
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': '07525e020293bcef102f3726733c0e4763a530fce3948eb1714c5eb6b60f935d',
+  'after-car-accident-kentucky.html': 'e74ddbf3cd7bb819fdef0a5ee31f97dfdf2a7c920dc641b20b4eacb4a6993394',
   'bundling-home-auto.html': '6f85709f48e3729aac5757747b556521024a9a35aa10b22a4106535f2506fbd7',
   'cyber-safety.html': '37f0fe9cb726e4a0fa3b23c0ee08e48e3100cad22d85c74483ea20faf0543dd3',
   'earthquake-insurance.html': 'c385e55da9ee680db82ee24636f8a1a5495fdd462bd805d3f8496ffb7a227f9b',
@@ -36,9 +36,9 @@ const LEGACY_BLOG_PAGES = Object.freeze({
   'landlord-insurance.html': '8033191a0629e5a4fb43353b21bba5cb7613d3bfde8517b3df06f0b6852b05b5',
   'medicare-enrollment-guide.html': '8edbd6f2ef4d40f4f562004b1850250d9be95a17bf4f491ac8d7a296938c78b4',
   'pet-insurance-guide.html': '33bdc5aae33289b2bf7e29608d32d28aacfb2dbce7ce2f4011e5cebac3bf100b',
-  'tornado-season.html': 'cc63fe3420bb8542d6e7cb983b3b45196fd64f503b92aa0cdbfc9fa0a1eea286',
-  'understanding-deductibles.html': 'ad1ddfc2e422e41bf5ac8a2cad0dee916642c59d11a9d0f14f4a8d9f0e0a8c52',
-  'winter-storm.html': '859ca7d80daeb6a5e04b1b5c05a80da2239a7d3698102f5f31b480b79e9165df',
+  'tornado-season.html': '72856954a6a65842b90d5e8eeae2d7111a0b43fcaa22ba746f7bd86e95a1784a',
+  'understanding-deductibles.html': 'e79b8ae3392e3ec22c4d8f0468d5c7b3f72f5c40a6e7d446b6e21836d70fbb01',
+  'winter-storm.html': 'ee74a2004cd8931e3258779d7e6f90ff7cd68434211ac548045d4c189525c705',
   'workers-comp-kentucky.html': '51113a98d0f0e1c9d67c7ac045eb62706a1cd6fdb28fd304b1107bfe5e46ad2c',
 });
 
