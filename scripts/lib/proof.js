@@ -27,19 +27,24 @@
  * data/testimonials.json, which scripts/update-reviews.js keeps in step with the
  * Google listing (the same sync that feeds the rating). Rules, in order:
  *   - never an id in data/testimonials-blocklist.json `blocked`;
+ *   - only an id a person has opted in, in testimonials-blocklist.json
+ *     `home_approved` (FTC endorsement guides, 16 CFR 255 and 465: a review from
+ *     a relative, staff member or other related party must never lead the page
+ *     unread). With no list, no card renders: the row fails closed;
  *   - a Google review rated 4 or 5, with an ISO date (the card shows the month);
  *   - no savings, price or rate talk (claims D9: never savings-amount
  *     testimonials), no health or Medicare talk (licensed sign-off, PR #63), and
  *     no machine translation;
- *   - 40 to 320 characters, so three sit level in a row;
+ *   - 40 to 360 characters, so three sit level in a row;
  *   - newest first, at most three.
- * The row refreshes itself: no one picks these cards. A review the scheduled
- * sync (.github/workflows, update-reviews.js) appends to testimonials.json, with
- * product_lines empty, can lead the home page from the next deploy when it
- * passes the rules above. To keep a review off the site,
- * add its id to testimonials-blocklist.json `blocked` (it then leaves the home
- * row and every product page). Product pages still show only entries tagged
- * with their product line (pages.js getTestimonialsForLine).
+ * A review the scheduled sync (.github/workflows, update-reviews.js) appends to
+ * testimonials.json never reaches the home page by itself: a person reads it
+ * and adds its id to `home_approved`. To keep a review off the site entirely,
+ * add its id to `blocked` with a line in `blocked_reasons` (it then leaves the
+ * home row and every product page). Product pages still show only entries
+ * tagged with their product line (pages.js getTestimonialsForLine).
+ * A card prints a month only from published_at, the date the sync took from
+ * Google; a hand-entered date is never shown as fact.
  * No quote is ever written or edited here: the text is printed as it is stored
  * (encoded by escHtml, which keeps a character reference such as &#39; intact).
  *
@@ -84,6 +89,9 @@ function item(icon, title, sub, mod) {
  * @param {string} [opts.licensedIn]  a hub's state name: leads with "Licensed in <state>"
  * @param {string} [opts.talkTitle]  the call/text item's title
  * @param {boolean} [opts.talkOnPhones=false]  keep the call/text item on phones (hubs: it names the hours)
+ * @param {'links'|'hours'|false} [opts.talk='links']  the call/text item: 'links' prints the
+ *   tel/sms pair; 'hours' prints only its title, as text (a hero right above already carries
+ *   the call + text buttons, so the strip does not repeat them); false leaves the item out
  * @returns {string}
  */
 function renderProofStrip(opts) {
@@ -98,8 +106,15 @@ function renderProofStrip(opts) {
         <li class="proof-strip__item"><a class="review-badge__listing" href="${esc(r.listingUrl)}" target="_blank" rel="noopener">${ICON.google}<span class="proof-strip__text"><strong class="proof-strip__title">${r.rating} on Google</strong><span class="proof-strip__sub"><span class="proof-strip__stars" aria-hidden="true">${renderStars(r.stars)}</span> <span class="proof-strip__count">${r.count} reviews</span></span></span></a></li>`);
   }
   items.push(item(ICON.independent, 'Independent agency', '<a href="/carriers/">Companies we quote</a>'));
-  items.push(item(ICON.talk, esc(o.talkTitle || 'Call or text our team'),
-    `<a href="tel:${tel}">${esc(o.phone)}</a><span aria-hidden="true"> &middot; </span><a href="sms:${tel}">Text us</a>`, 'talk'));
+  const talk = o.talk === undefined ? 'links' : o.talk;
+  if (talk === 'links') {
+    items.push(item(ICON.talk, esc(o.talkTitle || 'Call or text our team'),
+      `<a href="tel:${tel}">${esc(o.phone)}</a><span aria-hidden="true"> &middot; </span><a href="sms:${tel}">Text us</a>`, 'talk'));
+  } else if (talk === 'hours') {
+    items.push(item(ICON.talk, esc(o.talkTitle || 'Call or text our team'), '', 'talk'));
+  } else if (talk !== false) {
+    throw new Error(`proof strip: unknown talk option "${talk}"`);
+  }
   return `<div class="proof-strip${o.talkOnPhones ? ' proof-strip--talk-on-phones' : ''}">
       <ul class="proof-strip__list">${items.join('')}
       </ul>
@@ -118,13 +133,19 @@ const EXCLUDE_TEXT = [
   /translated by google/i,
 ];
 const MIN_LEN = 40;
-const MAX_LEN = 320;
+const MAX_LEN = 360;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** Why a testimonial may not lead the home page, or null when it may. */
-function homeReviewProblem(t, blockedIds) {
+/**
+ * Why a testimonial may not lead the home page, or null when it may.
+ * @param {object} t
+ * @param {Set<string>} blockedIds
+ * @param {Set<string>|null} approvedIds  `home_approved`; null or absent approves nothing
+ */
+function homeReviewProblem(t, blockedIds, approvedIds) {
   if (!t || typeof t !== 'object') return 'not an entry';
   if (blockedIds.has(t.id)) return 'blocked';
+  if (!(approvedIds instanceof Set) || !approvedIds.has(t.id)) return 'not approved for the home page';
   if (t.source !== 'google') return 'not a Google review';
   const rating = Number(t.rating);
   if (!(rating >= 4 && rating <= 5)) return 'rated below 4';
@@ -140,12 +161,14 @@ function homeReviewProblem(t, blockedIds) {
  * @param {{testimonials: object[]}} testimonials  data/testimonials.json
  * @param {string[]} [blocked]  data/testimonials-blocklist.json `blocked`
  * @param {number} [n=3]
+ * @param {string[]} [approved]  data/testimonials-blocklist.json `home_approved`; absent = none
  */
-function pickRecentReviews(testimonials, blocked = [], n = 3) {
+function pickRecentReviews(testimonials, blocked = [], n = 3, approved) {
   const blockedIds = new Set(blocked || []);
+  const approvedIds = Array.isArray(approved) ? new Set(approved) : null;
   const rows = (testimonials && Array.isArray(testimonials.testimonials)) ? testimonials.testimonials : [];
   return rows
-    .filter((t) => homeReviewProblem(t, blockedIds) === null)
+    .filter((t) => homeReviewProblem(t, blockedIds, approvedIds) === null)
     .sort((a, b) => (a.date === b.date ? String(a.id).localeCompare(String(b.id)) : (a.date < b.date ? 1 : -1)))
     .slice(0, n);
 }
@@ -163,7 +186,8 @@ function monthYear(iso) {
 function renderReviewCard(t) {
   const stars = Math.max(0, Math.min(5, Math.floor(Number(t.rating) || 0)));
   const source = t.source === 'google' ? 'Google review' : esc(t.source);
-  const when = monthYear(t.date);
+  // Only the date Google published (published_at, from the sync); never a hand-typed one.
+  const when = monthYear(t.published_at);
   return `
           <div class="testimonial-card">
             <span class="testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
@@ -189,7 +213,7 @@ const KINDS = Object.freeze(['strip', 'reviews']);
 /**
  * Fill every proof marker pair in `html`.
  * @param {string} html
- * @param {{ reviews?: object|null, office?: {phone: string}, testimonials?: object, blocked?: string[] }} data
+ * @param {{ reviews?: object|null, office?: {phone: string}, testimonials?: object, blocked?: string[], approved?: string[] }} data
  * @param {string} [where]
  */
 function renderProofMarkers(html, data, where = 'a page') {
@@ -204,7 +228,7 @@ function renderProofMarkers(html, data, where = 'a page') {
       return renderProofStrip({ reviews: d.reviews, phone: d.office.phone });
     }
     if (!d.testimonials) throw new Error(`proof marker: ${where} has a reviews marker but the build passed no testimonials`);
-    return renderReviewGrid(pickRecentReviews(d.testimonials, d.blocked));
+    return renderReviewGrid(pickRecentReviews(d.testimonials, d.blocked, 3, d.approved));
   });
   if (/render:proof:/.test(out)) throw new Error(`proof marker: ${where} has an unpaired proof marker`);
   return out;

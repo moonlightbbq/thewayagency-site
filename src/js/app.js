@@ -1170,7 +1170,7 @@
   }
 
   function renderStars(rating) {
-    return '<span style="color:#FBBC05;font-size:14px;">' + '&#9733;'.repeat(Math.min(rating || 5, 5)) + '</span>';
+    return '<span style="color:#B7791F;font-size:14px;">' + '&#9733;'.repeat(Math.min(rating || 5, 5)) + '</span>';
   }
 
   function renderTestimonialCard(t) {

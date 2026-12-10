@@ -107,7 +107,9 @@ const HUB_HOURS_TEXT = 'Call or text Mon–Fri, 9–5 ET';
 // The hub strip: the same proof strip as the home and product pages, led by the
 // hub's licence state and with its hours as the call/text title. The Google
 // rating joins it only once the owner approves the hub rating line
-// (priority-hubs D5, hub-proof.js HUB_RATING_LINE_APPROVED).
+// (priority-hubs D5, hub-proof.js HUB_RATING_LINE_APPROVED). The hub hero right
+// above carries the call + text buttons, so the strip states the hours as text
+// and does not repeat the links (integration round, 2026-12-10).
 function renderHubTrustBar(stateFull, ctx) {
   return `    ${renderProofStrip({
     reviews: ctx && ctx.reviews,
@@ -115,6 +117,7 @@ function renderHubTrustBar(stateFull, ctx) {
     rating: HUB_RATING_LINE_APPROVED,
     licensedIn: stateFull,
     talkTitle: HUB_HOURS_TEXT,
+    talk: 'hours',
     talkOnPhones: true,
   })}`;
 }
@@ -124,6 +127,16 @@ function renderHubTrustBar(stateFull, ctx) {
 // so life pages carry it too. Health pages do not: every page in the health
 // line, Medicare included, waits for the licensed health signer (PR #63).
 const PROOF_STRIP_LINES = new Set(['personal', 'commercial', 'life']);
+
+// The strip on a product page or a line index (/personal/, /commercial/, /life/):
+// inside <main>, right under the hero. That hero already carries the call + text
+// pair, so the strip leaves its call/text item out (integration round, 2026-12-10).
+function renderLineProofStrip(lineKey, ctx) {
+  if (!PROOF_STRIP_LINES.has(lineKey)) return '';
+  return `
+  ${renderProofStrip({ reviews: ctx.reviews, phone: ctx.office.phone, talk: false })}
+`;
+}
 
 // ─── Breadcrumb Helper ──────────────────────────
 
@@ -620,7 +633,7 @@ ${renderHero({
     variant: 'compact',
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
-
+${renderLineProofStrip(lineKey, ctx)}
 ${hubBreadcrumbs.html}
 ${productSections}
 ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
@@ -850,9 +863,7 @@ ${renderHero({
     variant: 'compact',
     contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
-${PROOF_STRIP_LINES.has(lineKey) ? `
-  ${renderProofStrip({ reviews, phone: office.phone })}
-` : ''}
+${renderLineProofStrip(lineKey, ctx)}
 ${breadcrumbs.html}
   ${generateCarrierMarquee(carriers, lineKey)}
     <article class="product-content">

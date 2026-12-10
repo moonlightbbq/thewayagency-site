@@ -139,27 +139,33 @@ describe('pickRecentReviews', () => {
     T('yelp', '2026-12-07', OK, { source: 'yelp' }),
   ] };
 
-  test('the row refreshes itself: a newly synced, untagged review leads it until its id is blocked', () => {
-    // update-reviews.js appends entries with product_lines [] and no agent. The home row needs no tag
-    // (the product pages do); the blocklist is the way to keep a review off (update-reviews.js header).
+  const ALL = data.testimonials.map((t) => t.id);
+
+  test('a newly synced review never leads the row until a person opts it in (integration round)', () => {
+    // update-reviews.js appends entries with product_lines [] and no agent. The home row shows only
+    // ids in testimonials-blocklist.json `home_approved`: no list, no card (fails closed).
     const synced = T('new-sync', '2026-12-09', OK, { product_lines: [], products: [], agent: '' });
     const withNew = { testimonials: [...data.testimonials, synced] };
-    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked']).map((t) => t.id), ['new-sync', 'd', 'c']);
-    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked', 'new-sync']).map((t) => t.id), ['d', 'c', 'b']);
-    const header = fs.readFileSync(path.join(ROOT, 'scripts', 'update-reviews.js'), 'utf8').split('*/')[0];
-    assert.doesNotMatch(header, /cards still render\s+\*?\s*only from entries tagged/, 'the old contract no longer holds for the home row');
-    assert.match(header.replace(/\s*\*\s*/g, ' '), /home page review row needs no tag/);
-    assert.match(header.replace(/\s*\*\s*/g, ' '), /testimonials-blocklist\.json `blocked`/);
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked'], 3, ALL).map((t) => t.id), ['d', 'c', 'b'], 'not approved: left out');
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked']).map((t) => t.id), [], 'no approved list: nothing');
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked'], 3, [...ALL, 'new-sync']).map((t) => t.id), ['new-sync', 'd', 'c']);
+    assert.deepEqual(proof.pickRecentReviews(withNew, ['blocked', 'new-sync'], 3, [...ALL, 'new-sync']).map((t) => t.id), ['d', 'c', 'b'], 'blocked beats approved');
+    const header = fs.readFileSync(path.join(ROOT, 'scripts', 'update-reviews.js'), 'utf8').split('*/')[0].replace(/\s*\*\s*/g, ' ');
+    assert.doesNotMatch(header, /needs no tag/, 'the auto-publish contract is gone');
+    assert.match(header, /`home_approved`/);
+    assert.match(header, /shows nowhere until someone reads it/);
   });
 
   test('newest first, three at most, only entries that pass every rule', () => {
-    assert.deepEqual(proof.pickRecentReviews(data, ['blocked']).map((t) => t.id), ['d', 'c', 'b']);
-    assert.deepEqual(proof.pickRecentReviews(data, ['blocked'], 10).map((t) => t.id), ['d', 'c', 'b', 'a']);
+    assert.deepEqual(proof.pickRecentReviews(data, ['blocked'], 3, ALL).map((t) => t.id), ['d', 'c', 'b']);
+    assert.deepEqual(proof.pickRecentReviews(data, ['blocked'], 10, ALL).map((t) => t.id), ['d', 'c', 'b', 'a']);
   });
 
   test('each excluded entry has its reason', () => {
     const blocked = new Set(['blocked']);
-    const why = Object.fromEntries(data.testimonials.map((t) => [t.id, proof.homeReviewProblem(t, blocked)]));
+    const why = Object.fromEntries(data.testimonials.map((t) => [t.id, proof.homeReviewProblem(t, blocked, new Set(ALL))]));
+    assert.equal(proof.homeReviewProblem(data.testimonials[0], blocked, new Set()), 'not approved for the home page');
+    assert.equal(proof.homeReviewProblem(data.testimonials[0], blocked), 'not approved for the home page');
     assert.deepEqual(why, {
       a: null, b: null, c: null, d: null, blocked: 'blocked', saved: 'excluded wording', dollars: 'excluded wording',
       rates: 'excluded wording', health: 'excluded wording', translated: 'excluded wording', undated: 'no date',
@@ -167,23 +173,27 @@ describe('pickRecentReviews', () => {
     });
   });
 
-  test('the live data: none blocked, none with savings or health talk, all dated Google reviews', () => {
-    const blocked = readData('testimonials-blocklist.json').blocked || [];
-    const picked = proof.pickRecentReviews(readData('testimonials.json'), blocked);
+  test('the live data: only approved, none blocked, none with savings or health talk, all dated Google reviews', () => {
+    const list = readData('testimonials-blocklist.json');
+    const blocked = list.blocked || [];
+    const picked = proof.pickRecentReviews(readData('testimonials.json'), blocked, 3, list.home_approved);
     assert.ok(picked.length >= 1 && picked.length <= 3);
     for (const t of picked) {
       assert.ok(!blocked.includes(t.id), t.id);
+      assert.ok(list.home_approved.includes(t.id), t.id);
       assert.equal(t.source, 'google');
       assert.match(t.date, /^\d{4}-\d{2}-\d{2}$/);
       for (const re of proof.EXCLUDE_TEXT) assert.doesNotMatch(t.text, re, t.id);
     }
   });
 
-  test('cards print the stored text encoded, the star count as text, and the month', () => {
-    const card = proof.renderReviewCard(T('x', '2026-11-20', 'Don&#39;t <b>bold</b> me'));
+  test('cards print the stored text encoded, the star count as text, and the month Google published it', () => {
+    const card = proof.renderReviewCard(T('x', '2026-11-20', 'Don&#39;t <b>bold</b> me', { published_at: '2026-11-20' }));
     assert.match(card, /Don&#39;t &lt;b&gt;bold&lt;\/b&gt; me/);
     assert.match(card, /role="img" aria-label="5 out of 5 stars"/);
     assert.match(card, /Google review &middot; November 2026/);
+    const handDated = proof.renderReviewCard(T('y', '2024-06-15', OK));
+    assert.match(handDated, /<p class="testimonial-card__source">Google review<\/p>/, 'a hand-entered date is never printed');
     assert.equal(proof.monthYear('2026-13-01'), '');
     assert.equal(proof.renderReviewGrid([]), '');
     assert.match(proof.renderReviewGrid([T('x', '2026-11-20', OK), T('y', '2026-11-21', OK)]), /class="testimonial-grid" data-count="2"/);
@@ -227,7 +237,8 @@ describe('the built site', () => {
 
   test('home: the review row holds the picked reviews, no stray link under the cards, no hand-typed card', () => {
     const html = readBuild('index.html');
-    const picked = proof.pickRecentReviews(readData('testimonials.json'), readData('testimonials-blocklist.json').blocked);
+    const list = readData('testimonials-blocklist.json');
+    const picked = proof.pickRecentReviews(readData('testimonials.json'), list.blocked, 3, list.home_approved);
     assert.equal((html.match(/class="testimonial-card"/g) || []).length, picked.length);
     assert.match(html, new RegExp(`class="testimonial-grid" data-count="${picked.length}"`));
     assert.doesNotMatch(html, /max-width:420px;margin:0 auto;/, 'the old single-card grid');
@@ -249,8 +260,10 @@ describe('the built site', () => {
         const has = html.includes('<div class="proof-strip">');
         assert.equal(has, line !== 'health', `${line}/${p.slug}`);
         if (has) {
-          assert.ok(html.indexOf('<div class="proof-strip">') < html.indexOf('<main id="main">'), `${line}/${p.slug}: strip before the content`);
-          assert.deepEqual(findUnpairedTelLinks(stripOf(html)), [], `${line}/${p.slug}`);
+          const strip = html.indexOf('<div class="proof-strip">');
+          assert.ok(strip > html.indexOf('<main id="main">') && strip < html.indexOf('</main>'), `${line}/${p.slug}: the strip is inside <main>`);
+          assert.ok(strip > html.indexOf('</section>', html.indexOf('<section class="hero')), `${line}/${p.slug}: under the hero`);
+          assert.doesNotMatch(stripOf(html), /href="(?:tel|sms):|proof-strip__item--talk/, `${line}/${p.slug}: the hero carries call + text, the strip does not repeat them`);
         }
       }
     }
@@ -265,6 +278,8 @@ describe('the built site', () => {
       assert.deepEqual(findUnpairedTelLinks(s), []);
       if (!HUB_RATING_LINE_APPROVED) assert.doesNotMatch(s, /on Google|reviews/, `${slug}: rating waits on D5`);
       assert.match(s, /^<div class="proof-strip proof-strip--talk-on-phones">/, `${slug}: the hours stay on phones`);
+      assert.match(text(s), /Call or text Mon–Fri, 9–5 ET/, `${slug}: the hours, as text`);
+      assert.doesNotMatch(s, /href="(?:tel|sms):/, `${slug}: no second call/text pair under the hero's own buttons`);
     }
   });
 
@@ -281,7 +296,10 @@ describe('the built site', () => {
     assert.match(phone, /\.proof-strip--talk-on-phones \.proof-strip__item--talk\{display:flex\}/, 'hubs keep their hours');
     // The sticky bar that takes over on phones exists at every width the phone rule covers.
     const app = fs.readFileSync(path.join(ROOT, 'src', 'js', 'app.js'), 'utf8');
-    const gate = app.match(/function initStickyMobileCTA\(\) \{\s*if \(window\.innerWidth > (\d+)\) return;/);
+    // Stacked on the floating batch: the bar is built when isMobileLayout() (width <= FLOAT_MOBILE_MAX).
+    assert.match(app, /function initStickyMobileCTA\(\) \{\s*if \(!isMobileLayout\(\)\) return;/);
+    assert.match(app, /function isMobileLayout\(\) \{ return window\.innerWidth <= FLOAT_MOBILE_MAX; \}/);
+    const gate = app.match(/const FLOAT_MOBILE_MAX = (\d+);/);
     assert.ok(gate && Number(gate[1]) >= 640, 'the sticky Call/Text bar covers phones');
     assert.match(app, /link\('tel:' \+ CONFIG\.phoneRaw[\s\S]{0,200}link\('sms:' \+ CONFIG\.phoneRaw/);
   });
@@ -296,7 +314,7 @@ describe('the built site', () => {
   });
 });
 
-describe('Home: the LOB card overlays keep white text readable now that it sits at the top (DES-13)', () => {
+describe('Home: the LOB cards keep white text readable now that it sits at the top (DES-13)', () => {
   const css = CSS();
   const base = fs.readFileSync(path.join(ROOT, 'src', 'css', 'base.css'), 'utf8');
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -306,27 +324,21 @@ describe('Home: the LOB card overlays keep white text readable now that it sits 
   const mix = (x, y, t) => x.map((v, i) => v * (1 - t) + y[i] * t);
   const WHITE = [255, 255, 255];
 
-  for (const card of ['personal', 'commercial', 'life']) {
-    test(`${card}: 80% white text is at 4.5:1 or more over every part of the card`, () => {
-      const bg = css.match(new RegExp(`\\.lob-card--${card}\\{background:linear-gradient\\(135deg,var\\(--([a-z-]+)\\) 0%,var\\(--([a-z-]+)\\) 100%\\)\\}`));
-      const ov = css.match(new RegExp(`\\.lob-card--${card}::before\\{background:linear-gradient\\(to top,([^}]*)\\)\\}`));
-      assert.ok(bg && ov, `${card}: the gradient and overlay rules`);
-      const stops = [...ov[1].matchAll(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g)].map((m) => ({ c: [+m[1], +m[2], +m[3]], a: +m[4] }));
-      assert.equal(stops.length, 2);
-      // Conservative: every overlay stop over every point of the base gradient.
-      for (const { c, a } of stops) {
-        for (let t = 0; t <= 1.0001; t += 0.05) {
-          const under = mix(token(bg[1]), token(bg[2]), t);
-          const surface = mix(under, c, a);
-          assert.ok(ratio(mix(surface, WHITE, 0.8), surface) >= 4.5, `${card}: rgba(${c},${a}) at ${t.toFixed(2)}`);
-        }
-      }
-      if (card === 'life') {
-        const [r, g, b] = stops[1].c;
-        assert.ok(g > r * 3 && g > b * 0.8, 'the Life & Health overlay stays a teal, not navy, so the card keeps its green');
-      }
-    });
-  }
+  // Stacked on the visual batch (DES-06): all three cards share one navy gradient and
+  // mark their line with a 4px accent bar, so the check runs over that one gradient.
+  test('92% white copy is at 4.5:1 or more over every part of the card gradient', () => {
+    const m = css.match(/\.lob-card\{[^}]*background:linear-gradient\(135deg,var\(--([a-z-]+)\) 0%,var\(--([a-z-]+)\) 50%,var\(--([a-z-]+)\) 120%\)/);
+    assert.ok(m, 'the .lob-card gradient');
+    const [a, b, c] = [token(m[1]), token(m[2]), token(m[3])];
+    assert.match(css, /\.lob-card__text\{color:rgba\(255,255,255,\.92\)/);
+    for (let t = 0; t <= 1.0001; t += 0.05) {
+      const surface = t <= 0.5 ? mix(a, b, t / 0.5) : mix(b, c, (t - 0.5) / 0.7);
+      assert.ok(ratio(mix(surface, WHITE, 0.92), surface) >= 4.5, `at ${t.toFixed(2)}`);
+    }
+  });
+  test('Life & Health keeps its green: the card is marked by the green accent', () => {
+    assert.match(css, /\.lob-card--life\{--lob-accent:var\(--green\)\}/);
+  });
 });
 
 describe('About: the comparison table and its buttons', () => {
@@ -369,5 +381,99 @@ describe('About: the comparison table and its buttons', () => {
     const values = html.slice(html.indexOf('>Our values</h2>'), html.indexOf('WHERE WE SERVE'));
     assert.doesNotMatch(values, /<h4/);
     assert.equal((values.match(/<h3 /g) || []).length, 4);
+  });
+});
+
+// Integration round (site review 2026-12-10): the home review row is opt-in, and a
+// blocked review (the related-party one included) renders nowhere on the built site.
+describe('reviews: explicit opt-in, related parties blocked with a reason', () => {
+  const list = readData('testimonials-blocklist.json');
+  const all = readData('testimonials.json').testimonials;
+  const builtHtml = () => {
+    const out = [];
+    const walk = (d) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) { if (e.name !== 'src') walk(p); } else if (e.name.endsWith('.html')) out.push([path.relative(path.join(ROOT, 'build'), p), fs.readFileSync(p, 'utf8')]);
+      }
+    };
+    walk(path.join(ROOT, 'build'));
+    return out;
+  };
+  const snippet = (t) => proof.renderReviewCard(t).match(/<p class="testimonial-card__text">([\s\S]*?)<\/p>/)[1].slice(0, 60);
+
+  test('the related-party review is blocked, and every blocked id has a reason', () => {
+    assert.ok(list.blocked.includes('caleb-royal--agreatfamilyo'));
+    assert.match(list.blocked_reasons['caleb-royal--agreatfamilyo'], /[Rr]elated party/);
+    assert.ok(Array.isArray(list.home_approved), 'home_approved is a list');
+    for (const id of list.home_approved) assert.ok(!list.blocked.includes(id), `${id} is both approved and blocked`);
+  });
+
+  test('home: every card is an approved id; no blocked or unapproved review renders there', () => {
+    const html = readBuild('index.html');
+    const approved = new Set(list.home_approved);
+    for (const t of all) {
+      const shown = html.includes(snippet(t));
+      if (!approved.has(t.id) || list.blocked.includes(t.id)) assert.ok(!shown, `${t.id} is on the home page without opt-in`);
+    }
+  });
+
+  test('a blocked review renders on no built page', () => {
+    const pages = builtHtml();
+    assert.ok(pages.length > 50);
+    for (const id of list.blocked) {
+      const t = all.find((x) => x.id === id);
+      if (!t) continue;
+      const hits = pages.filter(([, h]) => h.includes(snippet(t))).map(([p]) => p);
+      assert.deepEqual(hits, [], `${id} renders on`);
+    }
+  });
+
+  test('an untagged synced review renders on no product page and not on the home page', () => {
+    const untagged = all.filter((t) => !(t.product_lines || []).length && !(t.products || []).length && !list.home_approved.includes(t.id));
+    assert.ok(untagged.length > 5);
+    const pages = builtHtml();
+    for (const t of untagged) {
+      const hits = pages.filter(([, h]) => h.includes(snippet(t))).map(([p]) => p);
+      assert.deepEqual(hits, [], `${t.id} renders on`);
+    }
+  });
+});
+
+describe('the proof strip on the line index pages, and one star colour (integration round)', () => {
+  test('/personal/, /commercial/ and /life/ carry the strip inside <main>, right under the hero; /health/ does not', () => {
+    for (const line of ['personal', 'commercial', 'life', 'health']) {
+      const html = readBuild(`${line}/index.html`);
+      const strip = html.indexOf('<div class="proof-strip">');
+      if (line === 'health') { assert.equal(strip, -1, 'health waits on PR #63'); continue; }
+      assert.ok(strip > html.indexOf('<main id="main">') && strip < html.indexOf('</main>'), `${line}: inside <main>`);
+      const heroEnd = html.indexOf('</section>', html.indexOf('<section class="hero'));
+      assert.ok(strip > heroEnd && strip < html.indexOf('class="breadcrumb', heroEnd), `${line}: between the hero and the breadcrumb`);
+      assert.doesNotMatch(stripOf(html), /href="(?:tel|sms):/, `${line}: the hero carries call + text`);
+    }
+  });
+  test('the talk option: links, hours as text, or none; anything else throws', () => {
+    const PH = '(502) 413-5335';
+    assert.match(proof.renderProofStrip({ reviews: null, phone: PH }), /href="tel:\+15024135335"/);
+    const hours = proof.renderProofStrip({ reviews: null, phone: PH, talk: 'hours', talkTitle: 'Call or text Mon–Fri, 9–5 ET' });
+    assert.match(hours, /proof-strip__item--talk/);
+    assert.doesNotMatch(hours, /href="(?:tel|sms):/);
+    assert.doesNotMatch(proof.renderProofStrip({ reviews: null, phone: PH, talk: false }), /proof-strip__item--talk|href="tel:/);
+    assert.throws(() => proof.renderProofStrip({ reviews: null, phone: PH, talk: 'yes' }), /unknown talk option/);
+  });
+  test('one star colour: strip, badge, review cards, blog widget and intake all use --star (#B7791F)', () => {
+    const base = fs.readFileSync(path.join(ROOT, 'src', 'css', 'base.css'), 'utf8');
+    assert.match(base, /--star: #B7791F;/);
+    const css = CSS();
+    assert.match(css, /\.proof-strip__stars\{color:var\(--star\)/);
+    assert.match(css, /\.testimonial-card__stars\{[^}]*color:var\(--star\)/);
+    const { STAR_COLOR } = require('../scripts/lib/review-badge');
+    assert.equal(STAR_COLOR, '#B7791F');
+    for (const f of ['src/js/app.js', 'src/intake.html', 'scripts/lib/review-badge.js', 'scripts/lib/proof.js']) {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      assert.doesNotMatch(src, /color:\s*#FBBC05/i, `${f}: Google yellow stars`);
+    }
+    const home = readBuild('index.html');
+    assert.doesNotMatch(home, /__stars[^>]*color:#(?!B7791F)/i);
   });
 });

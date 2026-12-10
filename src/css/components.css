@@ -138,7 +138,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .proof-strip__sub{font-size:var(--text-sm);font-weight:400;color:var(--slate)}
 .proof-strip__sub a,.proof-strip__count{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
 .proof-strip__sub a:hover,.review-badge__listing:hover .proof-strip__count{color:var(--blue)}
-.proof-strip__stars{color:#B7791F;letter-spacing:1px}
+.proof-strip__stars{color:var(--star);letter-spacing:1px}
 /* Tablets keep one row (tighter spacing). Phones get a short list, one line per item, so a product
    page's opening answer is not pushed below the fold. The call/text item (tel and sms together) is
    hidden on phones, where the sticky bar carries Call and Text; a hub keeps it for its hours */
@@ -237,7 +237,7 @@ div.lob-card:hover{transform:none;box-shadow:none}
 
 /* ── Testimonials ── */
 .testimonial-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-2xl);position:relative;min-height:200px}
-.testimonial-card__stars{display:flex;gap:2px;margin-bottom:var(--space-md);color:var(--cyan)}
+.testimonial-card__stars{display:flex;gap:2px;margin-bottom:var(--space-md);color:var(--star)}
 .testimonial-card__stars svg{width:18px;height:18px}
 .testimonial-card__text{font-size:var(--text-lg);font-weight:400;font-style:italic;line-height:1.7;color:var(--charcoal);margin-bottom:var(--space-lg)}
 .testimonial-card__author{font-weight:600;font-size:var(--text-sm);color:var(--navy)}
@@ -265,8 +265,8 @@ div.lob-card:hover{transform:none;box-shadow:none}
 .compare-table tbody td{color:var(--slate)}
 .compare-table tbody tr:last-child>*{border-bottom:0}
 .compare-table .compare-table__us{background:rgba(26,111,181,0.04);color:var(--navy);font-weight:600}
-.compare-table thead .compare-table__us{border-bottom-color:var(--blue);font-weight:700;border-radius:8px 8px 0 0}
-.compare-table__us-tag{display:block;font-weight:500;font-size:11px;color:var(--navy)}
+.compare-table thead .compare-table__us{border-bottom-color:var(--blue);font-weight:600;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.compare-table__us-tag{display:block;font-weight:500;font-size:var(--text-xs);color:var(--navy)}
 .compare-table__label{display:none}
 @media(max-width:600px){
   .compare-table__scroll{overflow-x:visible}

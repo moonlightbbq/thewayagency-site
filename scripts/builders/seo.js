@@ -148,6 +148,7 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     html = renderProofMarkers(html, {
       reviews, office, testimonials,
       blocked: (testimonialsBlocklist && testimonialsBlocklist.blocked) || [],
+      approved: (testimonialsBlocklist && testimonialsBlocklist.home_approved) || [],
     }, outputPath || 'a page');
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
