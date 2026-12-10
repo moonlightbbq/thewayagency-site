@@ -441,7 +441,7 @@
         "rows": [
           {
             "rule": "auto-liability",
-            "local": "For daily I-65 commuters to Louisville or Elizabethtown we typically recommend 100/300/100 or higher."
+            "local": "For daily commuters to Louisville or Elizabethtown we typically recommend 100/300/100 or higher."
           },
           {
             "rule": "pip",
