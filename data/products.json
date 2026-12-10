@@ -425,9 +425,9 @@
       "url": "/commercial/general-liability",
       "icon": "shield-check",
       "title_tag": "General Liability Insurance | The Way Agency",
-      "meta_description": "General liability insurance protects your business from bodily injury and property damage claims. Required by most commercial leases and contracts.",
+      "meta_description": "General liability covers bodily injury and property damage claims against your business. We set limits to match what your lease or contracts ask for.",
       "h1": "What does general liability insurance cover?",
-      "summary": "Covers your business if a customer, vendor, or visitor is injured at your location, or if your work damages someone else's property. Most commercial leases and contracts require it.",
+      "summary": "Covers your business if a customer, vendor, or visitor is injured at your location, or if your work damages someone else's property. A lease or client contract may require it; send us the requirement and we match it.",
       "typical_cost_range": "$500–$3,000/year for most small businesses",
       "cost_factors": [
         "industry and risk class",
@@ -436,7 +436,7 @@
         "location",
         "claims history"
       ],
-      "requirement": "Not required by law for all businesses, but required by most commercial leases, vendor contracts, and government permits.",
+      "requirement": "Kentucky law does not require it for most businesses, but a lease, client contract or permit may. Send us the requirement and we match it.",
       "common_exclusions": [
         "employee injuries (workers comp)",
         "auto accidents (commercial auto)",

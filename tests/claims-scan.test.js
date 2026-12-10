@@ -186,6 +186,7 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['channel-parity', 'Will I pay more if I buy through you? No. The carrier sets it.', 'data/knowledge-base.json'],
     ['channel-parity', 'Is buying from us more expensive? No. The carrier sets it.', 'data/knowledge-base.json'],
     ['channel-parity', 'Do I pay more if I buy direct from the carrier? No. The carrier sets the premium.', 'data/knowledge-base.json'],
+    ['channel-parity', 'Is coverage directly from the insurer more expensive? No. The carrier sets it.', 'data/knowledge-base.json'],
     ['channel-parity', 'Does going direct cost more? No. The carrier sets the premium.', 'src/blog/example-post.md'],
     ['commission-talk', 'Agents are paid by commission.', 'data/knowledge-base.json'],
     ['commission-talk', 'The carrier pays agents a commission.', 'data/knowledge-base.json'],
@@ -197,6 +198,9 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['contract-generalisation', 'Additional insured status for the venue (required by most locations)', 'data/content-commercial.json'],
     ['contract-generalisation', 'Many client contracts require proof of E&O coverage before you can start work.', 'data/content-commercial.json'],
     ['contract-generalisation', 'Many client contracts and vendor agreements now require cyber coverage as a condition of doing business.', 'data/content-commercial.json'],
+    ['contract-generalisation', 'Most commercial leases and contracts require it.', 'data/products.json'],
+    ['contract-generalisation', "General contractors won't let subcontractors (HVAC techs, electricians, plumbers, roofers) on a job site without a certificate of insurance showing at least $1 million per occurrence.", 'data/content-commercial.json'],
+    ['contract-generalisation', 'Not required by law for all businesses, but required by most commercial leases, vendor contracts, and government permits.', 'data/products.json'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -283,6 +287,7 @@ describe('claims scan: honest text passes', () => {
     ['a cost question about living directly on the river', 'Does flood insurance cost more if you live directly on the river? No. Zone matters.', 'data/landing-pages.json'],
     ['a cost question about direct billing', 'Does paying by direct bill cost more? No. The carrier sets the premium.', 'src/blog/example-post.md'],
     ['a lawyer who is your advocate in court', 'He is your advocate in court.', 'data/landing-pages.json'],
+    ['an agent pointing you to a lawyer', 'Agents tell you a lawyer is your advocate in court.', 'data/landing-pages.json'],
     ['a patient advocate at the hospital', 'A patient advocate is your advocate at the hospital.', 'data/landing-pages.json'],
     ['a lawyer who advocates for you', 'A lawyer can advocate for you in court.', 'data/landing-pages.json'],
     ['the venue that may ask for proof', 'Your venue may ask for proof of event insurance before you book the space. Venues such as convention centers, parks, churches and private event spaces may ask for a certificate of liability insurance naming them as additional insured, so check your venue contract.', 'data/content-commercial.json'],
@@ -326,7 +331,7 @@ describe('claims scan: honest text passes', () => {
 
   test('a contract generalisation fails in the hub, industry and commercial product data, warns elsewhere (follow-up round)', () => {
     const text = 'Most general contractors require their subs to carry $1 million combined single limit.';
-    for (const file of ['data/landing-pages.json', 'data/content-commercial.json']) {
+    for (const file of ['data/landing-pages.json', 'data/content-commercial.json', 'data/products.json']) {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['contract-generalisation', 'hard']], file);
     }
     for (const file of ['data/knowledge-base.json', 'src/blog/example-post.md']) {

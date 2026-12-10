@@ -259,9 +259,13 @@ const RULES = Object.freeze([
       /\brequired by (?:most|nearly all|almost all) (?:event\s+)?(?:venues|locations|event spaces)\b/gi,
       // Stage 10 review r3: "Many client contracts (and vendor agreements) now
       // require E&O / cyber coverage": the contract in hand decides.
-      /\b(?:Most|Many)\s+(?:client\s+|customer\s+|vendor\s+)?(?:contracts|agreements)\b[^.!?"]{0,60}?\brequire\b/gi,
+      /\b(?:Most|Many)\s+(?:[\w-]+\s+){0,3}?(?:contracts|agreements|leases)\b[^.!?"]{0,60}?\brequire\b/gi,
+      /\brequired by (?:most|many|nearly all|almost all)\s+(?:[\w-]+\s+){0,2}(?:leases|contracts|agreements)\b/gi,
+      // Polish review r2: a flat "general contractors won't let subs on site
+      // without ... at least $1 million" states the contract's limit as a rule.
+      /\b(?:landlords|general contractors|GCs|project owners)\b[^.!?"]{0,160}?\bat least \$\s?\d/gi,
     ],
-    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
+    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial|products)\.json$/.test(rel),
   },
   {
     id: 'same-premium',

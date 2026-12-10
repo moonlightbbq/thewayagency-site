@@ -52,7 +52,7 @@ When an agency truly embraces a long-term view of client relationships, it chang
 
 **Help with claims.** When you file a claim, a long-term-minded agent does not disappear. They help you report it, explain the process, and follow up with the carrier on your behalf. They do this because they plan to be your agent for the next twenty years, and they know that how they show up during a claim is what you will remember most.
 
-**Honest conversations about cost.** Sometimes the best thing an agent can do is tell you that another carrier has a better rate right now. That is the way we try to work. We reshop when a renewal increase is material and tell you when another carrier is the better fit. This is how we operate; we cannot speak for every agent in the industry.
+**Honest conversations about cost.** Sometimes the best thing an agent can do is tell you that another carrier has a better rate right now. We reshop when a renewal increase is material and tell you when another carrier is the better fit. That is how we work; we cannot speak for every agent in the industry.
 
 ## The difference you will notice
 
