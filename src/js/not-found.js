@@ -111,6 +111,12 @@
    * offered as a fallback. A coverage, city or contact page gets +1 when the
    * missing path is not a blog URL. Ties go to the page matching more words,
    * then the shorter URL.
+   *
+   * Owensboro and Mt. Washington lead every local example: a page about one of
+   * them (place "priority" in the JSON) needs one point less to be offered, and
+   * the local pages that match are reordered among their own slots so no page
+   * about another city (place "other") ranks ahead of a matching priority page.
+   * A coverage or hub page is never pushed down by a local post.
    */
   function rank(pathname, list, max) {
     var want = pathWords(pathname);
@@ -161,12 +167,19 @@
       if (!strong) return;
       if (inSection && parts.length > 1) score += 2;
       if (!blogRequest && parts[0] !== 'blog') score += 1;
-      if (score < MIN_SCORE) return;
-      scored.push({ url: s.url, title: s.title, score: score, hits: hits });
+      // A priority place needs one point less to be offered; the order still follows the score.
+      if (score + (s.place === 'priority' ? 1 : 0) < MIN_SCORE) return;
+      scored.push({ url: s.url, title: s.title, score: score, hits: hits, place: s.place });
     });
     scored.sort(function (a, b) {
       return (b.score - a.score) || (b.hits - a.hits) || (a.url.length - b.url.length) || (a.url < b.url ? -1 : 1);
     });
+    // Local pages keep their slots; within them, the priority places go first.
+    var slots = [], local = [];
+    scored.forEach(function (m, i) { if (m.place === 'priority' || m.place === 'other') { slots.push(i); local.push(m); } });
+    var ordered = local.filter(function (m) { return m.place === 'priority'; })
+      .concat(local.filter(function (m) { return m.place !== 'priority'; }));
+    slots.forEach(function (at, k) { scored[at] = ordered[k]; });
     var seen = {};
     return front.concat(scored).filter(function (m) {
       if (seen[m.url]) return false;

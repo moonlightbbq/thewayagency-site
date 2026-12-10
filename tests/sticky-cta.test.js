@@ -138,7 +138,7 @@ describe('every page that gets the sticky bar loads its styles', () => {
     for (const n of ['404', 'privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security']) {
       const html = read(`src/pages/${n}.html`);
       const head = html.slice(0, html.indexOf('</head>'));
-      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/components\.css">\s*<link rel="stylesheet" href="\/src\/css\/leadgen\.css">/, n);
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/components\.css">\s*(?:<!--[^]*?-->\s*)?<link rel="stylesheet" href="\/src\/css\/leadgen\.css">/, n);
     }
   });
   test('built pages with the site menu and app.js all load leadgen.css', () => {

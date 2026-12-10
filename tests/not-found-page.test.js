@@ -68,8 +68,15 @@ describe('404 page markup', () => {
   test('Get a Quote, and a call link paired with a text link', () => {
     const actions = d.querySelector('.nf__actions');
     assert.ok(actions.querySelector('a[href="/intake/"]'));
-    assert.equal(actions.querySelectorAll('a[href="tel:+15024135335"]').length, 1);
-    assert.equal(actions.querySelectorAll('a[href="sms:+15024135335"]').length, 1);
+    // Stacked on the chrome batch: the pair is the CTA system's, filled at build (VIS-15).
+    assert.match(actions.innerHTML, /<!--render:contact-pair-->/);
+    const built = path.join(ROOT, 'build', '404.html');
+    if (fs.existsSync(built)) {
+      const b = new JSDOM(fs.readFileSync(built, 'utf8')).window.document.querySelector('.nf__actions');
+      assert.equal(b.querySelectorAll('a[href="tel:+15024135335"]').length, 1);
+      assert.equal(b.querySelectorAll('a[href="sms:+15024135335"]').length, 1);
+      assert.equal(b.querySelectorAll('.contact-pair').length, 1);
+    }
   });
 
   test('fixed routes: coverage sections, both priority hubs (Owensboro first), the blog, contact', () => {
@@ -308,6 +315,72 @@ describe('the built /404-suggestions.json (real site data)', () => {
     for (const u of real('/privacy-policy')) assert.match(u, /privacy/, 'only privacy pages for /privacy-policy');
     assert.deepEqual(real('/apply'), []);
     assert.deepEqual(real('/this-page-does-not-exist'), []);
+  });
+});
+
+// Integration round (site review 2026-12-10): Owensboro and Mt. Washington lead the
+// local suggestions, titles are sentence case, "Common pages", cards do not stretch.
+describe('404: priority places first, sentence case, common pages (integration round)', () => {
+  const file = path.join(ROOT, 'build', '404-suggestions.json');
+  const built = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+
+  test('a page about another city never ranks ahead of a matching Owensboro or Mt. Washington page', () => {
+    const list = [
+      { url: '/blog/louisville-homeowners-tips', title: 'Insurance tips for Louisville homeowners', keywords: ['louisville', 'homeowners'], place: 'other' },
+      { url: '/blog/mt-washington-home-insurance', title: 'Home insurance for Mt. Washington homeowners', keywords: ['washington', 'home', 'insurance'], place: 'priority' },
+      { url: '/personal/home', title: 'Home insurance', keywords: ['home insurance', 'home'], aliases: ['homeowners'] },
+    ];
+    assert.deepEqual(nf.rank('/homeowners', list, 3).map((m) => m.url),
+      ['/personal/home', '/blog/mt-washington-home-insurance', '/blog/louisville-homeowners-tips']);
+    // Without the place tags the other city's post led the local slot (the defect).
+    const untagged = list.map(({ place, ...x }) => x);
+    assert.equal(nf.rank('/homeowners', untagged, 3)[1].url, '/blog/louisville-homeowners-tips');
+  });
+
+  test('on the real data, every local suggestion for a generic path puts the priority places first', () => {
+    const list = built();
+    const place = Object.fromEntries(list.map((s) => [s.url, s.place]));
+    assert.equal(place['/insurance/owensboro-ky'], 'priority');
+    assert.equal(place['/insurance/mt-washington-ky'], 'priority');
+    assert.equal(place['/insurance/daviess-county-ky'], 'priority');
+    assert.equal(place['/insurance/louisville-ky'], 'other');
+    assert.equal(place['/blog/mt-washington-home-insurance'], 'priority');
+    assert.equal(place['/blog/insurance-tips-louisville-homeowners'], 'other');
+    for (const p of ['/homeowners', '/home-insurance', '/auto-insurance', '/flood', '/business-insurance', '/blog/homeowners-tips', '/blog/flood-insurance', '/medicare']) {
+      const got = nf.rank(p, list, 3).map((m) => place[m.url]).filter(Boolean);
+      const firstOther = got.indexOf('other');
+      if (firstOther !== -1) assert.ok(!got.slice(firstOther).includes('priority'), `${p}: ${got}`);
+    }
+    const home = nf.rank('/homeowners', list, 3).map((m) => m.url);
+    assert.ok(!home.includes('/blog/insurance-tips-louisville-homeowners') || home.some((u) => place[u] === 'priority'), home.join(' '));
+  });
+
+  test('suggestion titles are sentence case, with proper nouns and acronyms kept', () => {
+    const t = Object.fromEntries(built().map((s) => [s.url, s.title]));
+    assert.equal(t['/personal/auto'], 'Auto insurance');
+    assert.equal(t['/personal/rv'], 'RV insurance');
+    assert.equal(t['/insurance/mt-washington-ky'], 'Insurance in Mt. Washington, KY');
+    assert.equal(t['/about/careers'], 'Careers at The Way Agency');
+    assert.equal(t['/contact'], 'Contact us');
+    assert.equal(t['/blog/after-car-accident-kentucky'], 'What to do after a car accident in Kentucky: A step-by-step guide');
+    assert.equal(t['/blog/mt-washington-auto-insurance'], 'Auto insurance for Mt. Washington commuters: What I-65 drivers should know');
+    assert.equal(t['/blog/professional-liability-who-needs-eo'], 'Professional liability insurance: Who needs E&O coverage?');
+    for (const [url, title] of Object.entries(t)) {
+      // After the first word (and after a colon or question mark), a capital is a proper noun or an acronym.
+      const words = title.split(/\s+/).slice(1).filter((w, i, a) => !/[:?!]$/.test(i ? a[i - 1] : title.split(/\s+/)[0]));
+      for (const raw of words) {
+        const w = raw.replace(/[:?!,;]+$/, '').replace(/'s$/, '');
+        if (!/^[A-Z]/.test(w)) continue;
+        assert.ok(/^[A-Z&.\d-]{2,}|^(?:I|The|Way|Agency|Kentucky|Indiana|Tennessee|Ohio|River|Valley|Farm|Bureau|Medicare|Medicaid|Google|Mt\.|Mount|Washington|County|[A-Z][a-z]+(?:'s)?,?)$/.test(w), `${url}: "${w}" in "${title}"`);
+      }
+    }
+  });
+
+  test('"Common pages", and the link cards keep their own height', () => {
+    assert.match(PAGE, /<h2 id="nf-routes-title" class="nf__routes-title">Common pages<\/h2>/);
+    assert.doesNotMatch(PAGE, /[Pp]opular/);
+    assert.match(PAGE, /\.nf__groups\{[^}]*align-items:start/);
+    assert.match(PAGE, /Mt\. Washington &amp; Bullitt County/);
   });
 });
 

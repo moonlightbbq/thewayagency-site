@@ -29,8 +29,9 @@ test('titles scraped from built blog pages are decoded back to text', () => {
     assert.equal(run.status, 0, run.stdout + run.stderr);
     const out = JSON.parse(fs.readFileSync(path.join(tmp, 'build', '404-suggestions.json'), 'utf8'));
     const title = (slug) => out.find((s) => s.url === `/blog/${slug}`).title;
-    assert.equal(title('test-apostrophe'), "Giving Back: The Way Agency's Year");
-    assert.equal(title('test-entities'), 'Home & Auto: "Bundling" <101> &lt;', '&amp; is decoded last, once');
+    // Printed in sentence case (integration round), with The Way Agency kept.
+    assert.equal(title('test-apostrophe'), "Giving back: The Way Agency's year");
+    assert.equal(title('test-entities'), 'Home & auto: "Bundling" <101> &lt;', '&amp; is decoded last, once');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

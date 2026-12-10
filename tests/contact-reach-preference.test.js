@@ -132,7 +132,10 @@ describe('/contact reach preference (UX-15)', () => {
   test('Turnstile is interaction-only and its box takes no space until it shows', async () => {
     const ctx = load();
     try {
-      ctx.w._contactTurnstileReady();
+      // Stacked on the intake batch (SEO-04): the widget renders on DOMContentLoaded when
+      // turnstile is already there, else on the first use of the form (turnstile-on-demand.js).
+      await new Promise((r) => setTimeout(r, 0));
+      if (!ctx.renders.length) ctx.d.dispatchEvent(new ctx.w.Event('DOMContentLoaded'));
       assert.equal(ctx.renders.length, 1);
       const opts = ctx.renders[0];
       assert.equal(opts.appearance, 'interaction-only');
