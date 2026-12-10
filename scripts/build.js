@@ -255,6 +255,24 @@ assets.copyRootFiles(ROOT, BUILD);
 // 8. Copy portal pages
 const portalPages = assets.copyPortalPages(SRC, BUILD, injectVersion);
 
+// 8-bis. "Mt. Washington" never wraps between "Mt." and "Washington": a
+//     no-break space in the body text of every built page (scripts/lib/no-break-place-names.js).
+{
+  const { noBreakPlaceNames } = require('./lib/no-break-place-names');
+  let nbspFiles = 0;
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const before = fs.readFileSync(full, 'utf8');
+      const after = noBreakPlaceNames(before);
+      if (after !== before) { fs.writeFileSync(full, after); nbspFiles++; }
+    }
+  })(BUILD);
+  console.log(`  ✓ No-break "Mt.&nbsp;Washington" in ${nbspFiles} built pages`);
+}
+
 // 8a. Strict CSP on the PII pages (security lap 2026-11, L7a-06): fill each
 //     page's inline-script hashes into build/_headers from the BUILT HTML, then
 //     fail the build if any built PII page runs an inline script, inline

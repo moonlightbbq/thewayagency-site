@@ -1384,7 +1384,7 @@ ${breadcrumbs.html}
         ${strengthsList}
         <h2>How it works</h2>
         <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from several of the companies we represent, ${cname} among them, and help you weigh coverage, service and price for your situation.</p>
-        <p>You get the strength and backing of ${cname} with the personal service and advocacy of a local, independent agent.</p>
+        <p>You get the strength and backing of ${cname} with the personal service of a local, independent agent who helps you file and follow up on claims.</p>
       </div>
     </section>
 

@@ -224,7 +224,7 @@ describe('facts batch, review round 1', () => {
     assert.deepEqual(titleCaseWords('Insurance in Mt. Washington & Bullitt County'), []);
     const problems = [];
     for (const rel of ['index.html', 'about/index.html', 'about/claims.html', 'about/careers.html', 'about/careers/intern.html',
-      'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html']) {
+      'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html', 'about/locations.html']) {
       for (const h of headings(built(rel))) if (titleCaseWords(h).length) problems.push(`${rel}: "${h}"`);
     }
     assert.deepEqual(problems, []);
@@ -233,7 +233,9 @@ describe('facts batch, review round 1', () => {
   test('home FAQ (COPY-08): the premium answer is scoped to the carrier, visible and in FAQPage JSON-LD', () => {
     const html = built('index.html');
     assert.doesNotMatch(html, /You pay the same premium whether you buy direct or through us/);
-    const scoped = 'For the carriers we represent, the premium is set by the carrier and filed with the state, so buying a policy through us costs no more than buying that same policy direct.';
+    // True for every placement, surplus lines included: no 'filed with the state' (E&S rates are not filed).
+    assert.doesNotMatch(html, /filed with the state/);
+    const scoped = 'The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.';
     assert.ok(text(mainOf(html)).includes(scoped), 'visible answer');
     const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
       .find((j) => j['@type'] === 'FAQPage');
@@ -305,5 +307,75 @@ describe('facts batch, review round 1', () => {
   test('dash rewrites (VIS-14) left no comma splice behind', () => {
     const all = ['content-commercial.json', 'knowledge-base.json'].map((f) => fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')).join('\n');
     for (const splice of ['bid on, undercovering', 'classifications, misclassifying', 'existing policy, adding a driver']) assert.ok(!all.includes(splice), splice);
+  });
+});
+
+// Integration round (site review 2026-12-10): the facts batch's review leftovers.
+describe('facts batch, integration round', () => {
+  const mainOf = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const metaDescriptions = (html) => [...html.matchAll(/<meta (?:name|property)="(description|og:description|twitter:description)" content="([^"]*)"/g)]
+    .map((m) => [m[1], m[2].replace(/&amp;/g, '&').replace(/&#39;/g, "'")]);
+
+  test('meta, og and twitter descriptions on the pages this batch rewrote stay under 155 characters', () => {
+    for (const rel of ['index.html', 'about/claims.html', 'about/careers.html', 'about/careers/pc-insurance-agent.html',
+      'about/careers/intern.html', 'about/careers/employee-benefits-leader.html', 'personal/auto.html']) {
+      // Product og/twitter descriptions are the product summary (a separate template); the meta description is checked there.
+      const metas = metaDescriptions(built(rel)).filter(([name]) => !rel.startsWith('personal/') || name === 'description');
+      assert.ok(metas.length >= 1, `${rel}: no description`);
+      for (const [name, value] of metas) assert.ok(value.length < 155, `${rel} ${name} is ${value.length}: ${value}`);
+    }
+  });
+
+  test('industry "Help with a claim" follows /about/claims: report to the carrier promptly, the 24/7 line after hours, then our help', () => {
+    for (const ind of read('landing-pages.json').industries) {
+      const claim = ind.why_us.find((w) => w.title === 'Help with a claim').text;
+      const report = claim.search(/report it to your carrier (?:promptly|as soon as you know)/);
+      const after = claim.search(/[Aa]fter hours, use the carrier's 24\/7 claims line/);
+      const help = claim.search(/We help you file it/);
+      assert.ok(report >= 0 && after > report && help > after, `${ind.slug}: ${claim}`);
+      assert.doesNotMatch(claim, /call or text us/i, ind.slug);
+    }
+  });
+
+  test('industry copy states no unsourced comparison (rates "among the highest", contracts "often ask for $1M")', () => {
+    const all = JSON.stringify(read('landing-pages.json').industries);
+    assert.doesNotMatch(all, /among the highest|often ask for \$1M|we know which ones/i);
+  });
+
+  test('product copy: no savings promise or ranking line on motorcycle, renters and builders risk', () => {
+    const t = text(mainOf(built('personal/motorcycle.html'))) + text(mainOf(built('personal/renters.html')))
+      + text(mainOf(built('commercial/builders-risk.html')));
+    assert.doesNotMatch(t, /significant savings|one of the most|best value/i);
+  });
+
+  test('careers: no stray comma before "and mentorship", "growing" once per card', () => {
+    for (const rel of ['about/careers.html', 'about/careers/intern.html', 'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html']) {
+      const t = text(built(rel));
+      assert.doesNotMatch(t, /ceilings, and mentorship/, rel);
+      assert.doesNotMatch(t, /growing EB division[^.]*\.[^.]*\.[^.]*a growing agency/, rel);
+    }
+  });
+
+  test('"Mt. Washington" does not wrap: a no-break space in body text, the head and JSON-LD untouched', () => {
+    const { noBreakPlaceNames } = require('../scripts/lib/no-break-place-names');
+    const page = '<html><head><title>Mt. Washington</title></head><body><p>Owensboro, Mt. Washington and</p><a title="Mt. Washington" href="/x">Mt. Washington</a><script type="application/ld+json">{"name":"Mt. Washington"}</script></body></html>';
+    assert.equal(noBreakPlaceNames(page), '<html><head><title>Mt. Washington</title></head><body><p>Owensboro, Mt.&nbsp;Washington and</p><a title="Mt. Washington" href="/x">Mt.&nbsp;Washington</a><script type="application/ld+json">{"name":"Mt. Washington"}</script></body></html>');
+    for (const rel of ['index.html', 'about/index.html', 'insurance/mt-washington-ky.html']) {
+      const html = built(rel);
+      const body = html.slice(html.indexOf('<body'));
+      const visible = body.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+      assert.doesNotMatch(visible, /Mt\. Washington/, `${rel}: a breakable "Mt. Washington" in body text`);
+      assert.match(visible, /Mt\.&nbsp;Washington/, rel);
+    }
+  });
+
+  test('carrier pages: plain "help you file and follow up", no "advocacy"', () => {
+    const t = text(built('carriers/geico.html'));
+    assert.doesNotMatch(t, /advocacy/i);
+    assert.match(t, /local, independent agent who helps you file and follow up on claims/);
+  });
+
+  test('/about/locations has no Title Case "Get in Touch"', () => {
+    assert.doesNotMatch(built('about/locations.html'), /Get in Touch/);
   });
 });

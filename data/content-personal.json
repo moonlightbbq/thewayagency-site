@@ -2,7 +2,7 @@
   "home": {
     "closer": "Tell us about the house (year built, roof age, square footage) and we'll compare home insurance from the carriers we represent.",
     "direct_answer": "Home insurance is a policy that pays to repair or rebuild your house, replace your belongings, and cover legal liability if someone is injured on your property. If you have a mortgage, your lender requires it, but even if you own your home outright, it protects what is likely your single largest financial asset against fire, wind, theft, and dozens of other perils.",
-    "who_needs_it": "If you own a home, home insurance is not optional in practice, even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could cost $50,000 or more to repair. In our experience working with homeowners, the question is never whether you need home insurance: it is whether you have enough of it and are paying a fair price. We compare the insurance companies we represent to make sure both boxes are checked.",
+    "who_needs_it": "If you own a home, home insurance is not optional in practice, even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could cost $50,000 or more to repair. In our experience working with homeowners, the question is never whether you need home insurance. It is whether you have enough of it and are paying a fair price. We compare the insurance companies we represent to make sure both boxes are checked.",
     "what_it_covers": [
       "Your home's structure (dwelling coverage) including attached garage, porch, and built-in appliances",
       "Other structures on your property: detached garage, shed, fence, in-ground pool",
@@ -43,14 +43,14 @@
       },
       {
         "question": "Do I need to update my policy after a renovation or addition?",
-        "answer": "Yes, and this is one of the most common coverage gaps we find. If you finish a basement, add a deck, remodel a kitchen, or build an addition, your dwelling coverage limit needs to increase to reflect the higher replacement cost. Notify your agent before major work begins: some carriers offer automatic coverage increases during construction, and a builders risk endorsement may be appropriate for large projects."
+        "answer": "Yes, and this is one of the most common coverage gaps we find. If you finish a basement, add a deck, remodel a kitchen, or build an addition, your dwelling coverage limit needs to increase to reflect the higher replacement cost. Notify your agent before major work begins. Some carriers offer automatic coverage increases during construction, and a builders risk endorsement may be appropriate for large projects."
       }
     ]
   },
   "auto": {
     "closer": "Send us the drivers, the vehicles and your current declarations page, and we'll compare auto insurance from the carriers we represent.",
     "direct_answer": "Auto insurance pays for damage and injuries when you are in a car accident, whether you cause it or someone else does. Where the law sets a minimum amount of liability coverage, that minimum is far too low for most drivers. Some states also require personal injury protection (PIP). Most drivers need significantly more coverage than the state minimum to be properly protected.",
-    "who_needs_it": "If you own or drive a vehicle, your state's law likely requires liability coverage or other proof of financial responsibility. Some states are no-fault or choice no-fault states: check whether yours requires PIP coverage. In no-fault states, your own PIP coverage pays your medical bills regardless of who caused the accident. But state minimum liability limits leave you dangerously exposed: the medical bills and property damage from a single serious accident can cost more than those limits. In our experience, you should carry at least 100/300/100 liability limits and strongly consider an umbrella policy.",
+    "who_needs_it": "If you own or drive a vehicle, your state's law likely requires liability coverage or other proof of financial responsibility. Some states are no-fault or choice no-fault states. Check whether yours requires PIP coverage. In no-fault states, your own PIP coverage pays your medical bills regardless of who caused the accident. But state minimum liability limits leave you dangerously exposed: the medical bills and property damage from a single serious accident can cost more than those limits. In our experience, you should carry at least 100/300/100 liability limits and strongly consider an umbrella policy.",
     "what_it_covers": [
       "Bodily injury liability: pays for others' medical bills, lost wages, and legal costs when you cause an accident",
       "Property damage liability: pays to repair or replace others' vehicles and property you damage",
@@ -81,11 +81,11 @@
       },
       {
         "question": "Do I need uninsured motorist coverage if I already have health insurance?",
-        "answer": "Yes, we strongly recommend it. A significant percentage of drivers on the road are uninsured. Uninsured/underinsured motorist coverage protects your medical bills and also lost wages, pain and suffering, and other damages that health insurance does not cover. It also applies when a hit-and-run driver cannot be identified. In many states, UM/UIM coverage is offered at the same limits as your liability: you may need to reject it in writing if you do not want it."
+        "answer": "Yes, we strongly recommend it. A significant percentage of drivers on the road are uninsured. Uninsured/underinsured motorist coverage protects your medical bills and also lost wages, pain and suffering, and other damages that health insurance does not cover. It also applies when a hit-and-run driver cannot be identified. In many states, UM/UIM coverage is offered at the same limits as your liability; you may need to reject it in writing if you do not want it."
       },
       {
         "question": "Does my auto insurance cover me if I drive for Uber, Lyft, or DoorDash?",
-        "answer": "Standard personal auto policies exclude coverage while you are logged into a rideshare or delivery app and available for rides or deliveries. If you drive for Uber, Lyft, DoorDash, or similar services, you need a rideshare endorsement on your personal policy or a commercial auto policy. The rideshare companies provide some coverage while you are on a trip, but there are dangerous gaps, especially while you are waiting for a request. Let us know if you do any gig driving: we can add the right endorsement for a modest cost."
+        "answer": "Standard personal auto policies exclude coverage while you are logged into a rideshare or delivery app and available for rides or deliveries. If you drive for Uber, Lyft, DoorDash, or similar services, you need a rideshare endorsement on your personal policy or a commercial auto policy. The rideshare companies provide some coverage while you are on a trip, but there are dangerous gaps, especially while you are waiting for a request. Let us know if you do any gig driving; we can add the right endorsement for a modest cost."
       },
       {
         "question": "How do I get my rates down after an accident or ticket?",
@@ -106,7 +106,7 @@
       "Credit card and bank account fraud coverage (limited, but included in most policies)"
     ],
     "what_it_doesnt_cover": [
-      "The building itself or your landlord's property: that is your landlord's responsibility",
+      "The building itself or your landlord's property (that is your landlord's responsibility)",
       "Flood damage: requires a separate flood policy even for renters",
       "Earthquake damage: requires a separate endorsement or policy",
       "Your roommate's belongings unless they are named on your policy",
@@ -114,7 +114,7 @@
       "Damage from pests, mold, or normal wear and tear",
       "Your vehicle or items permanently stored in your car"
     ],
-    "cost_narrative": "Renters insurance typically costs $15–$30 per month, making it one of the most affordable and impactful insurance products available. That is roughly the cost of one takeout dinner per month for $20,000–$50,000 in belongings coverage plus $100,000 or more in liability protection. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Many carriers discount renters and auto bought together; the amount varies by carrier, so we quote it bundled and unbundled. We shop multiple carriers to find the best value for your situation.",
+    "cost_narrative": "Renters insurance typically costs $15–$30 per month, which is low next to what it covers. That is roughly the cost of one takeout dinner per month for $20,000–$50,000 in belongings coverage plus $100,000 or more in liability protection. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Many carriers discount renters and auto bought together; the amount varies by carrier, so we quote it bundled and unbundled. We quote it with several carriers so you can compare.",
     "faqs": [
       {
         "question": "Does renters insurance cover my belongings if my apartment floods?",
@@ -198,7 +198,7 @@
       "Washer, dryer, and food freezer contents in a basement (limited under NFIP)"
     ],
     "what_it_doesnt_cover": [
-      "Temporary living expenses or additional living costs: unlike homeowners insurance, NFIP does not cover loss of use",
+      "Temporary living expenses or additional living costs (unlike homeowners insurance, NFIP does not cover loss of use)",
       "Cars, trucks, and other vehicles: flood damage to vehicles is covered under auto comprehensive coverage",
       "Currency, precious metals, and valuable papers",
       "Property and belongings outside the building: landscaping, decks, patios, fences, septic systems",
@@ -206,7 +206,7 @@
       "Mold or moisture damage that could have been prevented by the homeowner",
       "Basement improvements under NFIP: finished walls, flooring, and contents in basements have very limited coverage"
     ],
-    "cost_narrative": "Flood insurance typically costs $500–$2,500 per year depending on your flood zone, elevation, building type, and coverage amount. Properties in high-risk Zone A or AE pay more than those in moderate-risk Zone X. The NFIP implemented Risk Rating 2.0 in October 2021, which bases premiums on a property's individual flood risk rather than just its zone designation: some homes saw increases while others saw decreases. Private flood carriers now offer competitive alternatives to the NFIP with broader coverage, higher limits, and sometimes lower premiums. We compare NFIP and private flood options for every client to find the best combination of coverage and price. Important note: NFIP policies have a 30-day waiting period before coverage takes effect, so do not wait until a storm is forecast.",
+    "cost_narrative": "Flood insurance typically costs $500–$2,500 per year depending on your flood zone, elevation, building type, and coverage amount. Properties in high-risk Zone A or AE pay more than those in moderate-risk Zone X. The NFIP implemented Risk Rating 2.0 in October 2021, which bases premiums on a property's individual flood risk rather than just its zone designation. Some homes saw increases while others saw decreases. Private flood carriers now offer competitive alternatives to the NFIP with broader coverage, higher limits, and sometimes lower premiums. We compare NFIP and private flood options for every client to find the best combination of coverage and price. Important note: NFIP policies have a 30-day waiting period before coverage takes effect, so do not wait until a storm is forecast.",
     "faqs": [
       {
         "question": "My home is not in a flood zone. Do I still need flood insurance?",
@@ -253,7 +253,7 @@
       "Riding off-road on a street-registered motorcycle (some carriers exclude this)",
       "Commercial use: delivery, courier, or business use without a commercial endorsement"
     ],
-    "cost_narrative": "Motorcycle insurance typically ranges from about $300 to $1,500 per year, depending heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Many carriers give a discount for completing a Motorcycle Safety Foundation (MSF) course; ask us which ones offer it. Because motorcycle rates vary dramatically between carriers, shopping across our carriers often yields significant savings.",
+    "cost_narrative": "Motorcycle insurance typically ranges from about $300 to $1,500 per year, depending heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Many carriers give a discount for completing a Motorcycle Safety Foundation (MSF) course; ask us which ones offer it. Because motorcycle rates vary between carriers, we quote it with several of the carriers we represent so you can compare.",
     "faqs": [
       {
         "question": "Do I need motorcycle insurance if I only ride on weekends?",
@@ -261,7 +261,7 @@
       },
       {
         "question": "Are my custom parts and aftermarket accessories covered?",
-        "answer": "Standard motorcycle policies include limited coverage for custom parts and equipment: typically $1,000–$3,000 above factory specs. If you have invested in custom exhaust, saddlebags, lighting, windshield, or performance upgrades, you need to add a custom parts endorsement to cover their full value. Provide us with a list of modifications and their cost, and we will make sure they are covered. Without this endorsement, your claim payout after a total loss will only reflect the bike's stock value."
+        "answer": "Standard motorcycle policies include limited coverage for custom parts and equipment, typically $1,000–$3,000 above factory specs. If you have invested in custom exhaust, saddlebags, lighting, windshield, or performance upgrades, you need to add a custom parts endorsement to cover their full value. Provide us with a list of modifications and their cost, and we will make sure they are covered. Without this endorsement, your claim payout after a total loss will only reflect the bike's stock value."
       },
       {
         "question": "Does my auto insurance cover my motorcycle?",
@@ -306,7 +306,7 @@
     "faqs": [
       {
         "question": "Does my homeowners insurance cover my boat?",
-        "answer": "Your homeowners policy may include a small amount of liability coverage for watercraft: typically limited to boats with 25 horsepower or less and sailboats under 26 feet. Anything larger or more powerful is excluded. Even for small watercraft that fall within the homeowners policy limits, the coverage is minimal and does not include physical damage to the boat itself. A standalone boat policy provides far more comprehensive protection for any vessel you take on the water regularly."
+        "answer": "Your homeowners policy may include a small amount of liability coverage for watercraft, typically limited to boats with 25 horsepower or less and sailboats under 26 feet. Anything larger or more powerful is excluded. Even for small watercraft that fall within the homeowners policy limits, the coverage is minimal and does not include physical damage to the boat itself. A standalone boat policy provides far more comprehensive protection for any vessel you take on the water regularly."
       },
       {
         "question": "What is agreed value vs. actual cash value on a boat policy?",
@@ -356,11 +356,11 @@
       },
       {
         "question": "What is agreed value and why does it matter?",
-        "answer": "Agreed value means you and the insurance carrier agree on your vehicle's worth when the policy is written, and that is what you receive (minus your deductible) if the vehicle is totaled. This is fundamentally different from a standard auto policy, which pays actual cash value: typically far less than a collector vehicle is worth because standard valuation tools treat old cars as depreciated. If your 1970 Chevelle is worth $65,000 in the collector market, an agreed-value policy will pay $65,000. A standard policy might pay $5,000."
+        "answer": "Agreed value means you and the insurance carrier agree on your vehicle's worth when the policy is written, and that is what you receive (minus your deductible) if the vehicle is totaled. This is fundamentally different from a standard auto policy, which pays actual cash value, typically far less than a collector vehicle is worth because standard valuation tools treat old cars as depreciated. If your 1970 Chevelle is worth $65,000 in the collector market, an agreed-value policy will pay $65,000. A standard policy might pay $5,000."
       },
       {
         "question": "Can I drive my classic car regularly and still get a classic car policy?",
-        "answer": "Classic car policies typically restrict annual mileage to 2,500–7,500 miles depending on the carrier. Most require that the classic car is not your primary daily transportation: you need a regular daily driver insured separately. If you drive your classic to weekend car shows, cruises, and occasional errands, that normally fits within the mileage limits. If you want to drive it daily, a standard auto policy with a stated-value endorsement may be a better fit, though you will pay more and may have a valuation gap."
+        "answer": "Classic car policies typically restrict annual mileage to 2,500–7,500 miles depending on the carrier. Most require that the classic car is not your primary daily transportation; you need a regular daily driver insured separately. If you drive your classic to weekend car shows, cruises, and occasional errands, that normally fits within the mileage limits. If you want to drive it daily, a standard auto policy with a stated-value endorsement may be a better fit, though you will pay more and may have a valuation gap."
       },
       {
         "question": "How do I determine the right agreed value for my classic car?",
@@ -385,14 +385,14 @@
       "Emergency stabilization and temporary repairs"
     ],
     "what_it_doesnt_cover": [
-      "Fire following an earthquake: this is actually covered by your standard homeowners policy",
-      "Flood or tsunami caused by an earthquake: requires a separate flood policy",
+      "Fire following an earthquake (your standard homeowners policy covers this)",
+      "Flood or tsunami caused by an earthquake (that requires a separate flood policy)",
       "Land damage, sinkholes, and changes to your lot's topography",
       "Vehicles damaged by earthquake: covered under auto comprehensive coverage",
       "Landscaping, swimming pools (some carriers offer limited coverage), and exterior property",
       "Pre-existing structural damage or deferred maintenance that earthquake shaking worsens"
     ],
-    "cost_narrative": "Earthquake insurance typically costs $100–$800 per year, depending on your home's construction type, foundation, age, coverage amount, and deductible. The most important cost factor is the deductible, which is expressed as a percentage of your dwelling coverage: typically 5%, 10%, or 15%. On a home insured for $300,000, a 10% earthquake deductible means you pay the first $30,000 of damage out of pocket. Choosing a higher deductible significantly reduces premium. Masonry homes (brick) cost more to insure for earthquake because they are more vulnerable to shaking than wood-frame construction. We can add earthquake coverage as an endorsement to your homeowners policy with some carriers, or write a standalone earthquake policy with others.",
+    "cost_narrative": "Earthquake insurance typically costs $100–$800 per year, depending on your home's construction type, foundation, age, coverage amount, and deductible. The most important cost factor is the deductible, which is expressed as a percentage of your dwelling coverage, typically 5%, 10%, or 15%. On a home insured for $300,000, a 10% earthquake deductible means you pay the first $30,000 of damage out of pocket. Choosing a higher deductible significantly reduces premium. Masonry homes (brick) cost more to insure for earthquake because they are more vulnerable to shaking than wood-frame construction. We can add earthquake coverage as an endorsement to your homeowners policy with some carriers, or write a standalone earthquake policy with others.",
     "faqs": [
       {
         "question": "How likely is an earthquake in my area?",
@@ -400,7 +400,7 @@
       },
       {
         "question": "Why is the earthquake deductible so much higher than my homeowners deductible?",
-        "answer": "Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage) rather than flat dollar amounts because earthquake damage tends to be widespread, affecting many properties simultaneously: similar to hurricane deductibles in coastal areas. On a $300,000 home, a 10% deductible means $30,000 out of pocket before coverage kicks in. This structure keeps premiums affordable but means earthquake insurance is designed for severe damage, not cosmetic cracks. Choosing a 5% deductible roughly doubles your premium compared to 15%, so the deductible choice is the biggest pricing lever."
+        "answer": "Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage) rather than flat dollar amounts because earthquake damage tends to be widespread, affecting many properties simultaneously. Hurricane deductibles in coastal areas work the same way. On a $300,000 home, a 10% deductible means $30,000 out of pocket before coverage kicks in. This structure keeps premiums affordable but means earthquake insurance is designed for severe damage, not cosmetic cracks. Choosing a 5% deductible roughly doubles your premium compared to 15%, so the deductible choice is the biggest pricing lever."
       },
       {
         "question": "Are brick homes more at risk than wood-frame homes in an earthquake?",
@@ -408,7 +408,7 @@
       },
       {
         "question": "Does my homeowners insurance cover anything related to earthquakes?",
-        "answer": "Your standard homeowners policy specifically excludes earthquake damage to your home and belongings. However, it does cover fire damage even if the fire was caused by an earthquake: for example, a gas line rupture that ignites after seismic shaking. It also covers water damage from burst pipes, as long as the damage is from the pipe rupture itself and not from earth movement. But the structural damage from shaking (cracked foundations, collapsed chimneys, shifted walls) is entirely excluded without earthquake coverage."
+        "answer": "Your standard homeowners policy specifically excludes earthquake damage to your home and belongings. However, it does cover fire damage even if the fire was caused by an earthquake; for example, a gas line rupture that ignites after seismic shaking. It also covers water damage from burst pipes, as long as the damage is from the pipe rupture itself and not from earth movement. But the structural damage from shaking (cracked foundations, collapsed chimneys, shifted walls) is entirely excluded without earthquake coverage."
       },
       {
         "question": "Can I buy earthquake insurance after an earthquake warning is issued?",

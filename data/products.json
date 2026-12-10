@@ -41,9 +41,9 @@
       "url": "/personal/auto",
       "icon": "car",
       "title_tag": "Auto Insurance | The Way Agency",
-      "meta_description": "Auto insurance with the right liability coverage for your situation. The Way Agency compares the carriers it represents to find the right coverage and price.",
+      "meta_description": "Auto insurance with the right liability coverage for your situation. We compare the carriers we represent to find the right coverage and price.",
       "h1": "What auto insurance do you need?",
-      "summary": "Covers liability for injuries and property damage you cause, plus optional collision, comprehensive, and uninsured motorist protection. Most states require minimum liability limits: we recommend much higher coverage.",
+      "summary": "Covers liability for injuries and property damage you cause, plus optional collision, comprehensive, and uninsured motorist protection. Most states require minimum liability limits; we recommend much higher ones.",
       "typical_cost_range": "$1,000–$2,800/year depending on driving record and coverage",
       "cost_factors": [
         "driving record",
@@ -600,7 +600,7 @@
       ],
       "requirement": "Required for many contractor licenses, notary commissions, court proceedings, and government contracts.",
       "common_exclusions": [
-        "Bonds are not insurance: if the bond company pays a claim, you owe them back. This is different from insurance where the carrier absorbs the loss."
+        "Bonds are not insurance. If the bond company pays a claim, you owe them back. This is different from insurance where the carrier absorbs the loss."
       ],
       "related_products": [
         "general-liability",

@@ -108,6 +108,13 @@ const RULES = Object.freeze([
       /\btop[- ]rated\b/gi,
       /\bbest[- ]in[- ]class\b/gi,
       /\bdozens of (?:carriers|companies|insurance companies|insurers)\b/gi,
+      // Unsourced savings and ranking language (site review 2026-12, facts round 2):
+      // "often yields significant savings", "one of the most affordable and impactful",
+      // "among the highest of any trade".
+      /\b(?:significant|substantial|big|huge|major) savings\b/gi,
+      /\b(?:one of|among) the (?:most (?:affordable|impactful|cost-effective)|best values?)\b/gi,
+      /\bamong the (?:highest|lowest|cheapest) (?:of|in) (?:any|all)\b/gi,
+      /\b(?:highest|lowest|cheapest) of any (?:trade|industry|line|carrier)\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',

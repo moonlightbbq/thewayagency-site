@@ -21,7 +21,9 @@
  */
 'use strict';
 
-const STATE_CODES = Object.freeze({ KY: 'KY', IN: 'IN', OH: 'OH', TN: 'TN' });
+// Any USPS state code is accepted, so a licence decision in data/entity.json
+// never needs a code change here (the licensed-states guard checks the list itself).
+const { US_STATES } = require('./licensed-states-guard');
 
 function esc(str) {
   return String(str === undefined || str === null ? '' : str)
@@ -43,7 +45,7 @@ function codesText(codes) {
  */
 function statBandFacts({ states, reviews } = {}) {
   if (!Array.isArray(states) || states.length === 0) throw new Error('stat band: no licensed states (data/entity.json licensed_states)');
-  for (const s of states) if (!STATE_CODES[s]) throw new Error(`stat band: unknown licensed state "${s}"`);
+  for (const s of states) if (!Object.prototype.hasOwnProperty.call(US_STATES, s)) throw new Error(`stat band: unknown licensed state "${s}"`);
   const facts = [{ value: String(states.length), label: states.length === 1 ? 'State licensed' : 'States licensed', note: codesText(states) }];
   const g = reviews;
   if (g && /^\d\.\d$/.test(String(g.rating)) && Number.isSafeInteger(Number(g.count)) && Number(g.count) >= 1

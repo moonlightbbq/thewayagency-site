@@ -329,7 +329,7 @@
     {
       "id": "umbrella-who-needs",
       "question": "Do I need umbrella insurance?",
-      "answer": "Umbrella insurance is recommended for anyone with significant assets to protect: homeowners, landlords, and anyone whose net worth exceeds their auto and home liability limits. A $1M umbrella policy typically costs $200 to $400 per year, which is one of the best values in insurance for the amount of protection it provides.",
+      "answer": "Umbrella insurance is recommended for anyone with significant assets to protect: homeowners, landlords, and anyone whose net worth exceeds their auto and home liability limits. A $1M umbrella policy typically costs $200 to $400 per year, which is low next to the amount of protection it provides.",
       "category": "personal",
       "product": "umbrella",
       "tags": [
@@ -697,7 +697,7 @@
     {
       "id": "gl-certificate-of-insurance",
       "question": "What is a certificate of insurance and how do I get one?",
-      "answer": "A certificate of insurance (COI) is a one-page document proving you have active coverage. Landlords, general contractors, and clients frequently request one before allowing you to work. We can issue COIs same-day at no charge: just tell us who needs to be listed and any specific requirements. Additional insured endorsements may be needed and are usually included at no extra cost.",
+      "answer": "A certificate of insurance (COI) is a one-page document proving you have active coverage. Landlords, general contractors, and clients frequently request one before allowing you to work. We can issue COIs same-day at no charge. Just tell us who needs to be listed and any specific requirements. Additional insured endorsements may be needed and are usually included at no extra cost.",
       "category": "commercial",
       "product": "general-liability",
       "related_products": [],
@@ -938,7 +938,7 @@
     {
       "id": "cyber-ransomware",
       "question": "Does cyber insurance cover ransomware attacks?",
-      "answer": "Yes, most cyber insurance policies cover ransomware attacks, including the cost of forensic investigation, data recovery, business income lost during the attack, and in some cases, the ransom payment itself. Coverage for ransom payments varies by carrier and policy: some require prior approval before payment. Having a cyber policy also gives you access to a breach response team that can help contain the attack quickly.",
+      "answer": "Yes, most cyber insurance policies cover ransomware attacks, including the cost of forensic investigation, data recovery, business income lost during the attack, and in some cases, the ransom payment itself. Coverage for ransom payments varies by carrier and policy; some require prior approval before payment. Having a cyber policy also gives you access to a breach response team that can help contain the attack quickly.",
       "category": "commercial",
       "product": "cyber",
       "related_products": [],
@@ -1066,7 +1066,7 @@
     {
       "id": "br-what-covered",
       "question": "What does builders risk insurance cover during construction?",
-      "answer": "Builders risk covers the structure under construction, building materials on-site and in transit, temporary structures like scaffolding, and installed fixtures and equipment: against perils like fire, wind, theft, and vandalism. It does not cover faulty workmanship, employee injuries, or damage to existing structures. Coverage begins at project start and ends at completion, occupancy, or policy expiration, whichever comes first.",
+      "answer": "Builders risk covers the structure under construction, building materials on-site and in transit, temporary structures like scaffolding, and installed fixtures and equipment, against perils like fire, wind, theft, and vandalism. It does not cover faulty workmanship, employee injuries, or damage to existing structures. Coverage begins at project start and ends at completion, occupancy, or policy expiration, whichever comes first.",
       "category": "commercial",
       "product": "builders-risk",
       "related_products": [
@@ -1586,7 +1586,7 @@
     {
       "id": "annuities-types",
       "question": "What are the different types of annuities?",
-      "answer": "Fixed annuities guarantee a set interest rate for a defined period: safe and predictable. Fixed indexed annuities earn interest linked to a market index (like the S&P 500) with a floor protecting against losses. Variable annuities invest in sub-accounts similar to mutual funds with higher growth potential but more risk. Each type serves different retirement goals based on your risk tolerance and income needs.",
+      "answer": "Fixed annuities guarantee a set interest rate for a defined period, so the return is predictable. Fixed indexed annuities earn interest linked to a market index (like the S&P 500) with a floor protecting against losses. Variable annuities invest in sub-accounts similar to mutual funds with higher growth potential but more risk. Each type serves different retirement goals based on your risk tolerance and income needs.",
       "category": "life",
       "product": "annuities",
       "related_products": [
@@ -1832,7 +1832,7 @@
     {
       "id": "cyber-data-breach-steps",
       "question": "What should I do if my business has a data breach?",
-      "answer": "First, contact your cyber insurance carrier immediately: they have breach response teams on call. Most states have data breach notification laws that require you to notify affected individuals without unreasonable delay. Your cyber policy typically covers forensic investigation, legal counsel, notification costs, and credit monitoring for affected customers.",
+      "answer": "First, contact your cyber insurance carrier immediately. Carriers have breach response teams on call. Most states have data breach notification laws that require you to notify affected individuals without unreasonable delay. Your cyber policy typically covers forensic investigation, legal counsel, notification costs, and credit monitoring for affected customers.",
       "category": "commercial",
       "product": "cyber",
       "tags": [

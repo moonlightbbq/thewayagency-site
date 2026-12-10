@@ -38,6 +38,7 @@ const PENDING = [
   { rule: 'place-name', file: 'scripts/builders/llms.js', match: 'Mt Washington', max: 2, until: 'the llms files wait on owner decision D1 (site review 2026-12); COPY-18' },
   { rule: 'place-name', file: 'data/landing-pages.json', match: 'Mt Washington', max: 1, until: 'the Bullitt County Medicare FAQ answer waits for the licensed health signer (PR #63); COPY-18' },
   { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
+  { rule: 'superlative', file: 'data/content-health.json', match: 'among the most affordable', max: 1, until: 'the supplemental health cost line: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
 function hard(findings) { return findings.filter((f) => f.severity === 'hard'); }
@@ -82,6 +83,12 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['superlative', 'Personal insurance from top-rated carriers: home, auto, renters', 'data/seo.json'],
     ['superlative', 'Best-in-class compensation at a fast-growing agency', 'src/pages/about/careers.html'],
     ['superlative', 'we can compare rates and coverage from dozens of companies', 'data/knowledge-base.json'],
+    // facts round 2: savings and ranking language with no source
+    ['superlative', 'Because motorcycle rates vary dramatically between carriers, shopping across our carriers often yields significant savings.', 'data/content-personal.json'],
+    ['superlative', 'making it one of the most affordable and impactful insurance products available.', 'data/content-personal.json'],
+    ['superlative', 'Roofing comp rates are among the highest of any trade, so each employee should be classed', 'data/landing-pages.json'],
+    ['superlative', 'builders risk is one of the most cost-effective protections on any construction project.', 'data/content-commercial.json'],
+    ['superlative', 'which is one of the best values in insurance for the amount of protection it provides.', 'data/knowledge-base.json'],
     ['savings-figure', 'A newer roof alone can save 15–25% on premium with many carriers.', 'data/content-personal.json'],
     ['savings-figure', 'Discounts typically range from 5 to 25 percent depending on the carrier', 'data/landing-pages.json'],
     ['savings-figure', 'we regularly see 30–40% price differences between carriers', 'data/content-commercial.json'],
@@ -141,8 +148,8 @@ describe('claims scan: honest text passes', () => {
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
     ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
     ['experience-mod arithmetic', 'a 0.90 mod means paying 90% of the premium at a 1.0 mod', 'data/content-commercial.json'],
-    ['the scoped premium statement', 'Same carrier, same premium: buying a policy through us costs no more than buying that policy direct.', 'src/pages/about/index.html'],
-    ['the scoped home FAQ answer', 'No. For the carriers we represent, the premium is set by the carrier and filed with the state, so buying a policy through us costs no more than buying that same policy direct.', 'src/pages/index.html'],
+    ['the scoped premium statement', 'Same carrier, same premium: the carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/about/index.html'],
+    ['the scoped home FAQ answer', 'No. The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/index.html'],
     ['the KB answer scoped to our carriers', 'For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency.', 'data/knowledge-base.json'],
     ['same carrier, same policy', 'For the same policy from the same carrier, you pay the same premium whether you buy it direct or through us.', 'src/pages/index.html'],
     ['two policies compared at one price', 'Two policies at the same price can have very different exclusion lists.', 'src/pages/index.html'],
@@ -316,6 +323,8 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         for (const t of wanted) if (!html.includes(escHtml(t.text))) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
         for (const p of scanHtml(html, rel)) {
           if (lineKey === 'health' && p.startsWith('stock-phrase ')) continue; // held health copy (PR #63)
+          // The supplemental health cost line, held with the rest of the health copy (PR #63; PENDING above).
+          if (lineKey === 'health' && p === 'superlative "among the most affordable"') continue;
           problems.push(`${rel}: ${p}`);
         }
       }

@@ -63,6 +63,11 @@ describe('the stat band renders from data', () => {
   test('no licensed states or an unknown state throws', () => {
     assert.throws(() => statBandFacts({ states: [], reviews: G }));
     assert.throws(() => statBandFacts({ states: ['KY', 'ZZ'], reviews: G }));
+    assert.throws(() => statBandFacts({ states: ['KY', 'toString'], reviews: G }));
+  });
+  test('any USPS state code renders, so a licence decision cannot break the build', () => {
+    const f = statBandFacts({ states: ['KY', 'IN', 'OH', 'TN', 'GA'], reviews: null });
+    assert.deepEqual([f[0].value, f[0].note], ['5', 'KY, IN, OH, TN &amp; GA']);
   });
   test('markers: filled, and a nested or unpaired marker fails the build', () => {
     const out = renderStatBandMarkers('<main><!--render:stat-band--><!--/render:stat-band--></main>', { states: FOUR, reviews: G });
