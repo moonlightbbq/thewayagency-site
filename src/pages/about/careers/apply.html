@@ -238,7 +238,7 @@
                      data-1p-ignore data-lpignore="true" data-form-type="other">
             </div>
 
-            <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;"></div>
+            <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;min-height:65px;"></div>
 
             <button type="submit" id="apply-submit" class="btn btn--primary btn--lg" style="width:100%;">Submit Application</button>
 
@@ -341,7 +341,7 @@
     <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async></script>
+  <script src="/src/js/turnstile-on-demand.js" defer></script>
   <script src="/src/js/app.js" defer></script>
   <script>
   (function() {
@@ -395,9 +395,11 @@
       } catch(e) { console.error('[Turnstile]', e); }
     }
 
-    // Init turnstile when page loads
-    if (window.turnstile) { initTurnstile(); }
-    else { document.querySelector('script[src*="turnstile"]').addEventListener('load', initTurnstile); }
+    // Turnstile loads on the first use of the form, not at page entry (SEO-04):
+    // /src/js/turnstile-on-demand.js is deferred, so it is ready by DOMContentLoaded.
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TWA_TURNSTILE) TWA_TURNSTILE.loadOnFirstUse(form, initTurnstile);
+    });
 
     // File upload
     uploadZone.addEventListener('click', function() { fileInput.click(); });
@@ -572,9 +574,11 @@
 
       // Ensure Turnstile
       if (!turnstileToken) {
+        // A submit before the form's first use loaded Turnstile asks for it now.
+        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
         if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
         else initTurnstile();
-        await new Promise(function(r) { setTimeout(r, 2000); });
+        for (var _t = 0; _t < 25 && !turnstileToken; _t++) { await new Promise(function(r) { setTimeout(r, 200); }); }
         if (!turnstileToken) {
           showError('Security verification is loading. Please wait a moment and try again.');
           return;

@@ -247,6 +247,10 @@ describe('focus indicators (A11Y-05)', () => {
     '.team-badge-principal': 'a role label; nothing focusable inside',
     // The floating layer (DES-15, A11Y-09).
     '.twa-cb-teaser': 'the teaser is the button; its own :focus-visible rule in app.js draws a white ring with a blue halo',
+    // /intake/ (A11Y-02, A11Y-04): navy marks a picked state on a control that sits on the light form.
+    '.product-check': 'the check badge inside a picked tile; decorative, nothing focusable inside',
+    '.toggle-btn.active': 'the button is the control; its ring sits on the light form around it',
+    '.bundle-pill.added': 'the pill is the button; its ring sits on the light form around it',
   };
   const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
   function cssSources() {

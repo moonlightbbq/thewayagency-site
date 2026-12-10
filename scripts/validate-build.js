@@ -319,19 +319,23 @@ if (fs.existsSync(carrierDir)) {
   else pass(`${carrierPages.length} carrier pages (including index)`);
 }
 
-// 7d. Turnstile loads only where a widget renders, async; app.js is deferred (PERF-02).
-// A deferred Turnstile loader on every page held DOMContentLoaded, and with it all of
-// app.js's set-up, on 179 pages that never render a widget.
+// 7d. Turnstile loads only where a widget renders (PERF-02), and there only on the
+// first use of the form (SEO-04): no page carries Cloudflare's api.js tag; the widget
+// pages load /src/js/turnstile-on-demand.js, deferred, which adds it on demand.
+// app.js is deferred. A deferred Turnstile loader on every page held DOMContentLoaded,
+// and with it all of app.js's set-up, on 179 pages that never render a widget; a
+// widget rendered at page entry cost every reader about 1.8 MB.
 const TURNSTILE_PAGES = new Set(['contact.html', 'about/careers/apply.html', 'intake/index.html', 'snowball-2026.html', 'boogi-bliss-advent-2026.html']);
 let turnstileIssues = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(BUILD, file).split(path.sep).join('/');
   const loaders = html.match(/<script\b[^>]*challenges\.cloudflare\.com\/turnstile[^>]*>/g) || [];
-  if (loaders.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
-  if (rel !== 'intake/index.html') {
-    for (const tag of loaders) if (!/\sasync\b/.test(tag)) { error(`Turnstile loader is not async in ${rel}`); turnstileIssues++; }
-  }
+  if (loaders.length) { error(`Turnstile api.js loaded at page entry in ${rel} (load it on demand: /src/js/turnstile-on-demand.js)`); turnstileIssues++; }
+  const onDemand = html.match(/<script\b[^>]*src="\/src\/js\/turnstile-on-demand\.js[^"]*"[^>]*>/g) || [];
+  if (onDemand.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
+  if (TURNSTILE_PAGES.has(rel) && onDemand.length !== 1) { error(`Widget page ${rel} must load /src/js/turnstile-on-demand.js once (found ${onDemand.length})`); turnstileIssues++; }
+  for (const tag of onDemand) if (!/\sdefer\b/.test(tag)) { error(`turnstile-on-demand.js is not deferred in ${rel}`); turnstileIssues++; }
   if (/<link\b[^>]*rel="preconnect"[^>]*href="https:\/\/challenges\.cloudflare\.com"[^>]*crossorigin/.test(html)) {
     error(`crossorigin preconnect to challenges.cloudflare.com in ${rel} (the script request is no-cors)`); turnstileIssues++;
   }
@@ -339,7 +343,7 @@ for (const file of htmlFiles) {
     if (!/\sdefer\b/.test(tag)) { error(`app.js is not deferred in ${rel}`); turnstileIssues++; }
   }
 }
-if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js deferred everywhere');
+if (turnstileIssues === 0) pass('Turnstile only on widget pages, on demand (deferred loader); app.js deferred everywhere');
 
 // 7e. Call-and-text pairing (CONV-04; CONTENT_RULES rule 3). Every tel: link has
 // an sms: peer in its parent or grandparent, both go to +15024135335 (third-party
@@ -502,6 +506,43 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (!intake.includes('function ensureIntakeMaps(') || /\(async function loadIntakeGoogleMaps\(/.test(intake) || /<script[^>]+src="https:\/\/maps\.googleapis\.com/.test(intake)) {
     error('Intake: Google Maps must load on demand from showStep() (ensureIntakeMaps), not at page load');
   } else pass('Intake: Google Maps loads only after step 1');
+}
+
+// 7h. /intake/ paints step 1 without waiting on a script (UX-11/SEO-03): no external
+// script in <head> that is neither async nor defer. And every <label> on the page,
+// the ones its script renders included, names a control (A11Y-03): it has for= or
+// wraps its input.
+{
+  const p = path.join(BUILD, 'intake', 'index.html');
+  const intake = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  const head = (intake.match(/<head>[\s\S]*?<\/head>/) || [''])[0];
+  const blocking = (head.match(/<script\b[^>]*\ssrc=[^>]*>/g) || []).filter((t) => !/\s(async|defer)\b/.test(t));
+  if (blocking.length) error(`Intake: render-blocking script in <head>: ${blocking.join(' ')}`);
+  else pass('Intake: no render-blocking script in <head>');
+  const bare = [];
+  for (const m of intake.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)) {
+    if (/\sfor=/.test(m[1]) || /<(input|select|textarea)\b/.test(m[2])) continue;
+    bare.push(m[0].slice(0, 80));
+  }
+  if (bare.length) error(`Intake: ${bare.length} <label> without for= or a wrapped control: ${bare.slice(0, 3).join(' | ')}`);
+  else pass('Intake: every <label> names its control');
+}
+
+// 7i. The GTM noscript is injected after the first "<body": a comment that names
+// <body> takes it instead, and its "-->" spills the comment's tail onto the page.
+{
+  let spilled = 0;
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const at = html.indexOf('<!-- Google Tag Manager (noscript) -->');
+    if (at < 0) continue;
+    const bodyAt = html.search(/<body\b[^>]*>/);
+    const before = html.slice(0, at);
+    if (bodyAt < 0 || bodyAt > at || before.lastIndexOf('<!--') > before.lastIndexOf('-->')) {
+      error(`GTM noscript injected outside <body> or inside a comment in ${path.relative(BUILD, file)}`); spilled++;
+    }
+  }
+  if (spilled === 0) pass('GTM noscript sits in <body> on every page');
 }
 
 // 7h. Nav logo is the right-sized asset with dimensions (PERF-08): the 1979x390

@@ -545,7 +545,8 @@ const canonicalFooterHrefs = extractFooterHrefs(canonicalFooter);
   const intakePage = htmlFiles.find(f => rel(f) === 'intake/index.html');
   if (intakePage) {
     const html = fs.readFileSync(intakePage, 'utf8');
-    if (!html.includes('challenges.cloudflare.com/turnstile')) {
+    // Turnstile loads on demand (SEO-04): the page carries the on-demand loader.
+    if (!html.includes('/src/js/turnstile-on-demand.js')) {
       error(`Intake page missing Turnstile: intake/index.html`);
       scriptErrors++;
     }
