@@ -10,6 +10,35 @@
       "pop": "60,000+",
       "title": "Independent Insurance in Owensboro, KY | The Way Agency",
       "meta_description": "Independent insurance agency serving Owensboro and Daviess County: home, auto and business insurance from several carriers. Call or text (502) 413-5335.",
+      "answer_first": {
+        "answer": "The Way Agency is an independent insurance agency serving Owensboro and the rest of Daviess County. Our licensed agents compare home, auto, farm, business and life coverage from the insurance companies we represent. We have no walk-in office; we work with you by phone, video, email, text, or in person at your home or business.",
+        "updated": "2026-12-09",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "signoff_ref": null,
+        "rows": [
+          {
+            "rule": "auto-liability",
+            "local": "The minimum is rarely enough after a serious crash on the Audubon Parkway, US-60 or the Natcher Bridge. We usually suggest at least 100/300/100."
+          },
+          {
+            "rule": "pip",
+            "local": "Every car and truck registered in Daviess County needs it. Ask us how it fits with the rest of your auto policy."
+          },
+          {
+            "rule": "uninsured-motorist",
+            "local": "We suggest uninsured and underinsured motorist limits that match your liability limits."
+          },
+          {
+            "rule": "flood",
+            "local": "Properties along the Ohio River and parts of Panther Creek are in FEMA Zone A or AE. Enter your address in FEMA's Flood Map Service Center to see your zone."
+          },
+          {
+            "rule": "workers-comp",
+            "local": "Distilleries, manufacturers, clinics and contractors here must carry workers' comp from their first employee. A business engaged solely in agriculture does not have to."
+          }
+        ]
+      },
       "context": "Owensboro is our home base. The city sits on the Ohio River and spans everything from historic homes downtown and in the West End to newer subdivisions along Pleasant Valley Road and out toward the Audubon Parkway, with a strong mix of agriculture, manufacturing, and healthcare shaping both personal and commercial coverage needs.",
       "context_sections": [
         {
@@ -403,6 +432,35 @@
       "pop": "18,000+",
       "title": "Insurance in Mount Washington (Mt. Washington), KY | The Way Agency",
       "meta_description": "Independent insurance for Mt. Washington families and Bullitt County businesses. Commuter auto, new-construction homeowners, commercial.",
+      "answer_first": {
+        "answer": "The Way Agency is an independent insurance agency serving Mt. Washington and the rest of Bullitt County. Our licensed agents compare home, auto, contractor, business and life coverage from the insurance companies we represent. We have no walk-in office; we work with you by phone, video, email, text, or in person at your home or business.",
+        "updated": "2026-12-09",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "signoff_ref": null,
+        "rows": [
+          {
+            "rule": "auto-liability",
+            "local": "For daily I-65 commuters to Louisville or Elizabethtown we typically recommend 100/300/100 or higher."
+          },
+          {
+            "rule": "pip",
+            "local": "Every car and truck registered in Bullitt County needs it. Ask us how it fits with the rest of your auto policy."
+          },
+          {
+            "rule": "uninsured-motorist",
+            "local": "We suggest uninsured and underinsured motorist limits that match your liability limits."
+          },
+          {
+            "rule": "flood",
+            "local": "Properties near Floyds Fork and low-lying lots along KY-44 and KY-480 should check their zone in FEMA's Flood Map Service Center."
+          },
+          {
+            "rule": "contractor-licenses",
+            "local": "Bullitt County HVAC, electrical and plumbing contractors need this coverage in force to hold a state license."
+          }
+        ]
+      },
       "context": "Mount Washington (Mt. Washington) is a growing Bullitt County city and a priority service area for The Way Agency. Located on US-31E between Louisville and Bardstown, Mt. Washington offers a mix of established neighborhoods and new residential developments that attract young families, first-time homebuyers, and professionals who commute to Louisville, Fort Knox, and the surrounding region.",
       "context_sections": [
         {

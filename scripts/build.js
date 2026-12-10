@@ -62,6 +62,8 @@ const heroPhotosData = loadJson(path.join(DATA, 'hero-photos.json'));
     process.exit(1);
   }
 }
+// Kentucky facts with primary sources (COPY-13, BEN-14, AEO-08; scripts/lib/ky-facts.js).
+const kyFacts = loadJson(path.join(DATA, 'ky-facts.json'));
 const agency = locations.agency;
 const office = locations.offices[0];
 
@@ -96,7 +98,33 @@ const entity = loadJson(path.join(DATA, 'entity.json'));
 const injectSchema = createSchemaInjector({ agency, office, entity });
 
 // ─── Shared Context ─────────────────────────────
-const ctx = { products, office, agency, team, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews: _reviews, richContent, landingData, internalLinks, seoData, renderNav, renderFooter, renderScripts };
+const ctx = { products, office, agency, team, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews: _reviews, richContent, landingData, internalLinks, seoData, kyFacts, renderNav, renderFooter, renderScripts };
+
+// ─── Data guard: Kentucky facts ─────────────────
+// data/ky-facts.json and the hubs' answer_first (scripts/lib/ky-facts.js
+// validate). It runs here, before any page is written, because Cloudflare
+// Pages runs this file and SAGE's data pushes skip CI. An ERROR (a missing or
+// non-primary source, a rule labelled with the wrong scope, Medicare/Medicaid
+// wording, a life or health page, a reviewer without a sign-off record, a
+// future date) refuses the build, so the last good deploy stays live. A
+// WARNING (an unused fact or rule, answer length, style) is printed and the
+// build goes on: tests/ky-facts.test.js fails CI on it instead.
+{
+  const { validate: validateKyFacts, validationContext } = require('./lib/ky-facts');
+  const { errors: kyErrors, warnings: kyWarnings } = validateKyFacts(kyFacts, validationContext({ products, landingData, team }));
+  if (kyWarnings.length) {
+    console.warn(`\n⚠ Kentucky facts: ${kyWarnings.length} warning(s) (the build goes on; CI fails on them):`);
+    kyWarnings.slice(0, 50).forEach((p) => console.warn('  - ' + p));
+    if (kyWarnings.length > 50) console.warn(`  ... and ${kyWarnings.length - 50} more`);
+  }
+  if (kyErrors.length) {
+    console.error('\n✗ Kentucky facts guard failed:');
+    kyErrors.slice(0, 50).forEach((p) => console.error('  - ' + p));
+    if (kyErrors.length > 50) console.error(`  ... and ${kyErrors.length - 50} more`);
+    throw new Error(`Kentucky facts guard failed (${kyErrors.length} issue(s)).`);
+  }
+  console.log(`  ✓ Kentucky facts: ${Object.keys(kyFacts.facts || {}).length} sourced facts on ${Object.keys(kyFacts.pages || {}).length} product pages, hub answers valid`);
+}
 
 // ─── Build ──────────────────────────────────────
 console.log('🔨 Building The Way Agency site...\n');

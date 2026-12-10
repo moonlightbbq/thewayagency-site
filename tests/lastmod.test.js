@@ -283,7 +283,9 @@ describe('data/lastmod.json and the build', () => {
     const { manifestPages } = require('../scripts/lastmod-manifest');
     const routes = manifestPages(BUILD).map((p) => p.route);
     const own = sitemapEntries(BUILD, { manifest: { pages: {} } }).filter((e) => e.lastmod).map((e) => e.route);
-    assert.ok(routes.includes('/') && routes.includes('/insurance/owensboro-ky') && routes.includes('/insurance/mt-washington-ky'));
+    assert.ok(routes.includes('/') && routes.includes('/insurance/louisville-ky'));
+    // Owensboro and Mt. Washington show an "Updated" date (AEO-08), so they date themselves.
+    assert.ok(!routes.includes('/insurance/owensboro-ky') && !routes.includes('/insurance/mt-washington-ky'));
     assert.ok(!routes.includes('/blog/'), '/blog/ dates itself from its newest post');
     for (const r of own) assert.ok(!routes.includes(r), r);
   });
