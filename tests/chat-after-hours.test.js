@@ -196,6 +196,38 @@ describe('after-hours chat', () => {
     } finally { w.close(); }
   });
 
+  test('Escape on the focused teaser returns focus to where it came from, not <body>', async () => {
+    const w = await loadApp({ body: '<a href="/x" id="before">before</a>' });
+    try {
+      scrollTo(w, 900);
+      const before = w.document.getElementById('before');
+      before.focus();
+      const t = w.document.querySelector('.twa-cb-teaser');
+      t.focus();
+      assert.equal(w.document.activeElement, t);
+      t.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      assert.equal(w.document.activeElement, before, 'focus went back to the element before the teaser');
+      await sleep(400);
+      assert.equal(teaser(w), false);
+      assert.equal(w.document.activeElement, before);
+    } finally { w.close(); }
+  });
+
+  test('with nothing focused before it, a withdrawn focused teaser hands focus to the chat launcher', async () => {
+    const w = await loadApp();
+    try {
+      scrollTo(w, 900);
+      const t = w.document.querySelector('.twa-cb-teaser');
+      t.focus();
+      w.document.body.dispatchEvent(new w.Event('pointerdown', { bubbles: true }));
+      assert.notEqual(w.document.activeElement, w.document.body);
+      assert.equal(w.document.activeElement, w.document.querySelector('.twa-cb-bubble'));
+      await sleep(400);
+      assert.equal(teaser(w), false);
+      assert.equal(w.document.activeElement, w.document.querySelector('.twa-cb-bubble'));
+    } finally { w.close(); }
+  });
+
   test('inside business hours: no teaser', async () => {
     const w = await loadApp({ now: IN_HOURS });
     try {

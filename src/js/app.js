@@ -2055,6 +2055,15 @@
     function teaserSeen() {
       try { return sessionStorage.getItem(TEASER_KEY) === '1'; } catch (e) { return false; }
     }
+    // Where keyboard focus goes when the teaser it sits on is withdrawn (A11Y-09):
+    // back to what was focused before the teaser, else the chat launcher, never <body>.
+    var teaserReturnFocus = null;
+    function teaserFocusTarget() {
+      var r = teaserReturnFocus;
+      teaserReturnFocus = null;
+      if (r && r.isConnected && typeof r.focus === 'function' && r !== document.body) return r;
+      return bubble;
+    }
     function withdrawTeaser() {
       clearTimeout(teaserTimer);
       teaserStops.forEach(function(stop) { stop(); });
@@ -2063,7 +2072,12 @@
       var t = teaser;
       teaser = null;
       t.classList.remove('is-shown');
-      setTimeout(function() { t.remove(); }, 300);
+      if (document.activeElement === t) teaserFocusTarget().focus();
+      setTimeout(function() {
+        // A tap elsewhere may have left focus on the teaser (a tap on nothing focusable).
+        if (document.activeElement === t) teaserFocusTarget().focus();
+        t.remove();
+      }, 300);
     }
     function listen(target, type, fn, opts) {
       target.addEventListener(type, fn, opts);
@@ -2095,7 +2109,10 @@
       // Hover or focus holds it; leaving starts a short countdown again.
       var hide = function(ms) { clearTimeout(teaserTimer); teaserTimer = setTimeout(withdrawTeaser, ms); };
       shown.addEventListener('mouseenter', function() { clearTimeout(teaserTimer); });
-      shown.addEventListener('focus', function() { clearTimeout(teaserTimer); });
+      shown.addEventListener('focus', function(e) {
+        clearTimeout(teaserTimer);
+        if (e && e.relatedTarget && !shown.contains(e.relatedTarget)) teaserReturnFocus = e.relatedTarget;
+      });
       shown.addEventListener('mouseleave', function() { hide(3000); });
       shown.addEventListener('blur', function() { hide(3000); });
       hide(8000);

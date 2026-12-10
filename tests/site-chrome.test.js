@@ -197,7 +197,7 @@ describe('focus indicators (A11Y-05)', () => {
   // The containers the chrome block turns white (components.css; the compliance pages load it).
   const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.nav__utility'];
 
-  test('the sticky bar turns its ring white only where leadgen.css paints it navy (not on /404 or the compliance pages)', () => {
+  test('the sticky bar turns its ring white only where leadgen.css paints it navy (an unstyled bar keeps the navy ring)', () => {
     assert.ok(!darkRule().includes('.sticky-cta'), 'the shared rule would make the ring white on an unstyled bar');
     const rule = /\n\.sticky-cta \{([^}]*)\}/.exec(read('src/css/leadgen.css'));
     assert.ok(rule, 'the .sticky-cta rule in leadgen.css');
@@ -244,6 +244,8 @@ describe('focus indicators (A11Y-05)', () => {
     '.icon-disc': 'a decorative icon disc; nothing focusable inside',
     '.job-benefit__icon': 'a decorative icon; nothing focusable inside',
     '.team-badge-principal': 'a role label; nothing focusable inside',
+    // The floating layer (DES-15, A11Y-09).
+    '.twa-cb-teaser': 'the teaser is the button; its own :focus-visible rule in app.js draws a white ring with a blue halo',
   };
   const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
   function cssSources() {
