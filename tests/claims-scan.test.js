@@ -144,6 +144,22 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['stock-phrase', 'More than policies. We build relationships.', 'src/pages/index.html'],
     ['stock-phrase', 'and have someone in your corner when it matters most.', 'scripts/builders/pages.js'],
     ['stock-phrase', 'No pressure, no jargon, just clear answers.', 'scripts/builders/pages.js'],
+    // follow-up round (stage 10): commission talk, contract generalisations, "number-one" rankings,
+    // and a channel-parity "No." with the channel before the cost verb
+    ['commission-talk', 'Most independent agents, including The Way Agency, are compensated by the insurance carrier through commissions, not by charging you fees.', 'data/knowledge-base.json'],
+    ['commission-talk', 'We are compensated by the insurance carriers, not by you.', 'src/pages/index.html'],
+    ['commission-talk', 'We do this at no extra cost to you, because we are paid by the carrier you choose.', 'data/content-personal.json'],
+    ['commission-talk', 'There is no extra cost for using an independent agent, as our compensation is paid by the carriers.', 'src/pages/about/index.html'],
+    ['commission-talk', 'For these carriers, agent commissions are built into the premium.', 'data/knowledge-base.json'],
+    ['commission-talk', 'We reshop at renewal, even when the new carrier pays a smaller commission.', 'src/pages/about/index.html'],
+    ['contract-generalisation', 'Kentucky electrical contractors must carry workers comp. Most project owners and GCs require $1M/$2M GL limits and additional insured status.', 'data/landing-pages.json'],
+    ['contract-generalisation', 'Most general contractors require subcontractors to carry at least $1M in GL coverage.', 'data/landing-pages.json'],
+    ['contract-generalisation', 'Most commercial projects require $1M/$2M GL, $1M auto, and statutory workers comp.', 'data/landing-pages.json'],
+    ['contract-generalisation', 'Many professional licenses in Kentucky require E&O coverage.', 'data/landing-pages.json'],
+    ['contract-generalisation', 'Client contracts frequently require $1M professional liability limits.', 'data/landing-pages.json'],
+    ['superlative', 'And other drivers failing to see motorcycles remains the number-one cause of motorcycle accidents.', 'data/content-personal.json'],
+    ['superlative', 'Small businesses are the number one target for cyberattacks.', 'data/content-commercial.json'],
+    ['channel-parity', '### Does working with an agent cost more?\n\nNo. The carrier sets the premium.', 'src/blog/example-post.md'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -198,6 +214,17 @@ describe('claims scan: honest text passes', () => {
     ['a premium change with no figure', 'Moving both to one carrier lowered their total premium, and the new policy added better water backup protection.', 'src/pages/about/index.html'],
     ['a discount with no figure', 'Many carriers discount renters and auto bought together; the amount varies by carrier.', 'data/content-personal.json'],
     ['a held-link note quoting a post', "MKT-04 hub-to-post link held: the post says 'top-rated carriers' and 'save 10-15%'", 'data/internal-links.json'],
+    // follow-up round (stage 10)
+    ['the no-fee answer', 'We add no fee for our help. The carrier sets the premium.', 'src/pages/index.html'],
+    ['commissions as pay an employer group plan leaves out', 'Employer group disability often excludes bonuses and commissions, and benefits are taxable if your employer pays the premium.', 'data/knowledge-base.json'],
+    ['a carrier paying a claim', 'The carrier pays the claim directly to you or your contractor.', 'data/content-personal.json'],
+    ['the plain claims help line', 'When you have a claim, we help you report it, explain what to expect, and follow up with the carrier for you.', 'data/landing-pages.json'],
+    ['the sourced Kentucky workers comp rule with contract-matched limits', 'Kentucky requires workers comp for electrical contractors with 1+ employees. We set general liability limits and additional insured status to match what your contracts require.', 'data/landing-pages.json'],
+    ['a contract minimum stated as "some"', 'Some client contracts set a minimum professional liability limit. We match your limits to what your contracts require.', 'data/landing-pages.json'],
+    ['a professional-services note with no licence claim', 'Whether you need E&O depends on your profession and your client contracts, so tell us your license type and what your contracts ask for.', 'data/landing-pages.json'],
+    ['the plain motorcycle line', 'And many crashes happen when another driver does not see the motorcycle.', 'data/content-personal.json'],
+    ['a cost question about coverage, not the channel, answered "No."', 'Does an umbrella cost more than higher auto limits? No. An umbrella adds a layer above them, and the price varies by carrier.', 'src/blog/example-post.md'],
+    ['the same question after a sentence that names an agent', '<p>Ask your agent.</p><h3>Does an umbrella cost more than higher auto limits?</h3><p>No. It adds a layer above them.</p>', 'data/content-personal.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
@@ -221,6 +248,27 @@ describe('claims scan: honest text passes', () => {
   test('a channel-parity claim fails in blog posts too (integration review round 2)', () => {
     const text = 'The carrier sets the premium, and it is the same whether you buy through us or direct.';
     assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['channel-parity', 'hard']]);
+  });
+
+  test('commission talk is a warning in blog posts and the frozen blog pages, a failure elsewhere (follow-up round)', () => {
+    const text = 'We are compensated by the insurance carriers, not by you.';
+    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['commission-talk', 'soft']], file);
+    }
+    assert.deepEqual(scanText(text, 'data/knowledge-base.json').map((f) => [f.rule, f.severity]), [['commission-talk', 'hard']]);
+  });
+
+  test('a "number one target" ranking only warns in a blog post (follow-up round)', () => {
+    const text = '## Why small businesses are the number one target for cyberattacks';
+    assert.deepEqual(scanText(text, 'src/blog/cyber-insurance-small-business-essentials.md').map((f) => [f.rule, f.severity]), [['superlative', 'soft']]);
+  });
+
+  test('a contract generalisation fails in the hub and industry data, warns elsewhere (follow-up round)', () => {
+    const text = 'Most general contractors require their subs to carry $1 million combined single limit.';
+    assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['contract-generalisation', 'hard']]);
+    for (const file of ['data/content-commercial.json', 'src/blog/example-post.md']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['contract-generalisation', 'soft']], file);
+    }
   });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {

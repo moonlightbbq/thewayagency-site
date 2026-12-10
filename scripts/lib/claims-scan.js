@@ -136,6 +136,9 @@ const RULES = Object.freeze([
       /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average|elevated|significant)\s+(?:rates?|share|percentage|numbers?)\s+of\s+uninsured\b/gi,
       /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average)\s+uninsured[- ](?:drivers?|motorists?)\s+rates?\b/gi,
       /\b(?:[Tt]he|[A-Z][a-z]+(?:'s|’s))\s+fastest[- ]growing\b/g,
+      // Follow-up round: "remains the number-one cause of motorcycle accidents",
+      // "the number one target for cyberattacks".
+      /\bnumber[- ]one (?:cause|reason|target)\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -171,7 +174,11 @@ const RULES = Object.freeze([
       // says the same thing (never more than any other channel). Matches the
       // question and its answer across HTML markup, FAQPage JSON-LD and the
       // knowledge-base JSON, where only tags, keys and punctuation sit between them.
-      /\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+      // Follow-up round: only when the question names the buying channel (an
+      // agent, agency, broker, "independent", "direct" or "through us"), before
+      // or after the cost verb, so an honest "Does an umbrella cost more than
+      // higher auto limits? No." never fails a Hive publish.
+      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^.?!<"]{0,80}?\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}|\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^?<]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
     ],
   },
   {
@@ -183,6 +190,29 @@ const RULES = Object.freeze([
       /\bpolicies written by single-carrier agents\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
+    id: 'commission-talk',
+    why: 'the site does not explain how the agency is paid (no commission talk, site review 2026-12 follow-up): say "We add no fee for our help. The carrier sets the premium." as the knowledge base does; a warning only in blog posts and the frozen blog pages',
+    patterns: [
+      /\bthrough (?:agent |carrier )?commissions?\b/gi,
+      /\bcompensated by (?:the )?(?:insurance )?(?:carriers?|companies|insurers?)\b/gi,
+      /\b(?:we|agents?|independent agents?) (?:are|get) paid by (?:the )?(?:insurance )?(?:carriers?|companies|insurers?)\b/gi,
+      /\bour compensation (?:is|comes)\b/gi,
+      /\bcommissions? (?:are|is) built into\b/gi,
+      /\bpays? (?:us |the agent |the agency )?(?:a )?(?:smaller|larger|bigger|higher|lower) commissions?\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'contract-generalisation',
+    why: 'an unsourced "Most project owners require $1M/$2M" or "Many professional licenses require E&O" generalisation reads as a rule (site review 2026-12 follow-up): state the Kentucky rule the repo sources (workers comp for employers with 1+ employees) and say we set limits to match what your contracts require; a failure in the hub and industry data, a warning elsewhere until product copy is cleaned up',
+    patterns: [
+      /\b(?:Most|Many)\s+(?:[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
+      /\b(?:Most|Many)\s+(?:professional\s+)?licen[cs]es\b[^.!?"]{0,60}?\brequire\b/gi,
+      /\b(?:contracts?|project owners|GCs|general contractors|licen[cs]es)\s+(?:frequently|typically|usually|often|commonly)\s+require\b/gi,
+    ],
+    softFile: (rel) => rel !== 'data/landing-pages.json',
   },
   {
     id: 'same-premium',

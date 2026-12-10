@@ -424,6 +424,22 @@ describe('facts batch, integration round', () => {
     assert.match(t, /As your agent, we help you choose coverage with Geico and help you file and follow up on claims\./);
   });
 
+  test('follow-up round (stage 10): no commission talk or advocate line in the fees post, plain industry notes, no number-one ranking, growth once on the Bullitt County hubs', () => {
+    const post = text(mainOf(built('blog/how-independent-agents-save-money.html')));
+    assert.doesNotMatch(post, /commission|compensated|advoca|in your corner|fair settlement|push back/i);
+    assert.match(post, /We add no fee for our help\. The carrier sets the premium\./);
+    for (const ind of read('landing-pages.json').industries) {
+      assert.doesNotMatch(ind.ky_notes, /\b(?:Most|Many)\b|\bfrequently\b|must carry workers comp|Workers comp is required/, ind.slug);
+    }
+    assert.match(text(mainOf(built('industries/electrical-contractors.html'))), /Kentucky requires workers comp for electrical contractors with 1\+ employees\./);
+    assert.doesNotMatch(text(mainOf(built('personal/motorcycle.html'))), /number[- ]one/i);
+    for (const rel of ['insurance/mt-washington-ky.html', 'insurance/shepherdsville-ky.html']) {
+      const body = text(mainOf(built(rel)));
+      const said = body.match(/[^.]*\bgrow(?:s|n|ing|th)?\b[^.]*\./gi) || [];
+      assert.ok(said.length <= 1, `${rel}: ${said.join(' | ')}`);
+    }
+  });
+
   test('/about/locations has no Title Case "Get in Touch"', () => {
     assert.doesNotMatch(built('about/locations.html'), /Get in Touch/);
   });
