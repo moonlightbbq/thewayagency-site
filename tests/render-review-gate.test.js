@@ -354,7 +354,8 @@ function hasKeyDeep(v, key) {
   if (v && typeof v === 'object') return Object.keys(v).some((k) => k === key || hasKeyDeep(v[k], key));
   return false;
 }
-const bylineOf = (html) => (html.match(/<div class="blog-meta">[\s\S]*?<\/div>/) || [''])[0];
+// The byline block (class "blog-meta blog-meta--post" since DES-11; it holds no <div>).
+const bylineOf = (html) => (html.match(/<div class="blog-meta(?: [a-z-]+)*">[\s\S]*?<\/div>/) || [''])[0];
 /**
  * Whether the page carries a STRUCTURED review credit: the byline's "Reviewed
  * by" element or a JSON-LD reviewedBy. Wording in the text (a title, the body)
@@ -1044,7 +1045,7 @@ describe('fix round 5: calendar titles and descriptions on the cards get the wor
       // related_cluster puts test-card in test-card-ok's Related section.
       const related = site.page('test-card-ok');
       assert.ok(!structuredCredit(related), 'a card title is text, not a credit');
-      assert.match(related, new RegExp(`Related Articles[\\s\\S]*>Reviewed by ${REVIEWER.name}: SYNTHETIC card<`));
+      assert.match(related, new RegExp(`Related articles[\\s\\S]*>Reviewed by ${REVIEWER.name}: SYNTHETIC card<`));
     } finally {
       site.done();
     }

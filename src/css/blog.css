@@ -2,17 +2,66 @@
 /* The article sits on the page container's left edge, like the hero and the
    breadcrumb (DES-10); .product-content limits each block to --measure. */
 .blog-content{padding:var(--space-2xl) var(--gutter)}
+.blog-content > p,.blog-content > ul > li,.blog-content > ol > li{font-size:1.0625rem;font-weight:400;color:var(--text)}
+.blog-content > p.text-lg{font-size:var(--text-lg)}
 .blog-content h2{margin-top:var(--space-2xl);margin-bottom:var(--space-md);padding-top:var(--space-xl);border-top:1px solid var(--border)}
 .blog-content h2:first-of-type{border-top:none;padding-top:0}
 .blog-content h3{margin-top:var(--space-xl);margin-bottom:var(--space-sm)}
 .blog-content p{margin-bottom:var(--space-md);line-height:1.8}
 .blog-content ul,.blog-content ol{margin-bottom:var(--space-lg);padding-left:var(--space-xl)}
+/* Numbered steps show their numbers (A11Y-10; base.css resets ul,ol to none). */
+.blog-content ol{list-style:decimal;padding-left:1.5em}
 .blog-content li{margin-bottom:var(--space-sm);line-height:1.7}
 .blog-content li::marker{color:var(--cyan)}
 /* Links in the article are underlined by the site-wide running-text rule (base.css). */
+.blog-content ol > li::marker{color:var(--navy);font-weight:600}
 .blog-content blockquote{border-left:4px solid var(--cyan);margin:var(--space-xl) 0;padding:var(--space-lg) var(--space-xl);background:var(--light-bg);border-radius:0 var(--border-radius) var(--border-radius) 0;line-height:1.7}
 .blog-content blockquote p{margin-bottom:0}
 .blog-meta{font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--space-xl)}
+
+/* ── Post byline (DES-11): author photo, name, then the dates on one line ── */
+.blog-meta--post{display:flex;align-items:center;gap:.875rem;padding-bottom:var(--space-lg);margin-bottom:var(--space-lg);border-bottom:1px solid var(--border)}
+.blog-meta__avatar{width:48px;height:48px;flex:none;border-radius:var(--radius-full);object-fit:cover;object-position:50% 20%;background:var(--light-bg)}
+.blog-meta__text{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.5}
+.blog-meta__text > span:first-child{color:var(--charcoal)}
+.blog-meta__author{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px}
+.blog-meta__author:hover{text-decoration-color:var(--navy)}
+/* Every date item starts with a fixed 1.25rem separator dot. The list is
+   pulled 1.25rem left inside a clipping box, so the dot that opens each
+   line (the first item's, or one that wraps) is cut off: a wrapped line
+   never starts with an orphan "·" (DES-11). */
+.blog-meta__dates{display:block;overflow:hidden}
+.blog-meta__date-list{display:flex;flex-wrap:wrap;margin-left:-1.25rem}
+.blog-meta__date-list > span{white-space:nowrap}
+.blog-meta__date-list > span::before{content:"\00B7";content:"\00B7" / "";display:inline-block;width:1.25rem;text-align:center}
+
+/* ── Mid-post CTA: a short aside between two sections (VIS-17) ── */
+.blog-inline-cta{margin:var(--space-2xl) 0;padding:var(--space-lg) var(--space-xl);background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:0 var(--radius-lg) var(--radius-lg) 0}
+/* The reset (0,2,1) zeroes every margin; the two spacing rules below carry
+   the "> .class" step so they outrank it (0,3,0) and are not silently lost. */
+.blog-content .blog-inline-cta > p{margin:0;max-width:none}
+.blog-content .blog-inline-cta__title{font-family:var(--font-heading);font-size:var(--text-lg);font-weight:600;color:var(--navy);line-height:1.35}
+.blog-content .blog-inline-cta > .blog-inline-cta__text{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--slate);line-height:1.6}
+.blog-content .blog-inline-cta > .blog-inline-cta__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.25rem}
+.blog-inline-cta__link{font-size:var(--text-sm);font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px}
+.blog-inline-cta__link:hover{text-decoration-color:var(--navy)}
+
+/* ── Related coverage: one card spans the column; card titles lose the
+   article's h3 top margin (it left an empty band above every title) ── */
+.blog-content .related-posts > .card:only-child{grid-column:1 / -1}
+.blog-content .related-posts .card__title{margin-top:0}
+
+/* ── Related articles: a list under the post, not cramped cards (DES-11) ── */
+.post-related{margin-top:var(--space-2xl);padding-top:var(--space-xl);border-top:1px solid var(--border)}
+.blog-content .post-related__heading{font-size:var(--text-2xl);margin:0 0 var(--space-sm);padding-top:0;border-top:none}
+.blog-content .post-related__list{list-style:none;padding:0;margin:0}
+.blog-content .post-related__list > li{margin:0;border-bottom:1px solid var(--border)}
+.post-related__link{display:grid;grid-template-columns:1fr auto;column-gap:var(--space-md);padding:var(--space-md) 0;color:var(--navy);text-decoration:none}
+.post-related__title{grid-column:1;font-size:var(--text-lg);font-weight:600;line-height:1.35}
+.post-related__meta{grid-column:1;margin-top:2px;font-size:var(--text-sm);color:var(--slate)}
+.post-related__link svg{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--navy);transition:transform var(--transition-fast)}
+.post-related__link:hover .post-related__title{text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px}
+.post-related__link:hover svg{transform:translateX(4px)}
 
 /* ── Callout variants ── */
 .blog-content .callout--takeaway{border-left-color:var(--green);background:rgba(101,197,179,.06)}
@@ -28,47 +77,92 @@
 /* ── Horizontal rule ── */
 .blog-content hr{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:var(--space-2xl) auto;max-width:200px}
 
+/* ── Blog index (VIS-16): local guides first, then every article by category ── */
+.blog-index__heading{font-size:clamp(1.5rem,3vw,1.875rem);margin-bottom:var(--space-lg)}
+.blog-featured{padding-bottom:0}
+.blog-featured__grid{display:grid;grid-template-columns:1fr;gap:var(--space-lg)}
+@media(min-width:900px){
+  .blog-featured__grid--2,.blog-featured__grid--3{grid-template-columns:1.3fr 1fr}
+  .blog-featured__grid--3 .blog-feature--lead{grid-row:1 / span 2}
+}
+.blog-feature{display:flex;flex-direction:column;gap:var(--space-sm);padding:var(--space-xl);background:var(--white);border:1px solid var(--border);border-radius:var(--border-radius-lg);color:var(--charcoal);text-decoration:none;transition:box-shadow var(--transition-base),border-color var(--transition-base)}
+.blog-feature:hover{border-color:var(--navy);box-shadow:var(--shadow-lg)}
+.blog-feature__place{font-size:var(--text-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.blog-feature__title{margin:0;font-size:var(--text-xl);line-height:1.3;color:var(--navy)}
+.blog-feature__text{margin:0;color:var(--slate);line-height:1.65;flex:1}
+.blog-feature__meta{font-size:var(--text-sm);color:var(--slate)}
+.blog-feature--lead{padding:var(--space-2xl);background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-color:var(--navy);color:var(--white)}
+.blog-feature--lead:hover{border-color:var(--cyan)}
+.blog-feature--lead .blog-feature__place{color:var(--cyan)}
+.blog-feature--lead .blog-feature__title{color:var(--white);font-size:clamp(1.5rem,2.6vw,2rem)}
+.blog-feature--lead .blog-feature__text{color:rgba(255,255,255,.88);font-size:var(--text-lg)}
+.blog-feature--lead .blog-feature__meta{color:rgba(255,255,255,.85)}
+
+.blog-archive{background:var(--light-bg)}
+.blog-archive__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--space-lg)}
+.blog-archive__count{margin:0 0 var(--space-lg);font-size:var(--text-sm);color:var(--slate)}
+.blog-archive__empty{text-align:center;color:var(--slate);padding:var(--space-2xl) 0;max-width:none}
+
 /* ── Blog index search & filter ── */
 .blog-filter{
-  max-width:600px;
-  margin:0 auto var(--space-2xl);
-  text-align:center;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 20px;
+  margin:0 0 var(--space-xl);
   background:var(--white);
+  border:1px solid var(--border);
   border-radius:var(--radius-lg);
-  padding:var(--space-xl) var(--space-xl) var(--space-lg);
-  box-shadow:var(--shadow-md);
+  padding:var(--space-md) var(--space-lg);
 }
 .blog-filter__search{
-  width:100%;
-  padding:14px 18px 14px 44px;
+  flex:1 1 240px;
+  max-width:340px;
+  padding:12px 18px 12px 44px;
   border:1.5px solid var(--border);
   border-radius:var(--radius-full);
   font-family:var(--font-body);
   font-size:var(--text-base);
   font-weight:400;
   color:var(--charcoal);
-  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 16px center no-repeat;
-  margin-bottom:var(--space-md);
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 16px center no-repeat;
   transition:border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 .blog-filter__search::placeholder{color:var(--text-muted);font-weight:400}
 .blog-filter__search:focus{
   border-color:var(--blue);
-  box-shadow:0 0 0 4px rgba(48,151,211,.1);
+  box-shadow:0 0 0 4px rgba(48,151,211,.18);
 }
-.blog-filter__pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.blog-filter__pills{display:flex;flex-wrap:wrap;gap:8px}
 .blog-filter__pill{
-  padding:7px 18px;
+  padding:7px 16px;
   border:1.5px solid var(--border);
   border-radius:var(--radius-full);
   background:var(--white);
   font-family:var(--font-body);
   font-size:var(--text-sm);
   font-weight:500;
-  color:var(--slate);
+  color:var(--navy);
   cursor:pointer;
   transition:all var(--transition-fast);
 }
-.blog-filter__pill:hover{border-color:var(--cyan);color:var(--navy);background:rgba(41,182,246,.05)}
+.blog-filter__count{font-weight:400;margin-left:2px}
+.blog-filter__pill:hover{border-color:var(--navy)}
 .blog-filter__pill--active{background:var(--navy);border-color:var(--navy);color:var(--white)}
-.blog-filter__pill--active:hover{background:var(--blue);border-color:var(--blue)}
+.blog-filter__pill--active:hover{background:var(--navy-light);border-color:var(--navy-light)}
+
+/* ── Index cards: category, title, summary, then author and date ── */
+.blog-card{padding:var(--space-xl);gap:var(--space-sm);color:var(--charcoal);text-decoration:none}
+.blog-card[hidden]{display:none}
+.blog-cat{display:inline-flex;align-items:center;gap:8px;font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.blog-cat::before{content:"";width:8px;height:8px;border-radius:var(--radius-full);background:var(--cat-dot, var(--gray))}
+.blog-cat--personal{--cat-dot:var(--cyan)}
+.blog-cat--commercial{--cat-dot:var(--navy)}
+.blog-cat--life{--cat-dot:var(--green)}
+.blog-cat--health,.blog-cat--life_health{--cat-dot:var(--green-dark)}
+.blog-card__title{margin:0;font-size:var(--text-xl);line-height:1.3;color:var(--navy)}
+.blog-card__text{flex:1;margin:0;font-size:.9375rem;line-height:1.65;color:var(--slate)}
+.blog-card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--space-sm);padding-top:var(--space-md);border-top:1px solid var(--border);font-size:var(--text-xs);color:var(--slate)}
+.blog-card__avatar{width:28px;height:28px;border-radius:var(--radius-full);object-fit:cover;object-position:50% 20%}
+.blog-more{margin-top:var(--space-2xl);text-align:center}
+.blog-more__btn[hidden]{display:none}

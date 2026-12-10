@@ -50,6 +50,10 @@ const contentGuard = require('./lib/blog-content-guard');
 const { orgRef, teamMemberUrl, blogPostUrl, SITE_URL } = require('./lib/entity');
 // The one internal URL form, extensionless (TECH-02 helper; BLOG-03, LOCAL-01).
 const { canonicalHref } = require('./lib/site-urls');
+// Every post's category, the index's local guides, a post's updated date (VIS-16, DES-11).
+const {
+  postCategory, categoryLabel, featuredLocalPosts, localPlace, updatedDate, CATEGORY_ORDER,
+} = require('./lib/blog-taxonomy');
 
 const ROOT = path.resolve(__dirname, '..');
 const BLOG_SRC = path.join(ROOT, 'src', 'blog');
@@ -154,6 +158,36 @@ function printedText(html) {
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+// ─── Ordered lists (A11Y-10; ported from draft BLOG-04) ──
+// Consecutive "N. " lines become ONE <ol> (a single blank line between items is
+// allowed: a loose list), with start="N" when the first item is not 1. They
+// used to become bare <li> elements with no list around them (invalid HTML,
+// no numbers on screen, no "list, 6 items" for a screen reader). A blank line
+// is kept on both sides of the list so the paragraph pass never folds the text
+// around it into the list block, and never wraps the list in a <p>.
+function wrapOrderedLists(text) {
+  const lines = String(text).split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^(\d+)\. (.+)$/.exec(lines[i]);
+    if (!m) { out.push(lines[i]); continue; }
+    const items = [m[2]];
+    let j = i + 1;
+    while (j < lines.length) {
+      const n = /^\d+\. (.+)$/.exec(lines[j]);
+      if (n) { items.push(n[1]); j++; continue; }
+      if (lines[j] === '' && /^\d+\. /.test(lines[j + 1] || '')) { j++; continue; }
+      break;
+    }
+    const start = Number(m[1]);
+    if (out.length && out[out.length - 1] !== '') out.push('');
+    out.push(`<ol${start !== 1 ? ` start="${start}"` : ''}>\n${items.map((t) => `<li>${t}</li>`).join('\n')}\n</ol>`);
+    if (j < lines.length && lines[j] !== '') out.push('');
+    i = j - 1;
+  }
+  return out.join('\n');
+}
+
 // ─── Simple Markdown to HTML converter ──────
 function markdownToHtml(md) {
   let html = md
@@ -188,11 +222,13 @@ function markdownToHtml(md) {
     // Links. Site-relative targets print extensionless (/x.html 308s to /x);
     // the markdown itself is not edited (its bytes bind a review credit).
     .replace(/\[(.+?)\]\((.+?)\)/g, (_m, text, url) => `<a href="${safeHref(canonicalHref(url))}">${text}</a>`)
-    // Unordered lists
+    // Unordered lists: one <ul> per run of "- " lines, set apart by blank
+    // lines so a list right under a text line ("Examples:") is not put inside
+    // that line's <p> (a <ul> cannot sit in a <p>: A11Y-10).
     .replace(/^- (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `<ul>\n${match}</ul>\n`)
-    // Ordered lists
-    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `\n\n<ul>\n${match}</ul>\n\n`);
+  // Ordered lists: one <ol> per run of "N. " lines, never bare <li> (A11Y-10).
+  html = wrapOrderedLists(html)
     // Paragraphs (lines not already wrapped in tags)
     .split('\n\n')
     .map(block => {
@@ -203,6 +239,7 @@ function markdownToHtml(md) {
       }
       return `<p>${block}</p>`;
     })
+    .filter(Boolean)
     .join('\n\n');
 
   return html;
@@ -257,6 +294,10 @@ const _reviews = require('./lib/review-badge').googleRating(agency);
 const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
 function renderFooter() { return _renderFooter(office, _reviews); }
 const { isHealthHeldPost } = require('./lib/health-hold');
+// data/content-taxonomy.json clusters: a post's category when nothing else names one.
+const TAXONOMY_CLUSTERS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, 'content-taxonomy.json'), 'utf8')).clusters || {}; } catch { return {}; }
+})();
 // The licensed states for the blog index subtitle: data/entity.json licensed_states.
 const LICENSED_NAMES = require('./lib/entity').stateNamesText(require('./lib/licensed-states').licensedStates(DATA), { oxford: false });
 
@@ -329,37 +370,131 @@ function intakeHref(relatedPage) {
 }
 
 // ─── Mid-Post CTA Injection ─────────────────
-/**
- * The mid-post quote box, after the third H2. Its button is the one CTA system's
- * primary (.btn btn--primary, 'Get a Quote', VIS-15). A post on a health topic
- * (scripts/lib/health-hold.js, PR #63) keeps its pre-batch inline-styled
- * 'Get a Free Quote' button until the health copy is signed off.
- * @param {string} html
- * @param {string} category
- * @param {string} relatedPage
- * @param {boolean} [healthHeld]
- */
-function injectMidPostCTA(html, category, relatedPage, healthHeld = false) {
-  const categoryLabels = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance', health: 'health insurance', life_health: 'life and health insurance' };
-  const label = categoryLabels[category] || 'insurance';
-  const href = intakeHref(relatedPage);
-  const ctaHtml = `
-      <div style="background:linear-gradient(135deg,var(--navy-dark),var(--navy));--focus-ring:var(--white);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
-        <p style="color:var(--white);font-size:var(--text-xl);font-weight:600;margin-bottom:var(--space-sm);">Need help with ${label}?</p>
-        <p style="color:rgba(255,255,255,0.85);font-weight:400;margin-bottom:var(--space-lg);">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
-        ${healthHeld
-          ? `<a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a>`
-          : `<a href="${href}" class="btn btn--primary">Get a Quote</a>`}
-      </div>`;
+//
+// Where it goes (VIS-17, ported from draft AEO-04): only at a section
+// boundary, never between a heading and its answer. It used to follow the 3rd
+// </h2> directly, so on the Owensboro flood guide "How the major Owensboro
+// areas tend to fall on the map" was followed by a sales box before its
+// answer. Now it goes immediately before the 4th H2 (before the 3rd when a
+// post has exactly 3), so at least two whole sections come first; a boundary
+// whose previous section ends on a bare heading is skipped for the next one.
+// Fewer than 3 H2s: no mid-post CTA.
+function midPostCtaOffset(html) {
+  const text = String(html || '');
+  const starts = [];
+  const h2 = /<h2[\s>]/g;
+  let m;
+  while ((m = h2.exec(text)) !== null) starts.push(m.index);
+  if (starts.length < 3) return -1;
+  for (let k = Math.min(3, starts.length - 1); k < starts.length; k++) {
+    if (/<\/h[1-6]>\s*$/.test(text.slice(0, starts[k]))) continue;
+    return starts[k];
+  }
+  return -1;
+}
 
-  // Insert after the 3rd H2 if possible
-  let count = 0;
-  const result = html.replace(/<\/h2>/g, (match) => {
-    count++;
-    if (count === 3) return match + ctaHtml;
-    return match;
-  });
-  return count >= 3 ? result : html;
+// Product pages by path, for the CTA topic and the Related coverage card
+// (data/products.json names: '/personal/flood' -> 'Flood Insurance').
+const PRODUCT_NAMES = (() => {
+  const out = new Map();
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(DATA, 'products.json'), 'utf8'));
+    (function walk(v) {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') {
+        if (typeof v.url === 'string' && typeof v.name === 'string' && v.id) out.set(canonicalHref(v.url), v.name);
+        else Object.values(v).forEach(walk);
+      }
+    })(raw);
+  } catch { /* no names: the card and CTA fall back to their generic wording */ }
+  return out;
+})();
+
+/** The product page's name ('Flood Insurance'), else ''. */
+function productNameFor(relatedPage) {
+  return relatedPage ? (PRODUCT_NAMES.get(canonicalHref(relatedPage)) || '') : '';
+}
+
+/**
+ * The product a post's tags name, when one tag is a product's name
+ * ('flood-insurance' or 'flood insurance' -> 'Flood Insurance'), else ''.
+ */
+function productNameFromTags(tags) {
+  const list = Array.isArray(tags) ? tags : String(tags === undefined || tags === null ? '' : tags).replace(/[[\]"']/g, '').split(',');
+  const slug = (v) => String(v).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const byName = new Map([...PRODUCT_NAMES.values()].map((n) => [slug(n), n]));
+  for (const t of list) {
+    const hit = byName.get(slug(t));
+    if (hit) return hit;
+  }
+  return '';
+}
+
+// Product names that read wrong once lower-cased word by word.
+const TOPIC_OVERRIDES = Object.freeze({
+  'Workers Compensation': "workers' compensation",
+  'Final Expense': 'final expense insurance',
+});
+
+/** A product name in sentence case for running text ('Flood Insurance' -> 'flood insurance', RV kept). */
+function sentenceCaseTopic(name) {
+  if (Object.prototype.hasOwnProperty.call(TOPIC_OVERRIDES, name)) return TOPIC_OVERRIDES[name];
+  return String(name).split(' ').map((w) => (/^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(' ');
+}
+
+// The office line the CTA pairs: a call link always has a text link beside it.
+const PHONE_DISPLAY = String(office.phone || '');
+const PHONE_HREF = `+1${PHONE_DISPLAY.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')}`;
+
+/**
+ * The mid-post CTA. A health or Medicare post keeps its words exactly as they
+ * were (that copy waits on the licensed health review, PR #63): only its
+ * place and its box change. Every other post names its topic (the product
+ * page it supports) and, when it is written for a priority market, the place,
+ * and pairs the quote link with Text and Call links to the office.
+ *
+ * @param {string} html        the post body
+ * @param {string} category    the post's category (blog-taxonomy.js postCategory)
+ * @param {string} relatedPage the product page it supports, extensionless, or ''
+ * @param {{place?: string, frontMatterCategory?: string, topicPage?: string, tags?: string[]|string}} [opts]
+ *   place: the priority market it is written for ('Owensboro'), or '';
+ *   frontMatterCategory: the category the old health copy was worded from;
+ *   topicPage: the calendar's target product page, which names the topic when
+ *   the front matter has no related_page (the quote link keeps no prefill then);
+ *   tags: the front-matter tags, the last place a topic comes from (a tag that
+ *   is a product's name);
+ *   healthHeld: scripts/lib/health-hold.js isHealthHeldPost (PR #63): the post
+ *   keeps its pre-batch words and its pre-batch inline-styled 'Get a Free Quote'
+ *   button. Every other post's button is the CTA system's 'Get a Quote' (VIS-15).
+ */
+function injectMidPostCTA(html, category, relatedPage, { place = '', frontMatterCategory, topicPage = '', tags = [], healthHeld = false } = {}) {
+  const at = midPostCtaOffset(html);
+  if (at < 0) return html;
+  const href = intakeHref(relatedPage);
+  const healthPost = healthHeld || category === 'health' || category === 'life_health' || /^\/health\//.test(String(relatedPage || ''));
+  let inner;
+  if (healthPost) {
+    const oldLabels = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance', health: 'health insurance', life_health: 'life and health insurance' };
+    const fmCat = frontMatterCategory === undefined ? category : frontMatterCategory;
+    const label = oldLabels[fmCat] || 'insurance';
+    inner = `
+        <p class="blog-inline-cta__title">Need help with ${label}?</p>
+        <p class="blog-inline-cta__text">Get a free quote from an independent agent. We compare the insurance companies we represent for you.</p>
+        <p class="blog-inline-cta__actions"><a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Get a Free Quote</a></p>`;
+  } else {
+    const fallback = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance' };
+    const name = productNameFor(relatedPage) || productNameFor(topicPage) || productNameFromTags(tags);
+    const topic = name ? sentenceCaseTopic(name) : (fallback[category] || 'your coverage');
+    const where = place ? ` in ${esc(place)}` : '';
+    inner = `
+        <p class="blog-inline-cta__title">Questions about ${esc(topic)}${where}?</p>
+        <p class="blog-inline-cta__text">Text or call us with your question, or start a quote online. We compare the insurance companies we represent for you.</p>
+        <p class="blog-inline-cta__actions"><a href="${href}" class="btn btn--primary">Get a Quote</a> <a href="sms:${PHONE_HREF}" class="blog-inline-cta__link">Text us</a> <a href="tel:${PHONE_HREF}" class="blog-inline-cta__link">Call ${esc(PHONE_DISPLAY)}</a></p>`;
+  }
+  const ctaHtml = `<div class="blog-inline-cta">${inner}
+      </div>
+      `;
+  return html.slice(0, at) + ctaHtml + html.slice(at);
 }
 
 // ─── Blog post HTML template ────────────────
@@ -367,12 +502,18 @@ function injectMidPostCTA(html, category, relatedPage, healthHeld = false) {
  * @param {object} meta     the post's front matter (parseFrontMatter)
  * @param {string} bodyHtml
  * @param {Array} faqs
- * @param {{team?: Array}} [opts]  data/team.json's team list: the byline's
- *   author name and title come from the member author_slug names, never from
- *   the front matter (blog-content-guard.js bylineAuthor). Without a matching
- *   member the agency is the author.
+ * @param {{team?: Array, photos?: object, calendar?: object|null, place?: string}} [opts]
+ *   team: data/team.json's team list: the byline's author name and title come
+ *   from the member author_slug names, never from the front matter
+ *   (blog-content-guard.js bylineAuthor). Without a matching member the agency
+ *   is the author.
+ *   photos: team slug -> the member's photo path, for members whose photo file
+ *   exists (the byline shows it beside their name).
+ *   calendar: the post's content-calendar entry (its category, product page and
+ *   cluster when the front matter has none; its display_date).
+ *   place: the priority market the post is written for ('Owensboro'), or ''.
  */
-function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
+function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calendar = null, place = '' } = {}) {
   // Every front-matter value below is encoded where it lands (esc / ldJson);
   // see "Output encoding" above. Slugs and paths are validated, not escaped:
   // an unsafe one is dropped.
@@ -419,8 +560,20 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   const fmtDate = (d) => new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const dateFormatted = fmtDate(meta.date);
   const writtenBy = byline
-    ? `Written by <a href="/about/team#${authorSlug}" style="color:var(--cyan);text-decoration:none;">${esc(byline.name)}</a>${byline.title ? `, ${esc(byline.title)}` : ''}, ${esc(contentGuard.AGENCY_AUTHOR)}`
+    ? `Written by <a href="/about/team#${authorSlug}" class="blog-meta__author">${esc(byline.name)}</a>${byline.title ? `, ${esc(byline.title)}` : ''}, ${esc(contentGuard.AGENCY_AUTHOR)}`
     : `Written by ${esc(contentGuard.AGENCY_AUTHOR)}`;
+  // The author's photo beside the byline, when they are a team member whose
+  // photo exists (alt="": their name is right beside it).
+  const authorPhoto = byline && Object.prototype.hasOwnProperty.call(photos, authorSlug) ? sitePath(photos[authorSlug]) : '';
+  const avatarHtml = authorPhoto
+    ? `<img class="blog-meta__avatar" src="${esc(authorPhoto)}" alt="" width="48" height="48" loading="eager">\n        `
+    : '';
+  // Last updated (DES-11): only a real later `modified`, never a back-posted
+  // go-live date (blog-taxonomy.js updatedDate).
+  const updated = updatedDate(meta, calendar || {});
+  const published = String(meta.date || '').slice(0, 10);
+  // The line of business (blog-taxonomy.js): the hero links to its filter.
+  const category = postCategory(meta, calendar || {}, { clusters: TAXONOMY_CLUSTERS });
 
   // Byline honesty rule. "Written by" is a fact we always know. "Reviewed by"
   // is a professional-review claim on a regulated-industry page, so it renders
@@ -432,7 +585,7 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   const reviewerName = meta.reviewer || meta.reviewed_by || '';
   const reviewerSlug = safeSlug(meta.reviewer_slug);
   const reviewerLink = reviewerSlug
-    ? `<a href="/about/team#${reviewerSlug}" style="color:var(--cyan);text-decoration:none;">${esc(reviewerName)}</a>`
+    ? `<a href="/about/team#${reviewerSlug}" class="blog-meta__author">${esc(reviewerName)}</a>`
     : esc(reviewerName);
   const hasReview = Boolean(reviewerName && meta.reviewed_date);
 
@@ -451,7 +604,13 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   // Quote' button, and the band's 'Contact Us' with no call + text pair) until
   // PR #63: scripts/lib/health-hold.js.
   const healthHeld = isHealthHeldPost(meta, relatedPage);
-  const enhancedBody = injectMidPostCTA(anchoredBody, meta.category || '', relatedPage, healthHeld);
+  const enhancedBody = injectMidPostCTA(anchoredBody, category, relatedPage, {
+    place,
+    frontMatterCategory: meta.category || '',
+    topicPage: calendar ? sitePath(calendar.target_product_page) : '',
+    tags: meta.tags,
+    healthHeld,
+  });
 
   // Featured image (optional front matter: image + image_alt). Site-relative
   // path in front matter; og/twitter need the absolute URL. Falls back to the
@@ -533,7 +692,7 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [] } = {}) {
   <meta property="article:published_time" content="${esc(meta.date)}">
   <meta property="article:modified_time" content="${esc(meta.modified || meta.date)}">
   <meta property="article:author" content="${esc(byline ? byline.name : contentGuard.AGENCY_AUTHOR)}">
-  <meta property="article:section" content="${esc(meta.category || 'insurance')}">
+  <meta property="article:section" content="${esc(category)}">
   ${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n  ')}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(meta.title)}">
@@ -563,21 +722,19 @@ ${renderNav()}
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
-      <p class="hero__eyebrow"><a href="/blog/" style="color:var(--cyan);text-decoration:none;">Blog</a></p>
+      <p class="hero__eyebrow"><a href="/blog/" style="color:var(--cyan);text-decoration:none;">Blog</a> <span aria-hidden="true">/</span> <a href="/blog/?category=${esc(category)}" style="color:var(--cyan);text-decoration:none;">${esc(categoryLabel(category))}</a></p>
       <h1 class="hero__title">${esc(meta.title)}</h1>
     </div>
     <div class="hero__accent"></div>
   </section>
 
     <article class="product-content blog-content">
-      ${featuredFigure}<div class="blog-meta">
-        <span>${writtenBy}</span>
-        <span>|</span>${hasReview ? `
-        <span>Reviewed by ${reviewerLink}${meta.reviewer_title ? `, ${esc(meta.reviewer_title)}` : ''} on ${esc(fmtDate(meta.reviewed_date))}</span>
-        <span>|</span>` : ''}
-        <span>Published ${esc(dateFormatted)}</span>
-        <span>|</span>
-        <span>${esc(readingTime)}</span>
+      ${featuredFigure}<div class="blog-meta blog-meta--post">
+        ${avatarHtml}<span class="blog-meta__text">
+        <span>${writtenBy}</span>${hasReview ? `
+        <span>Reviewed by ${reviewerLink}${meta.reviewer_title ? `, ${esc(meta.reviewer_title)}` : ''} on ${esc(fmtDate(meta.reviewed_date))}</span>` : ''}
+        <span class="blog-meta__dates"><span class="blog-meta__date-list"><span>Published <time datetime="${esc(published)}">${esc(dateFormatted)}</time></span>${updated ? `<span>Updated <time datetime="${esc(updated)}">${esc(fmtDate(updated))}</time></span>` : ''}<span>${esc(readingTime)}</span></span></span>
+        </span>
       </div>
       <div class="blog-share" style="display:flex;gap:8px;margin-bottom:var(--space-lg);flex-wrap:wrap;">
         <a href="https://twitter.com/intent/tweet?text=${esc(encodeURIComponent(String(meta.title || '')))}&url=${blogPostUrl(slug)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border:1px solid var(--border);border-radius:var(--border-radius);font-size:var(--text-xs);color:var(--slate);text-decoration:none;font-weight:500;" aria-label="Share on Twitter">
@@ -601,14 +758,16 @@ ${tocHtml}
       ${enhancedBody}
       ${faqSection}
 ${relatedPage ? `
-      <h2 style="margin-top:var(--space-2xl);">Related Coverage</h2>
+      <section class="post-related">
+      <h2 class="post-related__heading">Related coverage</h2>
       <div class="related-posts">
         <a href="${esc(relatedPage)}" class="card" style="text-decoration:none;">
-          <h3 class="card__title" style="font-size:var(--text-xl);">${esc(relatedPage.replace(/^\/(personal|commercial|life|health)\//, '').replace(/\.html$/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))}</h3>
+          <h3 class="card__title" style="font-size:var(--text-xl);">${esc(productNameFor(relatedPage) || relatedPage.replace(/^\/(personal|commercial|life|health)\//, '').replace(/\.html$/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))}</h3>
           <p class="card__text">Learn more about this coverage and how it protects you.</p>
           <span class="card__link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </a>
       </div>
+      </section>
 ` : ''}
     </article>
 
@@ -633,43 +792,70 @@ ${renderScripts()}
 }
 
 // ─── Blog index page template ────────────────
-function generateBlogIndex(allPosts, postsMeta) {
-  // Build category map from markdown posts metadata
-  const categoryMap = {};
-  for (const m of (postsMeta || [])) {
-    if (m.category) categoryMap[m.slug] = m.category;
-  }
+//
+// VIS-16: the index used to be 80 identical text cards, each ending "Read
+// article", with no hierarchy, no authors, and 56 cards in no category, so the
+// filters missed most posts. Now: the local guides for the priority markets
+// lead (blog-taxonomy.js featuredLocalPosts), then every article under one
+// category filter (pills carry their counts), each card naming its category,
+// author and date; twelve show at first and "Show more articles" adds twelve
+// at a time. Without JavaScript every card shows; a filter or a search shows
+// every match.
+const INDEX_PAGE_SIZE = 12;
 
-  // Enrich posts with category for JSON data
-  const postsData = allPosts.map(p => ({
-    slug: p.slug,
-    title: p.title,
-    description: p.description || '',
-    date: p.publish_date,
-    category: categoryMap[p.slug] || p.category || ''
-  }));
+/** 'December 2026' for a YYYY-MM-DD. */
+function monthYear(d) {
+  return new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+}
 
-  const categories = [...new Set(postsData.map(p => p.category).filter(Boolean))].sort();
-  const categoryLabels = { personal: 'Personal', commercial: 'Commercial', life: 'Life', health: 'Health', life_health: 'Life & Health', general: 'General' };
+/**
+ * @param {Array<{slug:string, title:string, description?:string, publish_date:string,
+ *   category:string, author?:{name:string, photo?:string}|null, updated?:string}>} entries
+ *   published posts, newest first (category from blog-taxonomy.js postCategory)
+ * @param {{featured?: Array<{post: object, label: string}>}} [opts]
+ */
+function generateBlogIndex(entries, { featured = [] } = {}) {
+  const counts = {};
+  for (const p of entries) counts[p.category] = (counts[p.category] || 0) + 1;
+  const categories = CATEGORY_ORDER.filter((c) => counts[c]);
 
-  const cards = allPosts.map(p => {
-    const date = new Date(p.publish_date + 'T12:00:00');
-    const dateLabel = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
-    const cat = categoryMap[p.slug] || p.category || '';
-    // Titles and descriptions come from the calendar and from front matter:
-    // data, encoded (see "Output encoding").
-    return `
-          <a href="/blog/${esc(p.slug)}" class="card blog-card" data-category="${esc(cat)}" data-title="${esc(String(p.title || '').toLowerCase())}" data-desc="${esc(String(p.description || '').toLowerCase())}" style="text-decoration:none;">
-            <p style="font-size:var(--text-xs);color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:var(--space-sm);">${esc(dateLabel)}${cat ? ` · ${esc(categoryLabels[cat] || cat)}` : ''}</p>
-            <h3 class="card__title" style="font-size:var(--text-xl);">${esc(p.title)}</h3>
-            <p class="card__text">${esc(p.description)}</p>
-            <span class="card__link">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>`;
-  }).join('\n');
+  // Titles and descriptions come from the calendar and from front matter:
+  // data, encoded (see "Output encoding").
+  const dateLine = (p) => (p.updated
+    ? `Updated <time datetime="${esc(p.updated)}">${esc(monthYear(p.updated))}</time>`
+    : `<time datetime="${esc(String(p.publish_date).slice(0, 10))}">${esc(monthYear(p.publish_date))}</time>`);
+  // Every card names the author its post's byline names: a team member, or
+  // the agency when no member wrote it.
+  const authorLine = (p) => (p.author
+    ? `${p.author.photo ? `<img class="blog-card__avatar" src="${esc(p.author.photo)}" alt="" width="28" height="28" loading="lazy">` : ''}<span>${esc(p.author.name)}</span><span aria-hidden="true">·</span>`
+    : `<span>${esc(contentGuard.AGENCY_AUTHOR)}</span><span aria-hidden="true">·</span>`);
 
-  const filterPills = categories.map(c =>
-    `<button class="blog-filter__pill" data-category="${esc(c)}">${esc(categoryLabels[c] || c)}</button>`
-  ).join('\n            ');
+  const cards = entries.map((p) => `
+          <a href="/blog/${esc(p.slug)}" class="card blog-card" data-category="${esc(p.category)}" data-title="${esc(String(p.title || '').toLowerCase())}" data-desc="${esc(String(p.description || '').toLowerCase())}">
+            <span class="blog-cat blog-cat--${esc(p.category)}">${esc(categoryLabel(p.category))}</span>
+            <h3 class="blog-card__title">${esc(p.title)}</h3>
+            <p class="blog-card__text">${esc(p.description)}</p>
+            <span class="blog-card__meta">${authorLine(p)}${dateLine(p)}</span>
+          </a>`).join('');
+
+  const featuredHtml = featured.length ? `
+    <section class="section blog-featured" aria-labelledby="blogFeaturedTitle">
+      <div class="container">
+        <h2 class="blog-index__heading" id="blogFeaturedTitle">Local guides</h2>
+        <div class="blog-featured__grid blog-featured__grid--${featured.length}">${featured.map(({ post: p, label }, i) => `
+          <a href="/blog/${esc(p.slug)}" class="blog-feature${i === 0 ? ' blog-feature--lead' : ''}">
+            <span class="blog-feature__place">${esc(label)}</span>
+            <h3 class="blog-feature__title">${esc(p.title)}</h3>
+            <p class="blog-feature__text">${esc(p.description)}</p>
+            <span class="blog-feature__meta">${esc(categoryLabel(p.category))} · ${dateLine(p)}</span>
+          </a>`).join('')}
+        </div>
+      </div>
+    </section>
+` : '';
+
+  const filterPills = categories.map((c) => `
+            <button type="button" class="blog-filter__pill" data-category="${esc(c)}" aria-pressed="false">${esc(categoryLabel(c))} <span class="blog-filter__count">${counts[c]}</span></button>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -738,82 +924,107 @@ ${renderNav()}
     </div>
     <div class="hero__accent"></div>
   </section>
-
-    <section class="section">
+${featuredHtml}
+    <section class="section blog-archive" aria-labelledby="blogAllTitle">
       <div class="container">
+        <div class="blog-archive__head">
+          <h2 class="blog-index__heading" id="blogAllTitle">All articles</h2>
+          <p class="blog-archive__count" id="blogCount" role="status">${entries.length} articles</p>
+        </div>
         <div class="blog-filter">
-          <input type="search" class="blog-filter__search" id="blogSearch" placeholder="Search articles..." aria-label="Search articles">
-          <div class="blog-filter__pills">
-            <button class="blog-filter__pill blog-filter__pill--active" data-category="">All</button>
-            ${filterPills}
+          <input type="search" class="blog-filter__search" id="blogSearch" placeholder="Search articles" aria-label="Search articles">
+          <div class="blog-filter__pills" role="group" aria-label="Filter by category">
+            <button type="button" class="blog-filter__pill blog-filter__pill--active" data-category="" aria-pressed="true">All <span class="blog-filter__count">${entries.length}</span></button>${filterPills}
           </div>
         </div>
-        <h2 class="sr-only">All articles</h2>
         <div class="grid grid--3 grid--flow" id="blogGrid">${cards}
         </div>
-        <p id="blogNoResults" style="display:none;text-align:center;color:var(--slate);padding:var(--space-2xl) 0;">No articles found. Try a different search or category.</p>
+        <p id="blogNoResults" class="blog-archive__empty" hidden>No articles found. Try a different search or category.</p>
+        <div class="blog-more">
+          <button type="button" class="btn btn--outline blog-more__btn" id="blogMore" hidden>Show more articles</button>
+        </div>
       </div>
     </section>
 
     <script>
     (function() {
+      var PAGE = ${INDEX_PAGE_SIZE};
+      var limit = PAGE;
       var search = document.getElementById('blogSearch');
       var grid = document.getElementById('blogGrid');
-      var cards = grid.querySelectorAll('.blog-card');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.blog-card'));
       var pills = document.querySelectorAll('.blog-filter__pill');
       var noResults = document.getElementById('blogNoResults');
+      var count = document.getElementById('blogCount');
+      var more = document.getElementById('blogMore');
       var activeCategory = '';
       var debounceTimer;
 
-      function filter() {
+      function filter(track) {
         var q = search.value.toLowerCase().trim();
-        var shown = 0;
+        var matched = [];
         cards.forEach(function(card) {
-          var matchCat = !activeCategory || card.dataset.category === activeCategory;
-          var matchSearch = !q || card.dataset.title.indexOf(q) !== -1 || card.dataset.desc.indexOf(q) !== -1;
-          card.style.display = matchCat && matchSearch ? '' : 'none';
-          if (matchCat && matchSearch) shown++;
+          var ok = (!activeCategory || card.dataset.category === activeCategory)
+            && (!q || card.dataset.title.indexOf(q) !== -1 || card.dataset.desc.indexOf(q) !== -1);
+          card.hidden = !ok;
+          if (ok) matched.push(card);
         });
-        noResults.style.display = shown === 0 ? '' : 'none';
-        // Update URL params
+        // Twelve at a time only for the whole list; a filter or search shows every match.
+        var paged = !activeCategory && !q && matched.length > limit;
+        if (paged) matched.slice(limit).forEach(function(card) { card.hidden = true; });
+        more.hidden = !paged;
+        count.textContent = paged
+          ? 'Showing ' + limit + ' of ' + matched.length + ' articles'
+          : matched.length + (matched.length === 1 ? ' article' : ' articles');
+        noResults.hidden = matched.length !== 0;
+        if (!track) return;
         var params = new URLSearchParams();
         if (activeCategory) params.set('category', activeCategory);
         if (q) params.set('q', q);
         var qs = params.toString();
         history.replaceState(null, '', qs ? '?' + qs : location.pathname);
-        // Analytics
         if (window.dataLayer && q) {
           window.dataLayer.push({ event: 'blog_search', search_term: q });
         }
       }
 
+      function setCategory(cat) {
+        activeCategory = cat;
+        pills.forEach(function(p) {
+          var on = p.dataset.category === cat;
+          p.classList.toggle('blog-filter__pill--active', on);
+          p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
       search.addEventListener('input', function() {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(filter, 300);
+        debounceTimer = setTimeout(function() { filter(true); }, 300);
       });
 
       pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
-          pills.forEach(function(p) { p.classList.remove('blog-filter__pill--active'); });
-          pill.classList.add('blog-filter__pill--active');
-          activeCategory = pill.dataset.category;
-          filter();
+          setCategory(pill.dataset.category);
+          filter(true);
           if (window.dataLayer) {
             window.dataLayer.push({ event: 'blog_filter', category: activeCategory || 'all' });
           }
         });
       });
 
+      more.addEventListener('click', function() {
+        var first = limit;
+        limit += PAGE;
+        filter(false);
+        // Focus the first card this click revealed, so keyboard users land on it.
+        if (cards[first]) cards[first].focus();
+      });
+
       // Restore from URL params
       var params = new URLSearchParams(location.search);
       if (params.get('q')) { search.value = params.get('q'); }
-      if (params.get('category')) {
-        activeCategory = params.get('category');
-        pills.forEach(function(p) {
-          p.classList.toggle('blog-filter__pill--active', p.dataset.category === activeCategory);
-        });
-      }
-      if (params.get('q') || params.get('category')) filter();
+      if (params.get('category')) setCategory(params.get('category'));
+      filter(false);
     })();
     </script>
 
@@ -841,7 +1052,7 @@ ${renderScripts()}
 // when this file is the program: `node scripts/generate-blog.js`, as
 // scripts/builders/blog-helpers.js runs it. (A top-level return is legal in a
 // CommonJS module.)
-module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, parseFrontMatter, extractFAQs, generateBlogPost, productSlugFromRelatedPage, intakeHref };
+module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
 if (require.main !== module) return;
 
 // ─── Build ──────────────────────────────────
@@ -902,7 +1113,7 @@ const { shownDate } = require('./lib/display-date');
 const {
   renderDecision, reviewSecret, isReviewerKey, reviewWordingWarnings, describeWordingWarning,
 } = require('./lib/review-credit');
-const { LEGACY_BLOG_PAGES } = require('./lib/legacy-blog-pages');
+const { LEGACY_BLOG_PAGES, LEGACY_BLOG_CATEGORIES, LEGACY_BLOG_AUTHORS } = require('./lib/legacy-blog-pages');
 const { rankRelated } = require('./lib/related-posts');
 
 const RENDER_TODAY = new Date().toISOString().split('T')[0]; // YYYY-MM-DD, as the publisher
@@ -956,6 +1167,20 @@ const REVIEW_TEAM = (() => {
     return Array.isArray(t) ? t : (t.team || []);
   } catch { return []; }
 })();
+// Team members whose photo file exists: the byline and the index cards show
+// it. team.json names a photo for every member; not every file is there yet.
+const TEAM_PHOTOS = Object.fromEntries(REVIEW_TEAM
+  .filter((m) => m && safeSlug(m.slug) && /^\/src\/assets\/images\/team\/[a-z0-9-]+\.(?:webp|jpg|png)$/.test(String(m.photo || ''))
+    && fs.existsSync(path.join(ROOT, m.photo)))
+  .map((m) => [m.slug, m.photo]));
+// The priority markets in lead order (Owensboro first) and their labels: the
+// mid-post CTA names a post's place, the index leads with their local guides.
+const PRIORITY_HUBS = Object.entries(locations.hub_tiers || {})
+  .filter(([slug, tier]) => tier === 'priority' && /^[a-z0-9-]+$/.test(slug)).map(([slug]) => slug);
+const INTERNAL_LINKS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, 'internal-links.json'), 'utf8')) || {}; } catch { return {}; }
+})();
+const HUB_LABELS = INTERNAL_LINKS.hub_labels || {};
 const posts = [];
 // What this run rendered, the URL slugs markdown files claim (a hand-made page
 // of that name is not kept), and why a post was not rendered.
@@ -1060,7 +1285,12 @@ if (fs.existsSync(BLOG_SRC)) {
       if (meta.reading_time && !contentGuard.READING_TIME_RE.test(String(meta.reading_time))) {
         console.log(`  ! ${meta.slug}: the front-matter reading_time ${JSON.stringify(String(meta.reading_time).slice(0, 80))} is not "N min" or "N min read"; the page prints the computed reading time instead`);
       }
-      const html = generateBlogPost(meta, bodyHtml, faqs, { team: REVIEW_TEAM });
+      const html = generateBlogPost(meta, bodyHtml, faqs, {
+        team: REVIEW_TEAM,
+        photos: TEAM_PHOTOS,
+        calendar: entry,
+        place: localPlace(entry && entry.target_location_pages, { priorityHubs: PRIORITY_HUBS, hubLabels: HUB_LABELS }),
+      });
 
       fs.writeFileSync(path.join(BLOG_BUILD, `${meta.slug}.html`), html);
       renderedSlugs.add(meta.slug);
@@ -1139,7 +1369,34 @@ const calendar = calendarEntries.calendar;
   const allPublishedFiltered = readyToPublish;
 
   if (allPublishedFiltered.length > 0) {
-    const indexHtml = generateBlogIndex(allPublishedFiltered, posts);
+    // Each card's category (every post gets one: blog-taxonomy.js
+    // postCategory), author and updated date (VIS-16). A hand-made page has no
+    // front matter: its category is the frozen one in legacy-blog-pages.js.
+    const fmBySlug = new Map(posts.map(m => [m.slug, m]));
+    const indexEntries = allPublishedFiltered.map((p) => {
+      const fm = fmBySlug.get(p.slug) || {};
+      const cal = calendarEntries.bySlug.get(p.slug) || {};
+      // A hand-made page has no front matter: its byline's author is the
+      // frozen one in legacy-blog-pages.js, resolved through team.json the same way.
+      const legacyAuthor = LEGACY_BLOG_AUTHORS[`${p.slug}.html`];
+      const author = fm.slug ? contentGuard.bylineAuthor(fm, REVIEW_TEAM)
+        : (legacyAuthor ? contentGuard.bylineAuthor({ author_slug: legacyAuthor }, REVIEW_TEAM) : null);
+      return {
+        ...p,
+        category: postCategory(fm, cal, { legacy: LEGACY_BLOG_CATEGORIES[`${p.slug}.html`] || '', clusters: TAXONOMY_CLUSTERS }),
+        author: author ? { name: author.name, photo: TEAM_PHOTOS[author.slug] || '' } : null,
+        updated: fm.slug ? updatedDate(fm, cal) : '',
+        target_location_pages: Array.isArray(cal.target_location_pages) ? cal.target_location_pages : [],
+      };
+    });
+    const entryBySlug = new Map(indexEntries.map(e => [e.slug, e]));
+    const featured = featuredLocalPosts(indexEntries, {
+      priorityHubs: PRIORITY_HUBS,
+      hubLabels: HUB_LABELS,
+      blocked: new Set(Object.keys(INTERNAL_LINKS.blocked_guides || {})),
+    });
+    if (featured.length) console.log(`  ✓ blog/index.html leads with ${featured.length} local guide(s): ${featured.map(f => f.post.slug).join(', ')}`);
+    const indexHtml = generateBlogIndex(indexEntries, { featured });
     fs.writeFileSync(path.join(BLOG_BUILD, 'index.html'), indexHtml);
     console.log(`  ✓ blog/index.html (${allPublishedFiltered.length} posts, ${allPublished.length - allPublishedFiltered.length} scheduled)`);
 
@@ -1167,10 +1424,8 @@ const calendar = calendarEntries.calendar;
     };
     const priorityHubs = new Set(Object.entries(locations.hub_tiers || {})
       .filter(([slug, tier]) => tier === 'priority' && /^[a-z0-9-]+$/.test(slug)).map(([slug]) => `/insurance/${slug}`));
-    const internalLinks = (() => {
-      try { return JSON.parse(fs.readFileSync(path.join(DATA, 'internal-links.json'), 'utf8')) || {}; } catch { return {}; }
-    })();
-    const hubLabels = internalLinks.hub_labels || {};
+    const internalLinks = INTERNAL_LINKS;
+    const hubLabels = HUB_LABELS;
     // A post the money pages may not link yet (blocked_guides: legal
     // corrections, BLOG-05 retirements, Medicare until TRUST-01) is not offered
     // as a Related Article either. Its own page still gets Related links.
@@ -1194,15 +1449,18 @@ const calendar = calendarEntries.calendar;
       const localHtml = localHubs.length ? `
       <p class="post-local-help">Working with us in Kentucky: we serve ${localHubs.map(h => `<a href="${esc(h)}">${esc(hubLabels[h.slice('/insurance/'.length)])}</a>`).join(' and ')}.</p>` : '';
 
+      // A list, not three cards squeezed into the text column (DES-11): the
+      // title, then its category and date.
       const relatedHtml = related.length ? `
-      <section style="margin-top:var(--space-2xl);padding-top:var(--space-2xl);border-top:1px solid var(--border);">
-        <h2 style="font-size:var(--text-2xl);">Related Articles</h2>
-        <div class="grid grid--3" style="margin-top:var(--space-lg);">
-${related.map(slug => `          <a href="/blog/${esc(slug)}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-lg);">${esc(titleBySlug.get(slug))}</h3>
-            <span class="card__link">Read article ${arrowSvg}</span>
-          </a>`).join('\n')}
-        </div>
+      <section class="post-related">
+        <h2 class="post-related__heading">Related articles</h2>
+        <ul class="post-related__list">
+${related.map((slug) => {
+    const e = entryBySlug.get(slug);
+    const metaLine = e ? `${esc(categoryLabel(e.category))} · ${esc(monthYear(e.publish_date))}` : '';
+    return `          <li><a href="/blog/${esc(slug)}" class="post-related__link"><span class="post-related__title">${esc(titleBySlug.get(slug))}</span>${metaLine ? `<span class="post-related__meta">${metaLine}</span>` : ''}${arrowSvg}</a></li>`;
+  }).join('\n')}
+        </ul>
       </section>` : '';
       if (localHtml || relatedHtml) {
         // A function replacement: '$&' or "$'" in a title is text, not a pattern.

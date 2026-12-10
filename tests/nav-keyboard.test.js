@@ -168,7 +168,14 @@ describe('anchors and headings in CSS and templates', () => {
   });
 
   test('/blog/ has an h2 between the h1 and the card h3s', () => {
-    assert.match(read('scripts/generate-blog.js'), /<h2 class="sr-only">All articles<\/h2>\s*<div class="grid grid--3 grid--flow" id="blogGrid">/);
+    // Visible since VIS-16: "Local guides" over the featured guides, "All articles" over the cards.
+    const { generateBlogIndex } = require('../scripts/generate-blog');
+    const post = { slug: 'test-a', title: 'SYNTHETIC', description: 'd', publish_date: '2026-01-07', category: 'personal', author: null, updated: '' };
+    const html = generateBlogIndex([post], { featured: [{ post, label: 'SYNTHETIC place' }] });
+    const main = html.slice(html.indexOf('<main'));
+    const levels = [...main.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    assert.ok(levels.indexOf(3) > levels.indexOf(2) && levels.indexOf(2) >= 0, levels.join(','));
+    assert.match(main, /<h2 class="blog-index__heading" id="blogAllTitle">All articles<\/h2>[\s\S]*?<div class="grid grid--3 grid--flow" id="blogGrid">/);
   });
 
   test('the build adds aria-controls/aria-expanded to every menu toggle once', () => {
