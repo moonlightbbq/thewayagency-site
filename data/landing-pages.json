@@ -1800,11 +1800,11 @@
         "Surety bonds (bid, performance, payment)",
         "Subcontractor default insurance"
       ],
-      "ky_notes": "Kentucky requires workers comp for general contractors with 1+ employees, and GCs bidding on public projects need surety bonds. We set general liability and auto limits and additional insured status to match what your contracts require.",
+      "ky_notes": "Kentucky requires workers comp for general contractors with 1+ employees. We set general liability and auto limits and additional insured status to match what your contracts require.",
       "business_noun": "contracting business",
       "why_us": [
         { "title": "Your subcontractors' coverage", "text": "An uninsured subcontractor can add to your own premium at audit. We tell you what to collect from each sub (a certificate and, where your contract calls for it, additional insured status)." },
-        { "title": "Bonds for public work", "text": "Public projects need bid, performance and payment bonds. We can place them alongside your insurance program." },
+        { "title": "Bonds for public work", "text": "Public bid documents set the bonds you need (bid, performance, payment). We can place them alongside your insurance program." },
         { "title": "Builders risk", "text": "When you are responsible for the structure during construction, we quote builders risk for the project." },
         { "title": "Help with a claim", "text": "If a subcontractor's work causes damage or someone is hurt on your site, report it to your carrier promptly; after hours, use the carrier's 24/7 claims line. We help you file it and collect the subcontractor's certificate for the carrier." }
       ],

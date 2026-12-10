@@ -85,7 +85,7 @@ Before issuing payment, the carrier reviews the claim to confirm it is covered u
 
 If coverage is confirmed, the claim moves to payment. If there is a coverage question, the carrier will issue a reservation of rights letter or a denial letter explaining why.
 
-A denial is not always the final word. If you believe the denial is wrong, ask the carrier to explain it in writing and call us: we go over the policy language with you and explain your options. In some cases, claims that are initially denied are later paid after additional information is provided.
+A denial is not always the final word. If you believe the denial is wrong, call us with the denial letter: we go over the policy language with you and explain your options. In some cases, claims that are initially denied are later paid after additional information is provided.
 
 ## Step 6: You receive payment
 

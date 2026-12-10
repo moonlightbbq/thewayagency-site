@@ -168,6 +168,19 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['commission-talk', 'The carrier pays our commission out of the premium.', 'data/knowledge-base.json'],
     ['commission-talk', 'The carrier pays the agency a small commission.', 'data/knowledge-base.json'],
     ['commission-talk', 'We are paid a commission by the carrier.', 'src/pages/about/index.html'],
+    // review round 2: only the "through commissions" pattern catches this one
+    ['commission-talk', 'We are paid through commissions, so there is no fee.', 'data/knowledge-base.json'],
+    ['commission-talk', 'Agents work on commission, so the carrier pays them.', 'data/knowledge-base.json'],
+    ['commission-talk', 'Independent agencies get paid commissions by each carrier.', 'data/content-personal.json'],
+    // review round 2: close variants of the ranking and channel rules, and claims advocacy
+    ['superlative', 'Distracted driving is the number 1 cause of crashes.', 'data/content-personal.json'],
+    ['superlative', 'Space heaters are the #1 cause of house fires in winter.', 'data/content-personal.json'],
+    ['channel-parity', 'Does it cost more to work with us? No. The carrier sets the premium.', 'data/knowledge-base.json'],
+    ['channel-parity', 'Is an independent agent more expensive? No. The carrier sets the premium.', 'data/knowledge-base.json'],
+    ['claims-advocacy', 'Our claims advocacy means you are never alone.', 'data/landing-pages.json'],
+    ['claims-advocacy', 'Local agent advocacy matters most after a hailstorm.', 'data/landing-pages.json'],
+    ['claims-advocacy', 'With a local agent, you have an advocate in your corner.', 'src/pages/index.html'],
+    ['claims-advocacy', 'We act as your advocate with the carrier.', 'data/content-personal.json'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -230,7 +243,7 @@ describe('claims scan: honest text passes', () => {
     ['the sourced Kentucky workers comp rule', 'Kentucky requires workers comp for electrical contractors with 1+ employees.', 'data/landing-pages.json'],
     ['contract-matched limits', 'We set general liability limits and additional insured status to match what your contracts require.', 'data/landing-pages.json'],
     ['a contract answer with no generalisation', 'It depends on the contracts you bid. General contractors and project owners set the limits they want in the contract, and larger commercial and government projects may ask for higher limits.', 'data/content-commercial.json'],
-    ['a venue answer with no limit claim', "Check your venue contract. Many venues, including hotels, convention centers, wineries, parks, churches and private event spaces, ask for proof of liability insurance and additional insured status before they finalize a booking.", 'data/content-commercial.json'],
+    ['a venue answer with no limit claim', "Check your venue contract. Hotels, convention centers, wineries, parks, churches and private event spaces may ask for proof of liability insurance and additional insured status before they finalize a booking.", 'data/content-commercial.json'],
     ['a contract minimum stated as "some"', 'Some client contracts set a minimum professional liability limit. We match your limits to what your contracts require.', 'data/landing-pages.json'],
     ['a professional-services note with no licence claim', 'Whether you need E&O depends on your profession and your client contracts, so tell us your license type and what your contracts ask for.', 'data/landing-pages.json'],
     ['the plain motorcycle line', 'And many crashes happen when another driver does not see the motorcycle.', 'data/content-personal.json'],
@@ -242,6 +255,14 @@ describe('claims scan: honest text passes', () => {
     ['an honest cost question after a colon lead-in', 'Ask your agent: does an umbrella cost more than higher auto limits? No.', 'src/blog/example-post.md'],
     ['a state commissioner, NAIC and workers compensation', 'The Kentucky Commissioner of Insurance and the NAIC Commissioners set the rules, and workers compensation covers employees.', 'data/knowledge-base.json'],
     ['a commission that regulates insurance', 'The state insurance commission reviews complaints.', 'data/knowledge-base.json'],
+    // review round 2: policyholders who are paid on commission, carrier underwriting rules
+    ['a policyholder paid on commission', 'If you are paid on commission, a disability policy can insure your average earnings.', 'data/knowledge-base.json'],
+    ['salespeople who earn commissions', 'Salespeople who earn commissions should insure their average income.', 'data/knowledge-base.json'],
+    ['a salesperson who gets commissions', 'Employee dishonesty coverage protects you if a salesperson who gets commissions falsifies orders.', 'data/knowledge-base.json'],
+    ['the agency helping a policyholder paid on commission', 'We can help if you are paid on commission: a disability policy can insure your average earnings.', 'data/knowledge-base.json'],
+    ['a carrier underwriting rule for an umbrella', 'Most carriers require at least $300,000 in underlying auto liability before they write an umbrella.', 'data/content-commercial.json'],
+    ['an umbrella carrier underwriting rule', 'Many umbrella insurers require $500,000 in underlying home liability.', 'data/landing-pages.json'],
+    ['a lawyer who advocates in court', 'A public adjuster or a lawyer can advocate in court, which is a different job from ours.', 'data/knowledge-base.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
@@ -288,6 +309,14 @@ describe('claims scan: honest text passes', () => {
     for (const file of ['data/knowledge-base.json', 'src/blog/example-post.md']) {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['contract-generalisation', 'soft']], file);
     }
+  });
+
+  test('claims-advocacy copy is a warning in blog posts, frozen blog pages and Hive topic research, a failure elsewhere (review round 2)', () => {
+    const text = 'Local claims advocacy matters after a storm.';
+    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html', 'data/content-backlog.json']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['claims-advocacy', 'soft']], file);
+    }
+    assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['claims-advocacy', 'hard']]);
   });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {

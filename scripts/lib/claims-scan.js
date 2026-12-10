@@ -102,6 +102,17 @@ const RULES = Object.freeze([
     softFile: (rel) => isBlogMarkdown(rel),
   },
   {
+    id: 'claims-advocacy',
+    why: '"claims advocacy" and "an advocate in your corner" overpromise the agency\'s claims role (site review 2026-12 follow-up): say we help you report the claim and follow up with the carrier; a warning only in blog posts, the frozen blog pages and the topic research Hive writes into data/content-backlog.json',
+    patterns: [
+      /\bclaims? advocacy\b/gi,
+      /\bagent advocacy\b/gi,
+      /\badvocate (?:for you|on your behalf|in your corner)\b/gi,
+      /\b(?:act as|be|is|are) your advocate\b/gi,
+    ],
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel) || rel === 'data/content-backlog.json',
+  },
+  {
     id: 'superlative',
     why: 'superlatives and vague carrier counts have no named source or date (COPY-08, AEO-11, TRUST-05); name the carriers from data/carriers.json instead; a warning only in blog posts',
     patterns: [
@@ -138,7 +149,8 @@ const RULES = Object.freeze([
       /\b(?:[Tt]he|[A-Z][a-z]+(?:'s|’s))\s+fastest[- ]growing\b/g,
       // Follow-up round: "remains the number-one cause of motorcycle accidents",
       // "the number one target for cyberattacks".
-      /\bnumber[- ]one (?:cause|reason|target)\b/gi,
+      // Review round 2: "number 1" and "#1" too.
+      /(?:\bnumber[- ](?:one|1)|#1)\s+(?:cause|reason|target)s?\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -181,7 +193,8 @@ const RULES = Object.freeze([
       // cost verb sit on one line, and a colon ends the channel-first span, so a
       // heading ("## Independent advice") or a lead-in ("Ask your agent:") above
       // an honest cost question does not count as the question naming a channel.
-      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^.?!<"\n:]{0,80}?\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<\n]{0,120}|\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<\n]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+      // Review round 2: "with us", "use us" and "more expensive" too.
+      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us|with us|use us)\b[^.?!<"\n:]{0,80}?\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b[^?<\n]{0,120}|\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b[^?<\n]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us|with us|use us)\b[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
     ],
   },
   {
@@ -204,8 +217,11 @@ const RULES = Object.freeze([
       /\bour compensation (?:is|comes)\b/gi,
       /\bcommissions? (?:are|is) built into\b/gi,
       /\bpays? (?:us |the agent |the agency )?(?:a )?(?:smaller|larger|bigger|higher|lower) commissions?\b/gi,
-      /\b(?:earn|earns|earned|receive|receives|received|get|gets|paid)\s+(?:a\s+|our\s+|their\s+)?commissions?\b/gi,
-      /\bon commissions?\b/gi,
+      // Review round 2: the agency (we, an agent, an agency, a broker) is the
+      // subject, and no "you" sits between it and the verb, so copy about a
+      // policyholder who is paid on commission ("If you are paid on commission,
+      // a disability policy ...", "a salesperson who gets commissions") passes.
+      /\b(?:we|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:earn|earns|earned|receive|receives|received|get|gets|got|work|works|(?:(?:are|is|get|gets|were|was|be)\s+)?paid)\s+(?:on\s+|a\s+|our\s+|their\s+)?commissions?\b/gi,
       /\bpays?\s+(?:us|our|the agent|the agency)\b[^.]{0,20}\bcommissions?\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
@@ -214,7 +230,10 @@ const RULES = Object.freeze([
     id: 'contract-generalisation',
     why: 'an unsourced "Most project owners require $1M/$2M" or "Many professional licenses require E&O" generalisation reads as a rule (site review 2026-12 follow-up): state the Kentucky rule the repo sources (workers comp for employers with 1+ employees) and say we set limits to match what your contracts require; a failure in the hub, industry and commercial product data, a warning elsewhere (blog posts, other data) until that copy is cleaned up',
     patterns: [
-      /\b(?:Most|Many)\s+(?:[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
+      // Review round 2: a carrier's underwriting rule ("Most carriers require
+      // $300,000 underlying auto limits before they write an umbrella") is not a
+      // contract generalisation, so no word before "require" names an insurer.
+      /\b(?:Most|Many)\s+(?:(?!(?:carriers?|insurers?|underwriters?|insurance)\b)[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
       /\b(?:Most|Many)\s+(?:professional\s+)?licen[cs]es\b[^.!?"]{0,60}?\brequire\b/gi,
       /\b(?:contracts?|project owners|GCs|general contractors|licen[cs]es)\s+(?:frequently|typically|usually|often|commonly)\s+require\b/gi,
     ],
