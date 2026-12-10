@@ -235,7 +235,9 @@ describe('facts batch, review round 1', () => {
     assert.doesNotMatch(html, /You pay the same premium whether you buy direct or through us/);
     // True for every placement, surplus lines included: no 'filed with the state' (E&S rates are not filed).
     assert.doesNotMatch(html, /filed with the state/);
-    const scoped = 'The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.';
+    // Integration review round 2: no channel-parity claim (some carriers price agency and direct business separately).
+    assert.doesNotMatch(html, /whether you buy|Same carrier, same premium/);
+    const scoped = 'The carrier sets the premium, and we add no fee for our help.';
     assert.ok(text(mainOf(html)).includes(scoped), 'visible answer');
     const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
       .find((j) => j['@type'] === 'FAQPage');
@@ -353,7 +355,28 @@ describe('facts batch, integration round', () => {
       const t = text(built(rel));
       assert.doesNotMatch(t, /ceilings, and mentorship/, rel);
       assert.doesNotMatch(t, /growing EB division[^.]*\.[^.]*\.[^.]*a growing agency/, rel);
+      // Integration review round 2: "growing" said once a page at most, in the body.
+      const body = text(mainOf(built(rel)));
+      assert.ok((body.match(/\bgrowing\b(?! a book)/gi) || []).length <= 1, `${rel}: ${body.match(/[^.]*\bgrowing\b[^.]*\./gi)}`);
+      assert.doesNotMatch(body, /Real growth|a growing agency/i, rel);
     }
+  });
+
+  test('integration review round 2: no uninsured-driver ranking, umbrella ranking, carrier "strength and backing" or channel-parity line', () => {
+    for (const rel of ['insurance/owensboro-ky.html', 'insurance/daviess-county-ky.html', 'insurance/shepherdsville-ky.html',
+      'insurance/mt-washington-ky.html', 'insurance/lexington-ky.html', 'insurance/henderson-ky.html']) {
+      assert.doesNotMatch(text(built(rel)), /one of the higher|elevated uninsured/i, rel);
+    }
+    assert.doesNotMatch(text(built('personal/umbrella.html')), /one of the highest/i);
+    const carrierPages = [...new Set(Object.values(read('carriers.json')).flat().map((c) => c.slug))]
+      .filter((slug) => fs.existsSync(path.join(BUILD, 'carriers', `${slug}.html`)));
+    assert.ok(carrierPages.length >= 10, `only ${carrierPages.length} carrier pages built`);
+    for (const slug of carrierPages) {
+      const t = text(built(`carriers/${slug}.html`));
+      assert.doesNotMatch(t, /strength and backing/i, slug);
+      assert.match(t, /As your agent, we help you choose coverage with /, slug);
+    }
+    for (const rel of ['index.html', 'about/index.html']) assert.doesNotMatch(text(built(rel)), /whether you buy|Same carrier, same premium/i, rel);
   });
 
   test('"Mt. Washington" does not wrap: a no-break space in body text, the head and JSON-LD untouched', () => {
@@ -371,8 +394,8 @@ describe('facts batch, integration round', () => {
 
   test('carrier pages: plain "help you file and follow up", no "advocacy"', () => {
     const t = text(built('carriers/geico.html'));
-    assert.doesNotMatch(t, /advocacy/i);
-    assert.match(t, /local, independent agent who helps you file and follow up on claims/);
+    assert.doesNotMatch(t, /advocacy|strength and backing/i);
+    assert.match(t, /As your agent, we help you choose coverage with Geico and help you file and follow up on claims\./);
   });
 
   test('/about/locations has no Title Case "Get in Touch"', () => {

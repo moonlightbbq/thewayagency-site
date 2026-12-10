@@ -124,6 +124,11 @@ const RULES = Object.freeze([
       /\b(?:one|some) of the most (?:affluent|diverse|dangerous)\b/gi,
       /\(high rates\)/gi,
       /\b(?:premiums?|rates?|costs?) down significantly\b/gi,
+      // Integration review round 2: "one of the higher uninsured-driver rates in
+      // the region", "Kentucky's elevated uninsured-driver rate", "one of the
+      // highest-value purchases", "some of the highest accident rates".
+      /\b(?:one|some) of the (?:higher|highest|lower|lowest)\b/gi,
+      /\belevated\s+(?:[\w-]+\s+){0,2}rates?\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -149,6 +154,15 @@ const RULES = Object.freeze([
     patterns: [/\bfiled with the state\b/gi],
   },
   {
+    id: 'channel-parity',
+    why: 'a premium is not the same through every channel for every carrier (some price their agency and direct business separately), so no page says it is "the same whether you buy" through us or direct; say the carrier sets the premium and we add no fee (integration review round 2); a failure in blog posts too',
+    patterns: [
+      /\bsame\b[^.!?<]{0,40}\bwhether you buy\b/gi,
+      /\bwhether you buy\b[^.!?<]{0,80}\bsame (?:premium|price|rate)\b/gi,
+      /\bSame carrier, same premium\b/gi,
+    ],
+  },
+  {
     id: 'comparative-dig',
     why: 'digs at captive or single-carrier agents are unsupported comparative claims (COPY-08); say what we do instead; a warning only in blog posts',
     patterns: [
@@ -160,7 +174,7 @@ const RULES = Object.freeze([
   },
   {
     id: 'same-premium',
-    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it in the same sentence ("Same carrier, same premium", "for the carriers we represent", "the same policy")',
+    why: '"same premium" is true only for the same carrier\'s policy (COPY-08): scope it in the same sentence ("for the carriers we represent", "the same policy"); the channel claim is the channel-parity rule',
     patterns: [
       // Any case, unless the same sentence scopes it to the carrier or the policy.
       // "Two policies at the same price can differ" compares policies, not channels.

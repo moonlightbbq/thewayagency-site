@@ -97,6 +97,17 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['superlative', 'Louisville is one of the most diverse insurance markets in the state.', 'data/landing-pages.json'],
     ['superlative', '"Workers compensation (high rates)"', 'data/landing-pages.json'],
     ['superlative', 'Higher deductibles ($5,000 to $10,000) can bring premiums down significantly.', 'data/content-commercial.json'],
+    // integration review round 2: rankings with "higher" or "elevated", and the channel-parity claim
+    ['superlative', 'Kentucky has one of the higher uninsured-driver rates in the region, which makes UM/UIM especially important.', 'data/landing-pages.json'],
+    ['superlative', "we recommend higher limits given Kentucky's elevated uninsured-driver rate.", 'data/landing-pages.json'],
+    ['superlative', 'Kentucky has an elevated uninsured driver rate.', 'data/landing-pages.json'],
+    ['superlative', 'an umbrella policy is one of the highest-value purchases in insurance.', 'data/content-personal.json'],
+    ['superlative', 'Jet skis have some of the highest accident rates of any watercraft type', 'data/content-personal.json'],
+    ['channel-parity', 'Same carrier, same premium: the carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/about/index.html'],
+    ['channel-parity', 'No. The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/index.html'],
+    ['channel-parity', 'For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency.', 'data/knowledge-base.json'],
+    ['channel-parity', 'For the same policy from the same carrier, you pay the same premium whether you buy it direct or through us.', 'src/pages/index.html'],
+    ['channel-parity', 'Whether you buy direct or through an agent, you pay the same premium.', 'data/knowledge-base.json'],
     ['rate-filing', 'rates are filed with the state and don\'t vary by distribution channel.', 'src/blog/example-post.md'],
     ['rate-filing', 'No. Insurance rates are set by the carriers and filed with the state.', 'data/knowledge-base.json'],
     ['savings-figure', 'A newer roof alone can save 15–25% on premium with many carriers.', 'data/content-personal.json'],
@@ -139,7 +150,7 @@ describe('claims scan: honest text passes', () => {
   const cases = [
     ['a restaurant walk-in cooler', 'If your walk-in cooler fails overnight and you lose $5,000 in perishable inventory', 'src/blog/insurance-restaurants-food-service-kentucky.md'],
     ['a third-party founding year', 'Kentucky Farm Bureau has served the Bluegrass since 1943.', 'src/blog/example-post.md'],
-    ['a job requirement on the careers pages', 'Lead our growing EB division. 10+ years experience.', 'src/pages/about/careers.html'],
+    ['a job requirement on the careers pages', 'Lead our Employee Benefits division. 10+ years experience.', 'src/pages/about/careers.html'],
     ['a job requirement on a careers sub-page', 'Requires 5 years experience in commercial lines.', 'src/pages/about/careers/pc-insurance-agent.html'],
     ['the mail-only statement', 'Mail only. We have no walk-in office; we work with clients by phone, text and email.', 'src/pages/contact.html'],
     ['the llms mailing label', '- Mailing address (mail only; no walk-in office): PO Box 187, Owensboro, KY 42302', 'scripts/builders/llms.js'],
@@ -162,10 +173,10 @@ describe('claims scan: honest text passes', () => {
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
     ['a deductible percentage', 'Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage).', 'data/content-personal.json'],
     ['experience-mod arithmetic', 'a 0.90 mod means paying 90% of the premium at a 1.0 mod', 'data/content-commercial.json'],
-    ['the scoped premium statement', 'Same carrier, same premium: the carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/about/index.html'],
-    ['the scoped home FAQ answer', 'No. The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier.', 'src/pages/index.html'],
-    ['the KB answer scoped to our carriers', 'For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency.', 'data/knowledge-base.json'],
-    ['same carrier, same policy', 'For the same policy from the same carrier, you pay the same premium whether you buy it direct or through us.', 'src/pages/index.html'],
+    ['the premium answer (integration review round 2)', 'No. The carrier sets the premium, and we add no fee for our help. The difference is that we compare several carriers for you.', 'src/pages/index.html'],
+    ['the plain uninsured-driver line', 'Some Kentucky drivers carry no insurance at all, which is why uninsured and underinsured motorist coverage matters for Owensboro residents.', 'data/landing-pages.json'],
+    ['a sourced seismic note', 'Henderson sits within the Wabash Valley seismic zone, which the USGS identifies as having elevated seismic risk relative to most of Kentucky.', 'data/landing-pages.json'],
+    ['the umbrella line without a ranking', 'an umbrella policy is worth pricing next to your home and auto liability limits.', 'data/content-personal.json'],
     ['two policies compared at one price', 'Two policies at the same price can have very different exclusion lists.', 'src/pages/index.html'],
     ['a premium change with no figure', 'Moving both to one carrier lowered their total premium, and the new policy added better water backup protection.', 'src/pages/about/index.html'],
     ['a discount with no figure', 'Many carriers discount renters and auto bought together; the amount varies by carrier.', 'data/content-personal.json'],
@@ -188,6 +199,11 @@ describe('claims scan: honest text passes', () => {
   test('a rate-filing claim fails in blog posts too (integration review round 1)', () => {
     const text = 'For the carriers we represent, rates are filed with the state.';
     assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['rate-filing', 'hard']]);
+  });
+
+  test('a channel-parity claim fails in blog posts too (integration review round 2)', () => {
+    const text = 'The carrier sets the premium, and it is the same whether you buy through us or direct.';
+    assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['channel-parity', 'hard']]);
   });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {
