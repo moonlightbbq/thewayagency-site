@@ -54,15 +54,13 @@ Independent agencies serve Bullitt County differently. The Way Agency does not o
 
 Neither is universally better. They are different.
 
-## Claims handling: where the structural difference shows up
+## Claims handling
 
-Both models offer help with claims, but the structural difference matters when a claim goes sideways.
+Both models help with claims, and in both the carrier's adjuster decides what a claim pays.
 
-With a captive agent, your agent is your single point of contact, but they ultimately work within the carrier's claims framework. If the carrier denies a claim or applies a coverage interpretation you disagree with, your captive agent has limited leverage. They can advocate inside the company, but they cannot move you to a different carrier mid-claim.
+With a captive agent, your agent is your single point of contact and works inside one company's claims process.
 
-With an independent agency, we help you report the claim and follow up with the carrier. If the relationship with that carrier sours, we can move you to a different carrier for the next term. This is not theoretical. It is the structural reason the independent model exists.
-
-For most claims (auto fender-benders, routine homeowners claims, basic medical claims), the model difference is small. For larger or more complex claims, the leverage of having an agent who can re-shop the carrier matters more.
+With us, we help you report the claim and follow up with the carrier. If you are unhappy with how a carrier handled things, we can shop your coverage with other carriers at renewal.
 
 ## When Kentucky Farm Bureau is structurally the right fit
 
@@ -94,7 +92,7 @@ A practical way to decide:
 
 1. Ask both for a quote on the same risk profile. Make sure the coverage limits and deductibles match across both quotes so you compare apples to apples.
 2. Ask what happens at renewal. With a captive agent, the answer is "we renew with our carrier and discuss any changes." With an independent agency, the answer is "we review the renewal and shop alternatives if the increase is material."
-3. Ask how a claim is handled. Both should give you a clear answer. The difference is whether the agent's leverage stops at the carrier's door.
+3. Ask how a claim is handled and who you call when you have one.
 4. Ask about lines you do not have yet. If you are getting auto today but might add life, business, or Medicare coverage in the future, find out how each model handles the addition.
 5. Decide based on the structural fit, not on which agency you have heard of.
 

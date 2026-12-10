@@ -1703,7 +1703,7 @@
         "Professional liability (for design work)",
         "Completed operations coverage"
       ],
-      "ky_notes": "Kentucky requires workers comp for HVAC companies with 1+ employees. We set general liability limits and additional insured status to match what your contracts require.",
+      "ky_notes": "Kentucky requires workers comp for HVAC companies with 1+ employees.",
       "business_noun": "HVAC company",
       "why_us": [
         { "title": "Certificates for the job site", "text": "General contractors and property managers usually want a certificate naming them as additional insured before you start. Send us the request with the job details and we will issue it." },
@@ -1727,7 +1727,7 @@
         "Umbrella liability",
         "Professional liability for design-build"
       ],
-      "ky_notes": "Kentucky requires workers comp for electrical contractors with 1+ employees. We set general liability limits and additional insured status to match what your contracts require.",
+      "ky_notes": "Kentucky requires workers comp for electrical contractors with 1+ employees.",
       "business_noun": "electrical contracting business",
       "why_us": [
         { "title": "Limits that match the contract", "text": "Project owners and general contractors may set general liability limits and ask for additional insured status in the contract. We set the policy up to match the contract and issue the certificates." },
@@ -1751,7 +1751,7 @@
         "Completed operations",
         "Water damage liability"
       ],
-      "ky_notes": "Plumbing contractors in Kentucky need GL coverage that specifically includes water damage and completed operations. Carriers differ on plumbing work, so we check which ones will cover yours.",
+      "ky_notes": "Kentucky requires workers comp for plumbing contractors with 1+ employees. Carriers differ on plumbing work, so we check which ones will cover yours.",
       "business_noun": "plumbing business",
       "why_us": [
         { "title": "Water damage from your work", "text": "Some carriers restrict or exclude water damage for plumbers. We check that your general liability covers it, including after the job is done." },
@@ -1825,7 +1825,7 @@
         "Business income coverage",
         "Hired and non-owned auto"
       ],
-      "ky_notes": "Kentucky restaurants serving alcohol need separate liquor liability coverage. Food trucks need commercial auto plus GL. Kentucky requires workers comp for restaurants with 1+ employees.",
+      "ky_notes": "Kentucky requires workers comp for restaurants with 1+ employees. If you run a food truck, we quote commercial auto for the truck alongside your general liability.",
       "business_noun": "restaurant",
       "why_us": [
         { "title": "Liquor liability", "text": "If you serve alcohol, your general liability policy usually excludes liquor liability. We quote it as its own coverage." },
@@ -1849,7 +1849,7 @@
         "Business owner's policy (BOP)",
         "Directors and officers (for firms)"
       ],
-      "ky_notes": "Kentucky requires workers comp for firms with 1+ employees. Whether you need E&O depends on your profession and your client contracts, so tell us your license type and what your contracts ask for, and we set your limits to match.",
+      "ky_notes": "Kentucky requires workers comp for firms with 1+ employees. Whether you need E&O depends on your profession and your client contracts.",
       "business_noun": "firm",
       "why_us": [
         { "title": "Limits that match your contracts", "text": "Some client contracts set a minimum professional liability limit. We match your limits to what your contracts require." },
@@ -1874,7 +1874,7 @@
         "Business income and extra expense",
         "Inland marine (goods in transit)"
       ],
-      "ky_notes": "Kentucky manufacturers with distribution outside the state need product liability coverage that matches their distribution footprint. Workers comp rates vary significantly by manufacturing type.",
+      "ky_notes": "Kentucky requires workers comp for manufacturers with 1+ employees. Comp rates vary by the kind of manufacturing you do.",
       "business_noun": "manufacturing business",
       "why_us": [
         { "title": "Product liability that matches where you ship", "text": "If your products are sold outside Kentucky, your product liability coverage needs to match that distribution. We ask where your products go before we quote." },

@@ -26,7 +26,7 @@ Well-known captive agencies include State Farm, Allstate, and Farmers. When you 
 
 **An independent agent** is appointed with multiple insurance carriers. At The Way Agency, we work with top-rated carriers across personal, commercial, and specialty lines. When you ask us for a quote, we can compare options from multiple companies and recommend the one that best fits your coverage needs and budget.
 
-We work for you, not for the carrier.
+We work for you, not for one insurance company.
 
 ## How this saves you money
 
@@ -90,7 +90,7 @@ Working with us is straightforward:
 2. **We shop the market.** We compare rates and coverage options from our carrier partners.
 3. **We present options.** We show you the best fits and explain the trade-offs so you can make an informed decision.
 4. **You choose.** There is no pressure. You pick the option that works best for you.
-5. **We manage the policy.** We handle renewals, endorsements, claims, and any questions that come up during the policy term.
+5. **We manage the policy.** We handle renewals and endorsements, help you with claims, and answer questions during the policy term.
 
 When renewal comes around, we review your coverage again and reshop if it makes sense. You always have someone to call who knows your situation.
 

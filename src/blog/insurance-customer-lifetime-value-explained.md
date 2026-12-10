@@ -52,7 +52,7 @@ When an agency truly embraces a long-term view of client relationships, it chang
 
 **Help with claims.** When you file a claim, a long-term-minded agent does not disappear. They help you report it, explain the process, and follow up with the carrier on your behalf. They do this because they plan to be your agent for the next twenty years, and they know that how they show up during a claim is what you will remember most.
 
-**Honest conversations about cost.** Sometimes the best thing an agent can do is tell you that another carrier has a better rate right now. That is the way we try to work. We reshop when a renewal increase is material, even if it means moving you to another carrier, because a long client relationship matters more to us than one renewal. This is how we operate; we cannot speak for every agent in the industry.
+**Honest conversations about cost.** Sometimes the best thing an agent can do is tell you that another carrier has a better rate right now. That is the way we try to work. We reshop when a renewal increase is material and tell you when another carrier is the better fit. This is how we operate; we cannot speak for every agent in the industry.
 
 ## The difference you will notice
 
@@ -74,7 +74,7 @@ There is nothing wrong with data. But there is a difference between a retention 
 
 Independent agencies like ours are built differently. We are local. We live in the same communities as our clients. We see you at the grocery store, at church, at the kids' soccer games. The relationship is not abstract. It is personal.
 
-We also represent multiple carriers, which means our loyalty is to you, not to a single company. If a carrier raises your rates unfairly, we move your policy. If a different carrier offers better coverage for your situation, we tell you about it. We do not have corporate quotas pushing us to keep you in a product that no longer fits.
+We also represent multiple carriers, which means our loyalty is to you, not to a single company. If a carrier raises your rate, we shop your coverage with other carriers. If a different carrier offers better coverage for your situation, we tell you about it. We do not have corporate quotas pushing us to keep you in a product that no longer fits.
 
 For an independent agency, customer lifetime value is not a spreadsheet. It is a handshake and a promise to do right by you, year after year. That distinction matters more than any metric.
 
