@@ -2,7 +2,7 @@
   "home": {
     "closer": "Tell us about the house (year built, roof age, square footage) and we'll compare home insurance from the carriers we represent.",
     "direct_answer": "Home insurance is a policy that pays to repair or rebuild your house, replace your belongings, and cover legal liability if someone is injured on your property. If you have a mortgage, your lender requires it, but even if you own your home outright, it protects what is likely your single largest financial asset against fire, wind, theft, and dozens of other perils.",
-    "who_needs_it": "If you own a home, home insurance is not optional in practice, even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could cost $50,000 or more to repair. In our experience working with homeowners, the question is never whether you need home insurance. It is whether you have enough of it and are paying a fair price. We compare the insurance companies we represent to make sure both boxes are checked.",
+    "who_needs_it": "If you own a home, home insurance is not optional in practice, even if state law does not mandate it for mortgage-free homes. Every region faces real risks: severe thunderstorms with damaging hail, ice storms that can collapse roofs and down trees in winter, and straight-line winds from derecho events that have caused millions in damage across the Midwest and South in recent years. A single uninsured kitchen fire or burst pipe could leave you with a large repair bill. In our experience working with homeowners, the question is never whether you need home insurance. It is whether you have enough of it and are paying a fair price. We compare the insurance companies we represent to make sure both boxes are checked.",
     "what_it_covers": [
       "Your home's structure (dwelling coverage) including attached garage, porch, and built-in appliances",
       "Other structures on your property: detached garage, shed, fence, in-ground pool",
@@ -16,22 +16,22 @@
     "what_it_doesnt_cover": [
       "Flood damage: requires a separate flood insurance policy, even for heavy rain backup",
       "Earthquake damage: excluded in standard policies, available as a separate policy or endorsement",
-      "Sewer and drain backup: excluded unless you add a specific endorsement (typically $50–$100/year)",
+      "Sewer and drain backup: excluded unless you add a specific endorsement",
       "Normal wear and tear, maintenance issues, and gradual deterioration",
       "Mold: limited or excluded depending on the carrier; some offer optional mold endorsements",
       "Damage from termites, rodents, or other pests",
       "Intentional damage by the homeowner",
       "Home business equipment and liability beyond very small sub-limits ($2,500 typical)"
     ],
-    "cost_narrative": "Most homeowners pay between $1,200 and $2,400 per year, though homes with older roofs, higher replacement costs, or previous claims can run higher. Your premium depends heavily on your home's replacement cost, roof age and material, distance from a fire hydrant, your deductible choice, and your claims history. A newer roof often lowers the premium; how much depends on the carrier. When we review a policy, we check the coverage as well as the price, and we can quote it with several of the insurance companies we represent. Our goal is the right coverage at a fair price, so you are not surprised at claim time.",
+    "cost_narrative": "Your premium depends heavily on your home's replacement cost, roof age and material, distance from a fire hydrant, your deductible choice, and your claims history. Homes with older roofs, higher replacement costs or previous claims cost more to insure, and a newer roof often lowers the premium; how much depends on the carrier. When we review a policy, we check the coverage as well as the price, and we can quote it with several of the insurance companies we represent. Our goal is the right coverage at a fair price, so you are not surprised at claim time.",
     "faqs": [
       {
         "question": "How much home insurance do I actually need?",
-        "answer": "You need enough dwelling coverage to completely rebuild your home at today's construction costs, not your home's market value or purchase price. Rebuilding costs typically run $150–$250 per square foot depending on finishes and your local market. A 2,000 sq ft home might need $300,000–$500,000 in dwelling coverage. We run a replacement cost estimate for every client using current construction data, because being underinsured by even 20% can trigger a coinsurance penalty that reduces your claim payout."
+        "answer": "You need enough dwelling coverage to completely rebuild your home at today's construction costs, not your home's market value or purchase price. What it costs to rebuild depends on your home's size, construction and finishes and on local labor and material prices, so the number comes from an estimate, not from the sale price. We run a replacement cost estimate for every client using current construction data, because being underinsured by even 20% can trigger a coinsurance penalty that reduces your claim payout."
       },
       {
         "question": "What is the difference between replacement cost and actual cash value?",
-        "answer": "Replacement cost pays to repair or replace damaged property with new materials of similar quality, with no deduction for depreciation. Actual cash value deducts depreciation, so a 10-year-old roof might only get 40–50% of the cost to replace it. We strongly recommend replacement cost coverage for both your dwelling and personal property. The premium difference is modest, but the claim payout difference can be tens of thousands of dollars."
+        "answer": "Replacement cost pays to repair or replace damaged property with new materials of similar quality, with no deduction for depreciation. Actual cash value deducts depreciation, so an older roof may get only part of what it costs to replace. We strongly recommend replacement cost coverage for both your dwelling and personal property. The premium difference is modest, but the claim payout difference can be tens of thousands of dollars."
       },
       {
         "question": "Does my home insurance cover my home business or side hustle?",
@@ -69,7 +69,7 @@
       "Damage to your own vehicle if you only carry liability (no collision or comprehensive)",
       "Racing, track events, or off-road competitions"
     ],
-    "cost_narrative": "Auto insurance typically runs $1,000–$2,800 per year depending on your driving record, vehicle, and coverage limits. Factors like a clean driving record, multi-policy bundling, and your credit score can change your premium a great deal. Younger drivers and those with at-fault accidents or DUIs will pay significantly more. Each carrier weighs these factors differently, so we quote your profile with several of the insurance companies we represent and show you how they compare.",
+    "cost_narrative": "What you pay for auto insurance depends on your driving record, your vehicle and the coverage limits you choose. A clean driving record, multi-policy bundling and your credit history all affect the price, and younger drivers and those with at-fault accidents or DUIs pay significantly more. Each carrier weighs these factors differently, so we quote your profile with several of the insurance companies we represent and show you how they compare.",
     "faqs": [
       {
         "question": "What do state minimum liability limits actually mean?",
@@ -96,7 +96,7 @@
   "renters": {
     "closer": "Tell us where you rent and what your lease requires, and we'll quote renters insurance that meets it.",
     "direct_answer": "Renters insurance protects your personal belongings, provides liability coverage, and pays for temporary housing if your rental becomes unlivable due to a covered event like fire or water damage. Your landlord's insurance covers the building but nothing inside your apartment: your furniture, electronics, clothing, and everything else you own is unprotected without a renters policy.",
-    "who_needs_it": "If you rent an apartment, house, or condo, renters insurance is one of the smartest purchases you can make for its cost. Walk through your rental and mentally total what it would cost to replace everything: your bed, couch, TV, laptop, clothes, kitchen items, and personal effects. For most renters, that number is $15,000–$50,000. A single apartment fire, burst pipe from a frozen line in January, or break-in could wipe out everything. Many apartment complexes now require proof of renters insurance before you sign a lease. Even if your landlord does not require it, the coverage is so affordable that skipping it is a risk that makes no financial sense.",
+    "who_needs_it": "If you rent an apartment, house, or condo, renters insurance is one of the smartest purchases you can make for its cost. Walk through your rental and mentally total what it would cost to replace everything: your bed, couch, TV, laptop, clothes, kitchen items, and personal effects. The total is usually more than people expect. A single apartment fire, burst pipe from a frozen line in January, or break-in could wipe out everything. Many apartment complexes now require proof of renters insurance before you sign a lease. Even if your landlord does not require it, the coverage is so affordable that skipping it is a risk that makes no financial sense.",
     "what_it_covers": [
       "Personal belongings (furniture, electronics, clothing, appliances, and more) against fire, theft, vandalism, and other covered perils",
       "Personal belongings away from home: your laptop stolen from your car or luggage lost during travel",
@@ -114,11 +114,11 @@
       "Damage from pests, mold, or normal wear and tear",
       "Your vehicle or items permanently stored in your car"
     ],
-    "cost_narrative": "Renters insurance typically costs $15–$30 per month, which is low next to what it covers. That is roughly the cost of one takeout dinner per month for $20,000–$50,000 in belongings coverage plus $100,000 or more in liability protection. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Many carriers discount renters and auto bought together; the amount varies by carrier, so we quote it bundled and unbundled. We quote it with several carriers so you can compare.",
+    "cost_narrative": "Renters insurance usually costs far less than home insurance, because it covers your belongings and your liability rather than the building. Your premium depends on the amount of coverage, your deductible, your location, and your liability limit. Many carriers discount renters and auto bought together; the amount varies by carrier, so we quote it bundled and unbundled. We quote it with several carriers so you can compare.",
     "faqs": [
       {
         "question": "Does renters insurance cover my belongings if my apartment floods?",
-        "answer": "No. Standard renters insurance excludes flood damage, defined as water that enters from outside the building due to rising water, overflowing rivers, or heavy rainfall runoff. If your apartment is near a river, creek, or any low-lying area, a separate renter's flood policy is available through the NFIP or private carriers, typically for $50–$150 per year. However, renters insurance does cover water damage from burst pipes, appliance leaks, and accidental overflow inside the unit."
+        "answer": "No. Standard renters insurance excludes flood damage, defined as water that enters from outside the building due to rising water, overflowing rivers, or heavy rainfall runoff. If your apartment is near a river, creek, or any low-lying area, a separate renter's flood policy is available through the NFIP or private carriers. However, renters insurance does cover water damage from burst pipes, appliance leaks, and accidental overflow inside the unit."
       },
       {
         "question": "My landlord says they have insurance. Why do I need my own?",
@@ -134,14 +134,14 @@
       },
       {
         "question": "Are my expensive items like jewelry, cameras, or musical instruments fully covered?",
-        "answer": "Standard renters policies include sub-limits on certain categories: jewelry is typically capped at $1,500, firearms at $2,500, and electronics may have limits depending on the carrier. If you own a $3,000 engagement ring, a $2,000 camera, or a valuable instrument, you should schedule those items individually on your policy. Scheduling provides broader coverage (including accidental loss) and eliminates the sub-limit. The cost is usually $1–$3 per $100 of value per year."
+        "answer": "Standard renters policies include sub-limits on certain categories: jewelry is typically capped at $1,500, firearms at $2,500, and electronics may have limits depending on the carrier. If you own a $3,000 engagement ring, a $2,000 camera, or a valuable instrument, you should schedule those items individually on your policy. Scheduling provides broader coverage (including accidental loss) and eliminates the sub-limit."
       }
     ]
   },
   "umbrella": {
     "closer": "Tell us what you own and who drives, and we'll show you umbrella limits next to your home and auto liability.",
-    "direct_answer": "Umbrella insurance is an extra layer of liability protection that kicks in when your home or auto policy limits are exhausted. It covers catastrophic liability claims (like a serious car accident, a lawsuit from an injury on your property, or a defamation claim) and typically provides $1 million to $5 million in additional coverage starting at around $200–$500 per year.",
-    "who_needs_it": "If you own a home, have a teenage driver on your auto policy, own rental property, have a swimming pool or trampoline, or simply have assets worth protecting, an umbrella policy is worth pricing next to your home and auto liability limits. Consider this: a jury verdict for a serious auto accident can easily reach $500,000 or more, and your auto policy probably caps liability at $100,000–$300,000 per person. That gap is your personal exposure: your savings, your home equity, and even future wages can be at risk. In our experience, the clients who benefit most from umbrella policies are homeowners with equity, professionals with above-average income, landlords, parents of teen drivers, and anyone with a boat, ATV, or recreational vehicle. The coverage is remarkably affordable relative to the protection it provides.",
+    "direct_answer": "Umbrella insurance is an extra layer of liability protection that kicks in when your home or auto policy limits are exhausted. It covers catastrophic liability claims (like a serious car accident, a lawsuit from an injury on your property, or a defamation claim) and typically provides $1 million to $5 million in additional coverage.",
+    "who_needs_it": "If you own a home, have a teenage driver on your auto policy, own rental property, have a swimming pool or trampoline, or simply have assets worth protecting, an umbrella policy is worth pricing next to your home and auto liability limits. Consider this: a jury verdict after a serious auto accident can be far larger than the liability limit on your auto policy. That gap is your personal exposure: your savings, your home equity, and even future wages can be at risk. In our experience, the clients who benefit most from umbrella policies are homeowners with equity, professionals with above-average income, landlords, parents of teen drivers, and anyone with a boat, ATV, or recreational vehicle. The coverage is remarkably affordable relative to the protection it provides.",
     "what_it_covers": [
       "Liability claims that exceed your home insurance policy limits",
       "Liability claims that exceed your auto insurance policy limits",
@@ -161,7 +161,7 @@
       "Liability arising from war or nuclear hazard",
       "Punitive damages: coverage varies by state; some states allow umbrella coverage of punitive damages while others restrict it"
     ],
-    "cost_narrative": "A $1 million umbrella policy typically costs $200–$500 per year, and each additional million is usually $75–$150 more. That works out to roughly $0.55–$1.37 per day for a million dollars in protection. Carriers require you to maintain minimum underlying limits on your home and auto policies: usually $300,000 or more on home liability and 250/500/100 on auto. If your current limits are lower, we will factor in the cost of increasing them when quoting your umbrella. Even with underlying limit increases, most clients find the total cost increase modest for the protection gained. The umbrella carriers we work with have different eligibility rules: some are more accommodating of rental properties, teen drivers, or recreational vehicles.",
+    "cost_narrative": "What an umbrella costs depends on the limit you choose and on what it sits over: how many homes, vehicles and drivers you have, and whether you have teen drivers, rental properties, a pool or recreational vehicles. Carriers require you to maintain minimum underlying limits on your home and auto policies, usually well above the state minimum for auto. If your current limits are lower, we will factor in the cost of increasing them when quoting your umbrella. The umbrella carriers we work with have different eligibility rules: some are more accommodating of rental properties, teen drivers, or recreational vehicles.",
     "faqs": [
       {
         "question": "How much umbrella coverage do I need?",
@@ -169,7 +169,7 @@
       },
       {
         "question": "Does an umbrella policy cover me if my teenager causes a car accident?",
-        "answer": "Yes, and this is one of the most compelling reasons to carry one. Teen drivers are statistically the highest-risk group on the road. If your teen causes a serious accident with injuries exceeding your auto policy limits, the umbrella covers the excess. Given that a single serious injury claim can reach $300,000–$1,000,000, the $200–$500 annual umbrella premium is a small price for that protection."
+        "answer": "Yes, and this is one of the most compelling reasons to carry one. Teen drivers are statistically the highest-risk group on the road. If your teen causes a serious accident with injuries exceeding your auto policy limits, the umbrella covers the excess. A single serious injury claim can run far past an auto policy's limits, and that gap is exactly what an umbrella is for."
       },
       {
         "question": "Do I need separate umbrella policies for my home and auto?",
@@ -181,14 +181,14 @@
       },
       {
         "question": "Does an umbrella policy cover dog bite liability?",
-        "answer": "In most cases, yes: an umbrella extends over the liability coverage in your home or renters policy, which typically covers dog bite claims. However, some carriers exclude certain breeds or require disclosure of your dog's breed and bite history. Many states follow strict liability statutes for dog bites, meaning the dog owner is liable regardless of whether the dog has bitten before. Given that the average dog bite liability claim exceeds $50,000, umbrella coverage for pet owners is particularly valuable."
+        "answer": "In most cases, yes: an umbrella extends over the liability coverage in your home or renters policy, which typically covers dog bite claims. However, some carriers exclude certain breeds or require disclosure of your dog's breed and bite history. Many states follow strict liability statutes for dog bites, meaning the dog owner is liable regardless of whether the dog has bitten before. Dog bite claims can be large, so umbrella coverage is particularly valuable for pet owners."
       }
     ]
   },
   "flood": {
     "closer": "Send us the property address and we'll check its flood zone and quote flood coverage for it.",
     "direct_answer": "Flood insurance is a separate policy that covers damage to your home and belongings caused by flooding, which is explicitly excluded from standard homeowners insurance. Whether it is a river overflowing, heavy rain overwhelming drainage, or rapid snowmelt, any water damage classified as a flood requires its own policy, available through the National Flood Insurance Program (NFIP) or private flood carriers.",
-    "who_needs_it": "If you live anywhere near a river, creek, or other waterway, you should seriously consider flood insurance, even if your property is not in a FEMA-designated high-risk flood zone. Approximately 25% of all flood claims nationally come from properties outside high-risk zones. Communities located along major rivers and waterways often have significant portions falling within or near FEMA Special Flood Hazard Areas, and history has shown repeatedly that water does not respect zone boundaries. If your mortgage lender has determined your property is in Zone A or Zone AE, flood insurance is mandatory. But even in Zone X (moderate-to-low risk), a few inches of water from a heavy spring rainstorm can cause $20,000 or more in damage to flooring, drywall, appliances, and personal belongings. We help homeowners assess their actual flood risk and find the most cost-effective coverage.",
+    "who_needs_it": "If you live anywhere near a river, creek, or other waterway, you should seriously consider flood insurance, even if your property is not in a FEMA-designated high-risk flood zone. Communities located along major rivers and waterways often have significant portions falling within or near FEMA Special Flood Hazard Areas, and history has shown repeatedly that water does not respect zone boundaries. If your mortgage lender has determined your property is in Zone A or Zone AE, flood insurance is mandatory. But even in Zone X (moderate-to-low risk), a few inches of water from a heavy spring rainstorm can ruin flooring, drywall, appliances, and personal belongings. We help homeowners assess their actual flood risk and find the most cost-effective coverage.",
     "what_it_covers": [
       "Your home's structure: foundation, walls, flooring, built-in appliances, electrical and plumbing systems",
       "Personal belongings: furniture, clothing, electronics, and other contents (with an NFIP contents policy or private flood policy)",
@@ -206,11 +206,11 @@
       "Mold or moisture damage that could have been prevented by the homeowner",
       "Basement improvements under NFIP: finished walls, flooring, and contents in basements have very limited coverage"
     ],
-    "cost_narrative": "Flood insurance typically costs $500–$2,500 per year depending on your flood zone, elevation, building type, and coverage amount. Properties in high-risk Zone A or AE pay more than those in moderate-risk Zone X. The NFIP implemented Risk Rating 2.0 in October 2021, which bases premiums on a property's individual flood risk rather than just its zone designation. Some homes saw increases while others saw decreases. Private flood carriers now offer competitive alternatives to the NFIP with broader coverage, higher limits, and sometimes lower premiums. We compare NFIP and private flood options for every client to find the best combination of coverage and price. Important note: NFIP policies have a 30-day waiting period before coverage takes effect, so do not wait until a storm is forecast.",
+    "cost_narrative": "Flood insurance premiums depend on your flood zone, elevation, building type, and coverage amount. Properties in high-risk Zone A or AE pay more than those in moderate-risk Zone X. The NFIP implemented Risk Rating 2.0 in October 2021, which bases premiums on a property's individual flood risk rather than just its zone designation. Some homes saw increases while others saw decreases. Private flood carriers now offer competitive alternatives to the NFIP with broader coverage, higher limits, and sometimes lower premiums. We compare NFIP and private flood options for every client to find the best combination of coverage and price. Important note: NFIP policies have a 30-day waiting period before coverage takes effect, so do not wait until a storm is forecast.",
     "faqs": [
       {
         "question": "My home is not in a flood zone. Do I still need flood insurance?",
-        "answer": "FEMA flood maps show risk zones, but they are not guarantees. Per FEMA, nearly one in three NFIP flood claims over 2014–2024 (about 29%) came from properties outside high-risk flood zones. If your home is near any waterway, in a low-lying area, or downstream from development that has changed drainage patterns, you are at risk. Rapid development and changes to stormwater management can increase flood risk for homes that were previously considered safe. Preferred Risk Policies for low-risk zones can cost as little as $300–$500 per year through the NFIP."
+        "answer": "FEMA flood maps show risk zones, but they are not guarantees. Per FEMA, nearly one in three NFIP flood claims over 2014–2024 (about 29%) came from properties outside high-risk flood zones. If your home is near any waterway, in a low-lying area, or downstream from development that has changed drainage patterns, you are at risk. Rapid development and changes to stormwater management can increase flood risk for homes that were previously considered safe."
       },
       {
         "question": "What is the difference between NFIP and private flood insurance?",
@@ -253,7 +253,7 @@
       "Riding off-road on a street-registered motorcycle (some carriers exclude this)",
       "Commercial use: delivery, courier, or business use without a commercial endorsement"
     ],
-    "cost_narrative": "Motorcycle insurance typically ranges from about $300 to $1,500 per year, depending heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Many carriers give a discount for completing a Motorcycle Safety Foundation (MSF) course; ask us which ones offer it. Because motorcycle rates vary between carriers, we quote it with several of the carriers we represent so you can compare.",
+    "cost_narrative": "What you pay for motorcycle insurance depends heavily on your bike type, riding experience, and coverage level. Sport bikes and supersports cost significantly more to insure than cruisers and touring bikes due to higher accident frequency and severity. Seasonal storage discounts can reduce your premium if you do not ride during winter months. Many carriers give a discount for completing a Motorcycle Safety Foundation (MSF) course; ask us which ones offer it. Because motorcycle rates vary between carriers, we quote it with several of the carriers we represent so you can compare.",
     "faqs": [
       {
         "question": "Do I need motorcycle insurance if I only ride on weekends?",
@@ -302,7 +302,7 @@
       "War, nuclear hazard, and government seizure",
       "Insects, vermin, and animals (some carriers offer limited coverage)"
     ],
-    "cost_narrative": "Boat insurance generally costs $200–$1,000 per year, depending on your boat type, value, horsepower, and navigational territory. Pontoon boats and smaller fishing boats tend to fall on the lower end, while high-performance ski boats and larger vessels cost more. Where you operate matters: rivers with commercial traffic and strong current are considered higher risk than a calm inland lake. Your boating experience, safety course completion, and claims history also factor in. Agreed-value policies (which pay a predetermined amount for a total loss) cost slightly more than actual cash value policies but eliminate depreciation disputes at claim time. We strongly recommend agreed value for any boat worth more than a few thousand dollars.",
+    "cost_narrative": "Boat insurance premiums depend on your boat type, value, horsepower, and navigational territory. Pontoon boats and smaller fishing boats tend to fall on the lower end, while high-performance ski boats and larger vessels cost more. Where you operate matters: rivers with commercial traffic and strong current are considered higher risk than a calm inland lake. Your boating experience, safety course completion, and claims history also factor in. Agreed-value policies (which pay a predetermined amount for a total loss) cost slightly more than actual cash value policies but eliminate depreciation disputes at claim time. We strongly recommend agreed value for any boat worth more than a few thousand dollars.",
     "faqs": [
       {
         "question": "Does my homeowners insurance cover my boat?",
@@ -310,11 +310,11 @@
       },
       {
         "question": "What is agreed value vs. actual cash value on a boat policy?",
-        "answer": "Agreed value means you and the carrier agree upfront on your boat's value, and that is what you receive (minus your deductible) if the boat is a total loss: no depreciation, no negotiation. Actual cash value deducts depreciation, so a 10-year-old boat might only receive 40–60% of what it would cost to replace. Since boats depreciate significantly and replacement costs can be surprising, we recommend agreed-value coverage for most boat owners. The premium difference is typically modest."
+        "answer": "Agreed value means you and the carrier agree upfront on your boat's value, and that is what you receive (minus your deductible) if the boat is a total loss: no depreciation, no negotiation. Actual cash value deducts depreciation, so an older boat may receive far less than it would cost to replace. Since boats depreciate significantly and replacement costs can be surprising, we recommend agreed-value coverage for most boat owners. The premium difference is typically modest."
       },
       {
         "question": "Do I need boat insurance for a jet ski or personal watercraft?",
-        "answer": "Yes, we strongly recommend it. Jet skis and personal watercraft (PWC) are fast and quick to turn, and many riders are new to them, so collisions with other boats, docks and swimmers happen. Liability claims from PWC accidents can easily reach $100,000+. A dedicated watercraft policy or PWC endorsement provides liability, physical damage, and medical payments coverage. Rates for jet skis typically run $100–$400 per year depending on the model and your experience."
+        "answer": "Yes, we strongly recommend it. Jet skis and personal watercraft (PWC) are fast and quick to turn, and many riders are new to them, so collisions with other boats, docks and swimmers happen. Liability claims from PWC accidents can be large. A dedicated watercraft policy or PWC endorsement provides liability, physical damage, and medical payments coverage. Rates for jet skis depend on the model and your experience."
       },
       {
         "question": "Is my boat covered during winter storage?",
@@ -348,7 +348,7 @@
       "Mechanical breakdown and normal maintenance",
       "Vehicles that do not meet the carrier's age or eligibility requirements (typically 25+ years old or recognized as a collectible)"
     ],
-    "cost_narrative": "Classic car insurance typically costs $200–$800 per year, often less than a standard auto policy for the same vehicle. The lower cost reflects the limited use, careful storage, and experienced drivers that characterize classic car ownership. Your premium depends on the agreed value, annual mileage limit, storage type (enclosed garage is preferred), your driving record, and whether the vehicle is your sole transportation or a secondary vehicle. Most classic car carriers require you to have a regular daily driver vehicle with its own insurance. We work with multiple specialty carriers and can find competitive rates for everything from a $15,000 restored pickup to a $250,000 concours-level collectible.",
+    "cost_narrative": "Classic car insurance usually costs less than a standard auto policy for the same vehicle. The lower cost reflects the limited use, careful storage, and experienced drivers that characterize classic car ownership. Your premium depends on the agreed value, annual mileage limit, storage type (enclosed garage is preferred), your driving record, and whether the vehicle is your sole transportation or a secondary vehicle. Most classic car carriers require you to have a regular daily driver vehicle with its own insurance. We work with multiple specialty carriers and can find competitive rates for everything from a restored pickup to a concours-level collectible.",
     "faqs": [
       {
         "question": "What qualifies as a classic car for insurance purposes?",
@@ -392,7 +392,7 @@
       "Landscaping, swimming pools (some carriers offer limited coverage), and exterior property",
       "Pre-existing structural damage or deferred maintenance that earthquake shaking worsens"
     ],
-    "cost_narrative": "Earthquake insurance typically costs $100–$800 per year, depending on your home's construction type, foundation, age, coverage amount, and deductible. The most important cost factor is the deductible, which is expressed as a percentage of your dwelling coverage, typically 5%, 10%, or 15%. On a home insured for $300,000, a 10% earthquake deductible means you pay the first $30,000 of damage out of pocket. Choosing a higher deductible significantly reduces premium. Masonry homes (brick) cost more to insure for earthquake because they are more vulnerable to shaking than wood-frame construction. We can add earthquake coverage as an endorsement to your homeowners policy with some carriers, or write a standalone earthquake policy with others.",
+    "cost_narrative": "Earthquake insurance premiums depend on your home's construction type, foundation, age, coverage amount, and deductible. The most important cost factor is the deductible, which is a percentage of your dwelling coverage rather than a flat dollar amount, so a higher percentage leaves more of the repair bill to you (see the deductible question below). Choosing a higher deductible significantly reduces premium. Masonry homes (brick) cost more to insure for earthquake because they are more vulnerable to shaking than wood-frame construction. We can add earthquake coverage as an endorsement to your homeowners policy with some carriers, or write a standalone earthquake policy with others.",
     "faqs": [
       {
         "question": "How likely is an earthquake in my area?",
@@ -400,7 +400,7 @@
       },
       {
         "question": "Why is the earthquake deductible so much higher than my homeowners deductible?",
-        "answer": "Earthquake deductibles are percentage-based (typically 5–15% of dwelling coverage) rather than flat dollar amounts because earthquake damage tends to be widespread, affecting many properties simultaneously. Hurricane deductibles in coastal areas work the same way. On a $300,000 home, a 10% deductible means $30,000 out of pocket before coverage kicks in. This structure keeps premiums affordable but means earthquake insurance is designed for severe damage, not cosmetic cracks. Choosing a 5% deductible roughly doubles your premium compared to 15%, so the deductible choice is the biggest pricing lever."
+        "answer": "Earthquake deductibles are a percentage of your dwelling coverage rather than a flat dollar amount because earthquake damage tends to be widespread, affecting many properties simultaneously. Hurricane deductibles in coastal areas work the same way. On a $300,000 home, a 10% deductible means $30,000 out of pocket before coverage kicks in. This structure keeps premiums affordable but means earthquake insurance is designed for severe damage, not cosmetic cracks. A lower percentage deductible costs more, so the deductible is the biggest pricing lever."
       },
       {
         "question": "Are brick homes more at risk than wood-frame homes in an earthquake?",
@@ -418,8 +418,8 @@
   },
   "pet": {
     "closer": "Tell us your pet's breed and age and we'll compare pet insurance plans.",
-    "direct_answer": "Pet insurance reimburses you for veterinary costs when your dog or cat is injured or becomes ill, covering treatments that can easily reach $3,000–$10,000 for emergencies, surgeries, or chronic conditions. It works on a reimbursement model (you pay the vet and submit a claim) and is designed to prevent you from ever having to choose between your pet's health and your bank account.",
-    "who_needs_it": "If you own a dog or cat and would not be able to comfortably absorb a $3,000–$5,000 emergency vet bill, pet insurance deserves serious consideration. Veterinary medicine has advanced dramatically (ACL surgery, cancer treatment, MRI imaging, and emergency care are now routine for pets), but the costs reflect that advancement. A single ACL repair for a dog can run $3,000–$5,000, and cancer treatment can exceed $10,000. Even common conditions like ear infections, allergies, and digestive issues add up across a pet's lifetime. Pet insurance works best when purchased while your pet is young and healthy, before any conditions develop that would be classified as pre-existing. Pet insurance ensures you can say yes to recommended treatment without hesitation. We work with multiple pet insurance carriers to match your pet's breed, age, and your budget to the right plan.",
+    "direct_answer": "Pet insurance reimburses you for veterinary costs when your dog or cat is injured or becomes ill, covering emergencies, surgeries, and chronic conditions whose treatment can cost thousands of dollars. It works on a reimbursement model (you pay the vet and submit a claim) and is designed to prevent you from ever having to choose between your pet's health and your bank account.",
+    "who_needs_it": "If you own a dog or cat and would not be able to comfortably absorb a large emergency vet bill, pet insurance deserves serious consideration. Veterinary medicine has advanced dramatically (ACL surgery, cancer treatment, MRI imaging, and emergency care are now routine for pets), but the costs reflect that advancement. A single ACL repair or a course of cancer treatment for a dog can cost thousands of dollars. Even common conditions like ear infections, allergies, and digestive issues add up across a pet's lifetime. Pet insurance works best when purchased while your pet is young and healthy, before any conditions develop that would be classified as pre-existing. Pet insurance ensures you can say yes to recommended treatment without hesitation. We work with multiple pet insurance carriers to match your pet's breed, age, and your budget to the right plan.",
     "what_it_covers": [
       "Accidents: broken bones, lacerations, poisoning, foreign body ingestion, and bite wounds",
       "Illnesses: cancer, diabetes, infections, digestive disorders, heart disease, and allergies",
@@ -439,11 +439,11 @@
       "Food, supplements, and over-the-counter medications",
       "Pre-existing behavioral conditions"
     ],
-    "cost_narrative": "Pet insurance typically costs $30–$80 per month for dogs and $20–$50 per month for cats, with the wide range reflecting differences in breed, age, coverage level, deductible, and reimbursement percentage. A young mixed-breed dog with a $500 annual deductible and 80% reimbursement might cost $35–$45 per month, while an older purebred large-breed dog with a lower deductible runs higher. The three biggest cost levers are your deductible (typically $100–$1,000 annual), reimbursement percentage (70%, 80%, or 90%), and annual limit ($5,000 to unlimited). We help pet owners find the balance between monthly premium and out-of-pocket costs that makes sense for their situation.",
+    "cost_narrative": "Pet insurance premiums vary with your pet's breed and age, the coverage level, the deductible, and the reimbursement percentage. A young mixed-breed dog usually costs less to insure than an older large-breed purebred. The three biggest cost levers are your annual deductible, your reimbursement percentage, and your annual limit. We help pet owners find the balance between monthly premium and out-of-pocket costs that makes sense for their situation.",
     "faqs": [
       {
         "question": "Is pet insurance actually worth the cost?",
-        "answer": "For most pet owners, the math works in your favor over a pet's lifetime. The average dog owner spends $4,500–$10,000 on veterinary care over their dog's life, with costs heavily concentrated in the first year (puppy care) and the last few years (chronic conditions and end-of-life care). A single emergency (a foreign body surgery, a cancer diagnosis, or an accident) can cost $3,000–$10,000 in one event. Pet insurance turns that unpredictable financial risk into a predictable monthly cost. It is most valuable for owners of breeds prone to expensive conditions and for anyone who would struggle with a surprise multi-thousand-dollar vet bill."
+        "answer": "For many pet owners, insurance makes the cost of care predictable. Veterinary costs tend to be highest in the first year (puppy care) and the last few years (chronic conditions and end-of-life care), and a single emergency, such as a foreign body surgery, a cancer diagnosis, or an accident, can cost thousands of dollars at once. Pet insurance turns that unpredictable financial risk into a predictable monthly cost. It is most valuable for owners of breeds prone to expensive conditions and for anyone who would struggle with a surprise multi-thousand-dollar vet bill."
       },
       {
         "question": "When is the best time to enroll my pet?",

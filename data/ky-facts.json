@@ -1,0 +1,769 @@
+{
+  "_doc": "Kentucky facts for the product pages ('If you live in Kentucky' blocks, COPY-13 / BEN-14) and the Kentucky rules table on answer-first hubs (AEO-08). Every sentence cites a primary source (Kentucky statute text on apps.legislature.ky.gov, a Kentucky Department of Insurance document, the eCFR or FEMA), read on checked_on. scripts/lib/ky-facts.js validates this file (tests/ky-facts.test.js) and renders it. HELD for licensed review (owner rule 10/02): set review.reviewer (a data/team.json slug), review.reviewed_on and review.signoff_ref (and a hub's answer_first reviewed_by, reviewed_on and signoff_ref in landing-pages.json) only on a licensed P&C agent's written approval; no reviewer line renders without all three. A page may set heading and ask_where (e.g. the landlord page: where the rental property is). Each hub rule has a scope, kentucky or federal, and its sources must be on that scope's hosts; the hub table's title and a 'Federal rule' label follow the scope. scripts/build.js runs the validator: an error (a missing or non-primary source, Medicare or Medicaid wording, a life or health page, a reviewer without a sign-off, a future date, a rule labelled with the wrong scope) refuses the build; a warning (an unused fact or rule, answer length, style) is printed and fails CI only (tests/ky-facts.test.js). No /health/ page, no Medicare or Medicaid sentence, no figure without a source.",
+  "checked_on": "2026-12-09",
+  "review": {
+    "reviewer": null,
+    "reviewed_on": null,
+    "signoff_ref": null
+  },
+  "sources": {
+    "krs-304.39-020": {
+      "cite": "KRS 304.39-020",
+      "title": "Definitions for the Motor Vehicle Reparations Act",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854"
+    },
+    "krs-304.39-040": {
+      "cite": "KRS 304.39-040",
+      "title": "Obligation to pay basic reparation benefits; motorcycle options",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30027"
+    },
+    "krs-304.39-060": {
+      "cite": "KRS 304.39-060",
+      "title": "Acceptance or rejection of partial abolition of tort liability",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030"
+    },
+    "krs-304.39-080": {
+      "cite": "KRS 304.39-080",
+      "title": "Security covering motor vehicle",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032"
+    },
+    "krs-304.39-110": {
+      "cite": "KRS 304.39-110",
+      "title": "Required minimum tort liability insurance",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758"
+    },
+    "krs-304.39-130": {
+      "cite": "KRS 304.39-130",
+      "title": "Basic weekly limit on benefits for certain losses",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855"
+    },
+    "krs-304.39-320": {
+      "cite": "KRS 304.39-320",
+      "title": "Underinsured motorist coverage",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54466"
+    },
+    "krs-304.20-020": {
+      "cite": "KRS 304.20-020",
+      "title": "Uninsured vehicle coverage",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815"
+    },
+    "krs-304.20-042": {
+      "cite": "KRS 304.20-042",
+      "title": "Termination or refusal to issue insurance due to credit history prohibited",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40553"
+    },
+    "krs-304.20-047": {
+      "cite": "KRS 304.20-047",
+      "title": "Cancellation, nonrenewal, or premium increase because of simple coverage inquiry prohibited",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40551"
+    },
+    "krs-304.20-300": {
+      "cite": "KRS 304.20-300",
+      "title": "Purpose and application of KRS 304.20-320 to 304.20-350",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29501"
+    },
+    "krs-304.20-320": {
+      "cite": "KRS 304.20-320",
+      "title": "Declinations, cancellations, nonrenewals, terminations, notice of premium",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29503"
+    },
+    "krs-91a.080": {
+      "cite": "KRS 91A.080",
+      "title": "License tax on insurance companies",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=43399"
+    },
+    "ky-doi-bulletin-2026-02": {
+      "cite": "Kentucky DOI Bulletin 2026-02",
+      "title": "2026-2027 Kentucky Local Government Premium Tax",
+      "url": "https://insurance.ky.gov/ppc/Documents/bulletin%202026-02%20lgpt.pdf"
+    },
+    "krs-381.9103": {
+      "cite": "KRS 381.9103",
+      "title": "Application of the Kentucky Condominium Act",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40008"
+    },
+    "krs-381.9187": {
+      "cite": "KRS 381.9187",
+      "title": "Condominium association insurance",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40014"
+    },
+    "krs-381.885": {
+      "cite": "KRS 381.885",
+      "title": "Insurance (Horizontal Property Law)",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=35514"
+    },
+    "krs-235.300": {
+      "cite": "KRS 235.300",
+      "title": "Civil liability for negligent operation of a boat",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=11079"
+    },
+    "krs-198b.668": {
+      "cite": "KRS 198B.668",
+      "title": "HVAC contractor insurance requirements",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46948"
+    },
+    "krs-227a.060": {
+      "cite": "KRS 227A.060",
+      "title": "Electrical contractor licensure",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55092"
+    },
+    "krs-318.030": {
+      "cite": "KRS 318.030",
+      "title": "Plumbing license and general liability insurance",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=31186"
+    },
+    "krs-342.012": {
+      "cite": "KRS 342.012",
+      "title": "Business owners' election to be covered",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44523"
+    },
+    "krs-342.340": {
+      "cite": "KRS 342.340",
+      "title": "Employer to insure or provide security",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=43318"
+    },
+    "krs-342.630": {
+      "cite": "KRS 342.630",
+      "title": "Coverage of employers",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533"
+    },
+    "krs-342.650": {
+      "cite": "KRS 342.650",
+      "title": "Exemptions of particular classes of employees",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51336"
+    },
+    "krs-342.990": {
+      "cite": "KRS 342.990",
+      "title": "Workers' compensation penalties",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607"
+    },
+    "krs-281.010": {
+      "cite": "KRS 281.010",
+      "title": "Definitions for chapter (motor carriers)",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56537"
+    },
+    "krs-281.605": {
+      "cite": "KRS 281.605",
+      "title": "Exemption of motor vehicles used for certain purposes",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53171"
+    },
+    "krs-281.630": {
+      "cite": "KRS 281.630",
+      "title": "Motor carrier certificates issued by the Department of Vehicle Regulation",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56533"
+    },
+    "krs-281.655": {
+      "cite": "KRS 281.655",
+      "title": "Motor carrier bonds or insurance policies",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55499"
+    },
+    "cfr-49-387.9": {
+      "cite": "49 CFR 387.9",
+      "title": "Financial responsibility, minimum levels (FMCSA)",
+      "url": "https://www.ecfr.gov/current/title-49/section-387.9"
+    },
+    "fema-flood-insurance": {
+      "cite": "FEMA: Flood insurance",
+      "title": "Flood insurance (FEMA)",
+      "url": "https://www.fema.gov/flood-insurance"
+    },
+    "fema-know-your-risk": {
+      "cite": "FEMA: Know your flood risk",
+      "title": "Know your risk: homeowners and renters (FEMA)",
+      "url": "https://www.fema.gov/flood-maps/products-tools/know-your-risk/homeowners-renters"
+    },
+    "fema-msc": {
+      "cite": "FEMA Flood Map Service Center",
+      "title": "FEMA Flood Map Service Center",
+      "url": "https://msc.fema.gov/portal/home"
+    }
+  },
+  "facts": {
+    "auto-security": {
+      "text": "Kentucky requires the owner or operator of a vehicle registered in Kentucky, or driven here with the owner's permission, to keep liability coverage and personal injury protection (PIP, which the law calls basic reparation benefits) in force at all times, through an insurance policy or approved self-insurance.",
+      "sources": [
+        {
+          "src": "krs-304.39-080",
+          "pin": "(5)"
+        }
+      ]
+    },
+    "auto-minimums": {
+      "text": "Kentucky's minimum auto liability coverage is $25,000 for bodily injury to one person, $50,000 for bodily injury to everyone hurt in one accident and $25,000 for property damage (25/50/25), or a single limit of $60,000 per accident.",
+      "sources": [
+        {
+          "src": "krs-304.39-110",
+          "pin": "(1)(a)"
+        }
+      ]
+    },
+    "cauto-ky-certificate": {
+      "text": "That minimum is not enough for a motor carrier. In Kentucky a motor carrier is anyone running a vehicle on the highway to carry passengers or property, privately or for hire, so a business hauling its own goods can be one. A motor carrier needs a certificate from the Department of Vehicle Regulation and must keep approved insurance on file with the department before the certificate is issued or renewed.",
+      "sources": [
+        {
+          "src": "krs-281.010",
+          "pin": "(34)"
+        },
+        {
+          "src": "krs-281.630",
+          "pin": "(1), (3)(a)"
+        },
+        {
+          "src": "krs-281.655",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "cauto-ky-exemptions": {
+      "text": "Some uses are exempt from those certificate and insurance rules, though not from safety rules. Examples include vehicles used only to carry a farmer's own farm products from the farm to market, and a business's vehicles carrying goods it owns for sale, lease or rent when that hauling is a side part of a main business other than trucking.",
+      "sources": [
+        {
+          "src": "krs-281.605",
+          "pin": "(2)(a), (5)"
+        }
+      ]
+    },
+    "cauto-ky-minimums": {
+      "text": "Kentucky sets those carriers' minimums by vehicle type. A vehicle hauling property, for example, needs at least $100,000 per person and $50,000 for property damage, with $300,000 per accident up to 18,000 pounds gross weight and $600,000 above that. The Transportation Cabinet may also apply the federal minimums.",
+      "sources": [
+        {
+          "src": "krs-281.655",
+          "pin": "(4), (11)"
+        }
+      ]
+    },
+    "auto-pip": {
+      "text": "PIP pays up to $10,000 per person per accident for economic loss, such as medical bills and lost wages, no matter who caused the accident.",
+      "sources": [
+        {
+          "src": "krs-304.39-020",
+          "pin": "(2), (5)"
+        },
+        {
+          "src": "krs-304.39-040",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "auto-pip-weekly": {
+      "text": "PIP pays at most $500 a week for lost wages, for replacement services (paying someone for household work you can't do while hurt) and for survivors' losses after a death. This weekly limit applies to policies issued or renewed on or after July 15, 2026.",
+      "sources": [
+        {
+          "src": "krs-304.39-130",
+          "pin": ""
+        }
+      ]
+    },
+    "auto-tort": {
+      "text": "You can reject Kentucky's limits on your right to sue (the tort limitation) by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits.",
+      "sources": [
+        {
+          "src": "krs-304.39-060",
+          "pin": "(4), (5), (7), (8)"
+        }
+      ]
+    },
+    "auto-um": {
+      "text": "A policy on a vehicle registered or principally garaged in Kentucky must include uninsured motorist coverage at the bodily injury limits the law sets ($25,000 per person, $50,000 per accident) unless a named insured rejects it in writing. Your insurer must also make underinsured motorist coverage available if you ask for it.",
+      "sources": [
+        {
+          "src": "krs-304.20-020",
+          "pin": "(1)"
+        },
+        {
+          "src": "krs-304.39-320",
+          "pin": "(2)"
+        }
+      ]
+    },
+    "coverage-inquiry": {
+      "text": "An insurer can't cancel, refuse to renew or raise the premium on an auto or homeowners policy only because you asked a question about your coverage that doesn't report a claim.",
+      "sources": [
+        {
+          "src": "krs-304.20-047",
+          "pin": ""
+        }
+      ]
+    },
+    "credit-history": {
+      "text": "An insurer can't refuse, cancel or decline to renew your personal property or casualty coverage solely because of your credit history (or lack of one), or because of events that hurt your credit such as a serious illness or injury, the death of a spouse, child or parent, divorce, identity theft, or losing your job involuntarily for three months or more.",
+      "sources": [
+        {
+          "src": "krs-304.20-042",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "pc-nonrenew": {
+      "text": "If your insurer decides not to renew your policy, it must mail or deliver written notice with its specific reasons at least 75 days before the policy period ends.",
+      "sources": [
+        {
+          "src": "krs-304.20-320",
+          "pin": "(3)(a)"
+        }
+      ]
+    },
+    "pc-cancel": {
+      "text": "Once a policy has been in force more than 60 days, the insurer must give you at least 75 days' written notice, with its reasons, before cancelling it, or 14 days if the cancellation is for unpaid premium.",
+      "sources": [
+        {
+          "src": "krs-304.20-320",
+          "pin": "(2)(a), (2)(b)"
+        }
+      ]
+    },
+    "pc-increase": {
+      "text": "To raise your renewal premium by more than 25% for the same coverage and risk, the insurer must send notice of the new premium at least 75 days before the policy period ends.",
+      "sources": [
+        {
+          "src": "krs-304.20-320",
+          "pin": "(4)"
+        }
+      ]
+    },
+    "local-premium-tax": {
+      "text": "Kentucky cities and counties can tax the insurance premiums collected on risks located inside their limits, at a rate each one sets by ordinance. The Department of Insurance publishes the rates each year.",
+      "sources": [
+        {
+          "src": "krs-91a.080",
+          "pin": "(1), (3)"
+        },
+        {
+          "src": "ky-doi-bulletin-2026-02",
+          "pin": ""
+        }
+      ]
+    },
+    "condo-association": {
+      "text": "In a Kentucky condominium created after January 1, 2011, the association must keep property insurance on the common elements and liability insurance covering the common elements, to the extent it is reasonably available.",
+      "sources": [
+        {
+          "src": "krs-381.9103",
+          "pin": "(1)"
+        },
+        {
+          "src": "krs-381.9187",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "condo-unit-owner": {
+      "text": "Under that law, each unit owner is an insured under the association's liability policy for their interest in the common elements, and the association's policy doesn't stop you from buying your own.",
+      "sources": [
+        {
+          "src": "krs-381.9187",
+          "pin": "(3)(a), (5)"
+        }
+      ]
+    },
+    "condo-older": {
+      "text": "In a condominium created before 2011 under Kentucky's earlier condominium law, the council of co-owners may buy insurance for the property, and each co-owner keeps the right to insure their own unit.",
+      "sources": [
+        {
+          "src": "krs-381.885",
+          "pin": ""
+        },
+        {
+          "src": "krs-381.9103",
+          "pin": "(5)"
+        }
+      ]
+    },
+    "umbrella-pain-suffering": {
+      "text": "Kentucky's no-fault law doesn't stop every lawsuit: a person you injure in a car accident can still sue you for pain and suffering once their medical expenses pass $1,000, or if the injury includes a broken bone, loss of a body part, permanent injury, permanent loss of a bodily function, permanent disfigurement or death.",
+      "sources": [
+        {
+          "src": "krs-304.39-060",
+          "pin": "(2)(b)"
+        }
+      ]
+    },
+    "umbrella-rejection": {
+      "text": "If you have filed a rejection of the tort limitation, a person you injure with a vehicle can claim full damages from you, including pain and suffering.",
+      "sources": [
+        {
+          "src": "krs-304.39-060",
+          "pin": "(7)"
+        }
+      ]
+    },
+    "motorcycle-security": {
+      "text": "For a motorcycle, the required security is liability coverage only: $25,000 for bodily injury to one person, $50,000 for bodily injury to everyone hurt in one accident and $25,000 for property damage, or a single limit of $60,000 per accident.",
+      "sources": [
+        {
+          "src": "krs-304.39-110",
+          "pin": "(1)(a), (3)"
+        }
+      ]
+    },
+    "motorcycle-options": {
+      "text": "Every insurer writing motorcycle liability in Kentucky must offer PIP (basic and added reparation benefits), uninsured motorist and underinsured motorist coverage as options on the policy.",
+      "sources": [
+        {
+          "src": "krs-304.39-040",
+          "pin": "(3)"
+        }
+      ]
+    },
+    "motorcycle-pip": {
+      "text": "A rider or passenger can't collect PIP benefits for a motorcycle injury unless that coverage was bought for the motorcycle or by the person who was hurt.",
+      "sources": [
+        {
+          "src": "krs-304.39-040",
+          "pin": "(4)"
+        }
+      ]
+    },
+    "motorcycle-tort": {
+      "text": "A motorcycle owner or operator can file a rejection of the tort limitation that applies only to the motorcycle, not to other vehicles.",
+      "sources": [
+        {
+          "src": "krs-304.39-060",
+          "pin": "(9)"
+        }
+      ]
+    },
+    "boat-operator": {
+      "text": "The operator of a boat is liable for injury or damage caused by operating it negligently.",
+      "sources": [
+        {
+          "src": "krs-235.300",
+          "pin": ""
+        }
+      ]
+    },
+    "boat-owner": {
+      "text": "An owner who isn't at the controls is liable only if aboard, or if the operator was using the boat on the owner's business or as the owner's employee. Kentucky also applies the family purpose doctrine to boats, as it does to cars.",
+      "sources": [
+        {
+          "src": "krs-235.300",
+          "pin": ""
+        }
+      ]
+    },
+    "gl-hvac": {
+      "text": "An HVAC contractor must carry at least $500,000 of general liability insurance and $300,000 of property damage insurance from an insurer licensed and approved by the Department of Insurance, and no HVAC license is valid without it.",
+      "sources": [
+        {
+          "src": "krs-198b.668",
+          "pin": "(1), (4)"
+        }
+      ]
+    },
+    "gl-electrical": {
+      "text": "To be licensed as an electrical contractor, an applicant must show a general liability policy of at least $1,000,000 and proof of compliance with workers' compensation and unemployment insurance laws.",
+      "sources": [
+        {
+          "src": "krs-227a.060",
+          "pin": "(1)(c)"
+        }
+      ]
+    },
+    "gl-plumbing": {
+      "text": "A plumber or plumbing business must carry at least $250,000 of general liability insurance (this doesn't apply to an employee of a plumbing business) and show compliance with workers' compensation and unemployment insurance laws, and no license is valid without that insurance.",
+      "sources": [
+        {
+          "src": "krs-318.030",
+          "pin": "(2)"
+        }
+      ]
+    },
+    "cauto-federal": {
+      "text": "Under federal rules, a for-hire carrier hauling non-hazardous freight across state lines in a vehicle rated at 10,001 pounds or more must carry at least $750,000 in public liability coverage.",
+      "sources": [
+        {
+          "src": "cfr-49-387.9",
+          "pin": ""
+        }
+      ]
+    },
+    "wc-employers": {
+      "text": "Kentucky's workers' compensation law covers any employer with one or more employees in Kentucky, except an employer engaged solely in agriculture.",
+      "sources": [
+        {
+          "src": "krs-342.630",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "wc-insure": {
+      "text": "Each such employer must insure through a company authorized to write workers' compensation in Kentucky, or prove to the commissioner of workers' claims that it can pay benefits directly and post the security the commissioner requires.",
+      "sources": [
+        {
+          "src": "krs-342.340",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "wc-owners": {
+      "text": "Business owners, qualified partners and qualified LLC members aren't covered as employees unless they choose to be, through an endorsement on the policy.",
+      "sources": [
+        {
+          "src": "krs-342.012",
+          "pin": "(1), (2)"
+        }
+      ]
+    },
+    "wc-exempt": {
+      "text": "Exempt workers include people employed in agriculture and a domestic worker in a private home whose employer has fewer than two full-time domestic employees.",
+      "sources": [
+        {
+          "src": "krs-342.650",
+          "pin": "(1), (5)"
+        }
+      ]
+    },
+    "wc-penalty": {
+      "text": "An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense.",
+      "sources": [
+        {
+          "src": "krs-342.990",
+          "pin": "(7)(c)"
+        }
+      ]
+    }
+  },
+  "pages": {
+    "/personal/auto": {
+      "facts": [
+        "auto-security",
+        "auto-minimums",
+        "auto-pip",
+        "auto-pip-weekly",
+        "auto-tort",
+        "auto-um",
+        "coverage-inquiry"
+      ]
+    },
+    "/personal/home": {
+      "facts": [
+        "pc-nonrenew",
+        "pc-cancel",
+        "pc-increase",
+        "coverage-inquiry",
+        "credit-history"
+      ],
+      "note": {
+        "text": "The notice rules above don't apply to auto liability policies or to policies written through a residual market plan.",
+        "sources": [
+          {
+            "src": "krs-304.20-300",
+            "pin": "(2)"
+          }
+        ]
+      }
+    },
+    "/personal/renters": {
+      "facts": [
+        "pc-nonrenew",
+        "pc-cancel",
+        "credit-history"
+      ],
+      "note": {
+        "text": "The notice rules above don't apply to auto liability policies or to policies written through a residual market plan.",
+        "sources": [
+          {
+            "src": "krs-304.20-300",
+            "pin": "(2)"
+          }
+        ]
+      }
+    },
+    "/personal/condo": {
+      "facts": [
+        "condo-association",
+        "condo-unit-owner",
+        "condo-older",
+        "pc-nonrenew"
+      ],
+      "note": {
+        "text": "The notice rules above don't apply to auto liability policies or to policies written through a residual market plan.",
+        "sources": [
+          {
+            "src": "krs-304.20-300",
+            "pin": "(2)"
+          }
+        ]
+      }
+    },
+    "/personal/landlord": {
+      "heading": "If your rental property is in Kentucky",
+      "ask_where": "where the property is",
+      "facts": [
+        "pc-nonrenew",
+        "pc-cancel",
+        "pc-increase",
+        "local-premium-tax"
+      ],
+      "note": {
+        "text": "The notice rules above don't apply to auto liability policies or to policies written through a residual market plan.",
+        "sources": [
+          {
+            "src": "krs-304.20-300",
+            "pin": "(2)"
+          }
+        ]
+      }
+    },
+    "/personal/umbrella": {
+      "facts": [
+        "auto-minimums",
+        "umbrella-pain-suffering",
+        "umbrella-rejection"
+      ]
+    },
+    "/personal/motorcycle": {
+      "facts": [
+        "motorcycle-security",
+        "motorcycle-options",
+        "motorcycle-pip",
+        "motorcycle-tort"
+      ]
+    },
+    "/personal/boat": {
+      "facts": [
+        "boat-operator",
+        "boat-owner"
+      ]
+    },
+    "/commercial/general-liability": {
+      "facts": [
+        "gl-hvac",
+        "gl-electrical",
+        "gl-plumbing"
+      ]
+    },
+    "/commercial/commercial-auto": {
+      "facts": [
+        "auto-security",
+        "auto-minimums",
+        "cauto-ky-certificate",
+        "cauto-ky-minimums",
+        "cauto-ky-exemptions",
+        "cauto-federal"
+      ]
+    },
+    "/commercial/workers-compensation": {
+      "facts": [
+        "wc-employers",
+        "wc-insure",
+        "wc-owners",
+        "wc-exempt",
+        "wc-penalty"
+      ]
+    },
+    "/commercial/commercial-property": {
+      "facts": [
+        "pc-nonrenew",
+        "pc-cancel",
+        "pc-increase",
+        "local-premium-tax"
+      ],
+      "note": {
+        "text": "The notice rules above don't apply to auto liability policies or to policies written through a residual market plan.",
+        "sources": [
+          {
+            "src": "krs-304.20-300",
+            "pin": "(2)"
+          }
+        ]
+      }
+    }
+  },
+  "hub_rules": {
+    "auto-liability": {
+      "coverage": "Auto liability",
+      "scope": "kentucky",
+      "rule": "At least 25/50/25: $25,000 per person and $50,000 per accident for bodily injury, plus $25,000 for property damage (or a $60,000 single limit).",
+      "sources": [
+        {
+          "src": "krs-304.39-110",
+          "pin": "(1)(a)"
+        }
+      ]
+    },
+    "pip": {
+      "coverage": "Personal injury protection (PIP)",
+      "scope": "kentucky",
+      "rule": "Required. Pays up to $10,000 per person per accident for medical bills, lost wages and other economic loss, whoever caused the accident. On policies issued or renewed since July 15, 2026, lost wages are capped at $500 a week.",
+      "sources": [
+        {
+          "src": "krs-304.39-080",
+          "pin": "(5)"
+        },
+        {
+          "src": "krs-304.39-020",
+          "pin": "(2), (5)"
+        },
+        {
+          "src": "krs-304.39-130",
+          "pin": ""
+        }
+      ]
+    },
+    "uninsured-motorist": {
+      "coverage": "Uninsured and underinsured motorist",
+      "scope": "kentucky",
+      "rule": "Uninsured motorist is included at the minimum bodily injury limits unless you reject it in writing. Underinsured motorist is available on request.",
+      "sources": [
+        {
+          "src": "krs-304.20-020",
+          "pin": "(1)"
+        },
+        {
+          "src": "krs-304.39-320",
+          "pin": "(2)"
+        }
+      ]
+    },
+    "flood": {
+      "coverage": "Flood",
+      "scope": "federal",
+      "rule": "Most home policies don't cover flood. A home or business in a high-risk zone (one starting with A or V) with a mortgage from a government-backed lender must have flood insurance. An NFIP policy usually takes 30 days to start.",
+      "sources": [
+        {
+          "src": "fema-flood-insurance",
+          "pin": ""
+        },
+        {
+          "src": "fema-know-your-risk",
+          "pin": ""
+        },
+        {
+          "src": "fema-msc",
+          "pin": ""
+        }
+      ]
+    },
+    "workers-comp": {
+      "coverage": "Workers' compensation",
+      "scope": "kentucky",
+      "rule": "Required for an employer with one or more employees in Kentucky, unless the employer is engaged solely in agriculture.",
+      "sources": [
+        {
+          "src": "krs-342.630",
+          "pin": "(1)"
+        }
+      ]
+    },
+    "contractor-licenses": {
+      "coverage": "Contractor licenses",
+      "scope": "kentucky",
+      "rule": "General liability needed to hold a state license: HVAC $500,000 (plus $300,000 property damage), electrical contractor $1,000,000, plumbing $250,000.",
+      "sources": [
+        {
+          "src": "krs-198b.668",
+          "pin": "(1)"
+        },
+        {
+          "src": "krs-227a.060",
+          "pin": "(1)(c)"
+        },
+        {
+          "src": "krs-318.030",
+          "pin": "(2)(a)"
+        }
+      ]
+    }
+  }
+}
