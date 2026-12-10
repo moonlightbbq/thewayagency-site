@@ -110,6 +110,24 @@ describe('the hero is visible from the first painted frame', () => {
   });
 });
 
+describe('TEMPORARY (D1): the home hero box stays as it was while hero-cta-v2 runs', () => {
+  // The shared .hero__content gained width:100% (left-edge alignment, DES-05). In the
+  // flex .hero that moves the home hero from centred to the left edge at desktop, and
+  // with it both arms of the live A/B test (integration review round 1). The hold puts
+  // the home hero's box back; remove it with the D1 fade hold.
+  const HOLD = '.hero:has([data-ab-test="hero-cta"]) .hero__content';
+  test('a top-level rule gives the held hero width:auto and nothing else', () => {
+    const own = rules(read('src/css/components.css')).filter((r) => r.prelude === HOLD);
+    assert.equal(own.length, 1, `expected one ${HOLD} rule`);
+    assert.equal(own[0].media, '', 'the hold applies at every width');
+    assert.equal(own[0].body.replace(/\s+/g, ''), 'width:auto');
+  });
+  test('the shared rule still sets width:100% (the hold is needed only while it does)', () => {
+    const base = rules(read('src/css/components.css')).filter((r) => !r.media && r.prelude === '.hero__content');
+    assert.ok(base.some((r) => /(^|;)\s*width\s*:\s*100%/.test(r.body)), 'if .hero__content no longer sets width:100%, drop the hold');
+  });
+});
+
 describe('reduced motion never delays content', () => {
   for (const file of ['src/css/components.css', 'src/css/leadgen.css']) {
     test(`${file}: the reduced-motion block sets animation-delay:0s and never animation:none`, () => {

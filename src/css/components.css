@@ -101,6 +101,10 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
    both motion modes (see the reduced-motion block at the end of this file). Remove both
    rules together with the 'hero-cta-v2' entry in src/js/app.js. */
 .hero__actions:has([data-ab-test="hero-cta"]){opacity:0;animation:fadeUp .6s ease .8s forwards}
+/* TEMPORARY with the D1 rule above: while hero-cta-v2 runs, the homepage hero keeps
+   its old box (no width:100%), so at desktop it stays centred and the test's buttons do
+   not move mid-test. Remove together with the rule above. */
+.hero:has([data-ab-test="hero-cta"]) .hero__content{width:auto}
 .hero__accent{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 40%,var(--green) 100%);z-index:2}
 .hero__title-accent{color:var(--cyan)}
 .hero--compact .hero__content{padding:var(--space-3xl) var(--gutter)}
