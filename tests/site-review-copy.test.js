@@ -237,12 +237,15 @@ describe('facts batch, review round 1', () => {
     assert.doesNotMatch(html, /filed with the state/);
     // Integration review round 2: no channel-parity claim (some carriers price agency and direct business separately).
     assert.doesNotMatch(html, /whether you buy|Same carrier, same premium/);
-    const scoped = 'The carrier sets the premium, and we add no fee for our help.';
+    // Integration review round 3: no flat "No." either (that is the same channel claim).
+    const scoped = 'We add no fee for our help. The carrier sets the premium,';
     assert.ok(text(mainOf(html)).includes(scoped), 'visible answer');
     const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
       .find((j) => j['@type'] === 'FAQPage');
     const answer = faq.mainEntity.find((q) => /cost more to use an independent agent/.test(q.name)).acceptedAnswer.text;
     assert.ok(answer.includes(scoped), 'JSON-LD answer');
+    assert.doesNotMatch(answer, /^No\b/, 'JSON-LD answer opens with a flat "No."');
+    assert.doesNotMatch(text(mainOf(html)), /cost more to use an independent agent\?\s+No\./, 'visible answer opens with a flat "No."');
   });
 
   test('About case study (COPY-08): no savings figure, no "full market", no out-of-market city as the example', () => {
@@ -377,6 +380,29 @@ describe('facts batch, integration round', () => {
       assert.match(t, /As your agent, we help you choose coverage with /, slug);
     }
     for (const rel of ['index.html', 'about/index.html']) assert.doesNotMatch(text(built(rel)), /whether you buy|Same carrier, same premium/i, rel);
+  });
+
+  test('integration review round 3: no uninsured-rate or growth ranking on the hubs, no flat "No." cost answer, a plain contractor story', () => {
+    const hubs = { 'insurance/mt-washington-ky.html': 'because some drivers carry no insurance',
+      'insurance/louisville-ky.html': 'because some drivers carry no insurance',
+      'insurance/shepherdsville-ky.html': 'is a growing city with new construction along KY-44',
+      'insurance/fishers-in.html': 'Fishers sits in southern Hamilton County just northeast of Indianapolis.' };
+    for (const [rel, line] of Object.entries(hubs)) {
+      const t = text(built(rel)).replace(/&nbsp;/g, ' ');
+      assert.doesNotMatch(t, /rate of uninsured|fastest[- ]growing|heaviest traffic|above-average/i, rel);
+      assert.ok(t.includes(line), `${rel}: ${line}`);
+    }
+    const kb = read('knowledge-base.json');
+    const entries = (Array.isArray(kb) ? kb : kb.entries || Object.values(kb).flat()).filter((e) => e && /cost more to use an independent/i.test(e.question || ''));
+    assert.ok(entries.length >= 2, 'both knowledge-base cost answers found');
+    for (const e of entries) {
+      assert.doesNotMatch(e.answer, /^No\b/, e.id);
+      assert.doesNotMatch(e.answer, /commission/i, e.id);
+      assert.match(e.answer, /^We add no fee for our help\. The carrier sets the premium/, e.id);
+    }
+    const about = text(mainOf(built('about/index.html')));
+    assert.doesNotMatch(about, /dramatically better|hundreds of thousands|actually lower/);
+    assert.match(about, /We restructured his program\. The total premium came down and the gaps were closed\./);
   });
 
   test('"Mt. Washington" does not wrap: a no-break space in body text, the head and JSON-LD untouched', () => {

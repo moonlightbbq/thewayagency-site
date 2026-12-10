@@ -129,6 +129,13 @@ const RULES = Object.freeze([
       // highest-value purchases", "some of the highest accident rates".
       /\b(?:one|some) of the (?:higher|highest|lower|lowest)\b/gi,
       /\belevated\s+(?:[\w-]+\s+){0,2}rates?\b/gi,
+      // Integration review round 3: the same rankings in another word order
+      // ("the state's high rate of uninsured drivers", "Kentucky's above-average
+      // rate of uninsured drivers", "the fastest-growing community in the
+      // county", "one of Indiana's fastest-growing cities").
+      /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average|elevated|significant)\s+(?:rates?|share|percentage|numbers?)\s+of\s+uninsured\b/gi,
+      /\b(?:high|higher|above[- ]average|higher[- ]than[- ]average)\s+uninsured[- ](?:drivers?|motorists?)\s+rates?\b/gi,
+      /\b(?:[Tt]he|[A-Z][a-z]+(?:'s|’s))\s+fastest[- ]growing\b/g,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -155,11 +162,16 @@ const RULES = Object.freeze([
   },
   {
     id: 'channel-parity',
-    why: 'a premium is not the same through every channel for every carrier (some price their agency and direct business separately), so no page says it is "the same whether you buy" through us or direct; say the carrier sets the premium and we add no fee (integration review round 2); a failure in blog posts too',
+    why: 'a premium is not the same through every channel for every carrier (some price their agency and direct business separately), so no page says it is "the same whether you buy" through us or direct, or answers "Does it cost more?" with a flat "No."; say the carrier sets the premium and we add no fee (integration review rounds 2 and 3); a failure in blog posts too',
     patterns: [
       /\bsame\b[^.!?<]{0,40}\bwhether you buy\b/gi,
       /\bwhether you buy\b[^.!?<]{0,80}\bsame (?:premium|price|rate)\b/gi,
       /\bSame carrier, same premium\b/gi,
+      // Integration review round 3: a flat "No." under "Does it cost more ...?"
+      // says the same thing (never more than any other channel). Matches the
+      // question and its answer across HTML markup, FAQPage JSON-LD and the
+      // knowledge-base JSON, where only tags, keys and punctuation sit between them.
+      /\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
     ],
   },
   {

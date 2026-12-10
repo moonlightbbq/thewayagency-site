@@ -1688,7 +1688,7 @@
     {
       "id": "independent-agent-cost",
       "question": "Does it cost more to use an independent insurance agent?",
-      "answer": "No. The carrier sets the premium, and we add no fee for our help. The difference is that we shop multiple carriers and help you understand your coverage at no extra cost to you.",
+      "answer": "We add no fee for our help. The carrier sets the premium, and we shop multiple carriers for you and help you understand your coverage.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1987,7 +1987,7 @@
     {
       "id": "general-agent-cost",
       "question": "Does it cost more to use an independent insurance agent?",
-      "answer": "No. Independent agents are paid by the insurance carriers through commissions, not by you. The carrier sets the premium, and we add no fee for our help. The difference is that we do the shopping and comparison for you.",
+      "answer": "We add no fee for our help. The carrier sets the premium, and we do the shopping and comparison for you.",
       "category": "general",
       "product": null,
       "tags": [
