@@ -360,13 +360,13 @@ div.lob-card:hover{transform:none;box-shadow:none}
    three promises beside it; left-aligned, so the page stops repeating one centred block ── */
 .standard__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
 .standard__lead{position:relative;padding-top:var(--space-lg)}
-.standard__lead::before{content:'';position:absolute;top:0;left:0;width:72px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 50%,var(--green) 100%)}
+.standard__lead::before{content:'';position:absolute;top:0;left:0;width:72px;height:4px;border-radius:var(--radius-full);background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 50%,var(--green) 100%)}
 .standard__quote{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:var(--space-lg);text-wrap:balance}
 .standard__aside{font-size:var(--text-lg);color:var(--slate);margin:0}
 .standard__list-title{font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:var(--space-sm)}
 .standard__list{list-style:none;margin:0 0 var(--space-lg);padding:0}
 .standard__list li{font-size:var(--text-lg);font-weight:500;line-height:1.5;color:var(--navy);padding:var(--space-md) 0 var(--space-md) var(--space-lg);border-bottom:1px solid var(--border);position:relative}
-.standard__list li::before{content:'';position:absolute;left:0;top:calc(var(--space-md) + .6em);width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.standard__list li::before{content:'';position:absolute;left:0;top:calc(var(--space-md) + .6em);width:8px;height:8px;border-radius:var(--radius-full);background:var(--cyan)}
 .standard__links{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-xl);margin:0}
 .standard__links a{color:var(--navy);font-weight:600;font-size:var(--text-sm);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}
 .standard__links a:hover{color:var(--blue-dark)}
@@ -376,7 +376,7 @@ div.lob-card:hover{transform:none;box-shadow:none}
 .values-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl)}
 .values-list__item{border-top:2px solid var(--navy);padding-top:var(--space-md)}
 .values-list__title{font-size:var(--text-xl);margin-bottom:var(--space-sm)}
-.values-list__item p{font-size:var(--text-sm);color:var(--slate);font-weight:400;margin:0}
+.values-list__item p{font-size:var(--text-base);color:var(--slate);font-weight:400;margin:0}
 @media(max-width:900px){.values-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.values-list{grid-template-columns:1fr;gap:var(--space-lg)}}
 

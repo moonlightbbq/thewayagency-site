@@ -8,7 +8,7 @@
  *   stays at agency level ("An independent agency ... across Kentucky, Indiana, Ohio and
  *   Tennessee"), as on main; the Ohio wording is an owner decision (TRUST-03). Nobody is
  *   called a "local agent" (RW-D10, LOCAL-05; claims-scan local-agent rule). The subtitle
- *   names Owensboro, then Mt Washington, then every licensed state, in the same words as
+ *   names Owensboro, then Mt. Washington, then every licensed state, in the same words as
  *   the Areas heading, and its "Call or text us" is a tel + sms pair, so the first screen
  *   on a phone has something to tap (the strip's call/text item is hidden there and the
  *   sticky bar waits for a scroll). "shouldn't be confusing" and "one-size-fits-all" are
@@ -48,6 +48,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { findUnpairedTelLinks } = require('../scripts/lib/contact-pairing');
 const { licensedStates } = require('../scripts/lib/licensed-states');
 const { stateNamesText } = require('../scripts/lib/entity');
+const { renderContactPair, CONTACT_PAIR_MARKER } = require('../scripts/shared-templates');
 
 const HOME = read('src/pages/index.html');
 const ABOUT = read('src/pages/about/index.html');
@@ -74,7 +75,7 @@ const rule = (sel) => {
 };
 
 describe('BEN-02: the hero is the offer', () => {
-  const hero = between(HOME, /<section class="hero">/, '</section>');
+  const hero = between(HOME, /<section class="hero hero--home">/, '</section>');
   const h1 = textOf(between(hero, /<h1 /, '</h1>'));
   const sub = textOf(between(hero, /<p class="hero__subtitle"/, '</p>'));
 
@@ -120,17 +121,17 @@ describe('BEN-02: the hero is the offer', () => {
     assert.match(rule('.hero__contact'), /text-decoration:underline/);
   });
 
-  test('the subtitle names independent, Owensboro, then Mt Washington, then every licensed state, and call or text', () => {
+  test('the subtitle names independent, Owensboro, then Mt. Washington, then every licensed state, and call or text', () => {
     assert.match(sub, /\bindependent agency\b/);
-    const o = sub.indexOf('Owensboro'); const m = sub.indexOf('Mt Washington');
-    assert.ok(o > 0 && m > o, 'Owensboro leads, Mt Washington next');
+    const o = sub.indexOf('Owensboro'); const m = sub.indexOf('Mt. Washington');
+    assert.ok(o > 0 && m > o, 'Owensboro leads, Mt. Washington next');
     // The licensed-state wording is the site's usual list (owner decision pending): from data, never typed here,
     // in the Areas heading's style (no serial comma), so the page reads one way.
     const states = stateNamesText(licensedStates(), { oxford: false });
     assert.ok(sub.includes(states), `the subtitle names ${states}`);
     assert.ok(sub.indexOf(states) > m, 'the states come after the two priority towns');
     const areasH2 = textOf(between(HOME, /<h2 id="areas-we-serve-title">/, '</h2>'));
-    assert.ok(areasH2.includes(`Owensboro, Mt Washington and across ${states}`), 'same place list as the Areas heading');
+    assert.ok(areasH2.includes(`Owensboro, Mt. Washington and across ${states}`), 'same place list as the Areas heading');
     assert.match(sub, /\bCall or text us\b/);
   });
 
@@ -182,9 +183,11 @@ describe('BEN-02: the hero is the offer', () => {
   test('About\'s subtitle: the verb first, then the same place list as home (no serial comma, from data)', () => {
     const aboutSub = textOf(between(ABOUT, /<p class="hero__subtitle"/, '</p>'));
     const states = stateNamesText(licensedStates(), { oxford: false });
-    assert.equal(aboutSub, `We help families and businesses compare insurance companies and choose coverage they understand, in Owensboro, Mt Washington and across ${states}.`);
-    assert.ok(sub.includes(`Owensboro, Mt Washington and across ${states}`), 'home says the places the same way');
-    assert.match(between(ABOUT, /<p class="hero__subtitle"/, '</p>'), /Mt&nbsp;Washington/, 'Mt Washington never breaks across lines');
+    assert.equal(aboutSub, `We help families and businesses compare insurance companies and choose coverage they understand, in Owensboro, Mt. Washington and across ${states}.`);
+    assert.ok(sub.includes(`Owensboro, Mt. Washington and across ${states}`), 'home says the places the same way');
+    // The source writes "Mt. Washington" (COPY-18); the build's no-break rule keeps it on one line.
+    const { noBreakPlaceNames } = require('../scripts/lib/no-break-place-names');
+    assert.match(noBreakPlaceNames(`<body>${between(ABOUT, /<p class="hero__subtitle"/, '</p>')}</body>`), /Mt\.&nbsp;Washington/, 'Mt. Washington never breaks across lines');
   });
 
   test('"The Way insurance gets done" appears once, as the How-it-works heading', () => {
@@ -239,23 +242,27 @@ describe('VIS-05: one argument instead of three "why us" blocks', () => {
 
   test('the section order makes one argument: offer, proof, cover, places, how, standard, reviews, questions, ask', () => {
     const order = [
-      '<section class="hero">', '<!--render:proof:strip-->', '<section class="carriers">', 'class="lob-card lob-card--personal"',
+      '<section class="hero hero--home">', '<!--render:proof:strip-->', '<section class="carriers"', 'class="lob-card lob-card--personal"',
       'id="areas-we-serve"', 'aria-labelledby="how-it-works-title"', 'aria-labelledby="standard-title"',
       '<!--render:proof:reviews-->', 'class="faq-list"', '<section class="cta-banner">',
     ].map((needle) => [needle, HOME.indexOf(needle)]);
     for (const [needle, at] of order) assert.ok(at > 0, needle);
     for (let i = 1; i < order.length; i++) assert.ok(order[i][1] > order[i - 1][1], `${order[i - 1][0]} before ${order[i][0]}`);
-    assert.equal((main.match(/<section /g) || []).length, 8, 'carriers, cover, areas, how, standard, reviews, FAQ, banner');
+    // The hero sits inside <main> (A11Y-08: the skip link lands on the page title).
+    assert.equal((main.match(/<section /g) || []).length, 9, 'hero, carriers, cover, areas, how, standard, reviews, FAQ, banner');
   });
 
   test('the closing banner offers quote, call and text, with tel paired with sms on the agency number', () => {
     const banner = between(HOME, /<section class="cta-banner">/, '</section>');
     assert.match(banner, /href="\/intake\/"/);
-    assert.match(banner, /href="tel:\+15024135335"/);
-    assert.match(banner, /href="sms:\+15024135335"/);
-    assert.deepEqual(findUnpairedTelLinks(banner), []);
+    // Call and text come from the shared contact pair (VIS-15, UX-01): the build fills the marker.
+    assert.ok(banner.includes(CONTACT_PAIR_MARKER), 'the banner carries the shared call + text pair');
+    const filled = banner.replace(CONTACT_PAIR_MARKER, renderContactPair());
+    assert.match(filled, /href="tel:\+15024135335"/);
+    assert.match(filled, /href="sms:\+15024135335"/);
+    assert.deepEqual(findUnpairedTelLinks(filled), []);
     assert.match(banner, /class="cta-banner__actions btn-row"/, 'buttons stack at equal width on phones');
-    for (const svg of banner.match(/<svg[^>]*>/g)) assert.match(svg, /aria-hidden="true"/);
+    for (const svg of filled.match(/<svg[^>]*>/g) || []) assert.match(svg, /aria-hidden="true"/);
   });
 
   test('About: the values are text under a rule, with no icons in circles', () => {
@@ -304,7 +311,7 @@ describe('BEN-11: the conduct promise, from About, on home', () => {
 
 describe('house style in the new home copy', () => {
   const main = mainOf(HOME);
-  const hero = between(HOME, /<section class="hero">/, '</section>');
+  const hero = between(HOME, /<section class="hero hero--home">/, '</section>');
   const copy = textOf(hero) + ' ' + textOf(main);
 
   test('no em dashes, no exclamation marks, none of the banned phrases', () => {
@@ -343,7 +350,7 @@ describe('page source carries section markers, not review reasoning', () => {
   });
 
   test('the home and About heroes carry a plain marker', () => {
-    assert.match(between(HOME, /<section class="hero">/, '</section>'), /<!-- HERO \(BEN-02\) -->/);
+    assert.match(between(HOME, /<section class="hero hero--home">/, '</section>'), /<!-- HERO \(BEN-02\) -->/);
     assert.match(between(ABOUT, /<section class="hero"/, '</section>'), /<!-- HERO \(BEN-02\) -->/);
   });
 });

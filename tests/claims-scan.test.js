@@ -355,7 +355,7 @@ describe('claims scan: honest text passes', () => {
     }
     assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['claims-advocacy', 'hard']]);
   test('a competitor\'s local agents in a blog post is a warning, not a failure', () => {
-    const text = 'KFB has a physical office in Mt Washington with named local agents.';
+    const text = 'KFB has a physical office in Mt. Washington with named local agents.';
     assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['local-agent', 'soft']]);
     assert.deepEqual(scanText(text, 'src/pages/index.html').map((f) => [f.rule, f.severity]), [['local-agent', 'hard']]);
   });
