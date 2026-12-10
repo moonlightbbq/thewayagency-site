@@ -98,7 +98,7 @@ function renderIndustriesSection(ctx) {
   if (!inds.length) return '';
   return `
     <section class="section">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         <section class="link-block" data-links="industries" aria-labelledby="industries-we-insure-h">
           <h2 id="industries-we-insure-h">Industries we insure</h2>
           <ul class="link-list">${inds.map((i) => `<li><a href="/industries/${esc(i.slug)}">${esc(i.name)}</a></li>`).join('')}</ul>

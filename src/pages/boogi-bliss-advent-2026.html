@@ -15,7 +15,7 @@
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
   <link rel="preconnect" href="https://challenges.cloudflare.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/src/assets/images/partners/boogi-bliss-logo.webp" type="image/webp">
 
   <link rel="stylesheet" href="/src/css/base.css">
@@ -97,12 +97,12 @@
     @media (max-width:560px){ .bb-tag{ position:relative; right:auto; bottom:auto; display:table; margin:18px auto 0; transform:rotate(-2deg); } }
 
     .bb-body{ padding:40px 24px 30px; }
-    .bb-kicker{ margin:0 0 .9em; font-size:11.5px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--bb-gold-ink); }
+    .bb-kicker{ margin:0 0 .9em; font-size:11.5px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--bb-gold-ink); }
     /* Script glyphs rise above the line box and background-clip:text paints only
        inside it: the padding gives them room, the negative margins keep the spacing. */
     .bb-name{ display:inline-block; font-family:var(--bb-script); font-weight:400; line-height:1.05; color:var(--bb-pink);
       font-size:clamp(50px,14vw,104px); padding:.3em .2em .12em; margin:-.36em 0 -.16em; }
-    .bb-sub{ font-family:var(--bb-serif); font-weight:700; text-transform:uppercase; letter-spacing:.28em;
+    .bb-sub{ font-family:var(--bb-serif); font-weight:600; text-transform:uppercase; letter-spacing:.28em;
       font-size:clamp(15px,3vw,20px); color:var(--bb-berry); margin:0; }
 
     /* The twelve doors. Each is a button: tap to peek at the scoop inside. */
@@ -119,7 +119,7 @@
       box-shadow:0 0 0 1px rgba(122,31,69,.16), 0 6px 14px -8px rgba(122,31,69,.5); }
     .bb-door:nth-child(even) .bb-door__front{ background:repeating-linear-gradient(135deg,var(--bb-stripe) 0 10px,var(--bb-white) 10px 20px); }
     .bb-door__front b{ display:flex; align-items:center; justify-content:center; width:46%; aspect-ratio:1/1; border-radius:50%;
-      background:var(--bb-white); color:var(--bb-berry); font-family:var(--bb-serif); font-weight:700; font-size:clamp(17px,4.4vw,26px);
+      background:var(--bb-white); color:var(--bb-berry); font-family:var(--bb-serif); font-weight:600; font-size:clamp(17px,4.4vw,26px);
       box-shadow:0 0 0 2px var(--bb-gold-soft); font-variant-numeric:lining-nums; }
     .bb-door[data-open] .bb-door__front{ transform:rotateY(-108deg); }
     @media (prefers-reduced-motion:reduce){ .bb-door__front{ transition:none; } }
@@ -145,21 +145,21 @@
     .bb-count__wrap{ margin:0 0 26px; }
     .bb-count__wrap[hidden]{ display:none; }
     .bb-count{ display:flex; justify-content:center; gap:10px; }
-    .bb-count__label{ width:100%; text-align:center; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--bb-rose-ink); margin:0 0 8px; font-weight:700; }
+    .bb-count__label{ width:100%; text-align:center; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--bb-rose-ink); margin:0 0 8px; font-weight:600; }
     .bb-count__cell{ min-width:70px; padding:10px 8px 8px; border-radius:14px; text-align:center; background:var(--bb-white);
       box-shadow:0 0 0 1px var(--bb-line), 0 8px 18px -12px rgba(122,31,69,.45); }
-    .bb-count__cell b{ display:block; font-family:var(--bb-serif); font-weight:700; font-size:34px; line-height:1; color:var(--bb-berry); font-variant-numeric:tabular-nums lining-nums; }
+    .bb-count__cell b{ display:block; font-family:var(--bb-serif); font-weight:600; font-size:34px; line-height:1; color:var(--bb-berry); font-variant-numeric:tabular-nums lining-nums; }
     .bb-count__cell span{ display:block; margin-top:4px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--bb-ink-soft); }
 
     /* The prize, as a gift card */
     .bb-prize{ display:flex; align-items:center; gap:16px; margin:0 0 22px; padding:16px 18px; border-radius:16px; text-align:left;
       background:var(--bb-petal); box-shadow:inset 0 0 0 1px var(--bb-line); }
     .bb-prize__num{ flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; width:66px; height:66px; border-radius:50%;
-      background:var(--bb-white); box-shadow:0 0 0 2px var(--bb-gold-soft); color:var(--bb-berry); font-family:var(--bb-serif); font-weight:700; line-height:1; }
+      background:var(--bb-white); box-shadow:0 0 0 2px var(--bb-gold-soft); color:var(--bb-berry); font-family:var(--bb-serif); font-weight:600; line-height:1; }
     .bb-prize__num b{ font-size:30px; font-variant-numeric:lining-nums; }
     .bb-prize__num span{ font-family:'Montserrat',system-ui,sans-serif; font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; margin-top:2px; }
-    .bb-prize__k{ margin:0; font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--bb-rose-ink); font-weight:700; }
-    .bb-prize__v{ margin:3px 0 0; font-family:var(--bb-serif); font-weight:700; font-size:22px; color:var(--bb-berry); line-height:1.2; }
+    .bb-prize__k{ margin:0; font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--bb-rose-ink); font-weight:600; }
+    .bb-prize__v{ margin:3px 0 0; font-family:var(--bb-serif); font-weight:600; font-size:22px; color:var(--bb-berry); line-height:1.2; }
     .bb-prize__v small{ display:block; font-family:'Montserrat',system-ui,sans-serif; font-weight:500; font-size:12.5px; color:var(--bb-ink-soft); margin-top:3px; }
 
     .bb-includes{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0; margin:0 0 28px; }
@@ -170,7 +170,7 @@
     .bb-card{ position:relative; background:var(--bb-white); border-radius:22px; padding:30px 28px 30px;
       box-shadow:0 30px 70px -36px rgba(122,31,69,.45), 0 0 0 1px var(--bb-line); }
     .bb-card__title{ text-align:center; margin:0 0 20px; }
-    .bb-card__title h2{ margin:0; font-family:var(--bb-serif); font-weight:700; font-size:28px; color:var(--bb-berry); }
+    .bb-card__title h2{ margin:0; font-family:var(--bb-serif); font-weight:600; font-size:28px; color:var(--bb-berry); }
     .bb-card__title p{ margin:4px 0 0; font-size:13px; color:var(--bb-ink-soft); }
     .bb-card .form-group label{ color:var(--bb-ink-soft); font-size:12px; letter-spacing:.05em; }
     .bb-card input[type=text], .bb-card input[type=email], .bb-card input[type=tel], .bb-card textarea{
@@ -193,7 +193,7 @@
       background:var(--bb-blush); box-shadow:inset 0 0 0 1px #F1D3DF; font-size:13.5px; line-height:1.45; color:var(--bb-ink); cursor:pointer; }
     .bb-confirm input{ accent-color:var(--bb-pink-deep); width:17px; height:17px; margin:1px 0 0; flex:none; }
 
-    .bb-card .btn--primary{ position:relative; overflow:hidden; background:var(--bb-pink-deep); color:#fff; font-weight:700; letter-spacing:.08em;
+    .bb-card .btn--primary{ position:relative; overflow:hidden; background:var(--bb-pink-deep); color:#fff; font-weight:600; letter-spacing:.08em;
       border:0; border-radius:999px; box-shadow:0 12px 30px -12px rgba(185,40,94,.75); transition:transform .15s, background .2s; }
     .bb-card .btn--primary:hover{ transform:translateY(-2px); background:var(--bb-pink-darker); }
     .bb-card .btn--primary:disabled{ opacity:.75; transform:none; }
@@ -204,12 +204,12 @@
 
     .bb-success{ text-align:center; padding:var(--space-xl) var(--space-md); }
     .bb-success__mark{ display:inline-block; font-family:var(--bb-script); font-size:64px; line-height:1; color:var(--bb-pink); margin:-.25em 0 -.05em; padding:.3em .2em .1em; }
-    .bb-success h2{ margin:0 0 8px; font-family:var(--bb-serif); font-weight:700; font-size:30px; color:var(--bb-berry); }
+    .bb-success h2{ margin:0 0 8px; font-family:var(--bb-serif); font-weight:600; font-size:30px; color:var(--bb-berry); }
     .bb-success p{ margin:0 auto; max-width:42ch; font-size:15px; line-height:1.6; color:var(--bb-ink-soft); }
 
     .bb-ended{ text-align:center; color:var(--bb-ink); }
     .bb-ended p{ margin:0 0 14px; color:var(--bb-ink-soft); font-size:15px; line-height:1.55; }
-    .bb-ended .bb-ended__title{ font-family:var(--bb-serif); color:var(--bb-berry); font-weight:700; font-size:26px; }
+    .bb-ended .bb-ended__title{ font-family:var(--bb-serif); color:var(--bb-berry); font-weight:600; font-size:26px; }
     .bb-ended a{ color:var(--bb-pink-deep); }
     .bb-ended .bb-ended__actions a.btn{ color:#fff; background:var(--bb-pink-deep); border-radius:999px; }
     .bb-fine{ text-align:center; margin:14px 0 0; font-size:11.5px; color:var(--bb-ink-soft); }
@@ -219,7 +219,7 @@
     .bb-meet p{ margin:0 auto; max-width:50ch; font-size:13.5px; line-height:1.6; color:var(--bb-ink-soft); }
     .bb-meet strong{ color:var(--bb-berry); }
     .bb-meet a{ color:var(--bb-pink-deep); font-weight:600; }
-    .bb-meet__award{ display:inline-flex; align-items:center; gap:6px; margin:0 0 8px !important; font-size:11px !important; font-weight:700;
+    .bb-meet__award{ display:inline-flex; align-items:center; gap:6px; margin:0 0 8px !important; font-size:11px !important; font-weight:600;
       letter-spacing:.16em; text-transform:uppercase; color:var(--bb-gold-ink) !important; }
 
     details.bb-rules{ margin-top:var(--space-lg); border-top:1px solid var(--bb-line); padding-top:var(--space-lg); }

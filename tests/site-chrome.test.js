@@ -7,7 +7,7 @@
  * - A11Y-07: the footer licence / legal-entity line is legible.
  * - A11Y-05: one visible focus ring (--focus-ring: navy, white on every dark surface);
  *   no stylesheet suppresses the outline.
- * - The compliance pages repeat the components.css chrome block verbatim.
+ * - The compliance pages load base.css and components.css, so they share the chrome block.
  *
  * Reads src/, the shared templates and the build/ that `npm test` makes first.
  *
@@ -194,7 +194,7 @@ describe('footer licence line (A11Y-07)', () => {
 
 describe('focus indicators (A11Y-05)', () => {
   const css = read('src/css/components.css');
-  // The containers the chrome block turns white (components.css, mirrored by the compliance pages).
+  // The containers the chrome block turns white (components.css; the compliance pages load it).
   const DARK_LIST = ['.hero', '.section--navy', '.cta-banner', '.footer', '.nav__utility'];
 
   test('the sticky bar turns its ring white only where leadgen.css paints it navy (not on /404 or the compliance pages)', () => {
@@ -238,6 +238,12 @@ describe('focus indicators (A11Y-05)', () => {
     '.ff-hero': 'inside <main>, which sets --focus-ring to cyan on this dark page',
     '.bd-btn': 'the birthday page loads no components.css and sets its own gold ring',
     '.bd-cta': 'the birthday page loads no components.css; .bd-cta a and .bd-btn have its gold ring',
+    // The visual system (DES-06): one navy surface recipe for these; nothing focusable sits inside them.
+    '.lob-card': 'the card is the link; its ring sits on the light section around it',
+    '.step__number': 'a step number; nothing focusable inside',
+    '.icon-disc': 'a decorative icon disc; nothing focusable inside',
+    '.job-benefit__icon': 'a decorative icon; nothing focusable inside',
+    '.team-badge-principal': 'a role label; nothing focusable inside',
   };
   const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
   function cssSources() {
@@ -276,7 +282,8 @@ describe('focus indicators (A11Y-05)', () => {
         }
       }
     }
-    assert.ok(checked > 40, `${checked} dark rules checked`);
+    // About 25 since the compliance pages load components.css instead of carrying inline copies.
+    assert.ok(checked > 20, `${checked} dark rules checked`);
     assert.deepEqual(misses, [], 'dark surfaces without a light focus ring');
   });
 
@@ -329,15 +336,15 @@ describe('focus indicators (A11Y-05)', () => {
   });
 });
 
-describe('compliance pages repeat the chrome block (inline CSS, no components.css)', () => {
-  const block = /\/\* chrome:start[\s\S]*?\/\* chrome:end \*\//.exec(read('src/css/components.css'));
-  test('components.css has the block', () => assert.ok(block));
+describe('compliance pages load the shared sheets (the chrome block lives in components.css only)', () => {
+  test('components.css has the block', () => assert.ok(/\/\* chrome:start[\s\S]*?\/\* chrome:end \*\//.test(read('src/css/components.css'))));
   for (const n of COMPLIANCE) {
-    test(`${n}: same block, inside <head>`, () => {
+    test(`${n}: links base.css and components.css in <head>, no inline copy of the block`, () => {
       const html = read(`src/pages/${n}.html`);
-      const at = html.indexOf(block[0]);
-      assert.ok(at > 0, 'block copied verbatim');
-      assert.ok(at < html.indexOf('</head>'));
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/base\.css">/);
+      assert.match(head, /<link rel="stylesheet" href="\/src\/css\/components\.css">/);
+      assert.doesNotMatch(html, /chrome:start/, 'no inline copy left to drift');
     });
   }
 });

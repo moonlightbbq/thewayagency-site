@@ -160,15 +160,15 @@ describe('footer', () => {
 });
 
 describe('anchors and headings in CSS and templates', () => {
-  test('scroll-padding clears the fixed nav (base.css and the six compliance pages)', () => {
+  test('scroll-padding clears the fixed nav (base.css, which the six compliance pages load too)', () => {
     assert.match(read('src/css/base.css'), /html\{scroll-padding-top:calc\(var\(--nav-height\) \+ 16px\)\}/);
     for (const n of ['privacy', 'terms', 'disclosures', 'privacy-notice', 'ai-disclosure', 'information-security']) {
-      assert.match(read(`src/pages/${n}.html`), /html\{scroll-padding-top:calc\(var\(--nav-height\) \+ 16px\)\}/, n);
+      assert.match(read(`src/pages/${n}.html`), /<link rel="stylesheet" href="\/src\/css\/base\.css">/, n);
     }
   });
 
   test('/blog/ has an h2 between the h1 and the card h3s', () => {
-    assert.match(read('scripts/generate-blog.js'), /<h2 class="sr-only">All articles<\/h2>\s*<div class="grid grid--3" id="blogGrid">/);
+    assert.match(read('scripts/generate-blog.js'), /<h2 class="sr-only">All articles<\/h2>\s*<div class="grid grid--3 grid--flow" id="blogGrid">/);
   });
 
   test('the build adds aria-controls/aria-expanded to every menu toggle once', () => {

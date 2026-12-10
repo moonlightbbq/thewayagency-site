@@ -27,19 +27,19 @@
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': 'e74ddbf3cd7bb819fdef0a5ee31f97dfdf2a7c920dc641b20b4eacb4a6993394',
-  'bundling-home-auto.html': '6f85709f48e3729aac5757747b556521024a9a35aa10b22a4106535f2506fbd7',
-  'cyber-safety.html': '37f0fe9cb726e4a0fa3b23c0ee08e48e3100cad22d85c74483ea20faf0543dd3',
-  'earthquake-insurance.html': 'c385e55da9ee680db82ee24636f8a1a5495fdd462bd805d3f8496ffb7a227f9b',
-  'home-vs-landlord-insurance.html': 'c3682de14a3202c1362bbacafa3d0e23320b7641cd8a691de701cff0ceea9e75',
-  'index.html': 'f8f223b64f8e13b9ef885c9b7617d4bd0a9a7280769e6b78cb002baafe1787ef',
-  'landlord-insurance.html': '8033191a0629e5a4fb43353b21bba5cb7613d3bfde8517b3df06f0b6852b05b5',
-  'medicare-enrollment-guide.html': '8edbd6f2ef4d40f4f562004b1850250d9be95a17bf4f491ac8d7a296938c78b4',
-  'pet-insurance-guide.html': '33bdc5aae33289b2bf7e29608d32d28aacfb2dbce7ce2f4011e5cebac3bf100b',
-  'tornado-season.html': '72856954a6a65842b90d5e8eeae2d7111a0b43fcaa22ba746f7bd86e95a1784a',
-  'understanding-deductibles.html': 'e79b8ae3392e3ec22c4d8f0468d5c7b3f72f5c40a6e7d446b6e21836d70fbb01',
-  'winter-storm.html': 'ee74a2004cd8931e3258779d7e6f90ff7cd68434211ac548045d4c189525c705',
-  'workers-comp-kentucky.html': '51113a98d0f0e1c9d67c7ac045eb62706a1cd6fdb28fd304b1107bfe5e46ad2c',
+  'after-car-accident-kentucky.html': '50590317dcd409e8491b326685f3278d95ea7b9c69b7b043553d8b809dfe672e',
+  'bundling-home-auto.html': 'a03372c4d7c0188211ae5b93f812c5c4d0ebc94ed7c5075d30039d89332cbedd',
+  'cyber-safety.html': 'c7e4dcf4600e6c4cdc459b91de07361bf7883796ad01d4e576cb3f665515c852',
+  'earthquake-insurance.html': '2bec712dfe5d787a1936399c0f815643d444aef8979b0d2083412b54310dc9e6',
+  'home-vs-landlord-insurance.html': '5e6ddaa4836e6f306ad2f373bf35afd3777f8c0eacf5052b85d7d669750ed47f',
+  'index.html': '14b3863e69652da5fdf393ce187f2cc02a1a50a0cfe17b14966aab795c278257',
+  'landlord-insurance.html': '9d7681ca7ee4fe5f455b28f0093b24eaacef5ae884d719e69d0328b2b6bba90e',
+  'medicare-enrollment-guide.html': 'c9c511e92e105a289fa1996238cc4e80f5ede4951ccb2a1c173adf0d95ccac28',
+  'pet-insurance-guide.html': 'dcb5dbbb323e959d22e547c14ea7890636ba97165f9223c8ab818d5896ce6101',
+  'tornado-season.html': 'a8d4cc3be588461fc840b53a4ed1dd592f028eec07dcd4ab2f443e88b5a5be76',
+  'understanding-deductibles.html': 'e57b34134682ba2155b8d77ca3a4aa0c8450ee4dbce2e46534ec5567f242a35b',
+  'winter-storm.html': 'bcad236aac696eb0e16cb3a1f318ba4476862eb52bbeb941ee76b57e2060c94f',
+  'workers-comp-kentucky.html': 'cf9c42c41499acb9b7e9ddc9ae6d6c43f2807337daf645cf26d887c6a4c1e84e',
 });
 
 /** sha256 hex of a page's text, CRLF read as LF. */

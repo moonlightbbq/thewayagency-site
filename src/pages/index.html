@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- CSS -->
   
@@ -186,7 +186,7 @@
 
   <!-- ════════ HERO ════════ -->
   <main id="main">
-  <section class="hero">
+  <section class="hero hero--home">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
@@ -220,40 +220,47 @@
     </div>
 
     <!-- ════════ CARRIER LOGOS ════════ -->
-    <section class="carriers">
-      <p class="carriers__label">Insurance companies we're appointed with</p>
-      <div class="carriers__track" id="carrierTrack">
-        <!-- Two identical halves so translateX(-50%) loops seamlessly. Keep set A and set B in sync when editing. -->
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Adaptive</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Aegis</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Allstate</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">American Modern</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Chubb</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Foremost</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Grange</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Hagerty</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Liberty Mutual</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Obie</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Progressive</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Steadily</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">The Hartford</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Travelers</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Zurich</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Adaptive</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Aegis</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Allstate</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">American Modern</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Chubb</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Foremost</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Grange</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Hagerty</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Liberty Mutual</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Obie</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Progressive</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Steadily</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">The Hartford</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Travelers</span>
-        <span class="carriers__logo" style="display:flex;align-items:center;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--stone);white-space:nowrap;">Zurich</span>
+    <!-- Same markup as renderCarrierStrip() in scripts/builders/pages.js: set A names each
+         carrier once; set B (aria-hidden) only makes the scroll loop seamless. Keep both sets
+         in sync when editing. app.js starts the motion only after showing the Pause button. -->
+    <section class="carriers" aria-labelledby="carriers-label">
+      <div class="carriers__head">
+        <p class="carriers__label" id="carriers-label">Insurance companies we're appointed with</p>
+        <button type="button" class="carriers__toggle" hidden>Pause<span class="sr-only"> the carrier list</span></button>
+      </div>
+      <div class="carriers__viewport">
+        <ul class="carriers__track" id="carrierTrack" role="list">
+          <li class="carriers__logo">Adaptive</li>
+          <li class="carriers__logo">Aegis</li>
+          <li class="carriers__logo">Allstate</li>
+          <li class="carriers__logo">American Modern</li>
+          <li class="carriers__logo">Chubb</li>
+          <li class="carriers__logo">Foremost</li>
+          <li class="carriers__logo">Grange</li>
+          <li class="carriers__logo">Hagerty</li>
+          <li class="carriers__logo">Liberty Mutual</li>
+          <li class="carriers__logo">Obie</li>
+          <li class="carriers__logo">Progressive</li>
+          <li class="carriers__logo">Steadily</li>
+          <li class="carriers__logo">The Hartford</li>
+          <li class="carriers__logo">Travelers</li>
+          <li class="carriers__logo">Zurich</li>
+          <li class="carriers__logo" aria-hidden="true">Adaptive</li>
+          <li class="carriers__logo" aria-hidden="true">Aegis</li>
+          <li class="carriers__logo" aria-hidden="true">Allstate</li>
+          <li class="carriers__logo" aria-hidden="true">American Modern</li>
+          <li class="carriers__logo" aria-hidden="true">Chubb</li>
+          <li class="carriers__logo" aria-hidden="true">Foremost</li>
+          <li class="carriers__logo" aria-hidden="true">Grange</li>
+          <li class="carriers__logo" aria-hidden="true">Hagerty</li>
+          <li class="carriers__logo" aria-hidden="true">Liberty Mutual</li>
+          <li class="carriers__logo" aria-hidden="true">Obie</li>
+          <li class="carriers__logo" aria-hidden="true">Progressive</li>
+          <li class="carriers__logo" aria-hidden="true">Steadily</li>
+          <li class="carriers__logo" aria-hidden="true">The Hartford</li>
+          <li class="carriers__logo" aria-hidden="true">Travelers</li>
+          <li class="carriers__logo" aria-hidden="true">Zurich</li>
+        </ul>
       </div>
     </section>
 
@@ -294,7 +301,7 @@
             </div>
           </a>
         </div>
-        <p style="text-align:center;margin-top:var(--space-lg);"><a href="/health/">Health insurance options</a></p>
+        <p class="section-link"><a href="/health/">Health insurance options</a></p>
       </div>
     </section>
 
@@ -306,24 +313,24 @@
           <h2 id="areas-we-serve-title">Insurance help in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee</h2>
           <p>The Way Agency is an independent insurance agency licensed in Kentucky, Indiana, Ohio and Tennessee. We serve families and businesses in Owensboro and Daviess County, Mt. Washington and Bullitt County, and clients elsewhere in Kentucky, Indiana, Ohio and Tennessee. We do not operate a public storefront. We work with clients by phone, text and email.</p>
         </div>
-        <div class="grid grid--2" style="max-width:900px;margin:0 auto;">
-          <a href="/insurance/owensboro-ky" class="card" style="text-decoration:none;">
+        <div class="grid grid--2 grid--narrow">
+          <a href="/insurance/owensboro-ky" class="card">
             <h3 class="card__title">Insurance in Owensboro &amp; Daviess County</h3>
             <p class="card__text">Home, auto and business coverage for Owensboro and the rest of Daviess County.</p>
             <span class="card__link">Owensboro insurance options</span>
           </a>
-          <a href="/insurance/mt-washington-ky" class="card" style="text-decoration:none;">
+          <a href="/insurance/mt-washington-ky" class="card">
             <h3 class="card__title">Insurance in Mt. Washington &amp; Bullitt County</h3>
             <p class="card__text">Home, auto and business coverage for Mt. Washington, Shepherdsville and the rest of Bullitt County.</p>
             <span class="card__link">Mt. Washington insurance options</span>
           </a>
         </div>
-        <p style="text-align:center;margin-top:var(--space-lg);">More areas: <a href="/insurance/daviess-county-ky">rural Daviess County</a> &middot; <a href="/insurance/shepherdsville-ky">Shepherdsville</a> &middot; <a href="/about/locations">every area we serve in Kentucky, Indiana, Ohio and Tennessee</a></p>
+        <p class="section-link">More areas: <a href="/insurance/daviess-county-ky">rural Daviess County</a> &middot; <a href="/insurance/shepherdsville-ky">Shepherdsville</a> &middot; <a href="/about/locations">every area we serve in Kentucky, Indiana, Ohio and Tennessee</a></p>
       </div>
     </section>
 
     <!-- ════════ HOW IT WORKS ════════ -->
-    <section class="section section--linen">
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-header__eyebrow">How It Works</p>
@@ -348,47 +355,39 @@
           </div>
         </div>
 
-        <p style="text-align:center;margin-top:var(--space-xl);color:var(--stone);font-size:var(--text-sm);">
+        <p class="section-note">
           We respond within one business day (Mon–Fri, 9:00 AM – 5:00 PM).
         </p>
       </div>
     </section>
 
     <!-- ════════ WHY INDEPENDENT ════════ -->
-    <section class="section">
+    <section class="section section--light">
       <div class="container">
         <div class="section-header">
           <p class="section-header__eyebrow">Why Choose Us</p>
           <h2>Why work with an independent agent?</h2>
         </div>
-        <div class="grid grid--4" style="gap:var(--space-lg);">
-          <a href="/carriers/" class="card" style="text-align:center;padding:var(--space-xl) var(--space-lg);text-decoration:none;color:inherit;transition:transform 0.15s, box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-            <div style="width:48px;height:48px;border-radius:50%;background:var(--linen);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-xs);">Multiple quotes, one call</h3>
-            <p style="font-size:var(--text-sm);color:var(--slate);line-height:1.6;">We shop the insurance companies we represent so you don't have to. One conversation, multiple options.</p>
+        <div class="grid grid--4">
+          <a href="/carriers/" class="card feature-card">
+            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <h3 class="feature-card__title">Multiple quotes, one call</h3>
+            <p class="feature-card__text">We shop the insurance companies we represent so you don't have to. One conversation, multiple options.</p>
           </a>
-          <a href="/about/locations" class="card" style="text-align:center;padding:var(--space-xl) var(--space-lg);text-decoration:none;color:inherit;transition:transform 0.15s, box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-            <div style="width:48px;height:48px;border-radius:50%;background:var(--linen);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-xs);">Licensed in KY, IN, OH &amp; TN</h3>
-            <p style="font-size:var(--text-sm);color:var(--slate);line-height:1.6;">Our agency is licensed in Kentucky, Indiana, Ohio, and Tennessee. Each agent's licensed states are listed on our team page.</p>
+          <a href="/about/locations" class="card feature-card">
+            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3 class="feature-card__title">Licensed in KY, IN, OH &amp; TN</h3>
+            <p class="feature-card__text">Our agency is licensed in Kentucky, Indiana, Ohio, and Tennessee. Each agent's licensed states are listed on our team page.</p>
           </a>
-          <a href="/about/claims" class="card" style="text-align:center;padding:var(--space-xl) var(--space-lg);text-decoration:none;color:inherit;transition:transform 0.15s, box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-            <div style="width:48px;height:48px;border-radius:50%;background:var(--linen);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-xs);">Help when you have a claim</h3>
-            <p style="font-size:var(--text-sm);color:var(--slate);line-height:1.6;">We help you report the claim and follow up with your insurance company, which investigates and decides it.</p>
+          <a href="/about/claims" class="card feature-card">
+            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <h3 class="feature-card__title">Help when you have a claim</h3>
+            <p class="feature-card__text">We help you report the claim and follow up with your insurance company, which investigates and decides it.</p>
           </a>
-          <a href="/about/community" class="card" style="text-align:center;padding:var(--space-xl) var(--space-lg);text-decoration:none;color:inherit;transition:transform 0.15s, box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
-            <div style="width:48px;height:48px;border-radius:50%;background:var(--linen);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-md);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-xs);">Local, personal service</h3>
-            <p style="font-size:var(--text-sm);color:var(--slate);line-height:1.6;">We meet you where you are. No call centers and no runaround, just real people.</p>
+          <a href="/about/community" class="card feature-card">
+            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <h3 class="feature-card__title">Local, personal service</h3>
+            <p class="feature-card__text">We meet you where you are. No call centers and no runaround, just real people.</p>
           </a>
         </div>
       </div>
@@ -396,39 +395,39 @@
 
     <!-- ════════ ABOUT TEASER ════════ -->
     <section class="section">
-      <div class="container" style="max-width:var(--max-width-narrow);">
+      <div class="container container--narrow">
         <div class="section-header">
           <p class="section-header__eyebrow">About The Way Agency</p>
           <h2>Plain answers from a local, independent agency</h2>
         </div>
-        <p style="text-align:center;max-width:640px;margin:0 auto var(--space-md);color:var(--slate);font-size:var(--text-lg);line-height:1.8;">
+        <p class="lead lead--center">
           Insurance shouldn't be confusing, intimidating, or one-size-fits-all. We take a client-centered, consultative approach to helping families and businesses across Kentucky, Indiana, Ohio, and Tennessee. We listen first, then shop the insurance companies we represent to find coverage that actually fits your life.
         </p>
-        <p style="text-align:center;max-width:640px;margin:0 auto var(--space-lg);color:var(--slate);font-size:var(--text-base);line-height:1.8;">
+        <p class="lead--center">
           As an independent agency, we work for you, not one insurance company. That means clear explanations, honest guidance, and a team you can call or text when you have a question or a claim.
         </p>
-        <div class="grid grid--3" style="margin-top:var(--space-2xl);text-align:center;">
+        <div class="grid grid--3 values">
           <div>
-            <h3 style="color:var(--blue);font-size:var(--text-xl);">Clarity</h3>
-            <p style="color:var(--slate);font-weight:300;font-size:var(--text-sm);">We break down complex insurance into plain language so you always understand your options.</p>
+            <h3>Clarity</h3>
+            <p>We break down complex insurance into plain language so you always understand your options.</p>
           </div>
           <div>
-            <h3 style="color:var(--blue);font-size:var(--text-xl);">Trust</h3>
-            <p style="color:var(--slate);font-weight:300;font-size:var(--text-sm);">Honesty and integrity come first. We'll tell you what you need, even when it means a smaller policy.</p>
+            <h3>Trust</h3>
+            <p>Honesty and integrity come first. We'll tell you what you need, even when it means a smaller policy.</p>
           </div>
           <div>
-            <h3 style="color:var(--blue);font-size:var(--text-xl);">Partnership</h3>
-            <p style="color:var(--slate);font-weight:300;font-size:var(--text-sm);">Your life changes. Your coverage should too. We review your policies every year and adjust as you grow.</p>
+            <h3>Partnership</h3>
+            <p>Your life changes. Your coverage should too. We review your policies every year and adjust as you grow.</p>
           </div>
         </div>
-        <div style="text-align:center;margin-top:var(--space-xl);">
+        <div class="section-link">
           <a href="/about/" class="btn btn--outline">Learn More About Us</a>
         </div>
       </div>
     </section>
 
     <!-- ════════ TESTIMONIALS ════════ -->
-    <section class="section section--linen">
+    <section class="section section--light">
       <div class="container">
         <div class="section-header">
           <p class="section-header__eyebrow">What Clients Say</p>
