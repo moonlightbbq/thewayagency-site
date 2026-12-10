@@ -910,6 +910,44 @@ if (fs.existsSync(redirectsPath)) {
   if (total === 0) pass(`No internal URL names a page by its .html file${exempted ? ` (${exempted} in compliance-page <main> wait on owner D2, OA-19)` : ''}`);
 }
 
+// 15. Head assets (SEO-11, DES-09, SEO-05; scripts/lib/head-assets.js): every
+// page loads the self-hosted Montserrat (no Google Fonts Montserrat), links the
+// mark icon set, and shares its section's 1200x630 card unless it names its own
+// image; every file those links name exists. Dependency-free.
+{
+  const { headAssetProblems, FONT_FILES, ICONS, SHARE_DIR, SHARE_CARDS } = require('./lib/head-assets');
+  const problems = [];
+  let pages = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    if (rel.startsWith('src/')) continue;
+    pages++;
+    problems.push(...headAssetProblems(fs.readFileSync(file, 'utf8'), rel));
+  }
+  const files = [...Object.values(FONT_FILES), ...Object.values(ICONS), ...Object.values(SHARE_CARDS).map((c) => `${SHARE_DIR}/${c.file}`), '/favicon.ico'];
+  for (const f of files) if (!fs.existsSync(path.join(BUILD, f))) problems.push(`${f} is linked but not in the build`);
+  for (const p of problems.slice(0, 40)) error(`Head assets: ${p}`);
+  if (problems.length > 40) error(`Head assets: ... and ${problems.length - 40} more`);
+  if (problems.length === 0) pass(`Head assets: ${pages} pages load the self-hosted font, link the mark icons, and share a section card or their own image`);
+}
+
+// 16. lastmod records (SEO-13; scripts/lib/page-lastmod.js): data/lastmod.json
+// is well formed, and the pages it no longer dates (new or changed since it was
+// refreshed) are listed, never given another date. Only a warning, here and in
+// tests/lastmod.test.js: a stale record never blocks a deploy or turns CI red
+// (SAGE, Hive and admin edits change page words on main directly).
+{
+  const { loadManifest, manifestProblems } = require('./lib/page-lastmod');
+  const manifest = loadManifest();
+  const problems = manifestProblems(manifest, new Date().toISOString().slice(0, 10));
+  for (const p of problems) error(`data/lastmod.json: ${p}`);
+  const { sitemapEntries } = require('./builders/sitemap');
+  const entries = sitemapEntries(BUILD, { manifest });
+  const undated = entries.filter((e) => !e.lastmod).map((e) => e.route);
+  if (undated.length) warn(`lastmod: ${undated.length} sitemap page(s) have no current record in data/lastmod.json (their lastmod is omitted until the change records its date: scripts/lastmod-manifest.js --date <day it ships>): ${undated.slice(0, 8).join(', ')}${undated.length > 8 ? ', ...' : ''}`);
+  if (problems.length === 0) pass(`lastmod: ${entries.filter((e) => e.lastmodSource === 'manifest').length} pages dated from data/lastmod.json, ${entries.filter((e) => e.lastmodSource === 'page').length} from the page itself`);
+}
+
 // Summary
 console.log(`\n${errors === 0 ? '✅' : '❌'} Validation complete: ${errors} errors, ${warnings} warnings, ${htmlFiles.length} pages checked`);
 process.exit(errors > 0 ? 1 : 0);

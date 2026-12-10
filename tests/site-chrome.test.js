@@ -256,7 +256,8 @@ describe('focus indicators (A11Y-05)', () => {
   const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
   function cssSources() {
     const out = [];
-    for (const f of fs.readdirSync(path.join(ROOT, 'src/css'))) out.push([`src/css/${f}`, read(`src/css/${f}`)]);
+    // Stylesheets only: src/css/fonts/ holds the self-hosted font files (SEO-11).
+    for (const f of fs.readdirSync(path.join(ROOT, 'src/css')).filter((x) => x.endsWith('.css'))) out.push([`src/css/${f}`, read(`src/css/${f}`)]);
     const htmls = [...htmlFiles(path.join(ROOT, 'src'))];
     for (const f of htmls) {
       const styles = [...fs.readFileSync(f, 'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
@@ -328,7 +329,7 @@ describe('focus indicators (A11Y-05)', () => {
 
   test('no stylesheet, page or script suppresses the outline', () => {
     const files = [
-      ...fs.readdirSync(path.join(ROOT, 'src/css')).map((f) => `src/css/${f}`),
+      ...fs.readdirSync(path.join(ROOT, 'src/css')).filter((f) => f.endsWith('.css')).map((f) => `src/css/${f}`),
       'src/js/app.js', 'src/intake.html', 'src/partner.html', 'src/portal.html',
       ...htmlFiles(path.join(ROOT, 'src/pages')).map((f) => path.relative(ROOT, f)),
     ];

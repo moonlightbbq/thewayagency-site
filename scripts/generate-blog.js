@@ -668,6 +668,8 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
   const tags = (Array.isArray(meta.tags) ? meta.tags : String(meta.tags || '').replace(/[\[\]]/g, '').split(','))
     .map(t => String(t).trim()).filter(Boolean);
 
+  // Google Fonts, icon and default og:image links in this head are rewritten by
+  // scripts/lib/head-assets.js when build.js versions the page (SEO-11, DES-09, SEO-05).
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -857,6 +859,8 @@ function generateBlogIndex(entries, { featured = [] } = {}) {
   const filterPills = categories.map((c) => `
             <button type="button" class="blog-filter__pill" data-category="${esc(c)}" aria-pressed="false">${esc(categoryLabel(c))} <span class="blog-filter__count">${counts[c]}</span></button>`).join('');
 
+  // Google Fonts, icon and default og:image links in this head are rewritten by
+  // scripts/lib/head-assets.js when build.js versions the page (SEO-11, DES-09, SEO-05).
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -103,7 +103,7 @@ function renderProofStrip(opts) {
   const r = o.rating === false ? null : ratingParts(o.reviews);
   if (r) {
     items.push(`
-        <li class="proof-strip__item"><a class="review-badge__listing" href="${esc(r.listingUrl)}" target="_blank" rel="noopener">${ICON.google}<span class="proof-strip__text"><strong class="proof-strip__title">${r.rating} on Google</strong><span class="proof-strip__sub"><span class="proof-strip__stars" aria-hidden="true">${renderStars(r.stars)}</span> <span class="proof-strip__count">${r.count} reviews</span></span></span></a></li>`);
+        <li class="proof-strip__item proof-strip__item--rating"><a class="review-badge__listing" href="${esc(r.listingUrl)}" target="_blank" rel="noopener">${ICON.google}<span class="proof-strip__text"><strong class="proof-strip__title">${r.rating} on Google</strong><span class="proof-strip__sub"><span class="proof-strip__stars" aria-hidden="true">${renderStars(r.stars)}</span> <span class="proof-strip__count">${r.count} reviews</span></span></span></a></li>`);
   }
   items.push(item(ICON.independent, 'Independent agency', '<a href="/carriers/">Companies we quote</a>'));
   const talk = o.talk === undefined ? 'links' : o.talk;

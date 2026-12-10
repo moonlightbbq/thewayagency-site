@@ -281,6 +281,10 @@ function generateProductReviews(testimonials, reviews, productId, blocked = []) 
 
 // ─── Template Functions ─────────────────────────
 
+// The Google Fonts links, the icon links and the square og:image below are
+// rewritten for every built page by scripts/lib/head-assets.js (run from
+// injectVersion): self-hosted Montserrat, the mark icon set and the page
+// family's 1200x630 share card (SEO-11, DES-09, SEO-05).
 function renderHead({ title, description, canonical, ogTitle, ogDescription, ogUrl, schema, robots, pagePath }) {
   // Ordinary render-blocking links (same-origin, versioned, immutable-cached). No
   // inlined critical subset and no media="print" swap: that swap restyled sections
