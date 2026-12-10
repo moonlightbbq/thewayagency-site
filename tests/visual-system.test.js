@@ -130,6 +130,53 @@ describe('type (DES-05, VIS-11, A11Y-14)', () => {
     }
   });
 
+  test('404, giveaway, intake, portal and partner pages load 400/500/600 only and set no weight outside it (integration round)', () => {
+    const want = 'family=Montserrat:wght@400;500;600&';
+    for (const f of ['src/pages/404.html', 'src/pages/boogi-bliss-advent-2026.html', 'src/pages/forrest-frank-2026.html', 'src/pages/snowball-2026.html',
+      'src/intake.html', 'src/portal.html', 'src/partner.html']) {
+      const src = read(f);
+      const fonts = src.match(/family=Montserrat:wght@[^"&]*&/g) || [];
+      assert.ok(fonts.length >= 1, `${f} loads no Montserrat`);
+      for (const u of fonts) assert.equal(u, want, `${f} loads ${u}`);
+      // Script text is left alone (console styling); markup and CSS ask only for loaded weights.
+      const markup = src.replace(/<script\b[\s\S]*?<\/script>/g, '');
+      assert.doesNotMatch(markup, /font-weight:\s*(?:[1-37-9]00|bold|lighter|bolder)\b/, `${f} asks for a weight it does not load`);
+    }
+    const comp = noComments(read('src/css/components.css'));
+    assert.doesNotMatch(comp, /font-weight:\s*(?:[1-37-9]00|bold)\b/, 'components.css asks for a weight no page loads');
+  });
+
+  test('section eyebrows pass AA as 13px text on white and on the light band (cyan is 2.2:1 there)', () => {
+    const comp = noComments(read('src/css/components.css'));
+    const name = comp.match(/(?:^|[}\s])\.section-header__eyebrow\{[^}]*color:var\(--([a-z-]+)\)/)[1];
+    const hex = token(name);
+    for (const bg of ['#FFFFFF', token('light-bg')]) {
+      assert.ok(ratio(hex, bg) >= 4.5, `eyebrow --${name} ${hex} on ${bg} is ${ratio(hex, bg).toFixed(2)}:1`);
+    }
+    assert.match(comp, /\.section--navy \.section-header__eyebrow\{color:var\(--cyan\)\}/, 'a navy section keeps the cyan eyebrow');
+  });
+
+  test('section eyebrows keep the eyebrow style: no generic .section-header p rule outranks .section-header__eyebrow', () => {
+    const comp = noComments(read('src/css/components.css'));
+    assert.match(comp, /\.section-header__eyebrow\{[^}]*font-size:var\(--text-xs\)[^}]*text-transform:uppercase/);
+    // A rule ".section-header p" (0,1,1) beats ".section-header__eyebrow" (0,1,0) and turned every eyebrow into body text.
+    for (const m of comp.matchAll(/([^{}]+)\{[^}]*\}/g)) {
+      for (const sel of m[1].split(',').map((x) => x.trim())) {
+        if (/\.section-header\s+p\b/.test(sel)) assert.match(sel, /:not\(\.section-header__eyebrow\)/, `"${sel}" overrides the eyebrow`);
+      }
+    }
+  });
+
+  test('the shared focus ring reaches the carrier strip toggle (no rule removes or recolours it)', () => {
+    const comp = noComments(read('src/css/components.css'));
+    assert.match(comp, /(^|\n):focus-visible\{outline:2px solid var\(--focus-ring,var\(--navy\)\);outline-offset:2px\}/);
+    for (const m of comp.matchAll(/([^{}]*carriers__toggle[^{}]*)\{([^}]*)\}/g)) {
+      assert.doesNotMatch(m[2], /outline\s*:\s*(?:none|0)\b|outline-color|--focus-ring/, `${m[1]} changes the ring`);
+    }
+    // The strip sits on white (.carriers), outside any dark surface, so the ring is the default navy.
+    assert.match(comp, /\.carriers\{[^}]*background:var\(--white\)/);
+  });
+
   test('marketing pages set no Light (300) weight inline', () => {
     for (const f of MARKETING_PAGES) {
       assert.doesNotMatch(read(f), /font-weight:\s*300\b/, `${f} sets weight 300 inline`);
@@ -208,9 +255,11 @@ describe('the compliance pages use the shared system (DES-10, VIS-10, A11Y-14)',
     const base = noComments(read('src/css/base.css'));
     assert.match(base, /\.page-legal main \.container--narrow\{max-width:var\(--max-width\)\}/);
     assert.match(base, /\.page-legal main \.container--narrow>:not\(\.grid,\.breakout\)\{max-width:var\(--measure\)\}/);
-    // The <main> markup itself is the archived legal text and does not change (legal-archive/).
-    const main = (h) => /<main[\s\S]*<\/main>/.exec(h)[0];
-    for (const n of ['terms', 'privacy']) assert.equal(main(read(`legal-archive/2026.11/${n}.html`)), main(read(`src/pages/${n}.html`)), n);
+    // The <main> markup itself is the archived legal text and does not change (legal-archive/),
+    // compared without the page hero as scripts/snapshot-legal-pages.js does (the hero moved
+    // inside <main> for A11Y-08 after 2026.11 was archived).
+    const { extractMain } = require('../scripts/snapshot-legal-pages');
+    for (const n of ['terms', 'privacy']) assert.equal(extractMain(read(`legal-archive/2026.11/${n}.html`)), extractMain(read(`src/pages/${n}.html`)), n);
   });
 });
 
@@ -355,6 +404,13 @@ describe('grids (VIS-09)', () => {
     const help = grid.querySelector('.card--help');
     assert.ok(help && grid.lastElementChild === help, 'no help card closing the grid');
     assert.ok(help.querySelector('a[href^="tel:"]') && help.querySelector('a[href^="sms:"]'), 'the call link must be paired with a text link');
+    // The CTA system's 44px pair buttons (not 14px inline links), numbers from data/locations.json.
+    const office = JSON.parse(read('data/locations.json')).offices[0];
+    const digits = `+1${office.phone.replace(/\D/g, '')}`;
+    for (const a of help.querySelectorAll('a')) assert.ok(a.classList.contains('contact-pair__btn'), `${a.textContent.trim()}: not a contact-pair button`);
+    assert.equal(help.querySelector('a[href^="tel:"]').getAttribute('href'), `tel:${digits}`);
+    assert.equal(help.querySelector('a[href^="sms:"]').getAttribute('href'), `sms:${digits}`);
+    assert.doesNotMatch(read('scripts/builders/pages.js').match(/function renderHelpCard[\s\S]*?\n\}/)[0], /tel:\+1\d|sms:\+1\d/, 'no hard-coded number in the help card');
     assert.equal(grid.children.length % 3, 2, 'the last row holds two cards, centred');
   });
   test('the help card sits on the white card surface, marked by an accent bar (its links never sit on the light band)', () => {

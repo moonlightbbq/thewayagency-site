@@ -30,10 +30,29 @@ const CONTACT_TEXT_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox
 function renderContactPair() {
   return '<div class="contact-pair">'
     + '<span class="contact-pair__label">Call or text (502) 413-5335</span>'
-    + '<span class="contact-pair__actions">'
-    + `<a class="contact-pair__btn" href="tel:+15024135335" aria-label="Call (502) 413-5335">${CONTACT_PHONE_SVG}Call</a>`
-    + `<a class="contact-pair__btn" href="sms:+15024135335" aria-label="Text (502) 413-5335">${CONTACT_TEXT_SVG}Text</a>`
-    + '</span></div>';
+    + renderContactActions('(502) 413-5335')
+    + '</div>';
+}
+
+/** '(502) 413-5335' -> '+15024135335' for tel: and sms: links. */
+function phoneHref(phone) {
+  const d = String(phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (d.length !== 10) throw new Error(`contact pair: cannot read phone "${phone}"`);
+  return `+1${d}`;
+}
+
+/**
+ * The pair's two buttons alone (Call, Text), for a card that already says "call or
+ * text us" (the /personal/ help card): 44px targets from the CTA system, with
+ * hrefs read from the office phone in data/locations.json.
+ */
+function renderContactActions(phone) {
+  const href = phoneHref(phone);
+  const shown = esc(phone);
+  return '<span class="contact-pair__actions">'
+    + `<a class="contact-pair__btn" href="tel:${href}" aria-label="Call ${shown}">${CONTACT_PHONE_SVG}Call</a>`
+    + `<a class="contact-pair__btn" href="sms:${href}" aria-label="Text ${shown}">${CONTACT_TEXT_SVG}Text</a>`
+    + '</span>';
 }
 
 function renderNav() {
@@ -242,4 +261,4 @@ function renderScripts() {
   <script src="/src/js/app.js" defer></script>`;
 }
 
-module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, CONTACT_PAIR_MARKER };
+module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER };

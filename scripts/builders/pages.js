@@ -24,7 +24,7 @@ const { renderReviewBadge } = require('../lib/review-badge');
 // write themselves (<br>, the hero accent <span>) is never from data.
 const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety');
 // The call + text pair every CTA group ends with (VIS-15, UX-01).
-const { renderContactPair } = require('../shared-templates');
+const { renderContactPair, renderContactActions } = require('../shared-templates');
 
 // Health line pages (/health/ and /health/*, Medicare included) keep their
 // pre-batch hero AND closing CTA band until the licensed health signer acts on
@@ -202,7 +202,7 @@ function renderHelpCard(office) {
   return `          <div class="card card--help">
             <h3 class="card__title">Not sure which coverage you need?</h3>
             <p class="card__text">Call or text us. We'll ask a few questions and point you to the right coverage.</p>
-            <p class="card__actions"><a href="tel:+15024135335">Call ${esc(office.phone)}</a> <a href="sms:+15024135335">Text us</a></p>
+            <div class="card__actions">${renderContactActions(office.phone)}</div>
           </div>`;
 }
 

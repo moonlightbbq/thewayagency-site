@@ -177,7 +177,7 @@ strong,b{font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Keyboard focus indicators: one ring for every element, in the components.css
-   chrome block (A11Y-05), which the compliance pages repeat inline. */
+   chrome block (A11Y-05), which the compliance pages load as well. */
 
 @media print {
   .nav, .footer, .sticky-cta, .exit-overlay, .intake-help-float { display: none !important; }

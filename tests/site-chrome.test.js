@@ -238,6 +238,12 @@ describe('focus indicators (A11Y-05)', () => {
     '.ff-hero': 'inside <main>, which sets --focus-ring to cyan on this dark page',
     '.bd-btn': 'the birthday page loads no components.css and sets its own gold ring',
     '.bd-cta': 'the birthday page loads no components.css; .bd-cta a and .bd-btn have its gold ring',
+    // The visual system (DES-06): one navy surface recipe for these; nothing focusable sits inside them.
+    '.lob-card': 'the card is the link; its ring sits on the light section around it',
+    '.step__number': 'a step number; nothing focusable inside',
+    '.icon-disc': 'a decorative icon disc; nothing focusable inside',
+    '.job-benefit__icon': 'a decorative icon; nothing focusable inside',
+    '.team-badge-principal': 'a role label; nothing focusable inside',
   };
   const STATE = /:(hover|active|focus|focus-visible|focus-within|checked)\b|::?(before|after)\b/;
   function cssSources() {
@@ -276,7 +282,8 @@ describe('focus indicators (A11Y-05)', () => {
         }
       }
     }
-    assert.ok(checked > 40, `${checked} dark rules checked`);
+    // About 25 since the compliance pages load components.css instead of carrying inline copies.
+    assert.ok(checked > 20, `${checked} dark rules checked`);
     assert.deepEqual(misses, [], 'dark surfaces without a light focus ring');
   });
 
