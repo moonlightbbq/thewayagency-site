@@ -1,189 +1,189 @@
 {
-  "_about": "Content dates behind the sitemap lastmod for pages that state no date of their own (SEO-13). The build prints a date only while the page still hashes to it. Model: scripts/lib/page-lastmod.js. npm test fails while a page has no current record, so the change that edits a page records the day it ships: node scripts/build.js && node scripts/lastmod-manifest.js --date YYYY-MM-DD --write.",
+  "_about": "Content dates behind the sitemap lastmod for pages that state no date of their own (SEO-13). The build prints a date only while the page still hashes to it. Model: scripts/lib/page-lastmod.js. A page whose words changed since its record has no lastmod (the build warns; nothing fails) until someone records the day the change shipped: node scripts/build.js && node scripts/lastmod-manifest.js --date YYYY-MM-DD --write.",
   "pages": {
     "/": {
-      "lastmod": "2026-11-15",
-      "hash": "1377f96ca76ade4a"
+      "lastmod": "2026-12-10",
+      "hash": "559d9583f6c77372"
     },
     "/about/": {
-      "lastmod": "2026-11-15",
-      "hash": "06b7fb2e49fab62a"
+      "lastmod": "2026-12-10",
+      "hash": "722b7e4c0d51175a"
     },
     "/about/careers": {
-      "lastmod": "2026-04-11",
-      "hash": "509e4c2e74695fd6"
+      "lastmod": "2026-12-10",
+      "hash": "7dffd117488b0f0d"
     },
     "/about/claims": {
-      "lastmod": "2026-11-15",
-      "hash": "76ac179ff9f91a16"
+      "lastmod": "2026-12-10",
+      "hash": "00c46cd56a0cc7c7"
     },
     "/about/community": {
-      "lastmod": "2026-11-15",
-      "hash": "98678fa595dc1674"
+      "lastmod": "2026-12-10",
+      "hash": "d697d47389b6a62a"
     },
     "/about/locations": {
-      "lastmod": "2026-11-15",
-      "hash": "836f763631d77a16"
+      "lastmod": "2026-12-10",
+      "hash": "51c3e6a26f43998b"
     },
     "/about/team": {
-      "lastmod": "2026-11-15",
-      "hash": "97b3a4b673b1a323"
+      "lastmod": "2026-12-10",
+      "hash": "db12bd561e08d164"
     },
     "/ai-disclosure": {
       "lastmod": "2026-05-24",
       "hash": "6d4af507ccfa37ae"
     },
     "/blog/after-car-accident-kentucky": {
-      "lastmod": "2026-10-02",
-      "hash": "e40893690c3fdfa1"
+      "lastmod": "2026-12-10",
+      "hash": "ff5a242c5f4b69cb"
     },
     "/blog/bundling-home-auto": {
-      "lastmod": "2026-10-02",
-      "hash": "9dfa4b1568b2323f"
+      "lastmod": "2026-12-10",
+      "hash": "dd96eb691d717dcc"
     },
     "/blog/cyber-safety": {
-      "lastmod": "2026-10-02",
-      "hash": "bd4d1211a04063ed"
+      "lastmod": "2026-12-10",
+      "hash": "835f62e87193b0c9"
     },
     "/blog/earthquake-insurance": {
-      "lastmod": "2026-10-02",
-      "hash": "2354045396437e40"
+      "lastmod": "2026-12-10",
+      "hash": "a8b09f87cee2b1d6"
     },
     "/blog/home-vs-landlord-insurance": {
-      "lastmod": "2026-10-02",
-      "hash": "53718b6c7ef7ad07"
+      "lastmod": "2026-12-10",
+      "hash": "30abca854b1d5a29"
     },
     "/blog/landlord-insurance": {
-      "lastmod": "2026-10-02",
-      "hash": "aaf61d3331cdc73b"
+      "lastmod": "2026-12-10",
+      "hash": "d727857271f29289"
     },
     "/blog/medicare-enrollment-guide": {
       "lastmod": "2026-10-02",
       "hash": "0b226921a5d16241"
     },
     "/blog/pet-insurance-guide": {
-      "lastmod": "2026-10-02",
-      "hash": "b6de78c3b6225320"
+      "lastmod": "2026-12-10",
+      "hash": "5935912be2c80f8a"
     },
     "/blog/tornado-season": {
-      "lastmod": "2026-10-02",
-      "hash": "57aa95c55ae8e385"
+      "lastmod": "2026-12-10",
+      "hash": "a0e2c38620e8a8cf"
     },
     "/blog/understanding-deductibles": {
-      "lastmod": "2026-10-02",
-      "hash": "40f70a7c4e94463e"
+      "lastmod": "2026-12-10",
+      "hash": "40eb765982c7d6ce"
     },
     "/blog/winter-storm": {
-      "lastmod": "2026-10-02",
-      "hash": "f7a43919f8cca5a0"
+      "lastmod": "2026-12-10",
+      "hash": "ec2ddad57a26c0d8"
     },
     "/blog/workers-comp-kentucky": {
-      "lastmod": "2026-10-02",
-      "hash": "601054bc304159d7"
+      "lastmod": "2026-12-10",
+      "hash": "69eee592ed5ff60f"
     },
     "/carriers/": {
-      "lastmod": "2026-10-03",
-      "hash": "7308b5391730e7f6"
+      "lastmod": "2026-12-10",
+      "hash": "8eecf61c1276babd"
     },
     "/carriers/adaptive": {
-      "lastmod": "2026-10-03",
-      "hash": "d66437af4f76e7fd"
+      "lastmod": "2026-12-10",
+      "hash": "3566432a671e8e5d"
     },
     "/carriers/allstate": {
-      "lastmod": "2026-10-03",
-      "hash": "985b1e8c703d2f0b"
+      "lastmod": "2026-12-10",
+      "hash": "e006c89b84813ab9"
     },
     "/carriers/american-modern": {
-      "lastmod": "2026-10-03",
-      "hash": "03687e90caabf8b2"
+      "lastmod": "2026-12-10",
+      "hash": "befff178b2f5b1d4"
     },
     "/carriers/berkshire-guard": {
-      "lastmod": "2026-10-03",
-      "hash": "56c5afab52d1acb6"
+      "lastmod": "2026-12-10",
+      "hash": "56201a9e4d6f203b"
     },
     "/carriers/chubb": {
-      "lastmod": "2026-10-03",
-      "hash": "460d552c72e53a3d"
+      "lastmod": "2026-12-10",
+      "hash": "2451b79c6810732d"
     },
     "/carriers/geico": {
-      "lastmod": "2026-10-03",
-      "hash": "8648f0be671784e1"
+      "lastmod": "2026-12-10",
+      "hash": "c82d555c440eee47"
     },
     "/carriers/hartford": {
-      "lastmod": "2026-10-03",
-      "hash": "381b64167e844bcb"
+      "lastmod": "2026-12-10",
+      "hash": "920c6daf11a3b324"
     },
     "/carriers/hiscox": {
-      "lastmod": "2026-10-03",
-      "hash": "0b6089d558457910"
+      "lastmod": "2026-12-10",
+      "hash": "10b3abdc2e0ead95"
     },
     "/carriers/liberty-mutual": {
-      "lastmod": "2026-10-03",
-      "hash": "c02fbfc20d520718"
+      "lastmod": "2026-12-10",
+      "hash": "b4588e913a644cb3"
     },
     "/carriers/obie": {
-      "lastmod": "2026-10-03",
-      "hash": "29a75904a6efff4b"
+      "lastmod": "2026-12-10",
+      "hash": "c1ab048d828b3536"
     },
     "/carriers/progressive": {
-      "lastmod": "2026-10-03",
-      "hash": "44e8f8d18e065a23"
+      "lastmod": "2026-12-10",
+      "hash": "63b2b3560141fe7a"
     },
     "/carriers/steadily": {
-      "lastmod": "2026-10-03",
-      "hash": "5b74baccd30b9e42"
+      "lastmod": "2026-12-10",
+      "hash": "cfa00facbcb0ee16"
     },
     "/carriers/travelers": {
-      "lastmod": "2026-10-03",
-      "hash": "0782d0bef354c612"
+      "lastmod": "2026-12-10",
+      "hash": "8e2cc053c5dbecd7"
     },
     "/carriers/zurich": {
-      "lastmod": "2026-10-03",
-      "hash": "607cd0e9efdcc42c"
+      "lastmod": "2026-12-10",
+      "hash": "bb6aa0c997c6d1a5"
     },
     "/commercial/": {
-      "lastmod": "2026-10-03",
-      "hash": "9b9cc988da959702"
+      "lastmod": "2026-12-10",
+      "hash": "93be3217d426fbaf"
     },
     "/commercial/bonds": {
-      "lastmod": "2026-10-03",
-      "hash": "1b94f8a1bd61b5ee"
+      "lastmod": "2026-12-10",
+      "hash": "a7c5b8b66289b4f3"
     },
     "/commercial/builders-risk": {
-      "lastmod": "2026-10-03",
-      "hash": "c0fd7d2eb78b1c3a"
+      "lastmod": "2026-12-10",
+      "hash": "d9ef4e975621f6fa"
     },
     "/commercial/commercial-auto": {
-      "lastmod": "2026-10-03",
-      "hash": "326213cff2e5fd70"
+      "lastmod": "2026-12-10",
+      "hash": "3de384b400849192"
     },
     "/commercial/commercial-property": {
-      "lastmod": "2026-10-03",
-      "hash": "b2fff82442b57142"
+      "lastmod": "2026-12-10",
+      "hash": "761a407fc6ddc27e"
     },
     "/commercial/cyber": {
-      "lastmod": "2026-10-03",
-      "hash": "fb776a028f11a368"
+      "lastmod": "2026-12-10",
+      "hash": "24ceedfc8591a8ff"
     },
     "/commercial/general-liability": {
-      "lastmod": "2026-10-03",
-      "hash": "937c20de6cdfb7fa"
+      "lastmod": "2026-12-10",
+      "hash": "b213401f76fc99d8"
     },
     "/commercial/professional-liability": {
-      "lastmod": "2026-10-03",
-      "hash": "4c986a0b53cd7a4d"
+      "lastmod": "2026-12-10",
+      "hash": "ae2f11b3c244c325"
     },
     "/commercial/special-event": {
-      "lastmod": "2026-10-03",
-      "hash": "74822431438a96a1"
+      "lastmod": "2026-12-10",
+      "hash": "7c9974cc1c61c944"
     },
     "/commercial/workers-compensation": {
-      "lastmod": "2026-10-03",
-      "hash": "71b7a3d0d99274ba"
+      "lastmod": "2026-12-10",
+      "hash": "6b878813200df02b"
     },
     "/contact": {
-      "lastmod": "2026-11-15",
-      "hash": "81e26dd4d235bd8e"
+      "lastmod": "2026-12-10",
+      "hash": "01bfa1af365e40d6"
     },
     "/disclosures": {
       "lastmod": "2026-10-03",
@@ -222,228 +222,228 @@
       "hash": "8d093dac1fcc602e"
     },
     "/industries/": {
-      "lastmod": "2026-10-03",
-      "hash": "982e4cbe3368294c"
+      "lastmod": "2026-12-10",
+      "hash": "39da633139e2c187"
     },
     "/industries/electrical-contractors": {
-      "lastmod": "2026-11-15",
-      "hash": "8c781c4778049a2a"
+      "lastmod": "2026-12-10",
+      "hash": "dc3dbfa6f274161d"
     },
     "/industries/general-contractors": {
-      "lastmod": "2026-11-15",
-      "hash": "22af7eddc4d2b59c"
+      "lastmod": "2026-12-10",
+      "hash": "5de5539f8103faaf"
     },
     "/industries/hvac-contractors": {
-      "lastmod": "2026-11-15",
-      "hash": "114535c21358c340"
+      "lastmod": "2026-12-10",
+      "hash": "0590774c2b497210"
     },
     "/industries/manufacturing": {
-      "lastmod": "2026-11-15",
-      "hash": "3712ebd3462637ea"
+      "lastmod": "2026-12-10",
+      "hash": "0970009792204437"
     },
     "/industries/plumbing-contractors": {
-      "lastmod": "2026-11-15",
-      "hash": "93836a2597b361ac"
+      "lastmod": "2026-12-10",
+      "hash": "ccce5c81ad6d1b83"
     },
     "/industries/professional-services": {
-      "lastmod": "2026-11-15",
-      "hash": "086c6e253c472a57"
+      "lastmod": "2026-12-10",
+      "hash": "6d5f319fb0458a78"
     },
     "/industries/restaurants": {
-      "lastmod": "2026-11-15",
-      "hash": "18dd2066d7708e46"
+      "lastmod": "2026-12-10",
+      "hash": "02412b583bfe81cb"
     },
     "/industries/roofing-contractors": {
-      "lastmod": "2026-11-15",
-      "hash": "2dc4dd2700a3ec45"
+      "lastmod": "2026-12-10",
+      "hash": "37bd438075c8370f"
     },
     "/information-security": {
       "lastmod": "2026-05-24",
       "hash": "d58b92f31ffc8dd4"
     },
     "/insurance/bloomington-in": {
-      "lastmod": "2026-10-03",
-      "hash": "5628845e0d52e768"
+      "lastmod": "2026-12-10",
+      "hash": "efd2f10e85f7e518"
     },
     "/insurance/bowling-green-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "b7e7f01932d4c1d3"
+      "lastmod": "2026-12-10",
+      "hash": "175fe6fb0428d5fb"
     },
     "/insurance/carmel-in": {
-      "lastmod": "2026-10-03",
-      "hash": "c0df1d7396bcc69c"
+      "lastmod": "2026-12-10",
+      "hash": "41806fd577170afa"
     },
     "/insurance/chattanooga-tn": {
-      "lastmod": "2026-11-15",
-      "hash": "7a448158fd7347ed"
+      "lastmod": "2026-12-10",
+      "hash": "50fd1619de0e3e69"
     },
     "/insurance/clarksville-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "aac753da0acba385"
+      "lastmod": "2026-12-10",
+      "hash": "bb812e13222404d0"
     },
     "/insurance/daviess-county-ky": {
-      "lastmod": "2026-11-15",
-      "hash": "786385cc17bb4da1"
+      "lastmod": "2026-12-10",
+      "hash": "2f6c03ba0ca3bb60"
     },
     "/insurance/elizabethtown-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "73c30308b695554f"
+      "lastmod": "2026-12-10",
+      "hash": "743db48fa5e6ce21"
     },
     "/insurance/evansville-in": {
-      "lastmod": "2026-10-03",
-      "hash": "064ca7106070214c"
+      "lastmod": "2026-12-10",
+      "hash": "369a0c7f4bf5b0d3"
     },
     "/insurance/fishers-in": {
-      "lastmod": "2026-10-03",
-      "hash": "c4f4a2fb7550c61d"
+      "lastmod": "2026-12-10",
+      "hash": "2b1067b652bfe6ac"
     },
     "/insurance/fort-wayne-in": {
-      "lastmod": "2026-10-03",
-      "hash": "73f58969d77cf8b3"
+      "lastmod": "2026-12-10",
+      "hash": "756fd1960d4013ca"
     },
     "/insurance/frankfort-ky": {
-      "lastmod": "2026-11-15",
-      "hash": "1e596beb57b39fb6"
+      "lastmod": "2026-12-10",
+      "hash": "eb4532cda18ffb15"
     },
     "/insurance/franklin-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "822a5f8becb3e7b6"
+      "lastmod": "2026-12-10",
+      "hash": "d95df1ea3f646c35"
     },
     "/insurance/henderson-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "fe83ec1477e3ca41"
+      "lastmod": "2026-12-10",
+      "hash": "7201989493677349"
     },
     "/insurance/indianapolis-in": {
-      "lastmod": "2026-10-03",
-      "hash": "7aa53fcf3745a45f"
+      "lastmod": "2026-12-10",
+      "hash": "9a6f81b69b442f70"
     },
     "/insurance/johnson-city-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "6f9e5cb977098f40"
+      "lastmod": "2026-12-10",
+      "hash": "62d0ed0eeda98601"
     },
     "/insurance/knoxville-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "b1ffa65c3311b560"
+      "lastmod": "2026-12-10",
+      "hash": "88792862e8357716"
     },
     "/insurance/lafayette-in": {
-      "lastmod": "2026-10-03",
-      "hash": "7ccb0db509b919f4"
+      "lastmod": "2026-12-10",
+      "hash": "78a0945438649c78"
     },
     "/insurance/lexington-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "4c0a924f6d450ff9"
+      "lastmod": "2026-12-10",
+      "hash": "40c5857777a6c5ea"
     },
     "/insurance/louisville-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "51d60f3fa29ca85f"
+      "lastmod": "2026-12-10",
+      "hash": "8aaec69e6831b977"
     },
     "/insurance/memphis-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "b99760eec8cf3b11"
+      "lastmod": "2026-12-10",
+      "hash": "24b4ebd9058c9280"
     },
     "/insurance/mt-washington-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "b5e025b07cbcf669"
+      "lastmod": "2026-12-10",
+      "hash": "bd82807ac6166a30"
     },
     "/insurance/murfreesboro-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "90053a4b57c1ae16"
+      "lastmod": "2026-12-10",
+      "hash": "eb1e64404ff44382"
     },
     "/insurance/nashville-tn": {
-      "lastmod": "2026-10-03",
-      "hash": "604f106d840cc014"
+      "lastmod": "2026-12-10",
+      "hash": "33b0bf8abb02ed6e"
     },
     "/insurance/owensboro-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "014942e7064c3de8"
+      "lastmod": "2026-12-10",
+      "hash": "517c08a864107c02"
     },
     "/insurance/shepherdsville-ky": {
-      "lastmod": "2026-10-03",
-      "hash": "122cdc4a2afcb001"
+      "lastmod": "2026-12-10",
+      "hash": "991d76dfc1a1e47f"
     },
     "/insurance/south-bend-in": {
-      "lastmod": "2026-10-03",
-      "hash": "32f18c0f352b9b56"
+      "lastmod": "2026-12-10",
+      "hash": "ff4d4cc63c7f3ae3"
     },
     "/life/": {
-      "lastmod": "2026-05-16",
-      "hash": "59c3cdf24725b30e"
+      "lastmod": "2026-12-10",
+      "hash": "3c5e5d51d9ab0894"
     },
     "/life/annuities": {
-      "lastmod": "2026-10-03",
-      "hash": "39e4ac130e4eeeab"
+      "lastmod": "2026-12-10",
+      "hash": "16ad90adcd0f4344"
     },
     "/life/disability": {
-      "lastmod": "2026-10-03",
-      "hash": "67e620d9cf2ab0d2"
+      "lastmod": "2026-12-10",
+      "hash": "365693c3ff346b7f"
     },
     "/life/final-expense": {
-      "lastmod": "2026-10-03",
-      "hash": "70b5eac90af9782c"
+      "lastmod": "2026-12-10",
+      "hash": "263be667e89064d1"
     },
     "/life/term-life": {
-      "lastmod": "2026-10-03",
-      "hash": "d44093b52f655d22"
+      "lastmod": "2026-12-10",
+      "hash": "0da80b21381bf575"
     },
     "/life/whole-life": {
-      "lastmod": "2026-10-03",
-      "hash": "19f30ff09312b026"
+      "lastmod": "2026-12-10",
+      "hash": "093129fe091ee3e6"
     },
     "/personal/": {
-      "lastmod": "2026-11-15",
-      "hash": "1b41f09f6e73d19b"
+      "lastmod": "2026-12-10",
+      "hash": "54444d5392ddf379"
     },
     "/personal/auto": {
-      "lastmod": "2026-10-03",
-      "hash": "ce6288ed7c77c8d2"
+      "lastmod": "2026-12-10",
+      "hash": "534b3f314a3bd4e4"
     },
     "/personal/boat": {
-      "lastmod": "2026-10-03",
-      "hash": "595f58dab921dffd"
+      "lastmod": "2026-12-10",
+      "hash": "086719f7105340c1"
     },
     "/personal/classic-car": {
-      "lastmod": "2026-10-03",
-      "hash": "54ddabb160859284"
+      "lastmod": "2026-12-10",
+      "hash": "47c2a88dda3f5eba"
     },
     "/personal/condo": {
-      "lastmod": "2026-11-15",
-      "hash": "2eb2738afbe27800"
+      "lastmod": "2026-12-10",
+      "hash": "7d89fa3eae0c5966"
     },
     "/personal/earthquake": {
-      "lastmod": "2026-10-03",
-      "hash": "b5d87571254baa49"
+      "lastmod": "2026-12-10",
+      "hash": "9834cf78846ef8a1"
     },
     "/personal/flood": {
-      "lastmod": "2026-10-03",
-      "hash": "27b7f251cc45cede"
+      "lastmod": "2026-12-10",
+      "hash": "85a02669f9850701"
     },
     "/personal/home": {
-      "lastmod": "2026-10-03",
-      "hash": "c0f8ba7349f84ab4"
+      "lastmod": "2026-12-10",
+      "hash": "27cc70d0ee7aa703"
     },
     "/personal/landlord": {
-      "lastmod": "2026-11-15",
-      "hash": "89a0c6feb4ecfc38"
+      "lastmod": "2026-12-10",
+      "hash": "846cc2c8c36c2960"
     },
     "/personal/motorcycle": {
-      "lastmod": "2026-10-03",
-      "hash": "f9cda35316b90772"
+      "lastmod": "2026-12-10",
+      "hash": "75eb024d8009718f"
     },
     "/personal/pet": {
-      "lastmod": "2026-10-03",
-      "hash": "13d79316803d2318"
+      "lastmod": "2026-12-10",
+      "hash": "ffeb3bcb5c63bf7f"
     },
     "/personal/renters": {
-      "lastmod": "2026-10-03",
-      "hash": "83fa25bb6b25f7b4"
+      "lastmod": "2026-12-10",
+      "hash": "0716f5be4f8164cd"
     },
     "/personal/rv": {
-      "lastmod": "2026-11-15",
-      "hash": "bb0265c9cd1b57b8"
+      "lastmod": "2026-12-10",
+      "hash": "9919e53a5614cdaf"
     },
     "/personal/umbrella": {
-      "lastmod": "2026-10-03",
-      "hash": "e3b08b79eded10bf"
+      "lastmod": "2026-12-10",
+      "hash": "53fe5bc6848fedf2"
     },
     "/privacy": {
       "lastmod": "2026-11-15",

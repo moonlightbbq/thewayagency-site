@@ -2,7 +2,9 @@
  * Sitemap lastmod from data/lastmod.json (SEO-13; scripts/lib/page-lastmod.js):
  * a page that states no date of its own gets the recorded date of its last
  * content change, only while its content still hashes to the recorded value.
- * Never the build time, never a date for a page that changed since.
+ * Never the build time, never a date for a page that changed since. A stale
+ * record is a warning, never a failure: SAGE, Hive and admin edits change page
+ * words on main directly, and the page then simply has no lastmod.
  *
  *   node --test tests/          (npm test)
  */
@@ -18,6 +20,10 @@ const { generateSitemap, sitemapEntries } = require('../scripts/builders/sitemap
 const ROOT = path.join(__dirname, '..');
 const BUILD = path.join(ROOT, 'build');
 const O = 'https://www.thewayagency.com';
+
+/** route -> lastmod (or null) for every <url> of a sitemap. */
+const sitemapDates = (xml) => new Map([...xml.matchAll(/<url>\n    <loc>([^<]+)<\/loc>\n(?:    <lastmod>([^<]+)<\/lastmod>\n)?  <\/url>/g)]
+  .map((m) => [m[1].slice(O.length), m[2] || null]));
 
 const page = (route, main, { title = 'SYNTHETIC', head = '' } = {}) => `<!doctype html><html><head><title>${title}</title>${head}
 <link rel="canonical" href="${O}${route}"></head><body><nav>menu</nav><main>${main}</main><footer><!-- build: 2026-12-09-abc --></footer></body></html>`;
@@ -103,7 +109,21 @@ describe('blocks that are not the page\'s own words', () => {
     assert.match(L.contentText(page('/x', '<div class="link-block"><p>Kept</p></div>')), /Kept/);
     assert.match(L.contentText(page('/x', '<section class="hero"><p>Kept</p></section>')), /Kept/);
     assert.equal(L.stripBlocks('<p>A</p><section class="link-block"><p>B</p>', 'section', 'link-block'), '<p>A</p><section class="link-block"><p>B</p>');
-    assert.deepEqual(L.NOT_CONTENT.map((b) => `${b.tag}.${b.cls}`), ['div.review-badge', 'p.hub-rating', 'div.testimonial-card', 'section.link-block']);
+    assert.deepEqual(L.NOT_CONTENT.map((b) => `${b.tag}.${b.cls}`), ['div.review-badge', 'p.hub-rating', 'div.testimonial-card', 'section.link-block', 'section.hub-team']);
+  });
+
+  test('the hub team block (its licence filter reads today\'s date) does not move the hash when a licence expires', () => {
+    const { renderHubTeam } = require('../scripts/builders/hub-proof');
+    const landingData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'landing-pages.json'), 'utf8'));
+    const owensboro = landingData.cities.find((c) => c.slug === 'owensboro-ky');
+    const team = { team: [{ slug: 'zz-privacycheck', name: 'Zz Privacycheck', title: 'Licensed Agent', photo: '/src/assets/images/team/none.webp', service_areas: ['Owensboro'],
+      licenses: [{ state: 'KY', number: '000000', lines_of_authority: ['Property'], verified_on: '2026-10-01', expires: '2027-03-31' }] }] };
+    const before = renderHubTeam(owensboro, { team, landingData }, '2027-03-30');
+    const after = renderHubTeam(owensboro, { team, landingData }, '2027-04-01');
+    assert.match(before, /Zz Privacycheck/);
+    assert.equal(after, '', 'the licence expired: the block drops out with no commit');
+    const hub = (block) => page('/insurance/owensboro-ky', `<h1>Owensboro insurance</h1>${block}<p>Call us.</p>`);
+    assert.equal(L.contentHash(hub(before)), L.contentHash(hub(after)));
   });
 });
 
@@ -177,6 +197,30 @@ describe('sitemap', () => {
     }
   });
 
+  test('a page whose words changed since its record: no lastmod, a warning, and the build goes on', (t) => {
+    const claims = page('/about/claims', '<p>Claims help, edited on main by an admin push</p>');
+    const team = page('/about/team', '<p>Our team</p>');
+    const build = fixture({ 'index.html': page('/', '<p>Home</p>'), 'about/claims.html': claims, 'about/team.html': team });
+    const manifest = { pages: {
+      '/about/claims': { lastmod: '2026-11-15', hash: L.contentHash(page('/about/claims', '<p>Claims help</p>')) },
+      '/about/team': { lastmod: '2026-10-03', hash: L.contentHash(team) },
+    } };
+    const warned = [];
+    t.mock.method(console, 'warn', (msg) => { warned.push(String(msg)); });
+    t.mock.method(console, 'log', () => {});
+    try {
+      const entries = generateSitemap(build, { manifest });
+      const dates = sitemapDates(fs.readFileSync(path.join(build, 'sitemap.xml'), 'utf8'));
+      assert.equal(dates.get('/about/claims'), null, 'no lastmod for the changed page');
+      assert.equal(dates.get('/about/team'), '2026-10-03', 'a matching record keeps its date');
+      assert.deepEqual(entries.filter((e) => e.staleRecord).map((e) => e.route), ['/about/claims']);
+      assert.equal(warned.length, 1);
+      assert.match(warned[0], /lastmod omitted for 1 page\(s\)[\s\S]*\/about\/claims/);
+    } finally {
+      fs.rmSync(build, { recursive: true, force: true });
+    }
+  });
+
   test('the build never dates a page with its own clock', () => {
     const code = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     const src = code('scripts/builders/sitemap.js') + code('scripts/lib/page-lastmod.js');
@@ -220,18 +264,18 @@ describe('data/lastmod.json and the build', () => {
     for (const r of own) assert.ok(!routes.includes(r), r);
   });
 
-  // The guard that keeps coverage from eroding: a change to a page's words, a
-  // new page or a removed one fails CI until the same change records the date it
-  // ships (the date of the change, so honest; the build never picks one).
-  test('every sitemap page that states no date has a current record (refresh with lastmod-manifest.js)', () => {
+  // No gate: a page whose words changed since data/lastmod.json recorded them
+  // (a SAGE, Hive or admin push to main) never fails the build or this suite.
+  // It loses its lastmod until someone records the day the change shipped.
+  test('a page whose record is stale or missing has no lastmod in the built sitemap (and fails nothing)', () => {
     const { manifestPages } = require('../scripts/lastmod-manifest');
+    const dates = sitemapDates(fs.readFileSync(path.join(BUILD, 'sitemap.xml'), 'utf8'));
     const pages = manifestPages(BUILD);
-    const stale = pages.filter((p) => !L.recordedLastmod(manifest, p.route, p.html)).map((p) => p.route);
-    const gone = Object.keys(manifest.pages).filter((r) => !pages.some((p) => p.route === r));
-    assert.deepEqual({ stale, gone }, { stale: [], gone: [] },
-      'data/lastmod.json is out of date for these routes. Record the day the change ships: '
-      + 'node scripts/build.js && node scripts/lastmod-manifest.js --date YYYY-MM-DD --write '
-      + '(without --write it prints the new file to stdout).');
+    assert.ok(pages.length > 100);
+    for (const p of pages) {
+      assert.ok(dates.has(p.route), p.route);
+      assert.equal(dates.get(p.route), L.recordedLastmod(manifest, p.route, p.html), p.route);
+    }
   });
 
   test('pages that state no date get none from anywhere but a matching record', () => {

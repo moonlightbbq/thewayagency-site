@@ -132,7 +132,7 @@ describe('share cards (SEO-05, DES-09)', () => {
   test('the square logo becomes the family card with size, type and alt; twitter:image follows', () => {
     const out = H.setShareImage(head('/insurance/owensboro-ky'), '/insurance/owensboro-ky');
     const card = `${O}/src/assets/images/share/local.png`;
-    assert.match(out, new RegExp(`<meta property="og:image" content="${card}">\\n  <meta property="og:image:width" content="1200">\\n  <meta property="og:image:height" content="630">\\n  <meta property="og:image:type" content="image/png">\\n  <meta property="og:image:alt" content="The Way Agency logo and the heading Local insurance">`));
+    assert.match(out, new RegExp(`<meta property="og:image" content="${card}">\\n  <meta property="og:image:width" content="1200">\\n  <meta property="og:image:height" content="630">\\n  <meta property="og:image:type" content="image/png">\\n  <meta property="og:image:alt" content="The Way Agency: where we serve">`));
     assert.match(out, new RegExp(`<meta name="twitter:image" content="${card}">\\n  <meta name="twitter:image:alt" content="[^"]+">`));
     assert.doesNotMatch(out, /logo-social\.jpg|content="631"|image\/jpeg/);
     assert.equal(H.setShareImage(out, '/insurance/owensboro-ky'), out, 'idempotent');
@@ -158,10 +158,26 @@ describe('share cards (SEO-05, DES-09)', () => {
       assert.ok(s.bytes < 200 * 1024, `${file}: ${s.bytes} bytes`);
     }
     const src = fs.readFileSync(path.join(ROOT, 'docs/share-cards/cards.html'), 'utf8');
-    for (const [family, { label }] of Object.entries(H.SHARE_CARDS)) {
+    for (const [family, { label, lines, alt }] of Object.entries(H.SHARE_CARDS)) {
       assert.ok(src.includes(`id="card-${family}"`), family);
-      assert.ok(src.includes(`<p class="label">${label}</p>`), `${family}: the card text is the label`);
+      assert.ok(src.includes(`<p class="label">${(lines || [label]).join('<br>')}</p>`), `${family}: the card text is the label`);
+      if (lines) assert.equal(lines.join(' '), label, family);
+      // Alt text is a plain sentence: the agency and the section, never a layout description.
+      assert.match(alt, /^The Way Agency: \S/, family);
+      assert.doesNotMatch(alt, /logo|heading|image of/i, family);
     }
+    assert.equal(H.SHARE_CARDS.local.label, 'Where we serve');
+  });
+
+  test('maintainer notes are not published: no README or markdown file under src/css', () => {
+    const md = [];
+    (function walk(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) walk(f); else if (/\.md$/i.test(e.name)) md.push(path.relative(ROOT, f));
+      }
+    })(path.join(ROOT, 'src/css'));
+    assert.deepEqual(md, [], 'the build copies src/css whole: keep notes in docs/');
   });
 });
 

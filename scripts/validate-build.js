@@ -933,8 +933,9 @@ if (fs.existsSync(redirectsPath)) {
 
 // 16. lastmod records (SEO-13; scripts/lib/page-lastmod.js): data/lastmod.json
 // is well formed, and the pages it no longer dates (new or changed since it was
-// refreshed) are listed, never given another date. A warning here, so a stale
-// record never blocks a deploy; tests/lastmod.test.js is the gate that fails CI.
+// refreshed) are listed, never given another date. Only a warning, here and in
+// tests/lastmod.test.js: a stale record never blocks a deploy or turns CI red
+// (SAGE, Hive and admin edits change page words on main directly).
 {
   const { loadManifest, manifestProblems } = require('./lib/page-lastmod');
   const manifest = loadManifest();
@@ -943,7 +944,7 @@ if (fs.existsSync(redirectsPath)) {
   const { sitemapEntries } = require('./builders/sitemap');
   const entries = sitemapEntries(BUILD, { manifest });
   const undated = entries.filter((e) => !e.lastmod).map((e) => e.route);
-  if (undated.length) warn(`lastmod: ${undated.length} sitemap page(s) have no current record in data/lastmod.json (npm test fails until the change records its date: scripts/lastmod-manifest.js --date <day it ships>): ${undated.slice(0, 8).join(', ')}${undated.length > 8 ? ', ...' : ''}`);
+  if (undated.length) warn(`lastmod: ${undated.length} sitemap page(s) have no current record in data/lastmod.json (their lastmod is omitted until the change records its date: scripts/lastmod-manifest.js --date <day it ships>): ${undated.slice(0, 8).join(', ')}${undated.length > 8 ? ', ...' : ''}`);
   if (problems.length === 0) pass(`lastmod: ${entries.filter((e) => e.lastmodSource === 'manifest').length} pages dated from data/lastmod.json, ${entries.filter((e) => e.lastmodSource === 'page').length} from the page itself`);
 }
 

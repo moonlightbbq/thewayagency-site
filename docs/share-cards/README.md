@@ -5,7 +5,9 @@
 navy, the TWA reverse logo (`logo-horizontal-white.png`, all white, as in the site footer), the section name in
 Montserrat 600, `thewayagency.com`, the mark as a large device, and a blue/cyan/green
 band. No photos, no claims: the only words are the section name (home: the site's own
-H1, "The Way Insurance Gets Done").
+H1, "The Way Insurance Gets Done", broken after "Insurance" as the H1 is; the hubs:
+"Where we serve"). Each card's alt text (`SHARE_CARDS` alt) is a plain sentence such as
+"The Way Agency: personal insurance".
 
 | Card | Pages (scripts/lib/head-assets.js `shareFamily`) |
 |---|---|

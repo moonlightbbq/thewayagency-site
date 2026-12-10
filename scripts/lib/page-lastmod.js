@@ -25,15 +25,23 @@
  * word that a visitor reads does. NOT_CONTENT lists the blocks inside <main>
  * that are left out because they change without anyone editing the page: the
  * Google rating and review cards (the weekly review sync) and the generated
- * link blocks (a "Guides" list gains a link when a blog post publishes). Each is
+ * link blocks (a "Guides" list gains a link when a blog post publishes), and the
+ * hub team block, whose licence filter reads today's date (hub-proof.js
+ * renderHubTeam: a licence that expires drops out with no commit). Each is
  * removed whole, nested elements included. Leaving a block out can only keep an
  * older date; it never makes a date newer than the page's last real edit.
  *
- * Keeping it current: tests/lastmod.test.js fails while any page's record is
- * missing or stale, so the change that edits a page also records its date:
+ * Keeping it current is good practice, never a gate. SAGE, Hive and admin
+ * edits push page text straight to main, so a stale record must not turn the
+ * build or CI red: when a page's hash no longer matches, the build omits that
+ * page's lastmod and prints a warning (scripts/builders/sitemap.js; no date is
+ * honest, a stale one is not), and validate-build check 16 warns. To record the
+ * day a change shipped, refresh the file after a build:
  *   node scripts/build.js && node scripts/lastmod-manifest.js --date <the day it ships> --write
- * (in the sandbox, which runs on a copy: redirect stdout into data/lastmod.json
- * instead of --write).
+ * In the sandbox (which runs on a copy), write stdout to a temp file outside the
+ * worktree and move it over afterwards; never redirect straight onto
+ * data/lastmod.json, which the shell would empty before the build reads it:
+ *   site-sandbox-run.sh <wt> sh -c 'node scripts/build.js >/dev/null 2>&1 && node scripts/lastmod-manifest.js --date YYYY-MM-DD' > "$tmp/lastmod.json" && mv "$tmp/lastmod.json" <wt>/data/lastmod.json
  *
  * The first dates (2026-12-09) came from the site's own history: every
  * first-parent commit of main from 2026-03-27 to 909f295 was built, and each
@@ -86,6 +94,10 @@ const NOT_CONTENT = [
   // Generated navigation (scripts/builders/internal-links.js): "Guides" lists
   // only the posts published in this build, so a blog publish changes it.
   { tag: 'section', cls: 'link-block' },
+  // Hub team (scripts/builders/hub-proof.js renderHubTeam): its licence filter
+  // compares each licence's expiry with today's date, so the block can change
+  // with no commit.
+  { tag: 'section', cls: 'hub-team' },
 ];
 
 /** The value of attribute `name` in an opening tag's attribute text, or null. */
@@ -165,6 +177,12 @@ function loadManifest(file = MANIFEST_PATH) {
   return m && typeof m === 'object' && m.pages && typeof m.pages === 'object' ? m : { pages: {} };
 }
 
+/** True when the manifest records `route` but the page's words changed since (its lastmod is then omitted). */
+function recordIsStale(manifest, route, html) {
+  const rec = manifest && manifest.pages ? manifest.pages[route] : null;
+  return Boolean(rec) && recordedLastmod(manifest, route, html) === null;
+}
+
 /** The recorded date for a built page, or null when there is none or the content moved since. */
 function recordedLastmod(manifest, route, html) {
   const rec = manifest && manifest.pages ? manifest.pages[route] : null;
@@ -223,6 +241,7 @@ module.exports = {
   decodeEntities,
   loadManifest,
   recordedLastmod,
+  recordIsStale,
   manifestProblems,
   refreshManifest,
 };

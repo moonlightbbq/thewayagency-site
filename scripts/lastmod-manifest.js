@@ -10,10 +10,13 @@
  *
  * Pages whose content hash still matches keep their recorded date. Pages that
  * are new or whose text changed get --date. Routes that left the sitemap are
- * dropped. Without --write it prints the new file to stdout (so a sandboxed run
- * can be redirected into data/lastmod.json) and the summary to stderr.
+ * dropped. Without --write it prints the new file to stdout and the summary to
+ * stderr. In the sandbox, send stdout to a temp file outside the worktree and
+ * move it over data/lastmod.json afterwards (a redirect straight onto the file
+ * empties it before the build reads it; scripts/lib/page-lastmod.js shows the line).
  *
  *   node scripts/lastmod-manifest.js --check   exit 1 when any page lacks a current record
+ *                                               (a manual check; no build or test runs it)
  *
  * It never picks a date itself: a page's date is a fact about the content
  * change, so the person making the change states it.

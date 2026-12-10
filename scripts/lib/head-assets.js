@@ -102,18 +102,22 @@ function setIcons(html) {
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/src/assets/images/logo-social.jpg`;
 const SHARE_DIR = '/src/assets/images/share';
 // One 1200x630 card per page family: the TWA logo, the brand colours, the section
-// name (the text each card shows is `label`). Rendered from
+// name (the text each card shows is `label`, broken as `lines` when it has more
+// than one). `alt` is a plain sentence naming the agency and the section, the
+// way a person would describe the card. Rendered from
 // docs/share-cards/cards.html; see docs/share-cards/README.md.
 const SHARE_CARDS = Object.freeze({
-  home: { file: 'home.png', label: 'The Way Insurance Gets Done' },
-  personal: { file: 'personal.png', label: 'Personal insurance' },
-  commercial: { file: 'commercial.png', label: 'Commercial insurance' },
-  life: { file: 'life.png', label: 'Life insurance' },
-  health: { file: 'health.png', label: 'Health insurance' },
-  local: { file: 'local.png', label: 'Local insurance' },
-  industries: { file: 'industries.png', label: 'Business insurance by industry' },
-  blog: { file: 'blog.png', label: 'Insurance blog' },
-  about: { file: 'about.png', label: 'About us and contact' },
+  // The home card breaks the slogan where the site H1 does.
+  home: { file: 'home.png', label: 'The Way Insurance Gets Done', lines: ['The Way Insurance', 'Gets Done'], alt: 'The Way Agency: The Way Insurance Gets Done' },
+  personal: { file: 'personal.png', label: 'Personal insurance', alt: 'The Way Agency: personal insurance' },
+  commercial: { file: 'commercial.png', label: 'Commercial insurance', alt: 'The Way Agency: commercial insurance' },
+  life: { file: 'life.png', label: 'Life insurance', alt: 'The Way Agency: life insurance' },
+  // A section label, not copy: plain and generic until the health review (PR #63).
+  health: { file: 'health.png', label: 'Health insurance', alt: 'The Way Agency: health insurance' },
+  local: { file: 'local.png', label: 'Where we serve', alt: 'The Way Agency: where we serve' },
+  industries: { file: 'industries.png', label: 'Business insurance by industry', alt: 'The Way Agency: business insurance by industry' },
+  blog: { file: 'blog.png', label: 'Insurance blog', alt: 'The Way Agency: insurance blog' },
+  about: { file: 'about.png', label: 'About us and contact', alt: 'The Way Agency: about us and contact' },
 });
 const SHARE_WIDTH = 1200;
 const SHARE_HEIGHT = 630;
@@ -137,7 +141,7 @@ function shareCard(route) {
     width: SHARE_WIDTH,
     height: SHARE_HEIGHT,
     type: 'image/png',
-    alt: `The Way Agency logo and the heading ${card.label}`,
+    alt: card.alt,
   };
 }
 

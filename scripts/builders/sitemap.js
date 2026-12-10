@@ -27,7 +27,7 @@ const fs = require('fs');
 const path = require('path');
 const { SITE_ORIGIN, routeOfFile } = require('../lib/site-urls');
 const { LEGACY_BLOG_PAGES } = require('../lib/legacy-blog-pages');
-const { loadManifest, recordedLastmod } = require('../lib/page-lastmod');
+const { loadManifest, recordedLastmod, recordIsStale } = require('../lib/page-lastmod');
 
 const W3C_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/;
 
@@ -102,6 +102,8 @@ function sitemapEntries(BUILD, opts = {}) {
       loc: SITE_ORIGIN + route,
       lastmod: own || recorded,
       lastmodSource: own ? 'page' : recorded ? 'manifest' : null,
+      // A record whose page's words changed since: the date is omitted, never guessed.
+      staleRecord: !own && recordIsStale(manifest, route, html),
       datePublished: dated ? facts.datePublished : null,
     });
   }
@@ -123,7 +125,12 @@ function generateSitemap(BUILD, opts = {}) {
   fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), renderSitemap(entries));
   const undated = entries.filter((e) => !e.lastmod);
   console.log(`  ✓ sitemap.xml (${entries.length} URLs, ${entries.length - undated.length} with lastmod: ${entries.filter((e) => e.lastmodSource === 'page').length} from the page, ${entries.filter((e) => e.lastmodSource === 'manifest').length} from data/lastmod.json)`);
-  if (undated.length) console.log(`  ! ${undated.length} sitemap URL(s) have no lastmod: no date of their own and no current record in data/lastmod.json (a new or changed page: refresh it with scripts/lastmod-manifest.js). First: ${undated.slice(0, 5).map((e) => e.route).join(', ')}`);
+  // A warning, never a failure: SAGE, Hive and admin edits change page words on
+  // main directly, and a page with no lastmod is honest where a stale one is not.
+  const stale = entries.filter((e) => e.staleRecord);
+  if (stale.length) console.warn(`  ! lastmod omitted for ${stale.length} page(s) whose words changed since data/lastmod.json recorded them (no date rather than a stale one; record the day the change shipped with scripts/lastmod-manifest.js --date YYYY-MM-DD): ${stale.slice(0, 8).map((e) => e.route).join(', ')}${stale.length > 8 ? ', ...' : ''}`);
+  const unrecorded = undated.filter((e) => !e.staleRecord);
+  if (unrecorded.length) console.log(`  ! ${unrecorded.length} sitemap URL(s) have no lastmod: no date of their own and no record in data/lastmod.json (a new page: record it with scripts/lastmod-manifest.js). First: ${unrecorded.slice(0, 5).map((e) => e.route).join(', ')}`);
   return entries;
 }
 
