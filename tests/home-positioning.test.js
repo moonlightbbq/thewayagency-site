@@ -202,7 +202,9 @@ describe('BEN-02: the hero is the offer', () => {
     assert.match(r, /text-wrap:balance/);
     assert.match(r, /max-width:880px/, 'wide enough for three balanced lines at desktop size');
     // Below 390px the size follows the width, so "Kentucky-licensed" fits one line on a 320-360px phone.
-    assert.ok(CSS.includes('@media(max-width:389px){.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}'));
+    // Two classes, so the rule also beats .hero--home .hero__title (the slogan's display size, DES-05).
+    assert.ok(CSS.includes('.hero__title.hero__title--sentence{font-size:clamp('));
+    assert.ok(CSS.includes('@media(max-width:389px){.hero__title.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}'));
     assert.match(HOME, /<h1 class="hero__title hero__title--sentence"/);
     assert.match(ABOUT, /<h1 class="hero__title hero__title--sentence"/);
   });

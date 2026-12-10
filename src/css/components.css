@@ -324,8 +324,9 @@ div.lob-card:hover{transform:none;box-shadow:none}
 /* 880px: three balanced lines at desktop size (at 760px "who shop" sat alone on a line). Below 390px the size
    follows the width so the longest word ("Kentucky-licensed") still fits one line; nothing is set to nowrap,
    so a wider fallback font breaks at the hyphen instead of being clipped by the hero. */
-.hero__title--sentence{font-size:clamp(2.125rem,4.4vw,3.5rem);line-height:1.12;max-width:880px;text-wrap:balance}
-@media(max-width:389px){.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}
+/* Two classes, so the sentence size also wins over .hero--home .hero__title (the slogan's display size). */
+.hero__title.hero__title--sentence{font-size:clamp(2.125rem,4.4vw,3.5rem);line-height:1.12;max-width:880px;text-wrap:balance}
+@media(max-width:389px){.hero__title.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}
 /* The home subtitle's "Call or text us": tappable on the first screen at every width (the strip's call/text
    item is hidden on phones and the sticky bar waits for a scroll). White and underlined on the navy hero. */
 .hero__contact{color:var(--white);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
