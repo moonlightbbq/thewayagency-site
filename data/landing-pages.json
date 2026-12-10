@@ -140,7 +140,7 @@
       "pop": "620,000+",
       "title": "Insurance Agency in Louisville, KY | The Way Agency",
       "meta_description": "Independent insurance for Louisville and Jefferson County: home, auto, business and life coverage compared across carriers. Call or text (502) 413-5335.",
-      "context": "Louisville is Kentucky's largest city and one of the most diverse insurance markets in the state. From historic homes in the Highlands and Old Louisville to new construction in the East End and commercial property along the Ohio River waterfront, Jefferson County residents and businesses face a wide range of coverage needs.",
+      "context": "Louisville is Kentucky's largest city. From historic homes in the Highlands and Old Louisville to new construction in the East End and commercial property along the Ohio River waterfront, Jefferson County residents and businesses face a wide range of coverage needs.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Louisville",
@@ -403,7 +403,7 @@
       "pop": "18,000+",
       "title": "Insurance in Mount Washington (Mt. Washington), KY | The Way Agency",
       "meta_description": "Independent insurance for Mt. Washington families and Bullitt County businesses. I-65 commuter auto, new-construction homeowners, commercial.",
-      "context": "Mount Washington (Mt. Washington) is one of the fastest-growing communities in Bullitt County and a priority service area for The Way Agency. Located along the I-65 corridor between Louisville and Elizabethtown, Mt. Washington offers a mix of established neighborhoods and new residential developments that attract young families, first-time homebuyers, and professionals who commute to Louisville, Fort Knox, and the surrounding region.",
+      "context": "Mount Washington (Mt. Washington) is a growing Bullitt County city and a priority service area for The Way Agency. Located along the I-65 corridor between Louisville and Elizabethtown, Mt. Washington offers a mix of established neighborhoods and new residential developments that attract young families, first-time homebuyers, and professionals who commute to Louisville, Fort Knox, and the surrounding region.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Mt. Washington",
@@ -797,7 +797,7 @@
       "pop": "100,000+",
       "title": "Insurance Agency in Carmel, IN | The Way Agency",
       "meta_description": "Independent insurance for Carmel and Hamilton County: high-value home, umbrella and executive coverage compared across carriers. Call or text (502) 413-5335.",
-      "context": "Carmel sits directly north of Indianapolis in Hamilton County and has grown into one of the most affluent communities in Indiana. The city is known for its high-value residential neighborhoods, an extensive roundabout network instead of traditional signalized intersections, and a strong corporate-headquarters base along the Meridian Street corridor and around the Carmel City Center.",
+      "context": "Carmel sits directly north of Indianapolis in Hamilton County. The city is known for its high-value residential neighborhoods, an extensive roundabout network instead of traditional signalized intersections, and a strong corporate-headquarters base along the Meridian Street corridor and around the Carmel City Center.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Carmel",
@@ -1368,7 +1368,7 @@
       "pop": "170,000+",
       "title": "Insurance Agency in Clarksville, TN | The Way Agency",
       "meta_description": "Independent insurance for Clarksville, Fort Campbell, and Montgomery County. Home, auto, commercial. Military families welcome.",
-      "context": "Clarksville is the seat of Montgomery County in northern Middle Tennessee, sitting at the confluence of the Cumberland and Red rivers just south of the Kentucky border. The community is shaped above all by Fort Campbell, home to the 101st Airborne Division, which anchors the local economy and drives one of the fastest population-growth rates in Tennessee.",
+      "context": "Clarksville is the seat of Montgomery County in northern Middle Tennessee, sitting at the confluence of the Cumberland and Red rivers just south of the Kentucky border. The community is shaped above all by Fort Campbell, home to the 101st Airborne Division, which anchors the local economy and much of its growth.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Clarksville",
@@ -1435,7 +1435,7 @@
       "pop": "152,000+",
       "title": "Insurance in Murfreesboro, TN | The Way Agency",
       "meta_description": "Independent insurance for Murfreesboro and Rutherford County. Home, auto, commercial. Nissan supplier and I-24 commuter coverage.",
-      "context": "Murfreesboro is the seat of Rutherford County and sits directly southeast of Nashville along I-24, with Middle Tennessee State University anchoring the local economy. Rapid residential and commercial growth has made Murfreesboro one of the fastest-growing cities in Tennessee, with new construction filling in along Medical Center Parkway and Veterans Parkway alongside established neighborhoods near downtown and the historic square.",
+      "context": "Murfreesboro is the seat of Rutherford County and sits directly southeast of Nashville along I-24, with Middle Tennessee State University anchoring the local economy. New homes and businesses are filling in along Medical Center Parkway and Veterans Parkway alongside established neighborhoods near downtown and the historic square.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Murfreesboro",
@@ -1498,7 +1498,7 @@
       "pop": "83,000+",
       "title": "Insurance Agency in Franklin, TN | The Way Agency",
       "meta_description": "Independent insurance for Franklin and Williamson County. High-value home, umbrella and Cool Springs executive coverage.",
-      "context": "Franklin is the seat of Williamson County, sitting directly south of Nashville along I-65. The city blends a well-preserved historic downtown on Main Street, high-value residential communities like Westhaven and Laurelbrook, and a growing corporate-headquarters corridor along Cool Springs Boulevard, making Williamson County one of the most affluent counties in Tennessee.",
+      "context": "Franklin is the seat of Williamson County, sitting directly south of Nashville along I-65. The city blends a well-preserved historic downtown on Main Street, high-value residential communities like Westhaven and Laurelbrook, and a growing corporate-headquarters corridor along Cool Springs Boulevard.",
       "context_sections": [
         {
           "heading": "Homeowners insurance in Franklin",
@@ -1765,17 +1765,17 @@
       "name": "Roofing Contractors",
       "slug": "roofing-contractors",
       "icon": "home",
-      "description": "Roofing is one of the highest-risk trades in insurance due to fall hazards, property damage exposure, and storm-chasing competition that drives up claims.",
+      "description": "Roofing crews work at height, in storm season and on other people's homes. We quote workers comp, liability and bonds classed for the work your crew does.",
       "coverage_intro": "Falls, storm work and damage to the homes you work on shape a roofing company's coverage:",
       "typical_coverage": [
         "General liability",
-        "Workers compensation (high rates)",
+        "Workers compensation",
         "Commercial auto",
         "Tools and equipment",
         "Umbrella liability",
         "Surety bonds for larger projects"
       ],
-      "ky_notes": "Workers comp for roofing is priced by class code, so we check each employee's classification with you. We quote general liability at the limits your contracts require.",
+      "ky_notes": "Kentucky requires workers comp for roofing companies with 1+ employees. Comp is priced by class code, so we check each employee's classification with you. We quote general liability at the limits your contracts require.",
       "business_noun": "roofing company",
       "why_us": [
         { "title": "Workers comp classification", "text": "Workers comp is priced by class code, so each employee should be classed for the work they actually do. We review the classifications with you before the policy is written." },

@@ -115,6 +115,15 @@ const RULES = Object.freeze([
       /\b(?:one of|among) the (?:most (?:affordable|impactful|cost-effective)|best values?)\b/gi,
       /\bamong the (?:highest|lowest|cheapest) (?:of|in) (?:any|all)\b/gi,
       /\b(?:highest|lowest|cheapest) of any (?:trade|industry|line|carrier)\b/gi,
+      // Integration review round 1: unsourced rankings of a trade or a place
+      // ("one of the highest-risk trades", "one of the fastest-growing
+      // communities", "one of the most affluent"), "(high rates)" in a coverage
+      // list, and "bring premiums down significantly".
+      /\b(?:one|some) of the (?:(?:highest|lowest)[- ]risk|riskiest|most dangerous)\b/gi,
+      /\b(?:one|some) of the fastest[- ](?:growing|population[- ]growth)\b/gi,
+      /\b(?:one|some) of the most (?:affluent|diverse|dangerous)\b/gi,
+      /\(high rates\)/gi,
+      /\b(?:premiums?|rates?|costs?) down significantly\b/gi,
     ],
     // internal-links.json notes quote a post's retracted wording to explain a held link.
     skipFile: (rel) => rel === 'data/internal-links.json',
@@ -133,6 +142,11 @@ const RULES = Object.freeze([
     ],
     skipFile: (rel) => rel === 'data/internal-links.json',
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+  },
+  {
+    id: 'rate-filing',
+    why: 'premiums are not "filed with the state" for every placement (surplus lines are not), so the premium line says the carrier sets it, as the home FAQ does (integration review round 1); a failure in blog posts too',
+    patterns: [/\bfiled with the state\b/gi],
   },
   {
     id: 'comparative-dig',

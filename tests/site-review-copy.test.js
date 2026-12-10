@@ -164,7 +164,7 @@ describe('the second priority market has one short name and its official one (CO
   test('the hub title and first sentence carry "Mount Washington (Mt. Washington)"', () => {
     const html = built('insurance/mt-washington-ky.html');
     assert.match(html, /<title>Insurance in Mount Washington \(Mt\. Washington\), KY \| The Way Agency<\/title>/);
-    assert.match(text(html), /Mount Washington \(Mt\. Washington\) is one of the fastest-growing communities in Bullitt County/);
+    assert.match(text(html), /Mount Washington \(Mt\. Washington\) is a growing Bullitt County city/);
   });
   test('MUST-FAIL before: the hub mixed "Mt Washington" and "Mt. Washington"; only the held Medicare answer keeps the old form', () => {
     const t = text(built('insurance/mt-washington-ky.html'));

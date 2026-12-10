@@ -1688,7 +1688,7 @@
     {
       "id": "independent-agent-cost",
       "question": "Does it cost more to use an independent insurance agent?",
-      "answer": "No. Insurance rates are set by the carriers and filed with the state. For the carriers we represent, you pay the same premium whether you buy direct from the carrier or through The Way Agency. The difference is that we shop multiple carriers and help you understand your coverage at no extra cost to you.",
+      "answer": "No. The carrier sets the premium, and it is the same whether you buy through us or, where the carrier sells direct, from the carrier. The difference is that we shop multiple carriers and help you understand your coverage at no extra cost to you.",
       "category": "general",
       "product": null,
       "tags": [
@@ -1987,7 +1987,7 @@
     {
       "id": "general-agent-cost",
       "question": "Does it cost more to use an independent insurance agent?",
-      "answer": "No. Independent agents are paid by the insurance carriers through commissions, not by you. For the carriers an agent represents, the premium is the same whether you buy directly from the carrier or through an agent: rates are filed with the state. The difference is that we do the shopping, comparison, and advocacy for you at no additional cost.",
+      "answer": "No. Independent agents are paid by the insurance carriers through commissions, not by you. The carrier sets the premium, and it is the same whether you buy through an agent or, where the carrier sells direct, from the carrier. The difference is that we do the shopping, comparison, and advocacy for you at no additional cost.",
       "category": "general",
       "product": null,
       "tags": [

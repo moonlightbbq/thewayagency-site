@@ -89,6 +89,16 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['superlative', 'Roofing comp rates are among the highest of any trade, so each employee should be classed', 'data/landing-pages.json'],
     ['superlative', 'builders risk is one of the most cost-effective protections on any construction project.', 'data/content-commercial.json'],
     ['superlative', 'which is one of the best values in insurance for the amount of protection it provides.', 'data/knowledge-base.json'],
+    // integration review round 1: rankings of a trade or a place, "(high rates)", "down significantly"
+    ['superlative', 'Roofing is one of the highest-risk trades in insurance due to fall hazards', 'data/landing-pages.json'],
+    ['superlative', 'Mount Washington (Mt. Washington) is one of the fastest-growing communities in Bullitt County', 'data/landing-pages.json'],
+    ['superlative', 'drives one of the fastest population-growth rates in Tennessee.', 'data/landing-pages.json'],
+    ['superlative', 'Carmel has grown into one of the most affluent communities in Indiana.', 'data/landing-pages.json'],
+    ['superlative', 'Louisville is one of the most diverse insurance markets in the state.', 'data/landing-pages.json'],
+    ['superlative', '"Workers compensation (high rates)"', 'data/landing-pages.json'],
+    ['superlative', 'Higher deductibles ($5,000 to $10,000) can bring premiums down significantly.', 'data/content-commercial.json'],
+    ['rate-filing', 'rates are filed with the state and don\'t vary by distribution channel.', 'src/blog/example-post.md'],
+    ['rate-filing', 'No. Insurance rates are set by the carriers and filed with the state.', 'data/knowledge-base.json'],
     ['savings-figure', 'A newer roof alone can save 15–25% on premium with many carriers.', 'data/content-personal.json'],
     ['savings-figure', 'Discounts typically range from 5 to 25 percent depending on the carrier', 'data/landing-pages.json'],
     ['savings-figure', 'we regularly see 30–40% price differences between carriers', 'data/content-commercial.json'],
@@ -142,7 +152,11 @@ describe('claims scan: honest text passes', () => {
     ['the claims page first step (COPY-09)', 'Make sure everyone is safe (call 911 if anyone is hurt) and report the loss promptly. During business hours, call or text us.', 'src/pages/about/claims.html'],
     ['the decide-later advice (COPY-09)', 'If you are not sure whether a loss is worth a claim, ask us before deciding.', 'data/content-personal.json'],
     ['the short form with its period', 'Insurance in Mt. Washington, KY', 'data/landing-pages.json'],
-    ['the official name', 'Mount Washington (Mt. Washington) is one of the fastest-growing', 'data/landing-pages.json'],
+    ['the official name', 'Mount Washington (Mt. Washington) is a growing Bullitt County city', 'data/landing-pages.json'],
+    ['the roofing hero without a ranking', "Roofing crews work at height, in storm season and on other people's homes.", 'data/landing-pages.json'],
+    ['a plain coverage list item', '"Workers compensation"', 'data/landing-pages.json'],
+    ['a deductible that lowers the premium', 'Higher deductibles ($5,000 to $10,000) can lower the premium.', 'data/content-commercial.json'],
+    ['advice ranked by importance, not a factual ranking', 'Liability is one of the most important coverages on a policy.', 'data/knowledge-base.json'],
     ['a factual "more than" figure', 'More than 15 square miles of Daviess County land sit in flood-prone areas.', 'data/landing-pages.json'],
     ['a neutral carrier phrase', 'We compare coverage from the insurance companies we are appointed with.', 'src/pages/index.html'],
     ['what a captive agent is', 'specialty umbrella carriers that a captive agent cannot offer', 'data/landing-pages.json'],
@@ -169,6 +183,11 @@ describe('claims scan: honest text passes', () => {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['superlative', 'soft'], ['savings-figure', 'soft']], file);
     }
     assert.deepEqual(scanText(text, 'data/content-personal.json').map((f) => [f.rule, f.severity]), [['superlative', 'hard'], ['savings-figure', 'hard']]);
+  });
+
+  test('a rate-filing claim fails in blog posts too (integration review round 1)', () => {
+    const text = 'For the carriers we represent, rates are filed with the state.';
+    assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['rate-filing', 'hard']]);
   });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {
