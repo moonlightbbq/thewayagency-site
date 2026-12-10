@@ -1085,7 +1085,7 @@
     {
       "id": "se-wedding",
       "question": "Do I need insurance for my wedding?",
-      "answer": "Most venues require proof of event liability insurance before hosting your wedding, with typical requirements of $1 million in coverage. Wedding insurance also offers optional cancellation coverage if the event is postponed due to severe weather, vendor no-shows, or illness. Liability-only policies start at $75-$150, and adding cancellation coverage brings the total to $200-$500 depending on your wedding budget.",
+      "answer": "Your venue may ask for proof of event liability insurance before hosting your wedding. Check the venue contract for the limit it asks for. Wedding insurance also offers optional cancellation coverage if the event is postponed due to severe weather, vendor no-shows, or illness. Liability-only policies start at $75-$150, and adding cancellation coverage brings the total to $200-$500 depending on your wedding budget.",
       "category": "commercial",
       "product": "special-event",
       "related_products": [],
@@ -2084,7 +2084,7 @@
     {
       "id": "special-event-when-needed",
       "question": "When do I need special event insurance?",
-      "answer": "Any time you are hosting a gathering where someone could get hurt or property could be damaged. Weddings, corporate events, festivals, fundraisers, and sporting events are common examples. Most venues require proof of event liability insurance before they will let you book. We can typically get a policy issued within 24 hours.",
+      "answer": "Any time you are hosting a gathering where someone could get hurt or property could be damaged. Weddings, corporate events, festivals, fundraisers, and sporting events are common examples. Your venue may ask for proof of event liability insurance before you book. We can typically get a policy issued within 24 hours.",
       "category": "commercial",
       "product": "special-event",
       "tags": [

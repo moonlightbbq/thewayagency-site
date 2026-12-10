@@ -181,6 +181,20 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['claims-advocacy', 'Local agent advocacy matters most after a hailstorm.', 'data/landing-pages.json'],
     ['claims-advocacy', 'With a local agent, you have an advocate in your corner.', 'src/pages/index.html'],
     ['claims-advocacy', 'We act as your advocate with the carrier.', 'data/content-personal.json'],
+    // review round 3: the agency named as the channel, buying direct, more
+    // agency-subject commission phrasings, the agency as "your advocate"
+    ['channel-parity', 'Will I pay more if I buy through you? No. The carrier sets it.', 'data/knowledge-base.json'],
+    ['channel-parity', 'Is buying from us more expensive? No. The carrier sets it.', 'data/knowledge-base.json'],
+    ['channel-parity', 'Do I pay more if I buy direct from the carrier? No. The carrier sets the premium.', 'data/knowledge-base.json'],
+    ['channel-parity', 'Does going direct cost more? No. The carrier sets the premium.', 'src/blog/example-post.md'],
+    ['commission-talk', 'Agents are paid by commission.', 'data/knowledge-base.json'],
+    ['commission-talk', 'The carrier pays agents a commission.', 'data/knowledge-base.json'],
+    ['commission-talk', 'We make a commission on each policy.', 'data/knowledge-base.json'],
+    ['claims-advocacy', 'Our team is your advocate with the carrier.', 'data/landing-pages.json'],
+    ['claims-advocacy', 'Local agents advocate for you after a storm.', 'data/landing-pages.json'],
+    ['contract-generalisation', "Most venues require proof of event insurance before they'll let you book the space.", 'data/content-commercial.json'],
+    ['contract-generalisation', 'Nearly every event venue (from convention centers to local parks, churches, and private event spaces) requires a certificate of liability insurance.', 'data/content-commercial.json'],
+    ['contract-generalisation', 'Additional insured status for the venue (required by most locations)', 'data/content-commercial.json'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -263,6 +277,13 @@ describe('claims scan: honest text passes', () => {
     ['a carrier underwriting rule for an umbrella', 'Most carriers require at least $300,000 in underlying auto liability before they write an umbrella.', 'data/content-commercial.json'],
     ['an umbrella carrier underwriting rule', 'Many umbrella insurers require $500,000 in underlying home liability.', 'data/landing-pages.json'],
     ['a lawyer who advocates in court', 'A public adjuster or a lawyer can advocate in court, which is a different job from ours.', 'data/knowledge-base.json'],
+    // review round 3: "direct" that is not a buying channel, third-party advocates
+    ['a cost question about living directly on the river', 'Does flood insurance cost more if you live directly on the river? No. Zone matters.', 'data/landing-pages.json'],
+    ['a cost question about direct billing', 'Does paying by direct bill cost more? No. The carrier sets the premium.', 'src/blog/example-post.md'],
+    ['a lawyer who is your advocate in court', 'He is your advocate in court.', 'data/landing-pages.json'],
+    ['a patient advocate at the hospital', 'A patient advocate is your advocate at the hospital.', 'data/landing-pages.json'],
+    ['a lawyer who advocates for you', 'A lawyer can advocate for you in court.', 'data/landing-pages.json'],
+    ['the venue that may ask for proof', 'Your venue may ask for proof of event insurance before you book the space. Venues such as convention centers, parks, churches and private event spaces may ask for a certificate of liability insurance naming them as additional insured, so check your venue contract.', 'data/content-commercial.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
@@ -288,9 +309,9 @@ describe('claims scan: honest text passes', () => {
     assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['channel-parity', 'hard']]);
   });
 
-  test('commission talk is a warning in blog posts and the frozen blog pages, a failure elsewhere (follow-up round)', () => {
+  test('commission talk is a warning in blog posts, the frozen blog pages and Hive topic research, a failure elsewhere (follow-up round, review round 3)', () => {
     const text = 'We are compensated by the insurance carriers, not by you.';
-    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html']) {
+    for (const file of ['src/blog/example-post.md', 'src/pages/blog/bundling-home-auto.html', 'data/content-backlog.json']) {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['commission-talk', 'soft']], file);
     }
     assert.deepEqual(scanText(text, 'data/knowledge-base.json').map((f) => [f.rule, f.severity]), [['commission-talk', 'hard']]);
@@ -329,7 +350,7 @@ describe('claims scan: honest text passes', () => {
 describe('claims scan: source mode', () => {
   test('scans the paths the spec names and skips the bot-written calendar', () => {
     const files = sourceFiles(ROOT);
-    for (const must of ['src/intake.html', 'src/portal.html', 'src/pages/index.html', 'src/pages/about/team.html', 'data/landing-pages.json', 'data/carriers.json', 'scripts/builders/pages.js', 'scripts/builders/llms.js', 'scripts/generate-blog.js']) {
+    for (const must of ['src/intake.html', 'src/portal.html', 'src/pages/index.html', 'src/pages/about/team.html', 'data/landing-pages.json', 'data/carriers.json', 'scripts/builders/pages.js', 'scripts/builders/llms.js', 'scripts/generate-blog.js', 'scripts/generate-404-data.js']) {
       assert.ok(files.includes(must), `not scanned: ${must}`);
     }
     assert.ok(files.some((f) => /^src\/blog\/.+\.md$/.test(f)), 'blog markdown is scanned');

@@ -191,7 +191,7 @@ suggestions.push({ url: '/contact', title: 'Contact Us', keywords: ['contact', '
 // are the pages' own <title>. Every URL here is a hand-made page in src/pages
 // (tests/not-found-page.test.js checks each suggestion URL is a built page).
 const SITE_PAGES = [
-  { url: '/about/claims', title: 'Claims Advocacy', keywords: ['claims', 'claim', 'accident'] },
+  { url: '/about/claims', title: 'Claims Support', keywords: ['claims', 'claim', 'accident'] },
   { url: '/about/team', title: 'Our Insurance Team', keywords: ['team', 'staff', 'agents', 'people'] },
   { url: '/about/locations', title: 'Locations We Serve', keywords: ['locations', 'location', 'areas', 'service area', 'office', 'offices'] },
   { url: '/about/careers', title: 'Careers at The Way Agency', keywords: ['careers', 'jobs', 'job', 'hiring', 'employment'] },

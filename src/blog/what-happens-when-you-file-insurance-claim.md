@@ -121,8 +121,7 @@ Here is what that looks like in practice:
 
 - We help you file the claim and gather what the carrier asks for
 - We explain your coverage and what to expect
-- We follow up with the adjuster and the carrier on your behalf
-- We check in with the carrier if the process stalls
+- We follow up with the adjuster, and check in if the process stalls
 - We explain the settlement offer and your options if you disagree with it
 
 You are not alone in this process. If you have questions about how a claim would work on your policy, or if you want to review your coverage for [storm damage](/blog/filing-home-insurance-claim-storm-damage.html) or any other scenario, reach out. That is what we are here for.

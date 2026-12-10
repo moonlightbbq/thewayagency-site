@@ -17,6 +17,12 @@
 const fs = require('fs');
 const path = require('path');
 
+// The buying channel named in a "Does it cost more ...? No." question
+// (channel-parity): an agent, agency or broker, "independent", buying direct
+// from the carrier, or the agency itself ("through us", "from you").
+const CHANNEL = String.raw`\b(?:agents?|agenc(?:y|ies)|brokers?|independent|(?:go(?:ing)?|buy(?:ing)?|purchas(?:e|ing)|straight)\s+direct(?:ly)?|direct(?:ly)?\s+(?:from|with|through|to)\s+(?:the\s+)?(?:carriers?|compan(?:y|ies)|insurers?)|direct writers?|through (?:us|you)|with us|use us|from (?:us|you))\b`;
+const COST_MORE = String.raw`\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b`;
+
 // Each pattern is global so every occurrence is reported.
 const RULES = Object.freeze([
   {
@@ -107,8 +113,12 @@ const RULES = Object.freeze([
     patterns: [
       /\bclaims? advocacy\b/gi,
       /\bagent advocacy\b/gi,
-      /\badvocate (?:for you|on your behalf|in your corner)\b/gi,
-      /\b(?:act as|be|is|are) your advocate\b/gi,
+      /\badvocate in your corner\b/gi,
+      // Review round 3: "advocate for you" and "is your advocate" only with the
+      // agency (we, our team, an agent, an agency, a broker) as the subject and
+      // no "you" in between, so "He is your advocate in court" or "a patient
+      // advocate is your advocate at the hospital" passes.
+      /\b(?:we|our (?:team|agents?|agency|office)|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:advocates? (?:for you|on your behalf)|(?:act|acts|serve|serves) as your advocate|(?:be|is|are) your advocate)\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel) || rel === 'data/content-backlog.json',
   },
@@ -194,7 +204,11 @@ const RULES = Object.freeze([
       // heading ("## Independent advice") or a lead-in ("Ask your agent:") above
       // an honest cost question does not count as the question naming a channel.
       // Review round 2: "with us", "use us" and "more expensive" too.
-      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us|with us|use us)\b[^.?!<"\n:]{0,80}?\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b[^?<\n]{0,120}|\b(?:(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)|more expensive)\b[^?<\n]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us|with us|use us)\b[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+      // Review round 3: "direct" counts only as a buying phrase ("buy direct",
+      // "direct from the carrier", "direct writer"), so "Does flood insurance cost
+      // more if you live directly on the river? No." passes; "through you",
+      // "from us" and "from you" name the agency as the channel too.
+      new RegExp(String.raw`(?:${CHANNEL}[^.?!<"\n:]{0,80}?${COST_MORE}[^?<\n]{0,120}|${COST_MORE}[^?<\n]{0,120}?${CHANNEL}[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s`, 'gi'),
     ],
   },
   {
@@ -209,7 +223,7 @@ const RULES = Object.freeze([
   },
   {
     id: 'commission-talk',
-    why: 'the site does not explain how the agency is paid (no commission talk, site review 2026-12 follow-up): say "We add no fee for our help. The carrier sets the premium." as the knowledge base does; a warning only in blog posts and the frozen blog pages',
+    why: 'the site does not explain how the agency is paid (no commission talk, site review 2026-12 follow-up): say "We add no fee for our help. The carrier sets the premium." as the knowledge base does; a warning only in blog posts, the frozen blog pages and the topic research Hive writes into data/content-backlog.json',
     patterns: [
       /\bthrough (?:agent |carrier )?commissions?\b/gi,
       /\bcompensated by (?:the )?(?:insurance )?(?:carriers?|companies|insurers?)\b/gi,
@@ -221,10 +235,12 @@ const RULES = Object.freeze([
       // subject, and no "you" sits between it and the verb, so copy about a
       // policyholder who is paid on commission ("If you are paid on commission,
       // a disability policy ...", "a salesperson who gets commissions") passes.
-      /\b(?:we|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:earn|earns|earned|receive|receives|received|get|gets|got|work|works|(?:(?:are|is|get|gets|were|was|be)\s+)?paid)\s+(?:on\s+|a\s+|our\s+|their\s+)?commissions?\b/gi,
-      /\bpays?\s+(?:us|our|the agent|the agency)\b[^.]{0,20}\bcommissions?\b/gi,
+      /\b(?:we|agents?|agenc(?:y|ies)|brokers?)\b(?:(?!\byou\b)[^.!?]){0,30}?\b(?:earn|earns|earned|receive|receives|received|get|gets|got|make|makes|made|work|works|(?:(?:are|is|get|gets|were|was|be)\s+)?paid)\s+(?:on\s+|by\s+|a\s+|our\s+|their\s+)?commissions?\b/gi,
+      /\bpays?\s+(?:us|our|(?:the\s+|an?\s+)?(?:agents?|agenc(?:y|ies)|brokers?))\b[^.]{0,20}\bcommissions?\b/gi,
     ],
-    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
+    // Review round 3: Hive writes topic research into data/content-backlog.json
+    // (it does not render), so a hard failure there could block Hive's own commit.
+    softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel) || rel === 'data/content-backlog.json',
   },
   {
     id: 'contract-generalisation',
@@ -236,6 +252,11 @@ const RULES = Object.freeze([
       /\b(?:Most|Many)\s+(?:(?!(?:carriers?|insurers?|underwriters?|insurance)\b)[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
       /\b(?:Most|Many)\s+(?:professional\s+)?licen[cs]es\b[^.!?"]{0,60}?\brequire\b/gi,
       /\b(?:contracts?|project owners|GCs|general contractors|licen[cs]es)\s+(?:frequently|typically|usually|often|commonly)\s+require\b/gi,
+      // Review round 3: "Most venues require proof of event insurance", "Nearly
+      // every event venue ... requires a certificate", "(required by most
+      // locations)": the venue contract decides, so say "your venue may ask".
+      /\b(?:Most|Nearly every|Almost every|Virtually every)\s+(?:event\s+)?(?:venues?|locations|event spaces?)\b[^.!?"]{0,100}?\brequires?\b/gi,
+      /\brequired by (?:most|nearly all|almost all) (?:event\s+)?(?:venues|locations|event spaces)\b/gi,
     ],
     softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
   },
@@ -324,6 +345,8 @@ function sourceFiles(root) {
   walk('scripts/builders', (rel) => /\.js$/.test(rel));
   add('scripts/shared-templates.js');
   add('scripts/generate-blog.js');
+  // Review round 3: the 404 suggestions print their titles as link text.
+  add('scripts/generate-404-data.js');
   walk('src/blog', (rel) => isBlogMarkdown(rel));
   return out.sort();
 }
