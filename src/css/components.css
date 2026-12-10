@@ -195,7 +195,10 @@ a.card:hover .card__link svg{transform:translateX(4px)}
 .lob-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;padding:var(--space-xl);transition:transform var(--transition-base),box-shadow var(--transition-base);color:var(--white);text-decoration:none;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 50%,var(--blue-dark) 120%)}
 .lob-card::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;z-index:1;background:var(--lob-accent,var(--cyan))}
 .lob-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--white)}
-.lob-card__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+/* A link inside a card (the Life & Health card's two buttons) sits on the navy
+   gradient, so .lob-card__content turns the focus ring white (A11Y-05). A card that
+   is itself the link keeps the navy ring: that ring sits outside it, on the light section. */
+.lob-card__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;flex:1;--focus-ring:var(--white)}
 /* No empty photo area (DES-13): the copy starts at the top and the actions sit at the bottom. */
 .lob-card__content>.btn,.lob-card__actions{margin-top:auto}
 .lob-card__actions{display:grid;gap:12px;width:max-content;max-width:100%}

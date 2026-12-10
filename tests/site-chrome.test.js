@@ -239,7 +239,8 @@ describe('focus indicators (A11Y-05)', () => {
     '.bd-btn': 'the birthday page loads no components.css and sets its own gold ring',
     '.bd-cta': 'the birthday page loads no components.css; .bd-cta a and .bd-btn have its gold ring',
     // The visual system (DES-06): one navy surface recipe for these; nothing focusable sits inside them.
-    '.lob-card': 'the card is the link; its ring sits on the light section around it',
+    // A div card's links sit in .lob-card__content, which sets the white ring (integration review round 2).
+    '.lob-card': 'the card is the link (its ring sits on the light section around it), or its links sit in .lob-card__content, which sets the ring',
     '.step__number': 'a step number; nothing focusable inside',
     '.icon-disc': 'a decorative icon disc; nothing focusable inside',
     '.job-benefit__icon': 'a decorative icon; nothing focusable inside',
@@ -287,6 +288,19 @@ describe('focus indicators (A11Y-05)', () => {
     // About 25 since the compliance pages load components.css instead of carrying inline copies.
     assert.ok(checked > 20, `${checked} dark rules checked`);
     assert.deepEqual(misses, [], 'dark surfaces without a light focus ring');
+  });
+
+  test('links inside a navy LOB card get the white ring; a card that is the link keeps the navy one (integration review round 2)', () => {
+    // The home Life & Health card is a div with two outline-white links on the navy gradient.
+    assert.match(css, /\n\.lob-card__content\{[^}]*--focus-ring:var\(--white\)\}/);
+    assert.ok(!/\n\.lob-card\{[^}]*--focus-ring/.test(css), 'the card itself must not turn the ring white: an <a class="lob-card"> ring sits on the light section');
+    const home = read('build/index.html');
+    assert.ok((home.match(/class="lob-card lob-card--/g) || []).length >= 3, 'the home LOB cards');
+    // Every focusable inside a div card is inside its .lob-card__content.
+    const life = /<div class="lob-card lob-card--life">\s*<div class="lob-card__content">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/.exec(home);
+    assert.ok(life, 'the Life & Health card with its content wrapper');
+    assert.equal((life[1].match(/<a\b/g) || []).length, 2, 'Explore Life and Explore Health inside the content wrapper');
+    assert.match(read('build/src/css/components.css'), /\.lob-card__content\{[^}]*--focus-ring:var\(--white\)\}/, 'built: the card-content ring');
   });
 
   test('the surfaces the round-1 review found: /intake/ help float, chat header, partner header, blog boxes', () => {
