@@ -62,11 +62,11 @@ An independent agent reviews your entire insurance picture, not just one policy.
 
 For example, if your auto liability limits are low and you do not have an umbrella policy, we will flag that. If your homeowners policy does not include water backup coverage and you have a basement, we will mention it. A captive agent focuses on their company's product. An independent agent focuses on your overall protection.
 
-### Claims advocacy
+### Help with claims
 
-When you file a claim, your independent agent works for you, not the carrier. We help you navigate the claims process, push back if an adjuster's estimate seems low, and advocate for a fair settlement.
+When you have a claim, we help you report it, explain what to expect, and follow up with the carrier for you.
 
-This does not mean we have adversarial relationships with carriers. We work with them daily and have strong relationships. But our loyalty is to you, and carriers know that independent agents hold them accountable.
+The carrier's adjuster handles the claim and decides what it pays. We keep in touch with the carrier and let you know where things stand.
 
 ### Knowledge across products and carriers
 
@@ -74,9 +74,9 @@ Because independent agents work with many carriers and many types of coverage, w
 
 ## Common myths about independent agents
 
-**"Independent agents cost more because they charge fees."** Most independent agents, including The Way Agency, are compensated by the insurance carrier through commissions, not by charging you fees. The carrier sets the premium, and we add no fee for our help.
+**"Independent agents cost more because they charge fees."** We add no fee for our help. The carrier sets the premium.
 
-**"Big companies have better claims service."** Claims service varies by carrier, not by distribution channel. Some of the carriers we represent have excellent claims operations that rival or exceed the big-name companies. And when something goes wrong with a claim, you have an advocate in your corner.
+**"Big companies have better claims service."** Claims service varies by carrier, not by distribution channel. And when you have a claim, we help you report it and follow up with the carrier.
 
 **"I can get a better deal online."** Online comparison tools show you a limited set of carriers and often present bare-minimum coverage to show the lowest price. An independent agent compares more carriers, evaluates the actual coverage (not just the price), and provides advice tailored to your situation.
 
@@ -102,7 +102,7 @@ We represent top-rated carriers, which means we can find the right fit whether y
 
 ### FAQ: Do independent agents charge fees?
 
-Most independent agents, including The Way Agency, do not charge fees to their clients. We are compensated by the insurance carriers through commissions. The carrier sets the premium. Our service, advice, and claims advocacy come at no additional cost.
+We add no fee for our help. The carrier sets the premium. Our advice and help with claims are part of the service.
 
 ### FAQ: How many insurance companies do independent agents represent?
 
@@ -114,4 +114,4 @@ Absolutely. We can review your current policies, identify any coverage gaps, and
 
 ### FAQ: Is it harder to file a claim through an independent agent?
 
-No. Filing a claim through an independent agent is often easier because you have a local advocate who knows your policy and can guide you through the process. We help you file the claim, communicate with the adjuster, and make sure you receive a fair settlement. You are not navigating a call center alone.
+No. You can report a claim to the carrier yourself, or call us and we help you report it, explain what to expect, and follow up with the adjuster. You talk to a local person who knows your policy.

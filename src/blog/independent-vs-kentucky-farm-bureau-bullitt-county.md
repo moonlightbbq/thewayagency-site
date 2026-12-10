@@ -56,11 +56,11 @@ Neither is universally better. They are different.
 
 ## Claims handling: where the structural difference shows up
 
-Both models offer claims advocacy, but the structural difference matters when a claim goes sideways.
+Both models offer help with claims, but the structural difference matters when a claim goes sideways.
 
 With a captive agent, your agent is your single point of contact, but they ultimately work within the carrier's claims framework. If the carrier denies a claim or applies a coverage interpretation you disagree with, your captive agent has limited leverage. They can advocate inside the company, but they cannot move you to a different carrier mid-claim.
 
-With an independent agency, the agent works for you, not the carrier. We can push back on claims decisions and, if the relationship with that carrier sours, move you to a different carrier for the next term. This is not theoretical. It is the structural reason the independent model exists.
+With an independent agency, we help you report the claim and follow up with the carrier. If the relationship with that carrier sours, we can move you to a different carrier for the next term. This is not theoretical. It is the structural reason the independent model exists.
 
 For most claims (auto fender-benders, routine homeowners claims, basic medical claims), the model difference is small. For larger or more complex claims, the leverage of having an agent who can re-shop the carrier matters more.
 
