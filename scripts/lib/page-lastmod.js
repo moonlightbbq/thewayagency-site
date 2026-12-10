@@ -27,7 +27,10 @@
  * Google rating and review cards (the weekly review sync) and the generated
  * link blocks (a "Guides" list gains a link when a blog post publishes), and the
  * hub team block, whose licence filter reads today's date (hub-proof.js
- * renderHubTeam: a licence that expires drops out with no commit). Each is
+ * renderHubTeam: a licence that expires drops out with no commit), and the
+ * proof strip's Google rating item (scripts/lib/proof.js: its count follows the
+ * weekly review sync, and it drops out when that sync is older than
+ * RATING_MAX_AGE_DAYS). Each is
  * removed whole, nested elements included. Leaving a block out can only keep an
  * older date; it never makes a date newer than the page's last real edit.
  *
@@ -98,6 +101,11 @@ const NOT_CONTENT = [
   // compares each licence's expiry with today's date, so the block can change
   // with no commit.
   { tag: 'section', cls: 'hub-team' },
+  // Proof strip rating item (scripts/lib/proof.js renderProofStrip): "4.9 on
+  // Google · N reviews" follows the weekly sync, and googleRating() turns it off
+  // once the sync is older than RATING_MAX_AGE_DAYS. The rest of the strip
+  // (licence, independent agency, call/text) comes from committed data and counts.
+  { tag: 'li', cls: 'proof-strip__item--rating' },
 ];
 
 /** The value of attribute `name` in an opening tag's attribute text, or null. */

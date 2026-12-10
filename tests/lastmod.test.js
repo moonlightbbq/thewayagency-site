@@ -109,7 +109,31 @@ describe('blocks that are not the page\'s own words', () => {
     assert.match(L.contentText(page('/x', '<div class="link-block"><p>Kept</p></div>')), /Kept/);
     assert.match(L.contentText(page('/x', '<section class="hero"><p>Kept</p></section>')), /Kept/);
     assert.equal(L.stripBlocks('<p>A</p><section class="link-block"><p>B</p>', 'section', 'link-block'), '<p>A</p><section class="link-block"><p>B</p>');
-    assert.deepEqual(L.NOT_CONTENT.map((b) => `${b.tag}.${b.cls}`), ['div.review-badge', 'p.hub-rating', 'div.testimonial-card', 'section.link-block', 'section.hub-team']);
+    assert.deepEqual(L.NOT_CONTENT.map((b) => `${b.tag}.${b.cls}`), ['div.review-badge', 'p.hub-rating', 'div.testimonial-card', 'section.link-block', 'section.hub-team', 'li.proof-strip__item--rating']);
+  });
+
+  test('the proof strip rating item (weekly sync, turned off when the sync is stale) does not move the hash', () => {
+    // Integration review round 1: the strip under the home, line-index and product heroes
+    // printed "4.9 on Google · N reviews" inside <main>, so a new review or a stale sync
+    // marked 31 pages stale with no commit to them.
+    const proof = require('../scripts/lib/proof');
+    const { googleRating, RATING_MAX_AGE_DAYS } = require('../scripts/lib/review-badge');
+    const agency = (count, synced) => ({ google_rating: '4.9', google_review_count: String(count), google_reviews_last_updated: synced, google_maps_url: 'https://g.example/listing' });
+    const now = new Date('2026-12-10T12:00:00Z');
+    const strip = (reviews) => proof.renderProofStrip({ reviews, phone: '(502) 413-5335' });
+    const fresh34 = googleRating(agency(34, '2026-12-07'), now);
+    const fresh35 = googleRating(agency(35, '2026-12-07'), now);
+    const stale = googleRating(agency(35, '2026-12-07'), new Date(now.getTime() + (RATING_MAX_AGE_DAYS + 1) * 864e5));
+    assert.ok(fresh34 && fresh35, 'fixture: a fresh sync gives a rating');
+    assert.equal(stale, null, 'fixture: a stale sync gives none');
+    assert.match(strip(fresh34), /34 reviews/);
+    assert.match(strip(fresh34), /proof-strip__item--rating/);
+    assert.doesNotMatch(strip(null), /on Google/);
+    const home = (block) => page('/', `<h1>The Way Insurance</h1>${block}<p>Call or text us.</p>`);
+    assert.equal(L.contentHash(home(strip(fresh34))), L.contentHash(home(strip(fresh35))), 'a new review moved the hash');
+    assert.equal(L.contentHash(home(strip(fresh34))), L.contentHash(home(strip(stale))), 'a stale sync moved the hash');
+    // The rest of the strip still counts: a changed phone is a real edit.
+    assert.notEqual(L.contentHash(home(strip(fresh34))), L.contentHash(home(proof.renderProofStrip({ reviews: fresh34, phone: '(270) 555-0100' }))));
   });
 
   test('the hub team block (its licence filter reads today\'s date) does not move the hash when a licence expires', () => {
