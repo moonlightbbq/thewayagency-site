@@ -177,8 +177,11 @@ const RULES = Object.freeze([
       // Follow-up round: only when the question names the buying channel (an
       // agent, agency, broker, "independent", "direct" or "through us"), before
       // or after the cost verb, so an honest "Does an umbrella cost more than
-      // higher auto limits? No." never fails a Hive publish.
-      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^.?!<"]{0,80}?\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}|\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^?<]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
+      // higher auto limits? No." never fails a Hive publish. The channel and the
+      // cost verb sit on one line, and a colon ends the channel-first span, so a
+      // heading ("## Independent advice") or a lead-in ("Ask your agent:") above
+      // an honest cost question does not count as the question naming a channel.
+      /(?:\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^.?!<"\n:]{0,80}?\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<\n]{0,120}|\b(?:cost|charge|pay)\s+(?:you\s+)?(?:more|extra)\b[^?<\n]{0,120}?\b(?:agents?|agenc(?:y|ies)|brokers?|independent|direct(?:ly)?|through us)\b[^?<\n]{0,120})\?(?:\s|<[^>]*>|"[@\w]*"?|[{}:,#*])*No\.\s/gi,
     ],
   },
   {
@@ -201,18 +204,21 @@ const RULES = Object.freeze([
       /\bour compensation (?:is|comes)\b/gi,
       /\bcommissions? (?:are|is) built into\b/gi,
       /\bpays? (?:us |the agent |the agency )?(?:a )?(?:smaller|larger|bigger|higher|lower) commissions?\b/gi,
+      /\b(?:earn|earns|earned|receive|receives|received|get|gets|paid)\s+(?:a\s+|our\s+|their\s+)?commissions?\b/gi,
+      /\bon commissions?\b/gi,
+      /\bpays?\s+(?:us|our|the agent|the agency)\b[^.]{0,20}\bcommissions?\b/gi,
     ],
     softFile: (rel) => isBlogMarkdown(rel) || isFrozenBlogPage(rel),
   },
   {
     id: 'contract-generalisation',
-    why: 'an unsourced "Most project owners require $1M/$2M" or "Many professional licenses require E&O" generalisation reads as a rule (site review 2026-12 follow-up): state the Kentucky rule the repo sources (workers comp for employers with 1+ employees) and say we set limits to match what your contracts require; a failure in the hub and industry data, a warning elsewhere until product copy is cleaned up',
+    why: 'an unsourced "Most project owners require $1M/$2M" or "Many professional licenses require E&O" generalisation reads as a rule (site review 2026-12 follow-up): state the Kentucky rule the repo sources (workers comp for employers with 1+ employees) and say we set limits to match what your contracts require; a failure in the hub, industry and commercial product data, a warning elsewhere (blog posts, other data) until that copy is cleaned up',
     patterns: [
       /\b(?:Most|Many)\s+(?:[\w&/-]+\s+){0,4}?requires?\b[^.!?"]{0,80}?\$\s?\d/gi,
       /\b(?:Most|Many)\s+(?:professional\s+)?licen[cs]es\b[^.!?"]{0,60}?\brequire\b/gi,
       /\b(?:contracts?|project owners|GCs|general contractors|licen[cs]es)\s+(?:frequently|typically|usually|often|commonly)\s+require\b/gi,
     ],
-    softFile: (rel) => rel !== 'data/landing-pages.json',
+    softFile: (rel) => !/^data\/(?:landing-pages|content-commercial)\.json$/.test(rel),
   },
   {
     id: 'same-premium',

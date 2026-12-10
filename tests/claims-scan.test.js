@@ -160,6 +160,14 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['superlative', 'And other drivers failing to see motorcycles remains the number-one cause of motorcycle accidents.', 'data/content-personal.json'],
     ['superlative', 'Small businesses are the number one target for cyberattacks.', 'data/content-commercial.json'],
     ['channel-parity', '### Does working with an agent cost more?\n\nNo. The carrier sets the premium.', 'src/blog/example-post.md'],
+    ['channel-parity', 'Does it cost more to buy through an independent agent? No. The carrier sets the premium.', 'data/knowledge-base.json'],
+    // follow-up round r1: commission phrasings Hive could write
+    ['commission-talk', 'Like most agents, we earn a commission from the carrier.', 'data/knowledge-base.json'],
+    ['commission-talk', 'The agent receives a commission when you buy.', 'src/pages/index.html'],
+    ['commission-talk', 'Independent agents are paid on commission.', 'data/content-personal.json'],
+    ['commission-talk', 'The carrier pays our commission out of the premium.', 'data/knowledge-base.json'],
+    ['commission-talk', 'The carrier pays the agency a small commission.', 'data/knowledge-base.json'],
+    ['commission-talk', 'We are paid a commission by the carrier.', 'src/pages/about/index.html'],
   ];
   for (const [rule, text, file] of cases) {
     test(`${rule}: ${text.slice(0, 60)}`, () => {
@@ -219,12 +227,21 @@ describe('claims scan: honest text passes', () => {
     ['commissions as pay an employer group plan leaves out', 'Employer group disability often excludes bonuses and commissions, and benefits are taxable if your employer pays the premium.', 'data/knowledge-base.json'],
     ['a carrier paying a claim', 'The carrier pays the claim directly to you or your contractor.', 'data/content-personal.json'],
     ['the plain claims help line', 'When you have a claim, we help you report it, explain what to expect, and follow up with the carrier for you.', 'data/landing-pages.json'],
-    ['the sourced Kentucky workers comp rule with contract-matched limits', 'Kentucky requires workers comp for electrical contractors with 1+ employees. We set general liability limits and additional insured status to match what your contracts require.', 'data/landing-pages.json'],
+    ['the sourced Kentucky workers comp rule', 'Kentucky requires workers comp for electrical contractors with 1+ employees.', 'data/landing-pages.json'],
+    ['contract-matched limits', 'We set general liability limits and additional insured status to match what your contracts require.', 'data/landing-pages.json'],
+    ['a contract answer with no generalisation', 'It depends on the contracts you bid. General contractors and project owners set the limits they want in the contract, and larger commercial and government projects may ask for higher limits.', 'data/content-commercial.json'],
+    ['a venue answer with no limit claim', "Check your venue contract. Many venues, including hotels, convention centers, wineries, parks, churches and private event spaces, ask for proof of liability insurance and additional insured status before they finalize a booking.", 'data/content-commercial.json'],
     ['a contract minimum stated as "some"', 'Some client contracts set a minimum professional liability limit. We match your limits to what your contracts require.', 'data/landing-pages.json'],
     ['a professional-services note with no licence claim', 'Whether you need E&O depends on your profession and your client contracts, so tell us your license type and what your contracts ask for.', 'data/landing-pages.json'],
     ['the plain motorcycle line', 'And many crashes happen when another driver does not see the motorcycle.', 'data/content-personal.json'],
     ['a cost question about coverage, not the channel, answered "No."', 'Does an umbrella cost more than higher auto limits? No. An umbrella adds a layer above them, and the price varies by carrier.', 'src/blog/example-post.md'],
     ['the same question after a sentence that names an agent', '<p>Ask your agent.</p><h3>Does an umbrella cost more than higher auto limits?</h3><p>No. It adds a layer above them.</p>', 'data/content-personal.json'],
+    // follow-up round r1: a heading or a colon lead-in names the channel, the question does not
+    ['an honest cost question under a heading that names an agent', '### Questions to ask your agent\n\n**Does an umbrella cost more than higher auto limits?** No. It adds a layer.', 'src/blog/example-post.md'],
+    ['an honest deductible question under a heading that says independent', '## Independent advice\n\nDoes a higher deductible cost more? No. It costs less.', 'src/blog/example-post.md'],
+    ['an honest cost question after a colon lead-in', 'Ask your agent: does an umbrella cost more than higher auto limits? No.', 'src/blog/example-post.md'],
+    ['a state commissioner, NAIC and workers compensation', 'The Kentucky Commissioner of Insurance and the NAIC Commissioners set the rules, and workers compensation covers employees.', 'data/knowledge-base.json'],
+    ['a commission that regulates insurance', 'The state insurance commission reviews complaints.', 'data/knowledge-base.json'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
@@ -263,10 +280,12 @@ describe('claims scan: honest text passes', () => {
     assert.deepEqual(scanText(text, 'src/blog/cyber-insurance-small-business-essentials.md').map((f) => [f.rule, f.severity]), [['superlative', 'soft']]);
   });
 
-  test('a contract generalisation fails in the hub and industry data, warns elsewhere (follow-up round)', () => {
+  test('a contract generalisation fails in the hub, industry and commercial product data, warns elsewhere (follow-up round)', () => {
     const text = 'Most general contractors require their subs to carry $1 million combined single limit.';
-    assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['contract-generalisation', 'hard']]);
-    for (const file of ['data/content-commercial.json', 'src/blog/example-post.md']) {
+    for (const file of ['data/landing-pages.json', 'data/content-commercial.json']) {
+      assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['contract-generalisation', 'hard']], file);
+    }
+    for (const file of ['data/knowledge-base.json', 'src/blog/example-post.md']) {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['contract-generalisation', 'soft']], file);
     }
   });
