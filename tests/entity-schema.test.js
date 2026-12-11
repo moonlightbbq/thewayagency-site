@@ -326,7 +326,14 @@ describe('blog Article markup (SCHEMA-04)', () => {
       assert.ok(teamHtml.includes(`id="${a.author.url.slice(TEAM_URL.length)}"`), `${f}: the author fragment names a team card`);
       assert.match(a.datePublished, /^\d{4}-\d{2}-\d{2}$/, f);
       // No real date of the last body edit is known (entity-schema D5): dateModified = datePublished, no visible "Last updated".
-      assert.equal(a.dateModified, a.datePublished, f);
+      // A page corrected since (COPY-03) shows the byline's "Updated <time>" line, and dateModified is that date, later than datePublished.
+      const shown = /<span>Updated <time datetime="(\d{4}-\d{2}-\d{2})">/.exec(html);
+      if (shown) {
+        assert.equal(a.dateModified, shown[1], `${f}: dateModified is the Updated date the byline shows`);
+        assert.ok(a.dateModified > a.datePublished, `${f}: an update comes after publication`);
+      } else {
+        assert.equal(a.dateModified, a.datePublished, f);
+      }
       assert.ok(!/Last updated: March 2026/.test(html), f);
       assert.equal(a.image, undefined, f);
     }

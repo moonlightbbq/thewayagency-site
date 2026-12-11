@@ -4,7 +4,7 @@ slug: understanding-auto-insurance-coverage-options
 description: Liability, collision, comprehensive, PIP, uninsured motorist: auto insurance has a lot of parts. Here's what each one does and how to choose the right combination.
 author: The Way Agency
 date: 2026-08-01
-modified: 2026-08-01
+modified: 2026-12-11
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, coverage types, liability, collision, comprehensive, PIP, uninsured motorist
@@ -55,12 +55,12 @@ Your lender will require comprehensive coverage if you are financing or leasing 
 
 ## Personal Injury Protection (PIP)
 
-PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky is a choice no-fault state, which means PIP is included by default but you can opt out.
+PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky requires PIP on every vehicle ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032)). Kentucky is a choice no-fault state, but the choice is about your right to sue, not about PIP: you can reject the tort limitation by filing the Department of Insurance form before an accident, and you then generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
 Kentucky requires a minimum of $10,000 in PIP. This covers:
 
 - Medical expenses
-- Lost wages (up to a percentage of your income)
+- Lost wages (at most $500 a week on a policy issued or renewed on or after July 15, 2026, and $200 a week on a policy last issued or renewed before then, under [KRS 304.39-130](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855))
 - Funeral expenses
 - Substitute services (like paying someone to do household tasks you cannot do while injured)
 
@@ -135,7 +135,7 @@ Collision covers damage to your car from accidents with other vehicles or object
 
 ### FAQ: Should I reject PIP coverage in Kentucky?
 
-PIP (Personal Injury Protection) pays your medical bills and lost wages quickly after an accident without waiting for fault to be determined. If you have strong health insurance, rejecting PIP lowers your premium. But PIP covers things health insurance may not, like lost wages and funeral expenses. Talk to your agent before making that decision.
+You can't reject PIP on its own: Kentucky requires it on every vehicle (KRS 304.39-080). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). PIP pays your medical bills and lost wages quickly, without waiting for fault to be determined, so talk to your agent before making that decision.
 
 ### FAQ: What does uninsured motorist coverage actually do?
 

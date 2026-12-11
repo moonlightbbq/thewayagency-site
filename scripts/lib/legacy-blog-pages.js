@@ -27,7 +27,7 @@
 const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
-  'after-car-accident-kentucky.html': 'afc4c0aac4bdea9c5e947bd54e1b0189d46140090d0e5a65952889cf1bec8d3c',
+  'after-car-accident-kentucky.html': 'f71b3c355221505c56cf1678213c7ee78a09cba68e160660b4120d4b0b01985e',
   'bundling-home-auto.html': 'f6e1de94aa63c8661d50456eb006b791b0f68a1df00bd7717689637b986a8beb',
   'cyber-safety.html': '13d41eae112c0a1fd8891a666ba91fba44010dd1723be6fcb73706a74c8f6386',
   'earthquake-insurance.html': '82d6b925d999333ce036061ae44cb1e769f8d1f6a948a19f8fdd7433e8bc494f',
@@ -39,7 +39,7 @@ const LEGACY_BLOG_PAGES = Object.freeze({
   'tornado-season.html': '9cd8c2b63504d984f91cbad0e4ccbf92470f3de22d68f2078b45f63b9367d66f',
   'understanding-deductibles.html': 'a5e334ac426611e08fe179e912d4632eb902a4483d369ea33341620ea3e55f92',
   'winter-storm.html': 'decf36bb0bde5d3589fa2857348cc3abbb9728a5e17949ed976b26aad7019dcb',
-  'workers-comp-kentucky.html': '9078aafde2a0af1955fa3636cc84a8519f4ea20c0c18c7e16dd2e66dfd4a1dac',
+  'workers-comp-kentucky.html': '049e4defdd565c560303d96d4c901d97929c8f8959f5b8190ea1db39f29eef83',
 });
 
 // Each hand-made page's category for the blog index filters (VIS-16): the
