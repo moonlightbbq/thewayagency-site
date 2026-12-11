@@ -87,20 +87,14 @@ describe('BEN-02: the hero is the offer', () => {
     assert.doesNotMatch(rule('.hero__title--sentence'), /nowrap/);
   });
 
-  test('the H1 licence claim is true on its own: every agent holds each state it names (TRUST-03)', () => {
-    const team = JSON.parse(read('data/team.json'));
-    const people = Array.isArray(team) ? team : (team.team || team.members);
-    assert.ok(people.length > 0);
-    const NAMES = { KY: 'Kentucky', IN: 'Indiana', OH: 'Ohio', TN: 'Tennessee' };
-    assert.ok(/\blicensed\b/i.test(h1), 'the H1 makes a licence claim');
-    // A bare "Licensed agents" next to the subtitle's four states reads as "licensed for Ohio".
-    assert.doesNotMatch(h1, /^licensed agents\b/i, 'the licence claim names its state');
-    const named = Object.entries(NAMES).filter(([, name]) => h1.includes(name));
-    assert.ok(named.length > 0, 'the H1 names the state the agents hold');
-    for (const [code, name] of named) {
-      for (const p of people) assert.ok((p.license_states || []).includes(code), `${p.name} holds a ${name} licence`);
-    }
-    // The four-state list stays at agency level, after "An independent agency", as on main.
+  test('the H1 names no state and makes no licence claim: the agency serves four states (TRUST-03, owner 2026-12-11)', () => {
+    // The owner, 2026-12-11: the hero was too Kentucky-focused for an agency serving four states.
+    // A state in the H1 would also be a per-agent licence claim (data/team.json lists each agent's states);
+    // a bare "Licensed agents" next to the subtitle's four states would read as "licensed in each".
+    assert.doesNotMatch(h1, /\b(?:Kentucky|Indiana|Ohio|Tennessee)\b/);
+    assert.doesNotMatch(h1, /\blicensed\b/i);
+    assert.match(h1, /^Independent agents\b/);
+    // The four-state list stays at agency level, in the subtitle.
     assert.match(sub, /^For families and businesses in /);
   });
 
@@ -121,8 +115,8 @@ describe('BEN-02: the hero is the offer', () => {
     assert.match(rule('.hero__contact'), /text-decoration:underline/);
   });
 
-  test('the subtitle names independent, Owensboro, then Mt. Washington, then every licensed state, and call or text', () => {
-    assert.match(sub, /\bindependent agency\b/);
+  test('the hero says independent, the subtitle names Owensboro, then Mt. Washington, then every licensed state, and call or text', () => {
+    assert.match(h1, /^Independent\b/, 'independent is said once, in the H1');
     const o = sub.indexOf('Owensboro'); const m = sub.indexOf('Mt. Washington');
     assert.ok(o > 0 && m > o, 'Owensboro leads, Mt. Washington next');
     // The licensed-state wording is the site's usual list (owner decision pending): from data, never typed here,
