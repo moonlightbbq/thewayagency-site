@@ -320,6 +320,67 @@ div.lob-card:hover{transform:none;box-shadow:none}
 .step:not(:last-child)::after{content:'';position:absolute;top:28px;left:calc(50% + 36px);width:calc(100% - 72px + var(--space-2xl));height:2px;background:var(--border)}
 @media(max-width:768px){.steps{grid-template-columns:1fr;gap:var(--space-xl)}.step:not(:last-child)::after{display:none}}
 
+/* ── A sentence H1 (BEN-02: the home offer, the About line) sets a size smaller than a two-word slogan ── */
+/* 880px: three balanced lines at desktop size (at 760px "who shop" sat alone on a line). Below 390px the size
+   follows the width so the longest word still fits one line; nothing is set to nowrap,
+   so a wider fallback font breaks at the hyphen instead of being clipped by the hero. */
+/* Two classes, so the sentence size also wins over .hero--home .hero__title (the slogan's display size). */
+.hero__title.hero__title--sentence{font-size:clamp(2.125rem,4.4vw,3.5rem);line-height:1.12;max-width:880px;text-wrap:balance}
+@media(max-width:389px){.hero__title.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}
+/* The home subtitle's "Call or text us": tappable on the first screen at every width (the strip's call/text
+   item is hidden on phones and the sticky bar waits for a scroll). White and underlined on the navy hero. */
+.hero__contact{color:var(--white);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hero__contact:hover{color:var(--cyan)}
+
+/* ── Home: How it works (VIS-05). Left-aligned editorial layout, the argument on the left and
+   the steps as a numbered list on the right; numbers are type, not circles ── */
+.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-3xl);align-items:start}
+.process__intro h2{margin-bottom:var(--space-md);text-wrap:balance}
+.process__hours{white-space:nowrap}
+.process__intro p{color:var(--charcoal);font-size:var(--text-lg);line-height:1.7}
+.process__intro .process__note{max-width:none;font-size:var(--text-sm);color:var(--slate);margin:var(--space-lg) 0 0;padding-top:var(--space-md);border-top:1px solid var(--border)}
+.process__steps{list-style:none;margin:0;padding:0;counter-reset:process}
+.process__step{counter-increment:process;display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:var(--space-md);padding:var(--space-lg) 0;border-top:1px solid var(--border)}
+.process__step:first-child{border-top:0;padding-top:0}
+.process__step:last-child{padding-bottom:0}
+.process__step::before{content:counter(process,decimal-leading-zero);grid-row:1 / span 2;font-size:var(--text-3xl);font-weight:600;line-height:1;color:var(--blue-dark);letter-spacing:-.02em}
+.process__title{font-size:var(--text-xl);margin-bottom:var(--space-xs)}
+.process__step p{color:var(--slate);font-weight:400;margin:0}
+.process__step a{color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.process__step a:hover{color:var(--blue-dark)}
+@media(max-width:900px){.process{grid-template-columns:1fr;gap:var(--space-xl)}}
+@media(max-width:480px){.process__step{grid-template-columns:2.5rem minmax(0,1fr)}.process__step::before{font-size:var(--text-2xl)}}
+
+/* ── Home: Areas we serve. The licence sentence's team link sits in running text: underlined, not marked by colour
+   alone (WCAG 1.4.1), in navy like the other in-text links on home (.process__step a), because --blue on this
+   background is 3:1. The sitewide link colour waits on D8; A11Y-12's in-text rule would cover the underline too. ── */
+.areas__intro a{color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.areas__intro a:hover{color:var(--blue-dark)}
+
+/* ── Home: Our standard (BEN-11). The About page's conduct promise as a pull quote with the
+   three promises beside it; left-aligned, so the page stops repeating one centred block ── */
+.standard__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+.standard__lead{position:relative;padding-top:var(--space-lg)}
+.standard__lead::before{content:'';position:absolute;top:0;left:0;width:72px;height:4px;border-radius:var(--radius-full);background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 50%,var(--green) 100%)}
+.standard__quote{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:var(--space-lg);text-wrap:balance}
+.standard__aside{font-size:var(--text-lg);color:var(--slate);margin:0}
+.standard__list-title{font-size:var(--text-base);font-weight:600;color:var(--slate);margin-bottom:var(--space-sm)}
+.standard__list{list-style:none;margin:0 0 var(--space-lg);padding:0}
+.standard__list li{font-size:var(--text-lg);font-weight:500;line-height:1.5;color:var(--navy);padding:var(--space-md) 0 var(--space-md) var(--space-lg);border-bottom:1px solid var(--border);position:relative}
+.standard__list li::before{content:'';position:absolute;left:0;top:calc(var(--space-md) + .6em);width:8px;height:8px;border-radius:var(--radius-full);background:var(--cyan)}
+.standard__links{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-xl);margin:0}
+.standard__links a{color:var(--navy);font-weight:600;font-size:var(--text-sm);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}
+.standard__links a:hover{color:var(--blue-dark)}
+@media(max-width:900px){.standard__grid{grid-template-columns:1fr;gap:var(--space-xl)}}
+
+/* ── About: Our values (VIS-05). Plain text under a rule, no icons in circles ── */
+.values-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl)}
+.values-list__item{border-top:2px solid var(--navy);padding-top:var(--space-md)}
+.values-list__title{font-size:var(--text-xl);margin-bottom:var(--space-sm)}
+.values-list__item p{font-size:var(--text-base);color:var(--slate);font-weight:400;margin:0}
+@media(max-width:900px){.values-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.values-list{grid-template-columns:1fr;gap:var(--space-lg)}}
+
 /* ── CTA Banner ── */
 .cta-banner{background:var(--navy);padding:var(--space-3xl) 0;text-align:center;position:relative;overflow:hidden}
 .cta-banner p{margin-left:auto;margin-right:auto}

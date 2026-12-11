@@ -190,11 +190,12 @@
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
-      <h1 class="hero__title" data-i18n="hero.title">The Way Insurance<br>Gets Done</h1>
-      <p class="hero__subtitle" data-i18n="hero.subtitle">Insurance shouldn't be confusing or one-size-fits-all. We compare coverage from the insurance companies we're appointed with to find what fits your life. Serving families and businesses across Kentucky, Indiana, Ohio, and Tennessee.</p>
-      <!-- Held while the hero-cta-v2 A/B test runs (owner decision D1, UX-07): these two
-           buttons stay as they are. When the test ends, "Learn About Us" gives way to the
-           call + text pair (UX-01; tests/cta-label.test.js). -->
+      <!-- HERO (BEN-02) -->
+      <h1 class="hero__title hero__title--sentence" data-i18n="hero.title">Independent agents who shop several insurance companies for you</h1>
+      <p class="hero__subtitle" data-i18n="hero.subtitle">For families and businesses in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee. <a class="hero__contact" href="tel:+15024135335" aria-label="Call (502) 413-5335">Call</a> or <a class="hero__contact" href="sms:+15024135335" aria-label="Text (502) 413-5335">text</a> us with a question, or get a quote online.</p>
+      <!-- Held while the hero-cta-v2 A/B test runs (UX-07): these two buttons stay as they are.
+           When the test ends, "Learn About Us" gives way to the call + text pair
+           (UX-01; tests/cta-label.test.js). -->
       <div class="hero__actions">
         <a href="/intake/?src=hero" class="btn btn--primary btn--lg" data-ab-test="hero-cta" data-i18n="hero.cta_quote">Get a Quote</a>
         <a href="/about/" class="btn btn--outline-white btn--lg" data-i18n="hero.cta_about">Learn About Us</a>
@@ -302,7 +303,7 @@
         <div class="section-header">
           <p class="section-header__eyebrow">Areas we serve</p>
           <h2 id="areas-we-serve-title">Insurance help in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee</h2>
-          <p>The Way Agency is an independent insurance agency licensed in Kentucky, Indiana, Ohio and Tennessee. We serve families and businesses in Owensboro and Daviess County, Mt. Washington and Bullitt County, and clients elsewhere in Kentucky, Indiana, Ohio and Tennessee. We do not operate a public storefront. We work with clients by phone, text and email.</p>
+          <p class="areas__intro">The Way Agency is an independent insurance agency licensed in Kentucky, Indiana, Ohio and Tennessee. Each agent's licensed states are listed on our <a href="/about/team">team page</a>. We serve families and businesses in Owensboro and Daviess County, Mt. Washington and Bullitt County, and clients elsewhere in Kentucky, Indiana, Ohio and Tennessee. We do not operate a public storefront. We work with clients by phone, text and email.</p>
         </div>
         <div class="grid grid--2 grid--narrow">
           <a href="/insurance/owensboro-ky" class="card">
@@ -320,99 +321,51 @@
       </div>
     </section>
 
-    <!-- ════════ HOW IT WORKS ════════ -->
-    <section class="section">
+    <!-- ════════ HOW IT WORKS (VIS-05) ════════ -->
+    <section class="section" aria-labelledby="how-it-works-title">
       <div class="container">
-        <div class="section-header">
-          <p class="section-header__eyebrow">How It Works</p>
-          <h2>The Way insurance gets done</h2>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step__number">1</div>
-            <h3 class="step__title">Tell us about you</h3>
-            <p class="step__text">Share what you need by phone, text or the quote form, and we'll take it from there.</p>
+        <div class="process">
+          <div class="process__intro">
+            <h2 id="how-it-works-title">The Way insurance gets done</h2>
+            <p>Independent means you are not tied to one insurance company. If your needs or your price change at renewal, we can move you to another company without you changing agents.</p>
+            <p class="process__note">We respond within one business day <span class="process__hours">(Mon–Fri, 9:00 AM – 5:00 PM)</span>.</p>
           </div>
-          <div class="step">
-            <div class="step__number">2</div>
-            <h3 class="step__title">We do the shopping</h3>
-            <p class="step__text">We compare options across the insurance companies we represent and build a plan that fits your life and your budget.</p>
-          </div>
-          <div class="step">
-            <div class="step__number">3</div>
-            <h3 class="step__title">You choose with confidence</h3>
-            <p class="step__text">We walk you through everything in plain language so you know exactly what you're getting and why.</p>
-          </div>
-        </div>
-
-        <p class="section-note">
-          We respond within one business day (Mon–Fri, 9:00 AM – 5:00 PM).
-        </p>
-      </div>
-    </section>
-
-    <!-- ════════ WHY INDEPENDENT ════════ -->
-    <section class="section section--light">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-header__eyebrow">Why Choose Us</p>
-          <h2>Why work with an independent agent?</h2>
-        </div>
-        <div class="grid grid--4">
-          <a href="/carriers/" class="card feature-card">
-            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <h3 class="feature-card__title">Multiple quotes, one call</h3>
-            <p class="feature-card__text">We shop the insurance companies we represent so you don't have to. One conversation, multiple options.</p>
-          </a>
-          <a href="/about/locations" class="card feature-card">
-            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <h3 class="feature-card__title">Licensed in KY, IN, OH &amp; TN</h3>
-            <p class="feature-card__text">Our agency is licensed in Kentucky, Indiana, Ohio, and Tennessee. Each agent's licensed states are listed on our team page.</p>
-          </a>
-          <a href="/about/claims" class="card feature-card">
-            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-            <h3 class="feature-card__title">Help when you have a claim</h3>
-            <p class="feature-card__text">We help you report the claim and follow up with your insurance company, which investigates and decides it.</p>
-          </a>
-          <a href="/about/community" class="card feature-card">
-            <span class="feature-card__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <h3 class="feature-card__title">Local, personal service</h3>
-            <p class="feature-card__text">We meet you where you are. No call centers and no runaround, just real people.</p>
-          </a>
+          <ol class="process__steps">
+            <li class="process__step">
+              <h3 class="process__title">Tell us what you need</h3>
+              <p>Call, text or start a quote online. Tell us what you want to protect, and a licensed agent takes it from there.</p>
+            </li>
+            <li class="process__step">
+              <h3 class="process__title">We do the shopping</h3>
+              <p>You give us your information once. We compare the insurance companies we're appointed with and come back with the options that fit your life and your budget. <a href="/carriers/">See the companies we quote</a></p>
+            </li>
+            <li class="process__step">
+              <h3 class="process__title">You choose, and we stay with you</h3>
+              <p>We explain each option in plain language, and the choice is yours. After that, the same team helps with changes, renewals and <a href="/about/claims">claims</a>.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ════════ ABOUT TEASER ════════ -->
-    <section class="section">
-      <div class="container container--narrow">
-        <div class="section-header">
-          <p class="section-header__eyebrow">About The Way Agency</p>
-          <h2>Plain answers from a local, independent agency</h2>
-        </div>
-        <p class="lead lead--center">
-          Insurance shouldn't be confusing, intimidating, or one-size-fits-all. We take a client-centered, consultative approach to helping families and businesses across Kentucky, Indiana, Ohio, and Tennessee. We listen first, then shop the insurance companies we represent to find coverage that actually fits your life.
-        </p>
-        <p class="lead--center">
-          As an independent agency, we work for you, not one insurance company. That means clear explanations, honest guidance, and a team you can call or text when you have a question or a claim.
-        </p>
-        <div class="grid grid--3 values">
-          <div>
-            <h3>Clarity</h3>
-            <p>We break down complex insurance into plain language so you always understand your options.</p>
+    <!-- ════════ OUR STANDARD (BEN-11) ════════
+         Quotes About's "Why 'The Way'" section (/about/#why-the-way). -->
+    <section class="section standard" aria-labelledby="standard-title">
+      <div class="container">
+        <div class="standard__grid">
+          <div class="standard__lead">
+            <h2 id="standard-title" class="standard__quote">We believe the way you do business matters as much as the business you do.</h2>
+            <p class="standard__aside">We are not perfect, but we are intentional.</p>
           </div>
-          <div>
-            <h3>Trust</h3>
-            <p>Honesty and integrity come first. We'll tell you what you need, even when it means a smaller policy.</p>
+          <div class="standard__body">
+            <h3 class="standard__list-title">What that means when you work with us</h3>
+            <ul class="standard__list">
+              <li>We're honest about the coverage you actually need, even if it means a smaller policy.</li>
+              <li>Every person who calls gets the same care and respect, whatever the size of their account.</li>
+              <li>We do the right thing, even when no one is watching.</li>
+            </ul>
+            <p class="standard__links"><a href="/about/#why-the-way">Why we're called The Way</a><a href="/about/team">Meet our team</a></p>
           </div>
-          <div>
-            <h3>Partnership</h3>
-            <p>Your life changes. Your coverage should too. We review your policies every year and adjust as you grow.</p>
-          </div>
-        </div>
-        <div class="section-link">
-          <a href="/about/" class="btn btn--outline">Learn More About Us</a>
         </div>
       </div>
     </section>
@@ -491,12 +444,12 @@
       </div>
     </section>
 
-    <!-- ════════ CTA BANNER ════════ -->
+    <!-- ════════ CTA BANNER: quote, call or text (VIS-05) ════════ -->
     <section class="cta-banner">
       <div class="container">
-        <h2 class="cta-banner__title">Let's talk about what matters to you</h2>
-        <p class="cta-banner__text">Whether you need a quick quote or want someone to review your current coverage, we're here. No obligation, just honest guidance.</p>
-        <div class="cta-banner__actions">
+        <h2 class="cta-banner__title">Get a quote, or just ask a question</h2>
+        <p class="cta-banner__text">Start a quote online, or call or text a licensed agent and talk it through first. No obligation.</p>
+        <div class="cta-banner__actions btn-row">
           <a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a>
           <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
         </div>

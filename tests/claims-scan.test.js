@@ -39,6 +39,8 @@ const PENDING = [
   { rule: 'place-name', file: 'data/landing-pages.json', match: 'Mt Washington', max: 1, until: 'the Bullitt County Medicare FAQ answer waits for the licensed health signer (PR #63); COPY-18' },
   { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
   { rule: 'superlative', file: 'data/content-health.json', match: 'among the most affordable', max: 1, until: 'the supplemental health cost line: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
+  { rule: 'local-agent', file: 'src/intake.html', match: 'local agent', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
+  { rule: 'local-agent', file: 'src/pages/happy-birthday.html', match: 'local agents', max: 1, until: 'RW-D10 birthday-page CTA copy (site review 2026-12 follow-up)' },
 ];
 
 function hard(findings) { return findings.filter((f) => f.severity === 'hard'); }
@@ -68,6 +70,9 @@ describe('claims scan: every hard rule catches its retracted phrase', () => {
     ['office', 'Visit us in Owensboro, KY.', 'data/seo.json'],
     ['office', 'Come by our walk-in office downtown.', page],
     ['office', "subtitle.textContent = 'A local agent serving ' + city;", 'src/intake.html'],
+    ['local-agent', '<h1 class="hero__title">Local agents who shop several insurance companies for you</h1>', page],
+    ['local-agent', 'Talk to one of our local agents today.', 'scripts/builders/pages.js'],
+    ['local-agent', '"cta": "A local agent will call you back."', 'data/landing-pages.json'],
     ['licensing', 'Each agent is licensed in Kentucky, Indiana, and Tennessee.', 'src/pages/about/team.html'],
     ['licensing', 'Our agents are licensed across three states.', page],
     ['licensing', 'Each agent is licensed in Kentucky, Indiana, Ohio, and Tennessee.', 'src/pages/about/team.html'],
@@ -291,6 +296,9 @@ describe('claims scan: honest text passes', () => {
     ['a patient advocate at the hospital', 'A patient advocate is your advocate at the hospital.', 'data/landing-pages.json'],
     ['a lawyer who advocates for you', 'A lawyer can advocate for you in court.', 'data/landing-pages.json'],
     ['the venue that may ask for proof', 'Your venue may ask for proof of event insurance before you book the space. Venues such as convention centers, parks, churches and private event spaces may ask for a certificate of liability insurance naming them as additional insured, so check your venue contract.', 'data/content-commercial.json'],
+    ['independent agents in the home H1', 'Independent agents who shop several insurance companies for you', 'src/pages/index.html'],
+    ['a carrier\'s own agent network', '"strengths": ["Multi-policy discounts", "Local agents"]', 'data/carriers.json'],
+    ['a local agency (the agency, not a person)', 'A local independent agency for Owensboro families.', 'src/pages/index.html'],
   ];
   for (const [what, text, file] of cases) {
     test(what, () => {
@@ -345,6 +353,12 @@ describe('claims scan: honest text passes', () => {
       assert.deepEqual(scanText(text, file).map((f) => [f.rule, f.severity]), [['claims-advocacy', 'soft']], file);
     }
     assert.deepEqual(scanText(text, 'data/landing-pages.json').map((f) => [f.rule, f.severity]), [['claims-advocacy', 'hard']]);
+  });
+
+  test('a competitor\'s local agents in a blog post is a warning, not a failure', () => {
+    const text = 'KFB has a physical office in Mt. Washington with named local agents.';
+    assert.deepEqual(scanText(text, 'src/blog/example-post.md').map((f) => [f.rule, f.severity]), [['local-agent', 'soft']]);
+    assert.deepEqual(scanText(text, 'src/pages/index.html').map((f) => [f.rule, f.severity]), [['local-agent', 'hard']]);
   });
 
   test('claims-role copy is a warning in blog posts, a failure elsewhere', () => {
