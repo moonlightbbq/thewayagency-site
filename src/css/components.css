@@ -2,8 +2,10 @@
    COMPONENTS — The Way Agency Brand
    ═══════════════════════════════════════════════ */
 
-/* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);padding:.8rem 1.8rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:2px solid transparent;border-radius:var(--border-radius);cursor:pointer;transition:all var(--transition-base);text-decoration:none;line-height:1}
+/* ── Buttons ──
+   Labels are set as written, never upper-cased: capitals are kept for the small
+   labels only (eyebrows, the carrier and footer headings) (BEN-15). */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);padding:.8rem 1.6rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:.01em;border:2px solid transparent;border-radius:var(--border-radius);cursor:pointer;transition:all var(--transition-base);text-decoration:none;line-height:1}
 .btn--primary{background:var(--cyan);color:var(--navy-dark);border-color:var(--cyan)}
 .btn--primary:hover{background:var(--blue);border-color:var(--blue);color:var(--white);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .btn--outline{background:transparent;color:var(--navy);border-color:var(--navy)}
@@ -19,7 +21,7 @@
 .nav__logo{height:44px;display:flex;align-items:center}
 .nav__logo img{height:100%;width:auto}
 .nav__links{display:flex;align-items:center;gap:var(--space-xl)}
-.nav__link{font-family:var(--font-body);font-size:var(--text-sm);font-weight:500;color:var(--charcoal);text-transform:uppercase;letter-spacing:.04em;padding:var(--space-sm) 0;position:relative;transition:color var(--transition-fast)}
+.nav__link{font-family:var(--font-body);font-size:.9375rem;font-weight:500;color:var(--charcoal);padding:var(--space-sm) 0;position:relative;transition:color var(--transition-fast)}
 .nav__link:hover{color:var(--blue)}
 .nav__link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--cyan);transition:width var(--transition-base)}
 .nav__link:hover::after{width:100%}

@@ -17,6 +17,8 @@
      markup on the cool family).
    - Two gradients: the hero device (.hero__bg plus its accent bar, reused on
      the home line cards) and the CTA band glow.
+   - Capitals for small labels only (eyebrows, footer and carrier headings);
+     buttons and navigation are set as written (BEN-15).
    ═══════════════════════════════════════════════ */
 
 :root {
