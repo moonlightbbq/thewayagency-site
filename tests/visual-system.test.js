@@ -259,7 +259,7 @@ describe('the compliance pages use the shared system (DES-10, VIS-10, A11Y-14)',
     // compared without the page hero as scripts/snapshot-legal-pages.js does (the hero moved
     // inside <main> for A11Y-08 after 2026.11 was archived).
     const { extractMain } = require('../scripts/snapshot-legal-pages');
-    for (const n of ['terms', 'privacy']) assert.equal(extractMain(read(`legal-archive/2026.11/${n}.html`)), extractMain(read(`src/pages/${n}.html`)), n);
+    for (const n of ['terms', 'privacy']) assert.equal(extractMain(read(`legal-archive/${n === 'privacy' ? '2026.12' : '2026.11'}/${n}.html`)), extractMain(read(`src/pages/${n}.html`)), n);
   });
 });
 
