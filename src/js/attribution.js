@@ -7,8 +7,9 @@
  *
  * Owns: first/last-touch cookies (twa_ft / twa_lt), the latest external
  * referral cookie (twa_rl, CONV-05), visitor id (twa_vid),
- * ad-platform cookie ids (_fbp/_fbc/_ga), the A/B assignment hash, sha256, and
- * enhanced-conversion pushes. Functions are moved verbatim from app.js — keep
+ * ad-platform cookie ids (_fbp/_fbc/_ga), the A/B assignment hash, sha256,
+ * enhanced-conversion pushes, and the site's one phone rule (formatPhone /
+ * isValidPhone: this is the one script both /intake/ and app.js pages load). Functions are moved verbatim from app.js — keep
  * behavior identical; app.js keeps thin wrappers for its internal call sites.
  */
 (function () {
@@ -403,6 +404,36 @@
     _log('ab_exposure', { test_name: testName, variant: variant });
   }
 
+  // ─── Phone numbers: one rule for every site form ───
+  // US numbers only (NANP). A leading 1 is the country code, never part of the
+  // area code, and no area code or exchange starts with 0 or 1. The old masks
+  // kept the first 10 digits, so "1 270 555 0142" (typed, pasted, or autofilled
+  // as +1) became "(127) 055-5014": a wrong number that still passed
+  // validation (leads W2, 2026-12-11). Now an 11-digit entry that starts with 1
+  // loses the 1, and any other entry longer than 10 digits keeps every digit,
+  // so validation refuses it instead of a digit being dropped.
+  // The token pages (portal.html, partner.html) load no same-origin script, so
+  // each carries a copy of this block; tests/phone-format.test.js keeps the
+  // copies identical.
+  /* phone-rule:start */
+  function nanpDigits(value) {
+    var d = String(value == null ? '' : value).replace(/\D/g, '');
+    return d.length === 11 && d.charAt(0) === '1' ? d.slice(1) : d;
+  }
+  function formatPhone(value) {
+    var d = nanpDigits(value);
+    if (d.length > 10) return d;
+    var cc = '';
+    if (d.length > 1 && d.charAt(0) === '1') { cc = '1 '; d = d.slice(1); }
+    if (d.length <= 3) return cc + d;
+    if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+  function isValidPhone(value) {
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(nanpDigits(value));
+  }
+  /* phone-rule:end */
+
   // ─── SHA-256 hash helper (for PII) ────────────
   async function sha256(str) {
     if (!str || !window.crypto || !window.crypto.subtle) return '';
@@ -466,5 +497,8 @@
     buildIntakeHandoff: buildIntakeHandoff,
     stashPrefill: stashPrefill,
     takePrefill: takePrefill,
+    nanpDigits: nanpDigits,
+    formatPhone: formatPhone,
+    isValidPhone: isValidPhone,
   };
 })();

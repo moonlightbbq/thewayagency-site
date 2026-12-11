@@ -1091,9 +1091,31 @@ function validateEmail(email) {
   if (!email) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
+// The site's one phone rule. A copy of the block in src/js/attribution.js
+// (this token page's CSP loads no same-origin script); tests/phone-format.test.js
+// keeps the copies identical. A leading country-code 1 is dropped, a longer
+// entry is never cut, and no area code or exchange starts with 0 or 1.
+/* phone-rule:start */
+function nanpDigits(value) {
+  var d = String(value == null ? '' : value).replace(/\D/g, '');
+  return d.length === 11 && d.charAt(0) === '1' ? d.slice(1) : d;
+}
+function formatPhone(value) {
+  var d = nanpDigits(value);
+  if (d.length > 10) return d;
+  var cc = '';
+  if (d.length > 1 && d.charAt(0) === '1') { cc = '1 '; d = d.slice(1); }
+  if (d.length <= 3) return cc + d;
+  if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+  return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+}
+function isValidPhone(value) {
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(nanpDigits(value));
+}
+/* phone-rule:end */
 function validatePhone(phone) {
   if (!phone) return true;
-  return phone.replace(/\D/g, '').length === 10;
+  return isValidPhone(phone);
 }
 function markError(id) {
   var el = document.getElementById(id);
@@ -1942,10 +1964,7 @@ function validateNeedByDate(el) {
   var phoneEl = document.getElementById('p_phone');
   if (!phoneEl) return;
   phoneEl.addEventListener('input', function() {
-    var digits = this.value.replace(/\D/g, '');
-    if (digits.length <= 3) this.value = digits;
-    else if (digits.length <= 6) this.value = '(' + digits.slice(0,3) + ') ' + digits.slice(3);
-    else this.value = '(' + digits.slice(0,3) + ') ' + digits.slice(3,6) + '-' + digits.slice(6,10);
+    this.value = formatPhone(this.value);
   });
   // Blur validation
   phoneEl.addEventListener('blur', function() {
