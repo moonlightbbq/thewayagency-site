@@ -18,6 +18,9 @@
  *        <div class="hero__media"><img ...></div>
  *      right after its .hero__bg layer (components.css "Hero photo slot").
  *
+ * A mapped route that no built page has fails the build (the route must be the
+ * page's canonical one, trailing slash included or not exactly as the page has it).
+ *
  * With no entry for a page the build prints nothing at all: no box, no request,
  * no change to the hero. The slot is absolute (inset 0) and the photo covers
  * it, so the hero keeps its height and layout either way. Blog posts (the
@@ -77,9 +80,11 @@ function heroPhotoHtml(photo) {
  * Put the page's photo, if data/hero-photos.json maps its route, into its hero.
  * No entry: the page is returned unchanged. A mapped page with no hero, an
  * article hero or no .hero__bg layer fails the build rather than drop the photo.
+ * `placed` (a Set, optional) collects every route that got its photo, so the
+ * build can fail on a mapped route no page has (heroPhotosUnplaced).
  * Idempotent.
  */
-function applyHeroPhoto(html, photos, outputPath) {
+function applyHeroPhoto(html, photos, outputPath, placed) {
   if (!photos) return html;
   const route = routeOf(html, outputPath);
   if (!route || !Object.prototype.hasOwnProperty.call(photos, route)) return html;
@@ -91,6 +96,7 @@ function applyHeroPhoto(html, photos, outputPath) {
   const end = html.indexOf('</section>', start);
   const hero = html.slice(start, end);
   if (/^<section class="hero[^"]*\bhero--article\b/.test(hero)) throw new Error(`hero photo: ${route} is a blog post; a post shows its featured image in the article, not in the hero`);
+  if (placed) placed.add(route);
   if (hero.includes('class="hero__media"')) return html;
   const bg = /<div class="hero__bg"[^>]*><\/div>/.exec(hero);
   if (!bg) throw new Error(`hero photo: ${route}'s hero has no .hero__bg layer to put the photo after`);
@@ -99,4 +105,13 @@ function applyHeroPhoto(html, photos, outputPath) {
   return `${html.slice(0, at)}\n${indent}${heroPhotoHtml(photo)}${html.slice(at)}`;
 }
 
-module.exports = { PHOTO_DIR, heroPhotoProblems, heroPhotosProblems, heroPhotoHtml, applyHeroPhoto };
+/**
+ * The mapped routes no built page matched ([] = every photo was placed). A key
+ * such as "/personal/auto/" (the canonical is /personal/auto), "/about" (it is
+ * /about/) or a typo would otherwise build clean and never show.
+ */
+function heroPhotosUnplaced(photos, placed) {
+  return Object.keys(photos || {}).filter((route) => !placed.has(route));
+}
+
+module.exports = { PHOTO_DIR, heroPhotoProblems, heroPhotosProblems, heroPhotoHtml, applyHeroPhoto, heroPhotosUnplaced };

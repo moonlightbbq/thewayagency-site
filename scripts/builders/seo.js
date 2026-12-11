@@ -9,7 +9,7 @@ const { renderStatBandMarkers } = require('../lib/stat-band');
 const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
 const { renderProofMarkers } = require('../lib/proof');
 const { applyHeadAssets } = require('../lib/head-assets');
-const { applyHeroPhoto } = require('../lib/hero-photo');
+const { applyHeroPhoto, heroPhotosUnplaced } = require('../lib/hero-photo');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -122,8 +122,10 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
   const versionMeta = `<meta name="build-version" content="${buildVersion}">`;
   const versionComment = `<!-- build: ${buildVersion} | ${gitInfo.branch} | ${buildDate} -->`;
   const versionFooter = `<!-- build: ${buildVersion} -->`;
+  // Routes that got their hero photo; injectVersion.heroPhotosUnplaced() names the rest.
+  const heroPhotosPlaced = new Set();
 
-  return function injectVersion(html, outputPath) {
+  function injectVersion(html, outputPath) {
     // Add meta tag after charset
     html = html.replace('<meta charset="UTF-8">', `<meta charset="UTF-8">\n  ${versionMeta}`);
     // Add build comment after doctype
@@ -157,7 +159,7 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     html = applyHeadAssets(html, outputPath);
     // The hero photo slot (VIS-02): a page data/hero-photos.json maps gets its photo
     // in the hero; every other page is unchanged (scripts/lib/hero-photo.js).
-    html = applyHeroPhoto(html, heroPhotos, outputPath);
+    html = applyHeroPhoto(html, heroPhotos, outputPath, heroPhotosPlaced);
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);
@@ -201,7 +203,11 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
       html = html.replace(/<body[^>]*>/, '$&\n' + renderBody_GTM());
     }
     return html;
-  };
+  }
+  // The data/hero-photos.json routes no page written so far matched (VIS-02);
+  // build.js fails on any once every page is written.
+  injectVersion.heroPhotosUnplaced = () => heroPhotosUnplaced(heroPhotos, heroPhotosPlaced);
+  return injectVersion;
 }
 
 module.exports = { getGitInfo, createVersionInfo, createInjectVersion, injectNavContact, injectNavUtility, NAV_CONTACT_HTML, NAV_UTILITY_HTML, NAV_UTILITY_ROOT_CLASS, isNoTagPage };

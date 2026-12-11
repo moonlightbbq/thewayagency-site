@@ -19,7 +19,7 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { heroPhotoProblems, heroPhotosProblems, heroPhotoHtml, applyHeroPhoto } = require('../scripts/lib/hero-photo');
+const { heroPhotoProblems, heroPhotosProblems, heroPhotoHtml, applyHeroPhoto, heroPhotosUnplaced } = require('../scripts/lib/hero-photo');
 const { createInjectVersion } = require('../scripts/builders/seo');
 
 const ROOT = path.join(__dirname, '..');
@@ -139,6 +139,26 @@ describe('the build puts a mapped photo in the hero and leaves every other page 
     assert.match(src, /loadJson\(path\.join\(DATA, 'hero-photos\.json'\)\)/);
     assert.match(src, /heroPhotosProblems\(heroPhotosData, ROOT\)/);
     assert.match(src, /createInjectVersion\(\{[^\n]*heroPhotos: heroPhotosData\.photos \}\);/);
+    // Every page is written before the guard, and the guard stops the build.
+    const guard = src.indexOf('injectVersion.heroPhotosUnplaced()');
+    assert.ok(guard > 0, 'build.js checks for mapped routes no page has');
+    assert.match(src.slice(guard, guard + 400), /process\.exit\(1\)/);
+    assert.ok(guard > src.lastIndexOf('injectVersion('), 'the guard runs after the last page is written');
+  });
+  test('a mapped route no page matched is named, so a slash mismatch or a typo fails the build', () => {
+    const photos = { '/personal/auto': PHOTO, '/personal/auto/': PHOTO, '/about': PHOTO, '/persnal/home': PHOTO };
+    const inject = createInjectVersion({ buildVersion: 't', gitInfo: { branch: 'b' }, buildDate: 'd', reviews: null, renderHead_GTM: () => '', renderBody_GTM: () => '', heroPhotos: photos });
+    assert.deepEqual(inject.heroPhotosUnplaced(), Object.keys(photos));
+    inject(page('/personal/auto'));
+    inject(page('/about/'));
+    inject(page('/personal/home'));
+    assert.deepEqual(inject.heroPhotosUnplaced(), ['/personal/auto/', '/about', '/persnal/home']);
+    // A page already carrying its photo still counts as placed; an empty map is never short.
+    const placed = new Set();
+    applyHeroPhoto(applyHeroPhoto(page('/x'), { '/x': PHOTO }), { '/x': PHOTO }, undefined, placed);
+    assert.deepEqual([...placed], ['/x']);
+    assert.deepEqual(heroPhotosUnplaced({}, new Set()), []);
+    assert.deepEqual(heroPhotosUnplaced(undefined, new Set()), []);
   });
 });
 
@@ -192,5 +212,10 @@ describe('built pages', () => {
       }
     }
     assert.deepEqual(bad, []);
+  });
+  test('every route data/hero-photos.json maps is a built page (no photo dropped for a route with no page)', () => {
+    const { routeOfFile } = require('../scripts/lib/site-urls');
+    const built = new Set(pages.map((f) => routeOfFile(path.relative(BUILD, f))));
+    assert.deepEqual(Object.keys(DATA.photos).filter((r) => !built.has(r)), []);
   });
 });

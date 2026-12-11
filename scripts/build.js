@@ -451,6 +451,18 @@ else console.warn('  ⚠ Review badge hidden: the Google rating is missing, has 
 // Network-optional by design: checkDeclineCopy() warns and returns no problems when
 // SAGE is unreachable, so a deploy is never blocked by a blip. The server enforces
 // the rules regardless; this is the tripwire that tells us the two sides drifted.
+// 11c. Guard: every hero photo in data/hero-photos.json reached its page (VIS-02).
+//      A key no built page has ("/personal/auto/" for /personal/auto, a typo)
+//      would otherwise build clean and never show.
+{
+  const unplaced = injectVersion.heroPhotosUnplaced();
+  if (unplaced.length) {
+    console.error('\n✗ Hero photo guard failed: data/hero-photos.json maps route(s) no built page has (use the page\'s canonical route exactly):');
+    unplaced.forEach((r) => console.error('  - ' + r));
+    process.exit(1);
+  }
+}
+
 (async () => {
   const { checkIntakeGate, checkDeclineCopy } = require('./check-intake-gate');
   const gateProblems = checkIntakeGate().concat(await checkDeclineCopy());
