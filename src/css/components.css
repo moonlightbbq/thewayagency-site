@@ -322,7 +322,7 @@ div.lob-card:hover{transform:none;box-shadow:none}
 
 /* ── A sentence H1 (BEN-02: the home offer, the About line) sets a size smaller than a two-word slogan ── */
 /* 880px: three balanced lines at desktop size (at 760px "who shop" sat alone on a line). Below 390px the size
-   follows the width so the longest word ("Kentucky-licensed") still fits one line; nothing is set to nowrap,
+   follows the width so the longest word still fits one line; nothing is set to nowrap,
    so a wider fallback font breaks at the hyphen instead of being clipped by the hero. */
 /* Two classes, so the sentence size also wins over .hero--home .hero__title (the slogan's display size). */
 .hero__title.hero__title--sentence{font-size:clamp(2.125rem,4.4vw,3.5rem);line-height:1.12;max-width:880px;text-wrap:balance}

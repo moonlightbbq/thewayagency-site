@@ -1,7 +1,7 @@
 /**
  * VIS-05, BEN-02, BEN-11 (site review 2026-12): the home page makes one argument.
  *
- * - BEN-02: the hero H1 is the offer (Kentucky-licensed agents, several insurance
+ * - BEN-02: the hero H1 is the offer (independent agents, several insurance
  *   companies), not the agency's name. The licence claim is true on its own: every person
  *   in data/team.json holds a Kentucky licence (one through a non-resident licence), and
  *   nobody holds Ohio's, so the H1 names Kentucky and the four-state list in the subtitle
@@ -80,7 +80,7 @@ describe('BEN-02: the hero is the offer', () => {
   const sub = textOf(between(hero, /<p class="hero__subtitle"/, '</p>'));
 
   test('the H1 says what the agency does, not its name', () => {
-    assert.equal(h1, 'Kentucky-licensed agents who shop several insurance companies for you');
+    assert.equal(h1, 'Independent agents who shop several insurance companies for you');
     assert.doesNotMatch(h1, /The Way|Gets Done/i);
     // Nothing in the H1 is nowrap: the hero clips overflow, so an unbreakable run would be cut off on a narrow phone.
     assert.doesNotMatch(between(hero, /<h1 /, '</h1>'), /nowrap/);
@@ -101,7 +101,7 @@ describe('BEN-02: the hero is the offer', () => {
       for (const p of people) assert.ok((p.license_states || []).includes(code), `${p.name} holds a ${name} licence`);
     }
     // The four-state list stays at agency level, after "An independent agency", as on main.
-    assert.match(sub, /^An independent agency for families and businesses in /);
+    assert.match(sub, /^For families and businesses in /);
   });
 
   test('nobody is called a local agent (RW-D10, LOCAL-05)', () => {
@@ -201,7 +201,7 @@ describe('BEN-02: the hero is the offer', () => {
     assert.match(r, /font-size:clamp\(/);
     assert.match(r, /text-wrap:balance/);
     assert.match(r, /max-width:880px/, 'wide enough for three balanced lines at desktop size');
-    // Below 390px the size follows the width, so "Kentucky-licensed" fits one line on a 320-360px phone.
+    // Below 390px the size follows the width, so the longest word fits one line on a 320-360px phone.
     // Two classes, so the rule also beats .hero--home .hero__title (the slogan's display size, DES-05).
     assert.ok(CSS.includes('.hero__title.hero__title--sentence{font-size:clamp('));
     assert.ok(CSS.includes('@media(max-width:389px){.hero__title.hero__title--sentence{font-size:max(1.5rem,calc(10vw - 6px))}}'));

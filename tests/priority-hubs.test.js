@@ -118,8 +118,8 @@ describe('homepage (LOCAL-01 rec 1; RW-D1; D7)', () => {
     // The states are the licensed ones (data/entity.json; Y-74 added Ohio), the rest of the title is unchanged.
     const states = require('../scripts/lib/entity').stateCodesText(require('../scripts/lib/licensed-states').licensedStates(), { conj: '&amp;' });
     assert.ok(html.includes(`<title>The Way Agency | Independent Insurance in ${states}</title>`), states);
-    assert.match(html, /<h1 class="hero__title[^"]*"[^>]*>Kentucky-licensed agents who shop several insurance companies for you<\/h1>/);
-    assert.match(html, /<p class="hero__subtitle"[^>]*>An independent agency for families and businesses in Owensboro, Mt\.(?: |&nbsp;)Washington and across /);
+    assert.match(html, /<h1 class="hero__title[^"]*"[^>]*>Independent agents who shop several insurance companies for you<\/h1>/);
+    assert.match(html, /<p class="hero__subtitle"[^>]*>For families and businesses in Owensboro, Mt\.(?: |&nbsp;)Washington and across /);
   });
   test('the "Areas we serve" section is below the hero and makes no storefront, contact or Medicare claim', () => {
     const m = /<section[^>]*id="areas-we-serve"[\s\S]*?<\/section>/.exec(html);
