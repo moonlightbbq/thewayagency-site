@@ -27,7 +27,10 @@ const EMAIL = 'zz.privacycheck@example.com';
 const PHONE = '5555550123';
 // The phone box shows it in the site's one format (TWA.formatPhone).
 const PHONE_SHOWN = '(555) 555-0123';
-const MARKERS = ['Privacycheck', 'privacycheck', EMAIL, encodeURIComponent(EMAIL), PHONE];
+// Raw, shown and URL-encoded forms of the phone: the box holds PHONE_SHOWN, which
+// does not contain PHONE, so a leak of the field value needs its own markers.
+// '555-0123' also catches a partly formatted or partly encoded leak.
+const MARKERS = ['Privacycheck', 'privacycheck', EMAIL, encodeURIComponent(EMAIL), PHONE, PHONE_SHOWN, encodeURIComponent(PHONE_SHOWN), '555-0123'];
 
 const RULES = {
   serviceStates: ['KY', 'IN', 'TN'],
