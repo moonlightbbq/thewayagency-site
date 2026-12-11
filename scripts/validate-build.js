@@ -987,7 +987,7 @@ if (fs.existsSync(redirectsPath)) {
       if (ctxAt === -1) problems.push(`${rel}: loads GTM with no page context`);
       else if (ctxAt > gtmAt) problems.push(`${rel}: the page context comes after the GTM snippet`);
     }
-    const lit = h.match(/window\.TWA_PAGE_CTX=(\{[^;]*?\});/);
+    const lit = h.match(/window\.TWA_PAGE_CTX=(\{"[^;]*?\});/);
     if (lit) {
       literal++;
       let c = null;
