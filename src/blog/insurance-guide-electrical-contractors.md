@@ -23,7 +23,7 @@ Insurance carriers know this, which is why electrical contractor insurance costs
 
 For electricians, the "completed operations" piece is especially important. If wiring you installed causes a fire six months after the job is done, your completed operations coverage responds. Without it, you are personally on the hook for the damage, the injuries, and the legal costs.
 
-Most general contractors require electrical subs to carry at least $1 million per occurrence and $2 million aggregate in general liability. Many commercial projects and larger GCs require $2 million per occurrence. Your policy limits need to match the contracts you are bidding on.
+General contractors set their own limits for electrical subs, and $1 million per occurrence with $2 million aggregate in general liability is a common ask. Some commercial projects and larger GCs ask for more. Read each contract, and make sure your policy limits match the work you are bidding on.
 
 Typical cost for an electrical contractor: $2,500 to $6,000 per year for a small operation, depending on your revenue, payroll, and claims history.
 
@@ -116,4 +116,4 @@ Kentucky allows sole proprietors with no employees to exempt themselves from wor
 
 ### FAQ: What insurance do general contractors require from electrical subcontractors?
 
-Most GCs require general liability ($1M/$2M or higher), workers compensation, commercial auto, and often an umbrella policy. They will also require a certificate of insurance naming them as additional insured with a waiver of subrogation. Specific limits vary by GC and project.
+It depends on the GC and the project. Contracts commonly ask for general liability (often $1M/$2M), workers compensation, commercial auto, and sometimes an umbrella policy, plus a certificate of insurance naming the GC as additional insured, often with a waiver of subrogation. The contract states the exact limits.

@@ -16,7 +16,7 @@ Most small business owners in Kentucky think cyberattacks are something that hap
 
 If your business stores any customer data at all, names, email addresses, payment information, medical records, you have exposure. [Cyber insurance](/commercial/cyber.html) exists specifically to cover that exposure, and for most small businesses it is more affordable than you might expect.
 
-## Why small businesses are the number one target for cyberattacks
+## Why small businesses are a common target for cyberattacks
 
 Cybercriminals are not looking for the hardest target. They are looking for the easiest one. Small businesses fit that description because they typically lack dedicated IT security staff, run outdated software, and have employees who have never received phishing training.
 

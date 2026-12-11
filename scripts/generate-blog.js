@@ -285,6 +285,28 @@ function extractFAQs(body) {
   return faqs;
 }
 
+// ─── FAQ text (site review 2026-12, follow-up) ─────────
+// An FAQ answer is one paragraph of markdown. Its links, bold and italic render
+// as the body's do (they used to print as raw "[text](/url)" and "**"), and the
+// FAQPage JSON-LD and the review-credit printed text get the plain words.
+function faqInlineHtml(md) {
+  return String(md === undefined || md === null ? '' : md)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_m, text, url) => `<a href="${safeHref(canonicalHref(url))}">${text}</a>`);
+}
+
+function faqPlainText(md) {
+  return String(md === undefined || md === null ? '' : md)
+    .replace(/\[(.+?)\]\((.+?)\)/g, '$1')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\*(.+?)\*/g, '$1');
+}
+
 // ─── Load shared data and templates ──────────
 const locations = JSON.parse(fs.readFileSync(path.join(DATA, 'locations.json'), 'utf8'));
 const office = locations.offices[0];
@@ -533,11 +555,11 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
         ${faqs.map(f => `
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(f.question)}</h3>
+            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(faqPlainText(f.question))}</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;transition:transform 0.2s;pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="faq-item__answer">
-            <p>${esc(f.answer)}</p>
+            <p>${faqInlineHtml(f.answer)}</p>
           </div>
         </div>`).join('')}
       </section>` : '';
@@ -550,8 +572,8 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
     "mainEntity": [
       ${faqs.map(f => `{
         "@type": "Question",
-        "name": ${ldJson(f.question)},
-        "acceptedAnswer": { "@type": "Answer", "text": ${ldJson(f.answer)} }
+        "name": ${ldJson(faqPlainText(f.question))},
+        "acceptedAnswer": { "@type": "Answer", "text": ${ldJson(faqPlainText(f.answer))} }
       }`).join(',\n      ')}
     ]
   }
@@ -1056,7 +1078,7 @@ ${renderScripts()}
 // when this file is the program: `node scripts/generate-blog.js`, as
 // scripts/builders/blog-helpers.js runs it. (A top-level return is legal in a
 // CommonJS module.)
-module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
+module.exports = { faqInlineHtml, faqPlainText, esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
 if (require.main !== module) return;
 
 // ─── Build ──────────────────────────────────
@@ -1268,7 +1290,7 @@ if (fs.existsSync(BLOG_SRC)) {
       // too, for any way the two differ.
       const wording = reviewWordingWarnings(decision.markdown, REVIEW_TEAM);
       if (!wording.some((w) => w.field === 'body' || w.field === 'FAQ')) {
-        const printed = [...printedText(bodyHtml).split('\n'), ...faqs.flatMap((f) => [f.question, f.answer])];
+        const printed = [...printedText(bodyHtml).split('\n'), ...faqs.flatMap((f) => [faqPlainText(f.question), faqPlainText(f.answer)])];
         for (const text of printed) {
           const found = text.trim() ? contentGuard.reviewClaimIn(text, REVIEW_TEAM) : null;
           if (found) wording.push({ field: 'rendered text', text: text.replace(/\s+/g, ' ').trim().slice(0, 500), wording: found });

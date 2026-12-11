@@ -79,7 +79,7 @@ Factors that can lower your rate:
 
 Do not just pick the first quote your real estate agent suggests. And do not pick the cheapest option you find online. Here is a better approach:
 
-**Get quotes from multiple carriers.** As an independent agency, we work with top-rated insurance companies. That means we can compare rates and coverage across carriers in a single conversation, rather than you calling five different companies.
+**Get quotes from multiple carriers.** As an independent agency, we work with several insurance companies. That means we can compare rates and coverage across carriers in a single conversation, rather than you calling five different companies.
 
 **Compare coverage, not just price.** Two policies at different price points may have very different coverage. Check your [declarations page](/blog/understanding-your-insurance-declarations-page.html) to see exactly what is included. Look at dwelling limits, deductible amounts, personal property coverage, and liability limits.
 
@@ -127,4 +127,4 @@ Your dwelling coverage should match the full replacement cost of your home — w
 
 ### FAQ: Can I save money by bundling home and auto insurance?
 
-Often, yes. Bundling home and auto insurance with the same carrier can save 5 to 25 percent. But as an independent agency, we sometimes find that using different carriers for each policy gives you better overall coverage at a lower total cost. It depends on your situation.
+Often, yes. Many carriers discount a home and auto bundle, and the size of the discount varies by carrier. But as an independent agency, we sometimes find that using different carriers for each policy gives you better overall coverage at a lower total cost. It depends on your situation.

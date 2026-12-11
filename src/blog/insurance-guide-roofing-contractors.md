@@ -30,7 +30,7 @@ Here is a practical guide to [insurance for roofing contractors](/industries/roo
 
 For roofing, general liability is rated based on your revenue or payroll. The rate is higher than most trades because the risk of property damage and injury is higher. Expect to pay $8,000 to $20,000 per year or more depending on your revenue, crew size, and claims history.
 
-Most general contractors and commercial property owners require you to carry at least $1,000,000 per occurrence and $2,000,000 aggregate. Some larger projects require $5,000,000, which is where an umbrella or excess liability policy comes in.
+General contractors and commercial property owners set their own limits in the contract; $1,000,000 per occurrence and $2,000,000 aggregate is a common ask. Larger projects may ask for more, which is where an umbrella or excess liability policy comes in.
 
 ### Workers compensation insurance
 
@@ -76,7 +76,7 @@ Roofing insurance is expensive, but not all carriers price it the same way. Here
 
 ### Work with an independent agent
 
-Captive agents represent one carrier. If that carrier does not like roofing risk, you are stuck with a high quote or a declination. An independent agent works with top-rated carriers, including specialty markets that focus on construction and trades. We can shop your coverage across multiple companies to find the best rate for your specific situation.
+Captive agents represent one carrier. If that carrier does not like roofing risk, you are stuck with a high quote or a declination. An independent agent works with several carriers, including specialty markets that focus on construction and trades. We can shop your coverage across multiple companies and compare the options for your situation.
 
 ### Maintain a clean safety record
 

@@ -85,7 +85,7 @@ For a typical Kentucky rider with a mid-range cruiser, full coverage (liability,
 
 **Take a safety course.** Kentucky's Motorcycle Safety Education Program offers courses for new and experienced riders. Many carriers offer a discount for completing an approved motorcycle safety course, typically 5 to 10 percent.
 
-**Bundle with your [auto insurance](/personal/auto.html).** Most carriers offer a multi-policy discount when you carry motorcycle and auto insurance with the same company. This can save 5 to 15 percent on each policy.
+**Bundle with your [auto insurance](/personal/auto.html).** Most carriers offer a multi-policy discount when you carry motorcycle and auto insurance with the same company. The discount varies by carrier, so ask what yours offers.
 
 **Increase your deductible.** Moving from a $250 deductible to a $500 or $1,000 deductible can reduce your collision and comprehensive premiums noticeably. Make sure you can afford the higher deductible if you need to use it.
 

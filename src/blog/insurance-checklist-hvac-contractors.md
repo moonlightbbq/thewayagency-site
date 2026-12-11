@@ -162,4 +162,4 @@ Costs vary based on your revenue, number of employees, types of work, and claims
 
 ### FAQ: Do I need insurance if I am a one-person HVAC operation?
 
-Yes. Even sole proprietors face liability risk, and most customers and general contractors will require proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but general contractors often require it anyway. Commercial auto and tools coverage protect your ability to earn a living.
+Yes. Even sole proprietors face liability risk, and customers and general contractors often ask for proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but some general contractors ask for it anyway. Commercial auto and tools coverage protect your ability to earn a living.

@@ -77,7 +77,7 @@ A standard general liability policy has several limits you should understand:
 
 **Personal and advertising injury limit.** Usually matches the per occurrence limit.
 
-**Medical payments limit.** A smaller limit (typically $5,000 to $10,000) that pays medical expenses for minor injuries on your premises without requiring a liability determination. This is goodwill coverage designed to handle small claims quickly.
+**Medical payments limit.** A much smaller per-person limit that pays medical expenses for minor injuries on your premises without requiring a liability determination. This is goodwill coverage designed to handle small claims quickly.
 
 **Damage to rented premises.** Covers fire damage to a building you rent. The standard limit is $100,000.
 
@@ -140,7 +140,7 @@ The worst time to find out your general liability is inadequate is after a claim
 
 **Are you covered for completed operations?** If you perform work at customer locations, completed operations coverage protects you against claims that arise after the work is done.
 
-We work with top-rated carriers that write [general liability in Kentucky](/commercial/general-liability.html) and across our service area. Whether you are starting a new business or reviewing existing coverage, we can help you find the right policy at a competitive price.
+We work with several carriers that write [general liability in Kentucky](/commercial/general-liability.html) and across our service area. Whether you are starting a new business or reviewing existing coverage, we can help you find the right policy at a competitive price.
 
 ### FAQ: Do I need general liability insurance if I work from home?
 

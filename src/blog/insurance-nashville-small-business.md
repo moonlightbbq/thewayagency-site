@@ -10,7 +10,7 @@ related_page: /commercial/general-liability.html
 tags: small business insurance, nashville, tennessee, commercial insurance, davidson county
 ---
 
-Nashville has been one of the fastest-growing cities in the Southeast for years. New restaurants, creative agencies, tech startups, construction companies, and service businesses are opening every month. If you are starting or running a small business in Nashville, you need insurance that matches your risks — and Tennessee has its own requirements that differ from neighboring states.
+Nashville has grown quickly for years. New restaurants, creative agencies, tech startups, construction companies, and service businesses are opening every month. If you are starting or running a small business in Nashville, you need insurance that matches your risks — and Tennessee has its own requirements that differ from neighboring states.
 
 We are an independent agency licensed in Tennessee, and we work with Nashville-area business owners every day. Here is what you should know about getting the right coverage for your Davidson County business.
 
@@ -46,7 +46,7 @@ Nashville's business landscape is diverse, and different industries face differe
 
 **Restaurants and bars.** Nashville's food and entertainment scene is massive. If you serve alcohol, you need liquor liability insurance — Tennessee's dram shop laws can hold you liable if an intoxicated patron causes harm after leaving your establishment.
 
-**Construction and trades.** Nashville's construction boom means contractors are in high demand. General contractors typically need general liability, workers' comp, commercial auto, inland marine (for tools and equipment), and an umbrella policy. Many general contractors require subcontractors to carry at least $1 million in general liability before they will hire them.
+**Construction and trades.** Nashville's construction boom means contractors are in high demand. General contractors typically need general liability, workers' comp, commercial auto, inland marine (for tools and equipment), and an umbrella policy. General contractors often ask subcontractors for proof of general liability, at the limit the contract sets, before they will hire them.
 
 **Creative and professional services.** Nashville is home to thousands of creative professionals — designers, marketers, consultants, musicians, and tech companies. If your work involves professional advice or deliverables, errors and omissions (E&O) insurance protects you if a client claims your work caused them financial harm.
 
@@ -60,7 +60,7 @@ Nashville's business landscape is diverse, and different industries face differe
 
 **Flood risk.** Parts of Nashville, particularly areas near the Cumberland River and its tributaries, are in flood zones. Standard commercial property insurance does not cover flooding. If your business is near water or in a low-lying area, talk to your agent about commercial flood insurance.
 
-**Growth and lease requirements.** Nashville landlords, especially in high-demand areas like The Gulch, East Nashville, Germantown, and 12South, typically require tenants to carry at least $1 million in general liability and to name the landlord as an additional insured on the policy.
+**Growth and lease requirements.** Commercial leases in high-demand areas like The Gulch, East Nashville, Germantown, and 12South often ask tenants to carry general liability at a set limit and to name the landlord as an additional insured. Check the lease for the exact requirement before you sign.
 
 **Metro Nashville business licenses.** Davidson County requires a business license, and some license categories may trigger specific insurance requirements. Check with the Metro Clerk's Office to understand what applies to your business.
 
@@ -77,7 +77,7 @@ Costs depend on your industry, revenue, employee count, and coverage needs. Here
 
 Nashville has no shortage of insurance options. National carriers, direct writers, and online quote engines all compete for your business. The problem is that each one only offers their own products.
 
-An independent agent represents top-rated carriers. That means we can compare coverage and pricing across multiple companies in a single conversation. We also know Tennessee's requirements, Nashville's specific risks, and which carriers perform well for different industries.
+An independent agent works with several carriers. That means we can compare coverage and pricing across multiple companies in a single conversation. We also know Tennessee's requirements, Nashville's specific risks, and which carriers perform well for different industries.
 
 If you are starting a business in Nashville or reviewing your current coverage, [reach out for a commercial insurance quote](/commercial/general-liability.html). We are licensed in Tennessee and ready to help you find the right coverage at a fair price. You can also visit our [Nashville insurance page](/insurance/nashville-tn.html) for more local information.
 

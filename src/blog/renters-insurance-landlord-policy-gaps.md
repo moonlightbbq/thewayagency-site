@@ -1,7 +1,7 @@
 ---
 title: "Renters Insurance: What Your Landlord's Policy Doesn't Cover"
 slug: renters-insurance-landlord-policy-gaps
-description: "Your landlord's insurance protects their building, not your belongings. Learn what renters insurance covers, what it costs, and why most Kentucky leases require it."
+description: "Your landlord's insurance protects their building, not your belongings. Learn what renters insurance covers, what it costs, and why your lease may require it."
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-04-29
@@ -80,7 +80,7 @@ Renters insurance is one of the most affordable types of insurance you can buy. 
 
 For roughly the cost of a streaming subscription, you get protection for everything you own plus liability coverage. There are very few insurance products that offer this much value for the price.
 
-## Why most Kentucky leases require it
+## Why your lease may require it
 
 More and more landlords in [Louisville](/insurance/louisville-ky.html), [Lexington](/insurance/lexington-ky.html), and across Kentucky are requiring renters insurance as a condition of the lease. There are good reasons for this.
 

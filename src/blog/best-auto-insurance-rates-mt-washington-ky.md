@@ -20,7 +20,7 @@ Here is what actually drives your auto insurance rate in [Mt. Washington](/insur
 
 Your auto insurance premium is not one number pulled out of thin air. It is built from a combination of factors specific to you, your vehicle, and where you live. In Bullitt County, a few things come into play that are worth knowing about.
 
-Mt. Washington sits right along I-65, which is both a convenience and a risk factor. Thousands of Bullitt County residents make the daily commute north to Louisville and back. Interstate driving at highway speeds means higher accident severity when something does go wrong. Insurers know this, and your rate reflects it.
+Mt. Washington sits on US-31E between Louisville and Bardstown, a few miles east of I-65, and many Bullitt County residents make the daily commute north to Louisville and back. Interstate driving at highway speeds means higher accident severity when something does go wrong. Insurers know this, and your rate reflects it.
 
 Beyond the commute, Bullitt County has a mix of suburban neighborhoods and rural stretches. Those two-lane roads between Mt. Washington and Shepherdsville or out toward Taylorsville see their share of accidents, especially during morning fog or when someone takes a curve too fast. Rural roads also mean deer, but more on that below.
 
@@ -34,13 +34,13 @@ Kentucky is a choice no-fault state, and every registered vehicle must carry at 
 
 That 25/50/25 liability plus $10,000 in PIP is the legal floor. You cannot register a vehicle or drive legally in Kentucky without it. But those minimums were set a long time ago, and they have not kept up with the cost of medical care or vehicle repairs. A single ER visit after a highway accident can eat through $25,000 before you even see a specialist.
 
-If you are commuting on I-65 every day, the state minimum is a starting point, not a plan. We typically recommend at least 100/300/100 for anyone who has assets worth protecting, and the monthly difference is usually less than you would expect.
+If you are commuting to Louisville every day, the state minimum is a starting point, not a plan. We typically recommend at least 100/300/100 for anyone who has assets worth protecting, and the monthly difference is usually less than you would expect.
 
 ## Factors that affect your rate
 
 So what actually makes your premium go up or down? Here are the big ones for Mt. Washington drivers:
 
-**Your daily commute.** If you are driving 30 miles each way on I-65 to Louisville, you are logging serious highway miles. More time on the road means more exposure to accidents. Someone who works from home or drives five minutes to a job in town is going to pay less, all else being equal.
+**Your daily commute.** If you drive up US-31E or I-65 to Louisville and back every day, you are logging serious highway miles. More time on the road means more exposure to accidents. Someone who works from home or drives five minutes to a job in town is going to pay less, all else being equal.
 
 **Your driving record.** This one is straightforward. Tickets, at-fault accidents, and DUIs all push your rate up. A clean record for three to five years can make a real difference. If you have had a rough stretch, it does not last forever: most incidents drop off your record after a few years.
 
@@ -54,7 +54,7 @@ So what actually makes your premium go up or down? Here are the big ones for Mt.
 
 Nobody wants to overpay for [auto insurance](/personal/auto.html), and there are legitimate ways to bring your rate down without gutting your coverage.
 
-**Bundle your policies.** If you have homeowners or renters insurance, carrying both with the same company almost always triggers a multi-policy discount. It is one of the easiest savings available, and it can knock 10 to 20 percent off your auto premium.
+**Bundle your policies.** If you have homeowners or renters insurance, carrying both with the same company almost always triggers a multi-policy discount. It is one of the easiest savings available; ask how much it would take off your auto premium.
 
 **Take a defensive driving course.** Kentucky recognizes approved defensive driving courses for insurance discounts. It is a few hours of your time, and the savings usually last for a couple of years. Ask your agent which courses qualify.
 
@@ -66,7 +66,7 @@ Nobody wants to overpay for [auto insurance](/personal/auto.html), and there are
 
 These two coverages get lumped together a lot, but they cover very different things.
 
-**Collision** pays to repair or replace your car after an accident with another vehicle or object, regardless of who was at fault. If you rear-end someone on I-65 during rush hour, collision is what fixes your car.
+**Collision** pays to repair or replace your car after an accident with another vehicle or object, regardless of who was at fault. If you rear-end someone in rush-hour traffic, collision is what fixes your car.
 
 **Comprehensive** covers everything else. Hail damage from a spring storm. A tree limb that falls in your driveway. Theft. And one that matters a lot in Bullitt County: deer strikes. If you have ever driven KY-44 toward Taylorsville at dusk, you know exactly what I am talking about. Deer are everywhere, and hitting one can total a car in a hurry. Comprehensive is what pays for that.
 
@@ -76,7 +76,7 @@ If your car is financed or leased, your lender requires both. If you own your ve
 
 This is coverage that a lot of people skip to save a few dollars, and it is one of the worst places to cut corners in Kentucky.
 
-Kentucky consistently ranks among the states with the highest percentage of uninsured drivers. Roughly one in eight drivers on the road has no insurance at all. If one of them hits you, your liability coverage does not help, because it pays for damage you cause to others. Uninsured motorist coverage (UM) is what pays for your injuries and vehicle damage when the other driver has nothing.
+Not every driver on Kentucky roads carries insurance. If an uninsured driver hits you, your liability coverage does not help, because it pays for damage you cause to others. Uninsured motorist coverage (UM) is what pays for your injuries and vehicle damage when the other driver has nothing.
 
 Underinsured motorist coverage (UIM) kicks in when the other driver does have insurance, but not enough. If someone carrying the $25,000 minimum hits you and your medical bills are $80,000, UIM covers the gap.
 

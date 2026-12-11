@@ -10,7 +10,7 @@
       "Completed operations: damage arising from work you've already finished",
       "Personal and advertising injury: libel, slander, copyright infringement in your advertising",
       "Legal defense costs, even if the lawsuit is groundless",
-      "Medical payments to others (no-fault, typically $5,000–$10,000 per person)"
+      "Medical payments to others (no-fault, a small per-person limit)"
     ],
     "what_it_doesnt_cover": [
       "Employee injuries on the job (that requires workers compensation)",
@@ -331,7 +331,7 @@
       "Event cancellation: reimburses non-recoverable deposits and expenses if the event is cancelled for a covered reason",
       "Property damage to the venue caused by event activities or guests",
       "Additional insured status for the venue, if your contract asks for it",
-      "Medical payments for guest injuries regardless of fault (typically $5,000 per person)"
+      "Medical payments for guest injuries regardless of fault (a small per-person limit)"
     ],
     "what_it_doesnt_cover": [
       "Professional entertainers' injuries: bands, DJs, caterers, and vendors need their own coverage",
@@ -342,7 +342,7 @@
       "Liquor liability if alcohol is sold for profit (that requires a separate liquor liability policy)",
       "Vendor or contractor negligence: each vendor should carry their own insurance"
     ],
-    "cost_narrative": "Special event insurance is surprisingly affordable. A basic wedding or corporate event with 100–200 guests typically costs $150–$300 for liability coverage. Larger events, events with alcohol, or events with cancellation coverage can run $300–$500. Multi-day festivals and events with 500+ attendees cost more based on duration, activities, and risk. Cancellation coverage adds roughly 1–2% of the total non-recoverable event cost. For a $20,000 wedding budget, cancellation coverage might add $200–$400 to the premium. We can often quote and bind event insurance the same day you call, subject to the carrier's approval.",
+    "cost_narrative": "The premium depends on the event: how many guests attend, whether alcohol is served, how many days it runs, the activities involved, and whether you add cancellation coverage, which is priced on the event costs you could not get back. Tell us about your event and we will quote it. We can often quote and bind event insurance the same day you call, subject to the carrier's approval.",
     "faqs": [
       {
         "question": "Does my venue require event insurance?",

@@ -651,7 +651,7 @@
     {
       "id": "gl-required",
       "question": "Is general liability insurance required?",
-      "answer": "Most states do not legally require general liability insurance for all businesses. However, most commercial leases, vendor contracts, and government permits require proof of GL coverage before you can operate. If you are a contractor, you will almost always need it to bid on jobs.",
+      "answer": "Most states do not legally require general liability insurance for all businesses. However, a commercial lease, a vendor contract or a permit may ask for proof of GL coverage, so read each one. Contractors are usually asked for it before they can bid on jobs.",
       "category": "commercial",
       "product": "general-liability",
       "tags": [
@@ -764,7 +764,7 @@
     {
       "id": "cp-tenant-vs-owner",
       "question": "Do I need commercial property insurance if I lease my business space?",
-      "answer": "Yes, even if you do not own the building. Your landlord's policy covers the building structure but not your business contents: equipment, inventory, furniture, and improvements you have made to the space. You need a commercial property or BOP policy for your business personal property. Most leases also require you to carry liability coverage and name the landlord as additional insured.",
+      "answer": "Yes, even if you do not own the building. Your landlord's policy covers the building structure but not your business contents: equipment, inventory, furniture, and improvements you have made to the space. You need a commercial property or BOP policy for your business personal property. Your lease may also require you to carry liability coverage and name the landlord as additional insured.",
       "category": "commercial",
       "product": "commercial-property",
       "related_products": [
@@ -1116,7 +1116,7 @@
     {
       "id": "pl-who-needs",
       "question": "Who needs professional liability (E&O) insurance?",
-      "answer": "Any business that provides professional advice, services, or expertise should carry professional liability coverage. This includes consultants, accountants, real estate agents, architects, engineers, IT professionals, financial advisors, and healthcare providers. If a client could claim your work or advice caused them financial harm, you need E&O insurance. Many client contracts and licensing boards require it.",
+      "answer": "Any business that provides professional advice, services, or expertise should carry professional liability coverage. This includes consultants, accountants, real estate agents, architects, engineers, IT professionals, financial advisors, and healthcare providers. If a client could claim your work or advice caused them financial harm, you need E&O insurance. Some client contracts and licensing boards require it.",
       "category": "commercial",
       "product": "professional-liability",
       "related_products": [

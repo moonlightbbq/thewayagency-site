@@ -363,7 +363,7 @@ describe('404: priority places first, sentence case, common pages (integration r
     assert.equal(t['/about/careers'], 'Careers at The Way Agency');
     assert.equal(t['/contact'], 'Contact us');
     assert.equal(t['/blog/after-car-accident-kentucky'], 'What to do after a car accident in Kentucky: A step-by-step guide');
-    assert.equal(t['/blog/mt-washington-auto-insurance'], 'Auto insurance for Mt. Washington commuters: What I-65 drivers should know');
+    assert.equal(t['/blog/mt-washington-auto-insurance'], 'Auto insurance for Mt. Washington commuters: What Bullitt County drivers should know');
     assert.equal(t['/blog/professional-liability-who-needs-eo'], 'Professional liability insurance: Who needs E&O coverage?');
     for (const [url, title] of Object.entries(t)) {
       // After the first word (and after a colon or question mark), a capital is a proper noun or an acronym.

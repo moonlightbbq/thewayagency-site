@@ -61,7 +61,7 @@ Louisville homeowners typically pay more for insurance than those in rural Kentu
 - **Older housing stock** increases the risk of fire and water damage
 - **Population density** means more liability exposure
 
-The good news is that as an independent agency, we can compare rates from top-rated carriers to find the best fit. Some carriers are better at pricing older Louisville homes. Others offer better rates for newer construction in the suburbs. The right carrier depends on your specific home and situation.
+The good news is that as an independent agency, we can compare rates from several carriers to find the best fit. Some carriers are better at pricing older Louisville homes. Others offer better rates for newer construction in the suburbs. The right carrier depends on your specific home and situation.
 
 ## Earthquake risk
 
@@ -74,10 +74,10 @@ Standard homeowners insurance does not cover [earthquake damage](/blog/earthquak
 Here are practical steps that can reduce your costs:
 
 - **Update your roof.** A new roof is the single biggest factor in getting lower homeowners rates. Impact-resistant shingles can earn additional discounts.
-- **Install a security system.** Monitored alarm systems can save you 5-20% on your premium.
-- **Raise your deductible.** Moving from a $1,000 to a $2,500 deductible can save 10-15% on your premium, but make sure you have the cash to cover it.
+- **Install a security system.** Many carriers discount monitored alarm systems; ask how much yours gives.
+- **Raise your deductible.** A higher deductible lowers your premium, but make sure you have the cash to cover it.
 - **Update electrical and plumbing.** Replacing outdated systems reduces risk and often qualifies for premium reductions.
-- **Bundle with auto.** Carrying your [home and auto](/personal/home.html) with the same carrier typically saves 5-25%.
+- **Bundle with auto.** Many carriers discount your [home and auto](/personal/home.html) when you carry both with them.
 - **Review your coverage annually.** Life changes, renovations, and market conditions all affect what you need and what you pay. An annual review catches gaps and eliminates unnecessary coverage.
 
 ## Know what you have

@@ -42,7 +42,7 @@ For Mt. Washington contractors who drive to job sites across Bullitt County and 
 
 ### Bonds
 
-Many construction and service contracts in Kentucky require surety bonds. A surety bond guarantees that you will complete the work and pay your subcontractors. General contractors bidding on public projects in Bullitt County often need performance and payment bonds.
+Some construction and service contracts in Kentucky call for surety bonds. A surety bond guarantees that you will complete the work and pay your subcontractors. General contractors bidding on public projects in Bullitt County often need performance and payment bonds.
 
 We write bonds through multiple surety markets and can usually get approval within a few days, even for newer businesses.
 
