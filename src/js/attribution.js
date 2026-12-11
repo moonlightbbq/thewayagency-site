@@ -413,7 +413,8 @@
   // loses the 1, and any other entry longer than 10 digits keeps every digit,
   // so validation refuses it instead of a digit being dropped.
   // The token pages (portal.html, partner.html) load no same-origin script, so
-  // each carries a copy of this block; tests/phone-format.test.js keeps the
+  // each carries a copy of this block, as does the /intake/ resilience stub
+  // (for when this script did not load); tests/phone-format.test.js keeps the
   // copies identical.
   /* phone-rule:start */
   function nanpDigits(value) {

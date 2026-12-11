@@ -1119,8 +1119,9 @@ async function sendVerification(type) {
 
   // Validate format first
   if (type === 'phone') {
-    const digits = value.replace(/\D/g, '');
-    if (digits.length !== 10) {
+    // The site's one phone rule (the phone-rule block below): no code goes to
+    // a number that cannot exist, such as a (1xx) area code.
+    if (!isValidPhone(value)) {
       setVerifyStatus(type, 'error', 'Enter a valid 10-digit phone number');
       return;
     }
@@ -1222,6 +1223,11 @@ function skipVerification() {
   // Save the field values even without verification
   const phoneEl = document.getElementById('f_phone');
   const emailEl = document.getElementById('f_email');
+  // A typed phone that fails the site's phone rule is refused, never saved.
+  if (phoneEl && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
+    setVerifyStatus('phone', 'error', 'Enter a valid 10-digit phone number');
+    return;
+  }
   if (phoneEl) saveField('phone', phoneEl.value);
   if (emailEl) saveField('email', emailEl.value);
   nextStep();
@@ -1316,6 +1322,9 @@ function prevStep() {
 }
 
 function saveField(key, value) {
+  // A phone is kept (and autosaved to SAGE) only once it passes the site's
+  // phone rule, so a half-typed or (1xx) number never reaches the contact.
+  if (key === 'phone' && value.trim() && !isValidPhone(value)) return;
   FORM_DATA[key] = value.trim();
   autoSave();
 }
@@ -1460,7 +1469,7 @@ function showToast(msg) {
 function validateField(key, value) {
   if (!value) return null;
   const rules = {
-    phone: { test: v => /^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/.test(v.replace(/\s/g,'')), msg: 'Enter a valid 10-digit phone number' },
+    phone: { test: v => isValidPhone(v), msg: 'Enter a valid 10-digit phone number' },
     email: { test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: 'Enter a valid email address' },
     zip: { test: v => /^\d{5}(-\d{4})?$/.test(v), msg: 'Enter a valid 5-digit ZIP code' },
     dob: { test: v => { const d = new Date(v); return d instanceof Date && !isNaN(d) && d < new Date(); }, msg: 'Enter a valid date of birth' },

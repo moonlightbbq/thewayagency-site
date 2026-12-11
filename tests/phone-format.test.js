@@ -72,23 +72,23 @@ function blockOf(src, file) {
   assert.ok(a !== -1 && b > a, `${file} carries the phone-rule block`);
   return src.slice(a, b + '/* phone-rule:end */'.length);
 }
-const COPIES = {
-  'src/js/attribution.js': blockOf(ATTR, 'src/js/attribution.js'),
-  'src/portal.html': blockOf(read('src/portal.html'), 'src/portal.html'),
-  'src/partner.html': blockOf(read('src/partner.html'), 'src/partner.html'),
-};
+// The copies: the token pages (no same-origin script) and the /intake/
+// resilience stub (used when attribution.js did not load).
+const COPY_FILES = ['src/js/attribution.js', 'src/portal.html', 'src/partner.html', 'src/intake.html'];
+const copyOf = (file) => blockOf(file === 'src/js/attribution.js' ? ATTR : read(file), file);
+const COPIES = { 'src/js/attribution.js': copyOf('src/js/attribution.js') };
 const rule = (block) => vm.runInNewContext(`${block}\n;({ formatPhone, isValidPhone })`);
 
-describe('one phone rule (src/js/attribution.js and the token-page copies)', () => {
-  test('portal.html and partner.html carry the same block as attribution.js', () => {
+describe('one phone rule (src/js/attribution.js and its copies)', () => {
+  test('portal.html, partner.html and the intake.html stub carry the same block as attribution.js', () => {
     const norm = (b) => b.split('\n').map((l) => l.trim()).join('\n');
     const want = norm(COPIES['src/js/attribution.js']);
-    for (const f of ['src/portal.html', 'src/partner.html']) assert.equal(norm(COPIES[f]), want, f);
+    for (const f of COPY_FILES.slice(1)) assert.equal(norm(copyOf(f)), want, f);
   });
 
-  for (const [file, block] of Object.entries(COPIES)) {
+  for (const file of COPY_FILES) {
     test(`${file}: formats and validates every row of the table`, () => {
-      const { formatPhone, isValidPhone } = rule(block);
+      const { formatPhone, isValidPhone } = rule(copyOf(file));
       for (const [input, formatted, valid] of TABLE) {
         assert.equal(formatPhone(input), formatted, `formatPhone(${JSON.stringify(input)})`);
         assert.equal(isValidPhone(input), valid, `isValidPhone(${JSON.stringify(input)})`);
@@ -112,8 +112,21 @@ describe('one phone rule (src/js/attribution.js and the token-page copies)', () 
   });
 
   test('no site page or script still cuts a phone to its first 10 digits', () => {
-    const files = ['src/intake.html', 'src/portal.html', 'src/partner.html', 'src/js/app.js'];
-    for (const f of files) assert.doesNotMatch(read(f), /slice\(\s*6\s*,\s*10\s*\)|replace\(\/\\D\/g,\s*''\)\.slice\(0,\s*10\)/, f);
+    // Every page and script under src/ (the careers form slipped past a
+    // four-file list): a digits string cut with slice/substring/substr(0, 10),
+    // or a mask's last group taken as (6, 10).
+    const files = [];
+    (function walk(dir) {
+      for (const ent of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+        const rel = path.posix.join(dir, ent.name);
+        if (ent.isDirectory()) walk(rel);
+        else if (/\.(html|js)$/.test(ent.name)) files.push(rel);
+      }
+    })('src');
+    assert.ok(files.includes('src/pages/about/careers/apply.html'), 'the walk reaches nested pages');
+    const CUT = /replace\(\s*\/\\D\/g\s*,\s*(['"])\1\s*\)\s*\.\s*(?:slice|substring|substr)\(\s*0\s*,\s*10\s*\)|(?:slice|substring)\(\s*6\s*,\s*10\s*\)/;
+    const hits = files.filter((f) => CUT.test(read(f)));
+    assert.deepEqual(hits, [], 'files that cut a phone to 10 digits');
   });
 });
 
@@ -126,9 +139,9 @@ const RULES = {
   stateNames: { KY: 'Kentucky', OH: 'Ohio' }, declineTemplate: "We aren't licensed in {{STATE}}.", stateToken: '{{STATE}}',
 };
 
-async function loadIntake() {
+async function loadIntake(html = INTAKE) {
   const tracks = [], autocompletes = [];
-  const dom = new JSDOM(INTAKE, {
+  const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     url: 'https://www.thewayagency.com/intake/',
     beforeParse(w) {
@@ -224,6 +237,36 @@ describe('/intake/ phone box', () => {
       } finally { w.close(); }
     }
   });
+
+  // The page's resilience stub must keep the wizard working when attribution.js
+  // did not load, or a cached copy from before the phone rule did.
+  const WITHOUT_RULE = {
+    'attribution.js did not load': read('src/intake.html').replace(ATTR_TAG, ''),
+    'a cached attribution.js without the phone rule': read('src/intake.html').replace(ATTR_TAG, () =>
+      '<script>' + ATTR + '\n;delete window.TWA.formatPhone; delete window.TWA.isValidPhone; delete window.TWA.nanpDigits;</script>'),
+  };
+  for (const [label, html] of Object.entries(WITHOUT_RULE)) {
+    test(`${label}: the mask, step 1 and the autosave still work`, async () => {
+      assert.notEqual(html, read('src/intake.html'), 'the fixture changed the attribution.js tag');
+      const { w, tracks } = await loadIntake(html);
+      try {
+        typeInto(w, 'i_phone', '1 (270) 555-0142');
+        assert.equal($(w, 'i_phone').value, '(270) 555-0142', 'the mask ran');
+        fillContact(w, $(w, 'i_phone').value);
+        let thrown = null, msg;
+        try { msg = await continueStep1(w); } catch (e) { thrown = e; }
+        assert.equal(thrown, null, `nextStep(1) threw: ${thrown && thrown.message}`);
+        assert.equal(msg, 'Please enter your home address.', 'the phone passed; the next check (address) stopped it');
+        thrown = null;
+        try { await w.trackPartial(false); } catch (e) { thrown = e; }
+        assert.equal(thrown, null, `trackPartial threw: ${thrown && thrown.message}`);
+        assert.ok(tracks.length >= 1, 'the autosave went out');
+        assert.equal(tracks[tracks.length - 1].phone.replace(/\D/g, ''), '2705550142');
+        fillContact(w, '(127) 055-5014');
+        assert.equal(await continueStep1(w), 'Please enter a valid 10-digit phone number.', 'the stub copy refuses a 1xx area code');
+      } finally { w.close(); }
+    });
+  }
 
   test('a prefilled +1 number from the inline form arrives formatted', () => {
     const src = read('src/intake.html');
@@ -382,5 +425,142 @@ describe('/contact phone box (app.js initContactForm)', () => {
         if (!ok) assert.match(d.body.textContent, /Please enter a valid 10-digit phone number\./, phone);
       } finally { w.close(); }
     }
+  });
+});
+
+// ── /about/careers/apply (job application form) ─────────────────────────────
+describe('/about/careers/apply phone box', () => {
+  const APPLY = read('src/pages/about/careers/apply.html');
+  function loadApply(withRule = true) {
+    const posts = [];
+    const dom = new JSDOM(APPLY, {
+      runScripts: 'dangerously', url: 'https://www.thewayagency.com/about/careers/apply',
+      beforeParse(w) {
+        if (withRule) w.eval(ATTR);  // what the deferred app.js bundle provides on the live page
+        w.fetch = (url, opts = {}) => {
+          if (opts.method === 'POST' && /\/api\/careers\/apply$/.test(String(url))) {
+            posts.push(JSON.parse(opts.body));
+            return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true }) });
+          }
+          return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
+        };
+        w.turnstile = { render(_el, opts) { setTimeout(() => opts.callback('test-token-test-token-test-token-test-token'), 0); return 'w1'; }, reset() {} };
+        w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {} });
+        w.scrollTo = () => {};
+        Object.defineProperty(w.HTMLElement.prototype, 'scrollIntoView', { value: () => {} });
+        w.dataLayer = [];
+      },
+    });
+    return { w: dom.window, posts };
+  }
+  async function submitWith(w, phone) {
+    const d = w.document;
+    const pos = d.getElementById('apply-position');
+    pos.value = [...pos.options].find((o) => o.value).value;
+    d.getElementById('apply-fname').value = 'Zz';
+    d.getElementById('apply-lname').value = 'Phonetest';
+    d.getElementById('apply-email').value = 'zz.phonetest@example.com';
+    d.getElementById('apply-phone').value = phone;
+    d.getElementById('applyForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
+    await sleep(400);
+    return d.getElementById('apply-error').textContent;
+  }
+
+  test('a leading 1 is dropped and a long entry is not cut', () => {
+    const { w } = loadApply();
+    try {
+      typeInto(w, 'apply-phone', '1 (270) 555-0142');
+      assert.equal($(w, 'apply-phone').value, '(270) 555-0142');
+      paste(w, 'apply-phone', '+1 270 555 0142');
+      assert.equal($(w, 'apply-phone').value, '(270) 555-0142');
+      paste(w, 'apply-phone', '270555014299');
+      assert.equal($(w, 'apply-phone').value, '270555014299');
+    } finally { w.close(); }
+  });
+
+  test('submit refuses a 1xx area code or a 12-digit entry and accepts a +1 number', async () => {
+    for (const [phone, ok] of [['(127) 055-5014', false], ['270555014299', false], ['+1 270 555 0142', true]]) {
+      const { w, posts } = loadApply();
+      try {
+        const err = await submitWith(w, phone);
+        assert.equal(posts.length, ok ? 1 : 0, phone);
+        if (!ok) assert.equal(err, 'Please enter a valid 10-digit phone number.', phone);
+      } finally { w.close(); }
+    }
+  });
+
+  test('without app.js the mask never cuts and sage\'s rule still applies', async () => {
+    const { w, posts } = loadApply(false);
+    try {
+      paste(w, 'apply-phone', '+1 270 555 0142');
+      assert.equal($(w, 'apply-phone').value, '+1 270 555 0142', 'left as typed');
+      await submitWith(w, '+1 270 555 0142');
+      assert.equal(posts.length, 1);
+    } finally { w.close(); }
+  });
+});
+
+// ── /portal/ (token page: verify step and autosave) ─────────────────────────
+describe('/portal/ phone box uses the phone rule', () => {
+  function loadPortal() {
+    const calls = [];
+    const dom = new JSDOM(read('src/portal.html'), {
+      url: 'https://www.thewayagency.com/portal/?t=tok-phone', runScripts: 'dangerously', pretendToBeVisual: true,
+      beforeParse(w) {
+        w.fetch = (u, opts = {}) => {
+          const url = String(u);
+          calls.push({ url, method: opts.method || 'GET', body: opts.body ? JSON.parse(opts.body) : null });
+          const body = /\/api\/portal\/tok-phone$/.test(url) && !opts.method
+            ? { mode: 'missing_fields', fields_requested: ['Phone Number'], customer: {} }
+            : { ok: true };
+          return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+        };
+        w.scrollTo = () => {};
+      },
+    });
+    return { w: dom.window, calls };
+  }
+  async function ready(w) {
+    for (let i = 0; i < 200 && !w.document.getElementById('f_phone'); i++) await sleep(10);
+    assert.ok(w.document.getElementById('f_phone'), 'the verify step rendered');
+    await sleep(120);  // the page attaches the phone mask 50 ms after rendering the step
+  }
+  const verifyPosts = (calls) => calls.filter((c) => c.method === 'POST' && /\/verify$/.test(c.url));
+
+  test('Verify sends no code to a 1xx number, or to 1 plus 9 digits; it does for a +1 number', async () => {
+    for (const [typed, ok] of [['(127) 055-5014', false], ['1270555014', false], ['+1 270 555 0142', true]]) {
+      const { w, calls } = loadPortal();
+      try {
+        await ready(w);
+        paste(w, 'f_phone', typed);
+        w.document.getElementById('btn-verify-phone').click();
+        await sleep(30);
+        assert.equal(verifyPosts(calls).length, ok ? 1 : 0, typed);
+        if (!ok) assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number', typed);
+      } finally { w.close(); }
+    }
+  });
+
+  test('a 1xx number is never kept for the autosave, and skip refuses it', async () => {
+    const { w } = loadPortal();
+    try {
+      await ready(w);
+      paste(w, 'f_phone', '(127) 055-5014');
+      assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'not kept for /partial');
+      w.skipVerification();
+      assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'skip did not save it');
+      assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
+      paste(w, 'f_phone', '+1 270 555 0142');
+      assert.equal(w.eval('FORM_DATA.phone'), '(270) 555-0142', 'a valid number is kept');
+    } finally { w.close(); }
+  });
+
+  test('the field check uses the rule', async () => {
+    const { w } = loadPortal();
+    try {
+      await ready(w);
+      assert.equal(w.validateField('phone', '(127) 055-5014'), 'Enter a valid 10-digit phone number');
+      assert.equal(w.validateField('phone', '(270) 555-0142'), null);
+    } finally { w.close(); }
   });
 });
