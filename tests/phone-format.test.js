@@ -419,6 +419,45 @@ describe('/intake/ home address autosaves on blur or a Places pick only', () => 
     } finally { w.close(); }
   });
 
+  test('Enter on an unsuggested entry (place_changed with only a name) saves no fragment (review r4)', async () => {
+    const { w, tracks, homeAc } = await loadIntake();
+    try {
+      fillContact(w);
+      const el = $(w, 'i_address');
+      el.focus();
+      typeInto(w, 'i_address', '100 El');
+      const ac = homeAc();
+      ac._place = { name: '100 El' };       // Google's stub when no suggestion was chosen
+      ac.listeners.place_changed();
+      typeInto(w, 'i_address', 'm Rd');
+      await sleep(60);
+      for (const t of tracks) assert.notEqual(t.address, '100 El', 'the fragment never rides a save');
+      el.blur();
+      await sleep(60);
+      assert.equal(tracks[tracks.length - 1].address, '100 Elm Rd', 'the blur sends the finished line');
+    } finally { w.close(); }
+  });
+
+  test('an incomplete pick (no house number or zip) saves no fragment (review r4)', async () => {
+    const { w, tracks, homeAc } = await loadIntake();
+    try {
+      fillContact(w);
+      const el = $(w, 'i_address');
+      el.focus();
+      typeInto(w, 'i_address', 'Elm R');
+      const ac = homeAc();
+      ac._place = { address_components: [
+        { long_name: 'Elm Road', short_name: 'Elm Rd', types: ['route'] },
+        { long_name: 'Louisville', short_name: 'Louisville', types: ['locality', 'political'] },
+        { long_name: 'Kentucky', short_name: 'KY', types: ['administrative_area_level_1', 'political'] },
+      ], formatted_address: 'Elm Rd, Louisville, KY, USA' };
+      ac.listeners.place_changed();
+      typeInto(w, 'i_address', 'd');
+      await sleep(60);
+      for (const t of tracks) assert.notEqual(t.address, 'Elm R', 'the unverified pick never rides a save');
+    } finally { w.close(); }
+  });
+
   test('a tab or app switch mid-typing (the field keeps focus) saves no fragment (review r2)', async () => {
     const { w, tracks } = await loadIntake();
     try {

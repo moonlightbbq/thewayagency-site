@@ -4634,7 +4634,14 @@ function _bindPlacesAutocomplete(inputId, streetId, cityId, stateId, zipId) {
     ac.addListener('place_changed', () => {
       const place = ac.getPlace();
       // The home address is verified only by a full-street-address pick.
-      if (inputId === 'i_address') { onHomeAddressPlace(place, input); commitTrackAddress(); if (!mustDecline()) scheduleTrack(); return; }
+      // Only a verified pick commits and saves: Enter on an unsuggested entry fires
+      // place_changed with a { name } stub, and a street-only pick is refused by step 1,
+      // so either would save the typed fragment. The blur still commits the line.
+      if (inputId === 'i_address') {
+        onHomeAddressPlace(place, input);
+        if (addrVerify.place) { commitTrackAddress(); if (!mustDecline()) scheduleTrack(); }
+        return;
+      }
       if (!place.address_components) return;
       const p = _parsePlaceAddress(place);
       input.value = p.full;
