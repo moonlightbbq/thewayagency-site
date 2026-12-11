@@ -25,7 +25,12 @@ const PAGE = HTML.replace(ATTR_TAG, '<script>' + ATTR + '</script>');
 const NAME = 'Zz Privacycheck';
 const EMAIL = 'zz.privacycheck@example.com';
 const PHONE = '5555550123';
-const MARKERS = ['Privacycheck', 'privacycheck', EMAIL, encodeURIComponent(EMAIL), PHONE];
+// The phone box shows it in the site's one format (TWA.formatPhone).
+const PHONE_SHOWN = '(555) 555-0123';
+// Raw, shown and URL-encoded forms of the phone: the box holds PHONE_SHOWN, which
+// does not contain PHONE, so a leak of the field value needs its own markers.
+// '555-0123' also catches a partly formatted or partly encoded leak.
+const MARKERS = ['Privacycheck', 'privacycheck', EMAIL, encodeURIComponent(EMAIL), PHONE, PHONE_SHOWN, encodeURIComponent(PHONE_SHOWN), '555-0123'];
 
 const RULES = {
   serviceStates: ['KY', 'IN', 'TN'],
@@ -81,7 +86,7 @@ describe('a legacy hand-off URL is scrubbed before anything reads it', () => {
       assert.equal(val(w, 'i_fname'), 'Zz');
       assert.equal(val(w, 'i_lname'), 'Privacycheck');
       assert.equal(val(w, 'i_email'), EMAIL);
-      assert.equal(val(w, 'i_phone'), PHONE);
+      assert.equal(val(w, 'i_phone'), PHONE_SHOWN);
       assert.equal(w.sessionStorage.getItem('twa_inline_prefill'), null, 'the stash is one-shot');
       assert.ok(w._prefilledThisLoad, 'prefill flag set');
     } finally { w.close(); }
@@ -158,7 +163,7 @@ describe('the inline-form hand-off (clean URL plus a sessionStorage stash)', () 
       assert.equal(val(w, 'i_fname'), 'Zz');
       assert.equal(val(w, 'i_lname'), 'Privacycheck');
       assert.equal(val(w, 'i_email'), EMAIL);
-      assert.equal(val(w, 'i_phone'), PHONE);
+      assert.equal(val(w, 'i_phone'), PHONE_SHOWN);
       await sleep(400);
       assert.ok(!w.document.getElementById('draft-toast').classList.contains('visible'), 'resume toast shown over a fresh hand-off');
     } finally { w.close(); }

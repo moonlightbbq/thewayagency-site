@@ -510,11 +510,18 @@
 
     var phoneValidateTimer = null;
     var phoneInput = document.getElementById('apply-phone');
+    // The site's one phone rule (TWA.isValidPhone, bundled in app.js): 10
+    // digits, or 11 with a leading 1, and no area code or exchange starting
+    // with 0 or 1. If app.js failed to load, sage's own rule still applies.
+    function applyPhoneOk(value) {
+      if (window.TWA && typeof TWA.isValidPhone === 'function') return TWA.isValidPhone(value);
+      var d = String(value || '').replace(/\D/g, '');
+      return d.length === 10 || (d.length === 11 && d.charAt(0) === '1');
+    }
     phoneInput.addEventListener('blur', function() {
       var val = phoneInput.value.trim();
-      var digits = val.replace(/\D/g, '');
       if (!val) { clearHint(phoneHint, phoneInput); phoneValid = null; return; }
-      if (digits.length < 10) {
+      if (!applyPhoneOk(val)) {
         setHint(phoneHint, phoneInput, 'error', 'Please enter a valid 10-digit phone number.');
         phoneValid = false;
         return;
@@ -543,12 +550,13 @@
       }, 300);
     });
 
-    // Phone formatting
+    // Phone formatting: the site's one phone rule (TWA.formatPhone in
+    // src/js/attribution.js, bundled in app.js). A leading country-code 1 is
+    // dropped and a longer entry is never cut, so "+1 270 555 0142" can no
+    // longer become "(127) 055-5014". If app.js failed to load the value is
+    // left as typed (never cut).
     phoneInput.addEventListener('input', function() {
-      var digits = this.value.replace(/\D/g, '').substring(0, 10);
-      if (digits.length >= 7) this.value = '(' + digits.substring(0,3) + ') ' + digits.substring(3,6) + '-' + digits.substring(6);
-      else if (digits.length >= 4) this.value = '(' + digits.substring(0,3) + ') ' + digits.substring(3);
-      else if (digits.length > 0) this.value = '(' + digits;
+      if (window.TWA && typeof TWA.formatPhone === 'function') this.value = TWA.formatPhone(this.value);
     });
 
     // Submit
@@ -569,7 +577,7 @@
       if (!lastName) { showError('Last name is required.'); return; }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
       if (emailValid === false) { showError('Please fix the email address above before submitting.'); return; }
-      if (!phone || phone.replace(/\D/g, '').length < 10) { showError('Please enter a valid phone number.'); return; }
+      if (!phone || !applyPhoneOk(phone)) { showError('Please enter a valid 10-digit phone number.'); return; }
       if (phoneValid === false) { showError('Please fix the phone number above before submitting.'); return; }
 
       // Ensure Turnstile

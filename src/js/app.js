@@ -975,11 +975,10 @@
 
     const phoneInput = form.querySelector('[name="phone"]');
     if (phoneInput) {
+      // The site's one phone rule (window.TWA, prepended to this file at build):
+      // a leading country-code 1 is dropped, a longer entry is never cut.
       phoneInput.addEventListener('input', () => {
-        let digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
-        if (digits.length >= 7) phoneInput.value = `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}`;
-        else if (digits.length >= 4) phoneInput.value = `(${digits.slice(0,3)}) ${digits.slice(3)}`;
-        else if (digits.length > 0) phoneInput.value = `(${digits}`;
+        phoneInput.value = window.TWA.formatPhone(phoneInput.value);
       });
     }
 
@@ -1003,8 +1002,7 @@
       if (!data.firstName || !data.firstName.trim()) showError('firstName', 'First name is required');
       if (!data.lastName || !data.lastName.trim()) showError('lastName', 'Last name is required');
       if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) showError('email', 'Please enter a valid email address');
-      const phoneDigits = (data.phone || '').replace(/\D/g, '');
-      if (phoneDigits.length < 10) showError('phone', 'Please enter a valid 10-digit phone number');
+      if (!window.TWA.isValidPhone(data.phone || '')) showError('phone', 'Please enter a valid 10-digit phone number');
       if (hasError) return;
 
       const btn = form.querySelector('button[type="submit"]');

@@ -1408,6 +1408,35 @@ window.TWA = window.TWA || {
   assignVariant: function (name, variants) { return variants[0]; },
   pushExposure: function () {},
 };
+// The phone rule too: the wizard's phone mask and step-1 check call
+// TWA.formatPhone / TWA.isValidPhone, so they must exist when attribution.js
+// did not load (the stub above) or a cached copy from before the rule shipped
+// did. A copy of the block in src/js/attribution.js; tests/phone-format.test.js
+// keeps the copies identical.
+(function () {
+  if (typeof TWA.formatPhone === 'function' && typeof TWA.isValidPhone === 'function') return;
+  /* phone-rule:start */
+  function nanpDigits(value) {
+    var d = String(value == null ? '' : value).replace(/\D/g, '');
+    return d.length === 11 && d.charAt(0) === '1' ? d.slice(1) : d;
+  }
+  function formatPhone(value) {
+    var d = nanpDigits(value);
+    if (d.length > 10) return d;
+    var cc = '';
+    if (d.length > 1 && d.charAt(0) === '1') { cc = '1 '; d = d.slice(1); }
+    if (d.length <= 3) return cc + d;
+    if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+  function isValidPhone(value) {
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(nanpDigits(value));
+  }
+  /* phone-rule:end */
+  TWA.nanpDigits = nanpDigits;
+  TWA.formatPhone = formatPhone;
+  TWA.isValidPhone = isValidPhone;
+})();
 TWA.captureAttribution();
 function getVisitorId() { return TWA.getVisitorId(); }
 function getTrackingIds() { return TWA.getTrackingIds(); }
@@ -2468,7 +2497,7 @@ function sanitizePhone(val) {
       setVal('i_lname', parts.slice(1).join(' '));
     }
     setVal('i_email', sanitizeEmail(pre.email));
-    setVal('i_phone', sanitizePhone(pre.phone));
+    setVal('i_phone', TWA.formatPhone(sanitizePhone(pre.phone)));
   }
 
   // Geo context (from city/industry pages)
@@ -2790,6 +2819,9 @@ async function trackPartial(notify, tokenWaitMs) {
   // must not become a notification anyway. SAGE refuses it as well; this simply
   // avoids the pointless round trip.
   if (mustDecline()) return;
+  // "Continue" ends the step, so the address line is final even if it still
+  // has focus (Enter, or a browser that fires no blur).
+  if (notify) commitTrackAddress();
   const trackToken = tokenWaitMs == null ? '' : await takeTrackToken(tokenWaitMs);
 
   try {
@@ -2802,6 +2834,7 @@ async function trackPartial(notify, tokenWaitMs) {
     // visitor who navigated here from a UTM-tagged landing page autosaved with
     // no campaign data at all. gclid/fbclid now ride the autosave too.
     const _cookieAttr = TWA.getAttribution();
+    const _addr = trackAddress();
     const _attr = {
       lead_page: window.location.pathname + window.location.search,
       lead_referrer: document.referrer || 'direct',
@@ -2817,7 +2850,7 @@ async function trackPartial(notify, tokenWaitMs) {
       body: JSON.stringify({
         sessionId,
         firstName, lastName, email, phone,
-        address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
+        address: _addr.address, city: _addr.city, state: v('i_state'), zip: _addr.zip,
         products: selectedProducts,
         // Step 1 requires it for business products. SAGE can't open a
         // cl-sales card without one, so an abandoned commercial form had no
@@ -2888,13 +2921,54 @@ function scheduleTrack() {
 }
 
 // Attach to contact fields — fires on blur so we capture as they tab through
-['i_fname', 'i_lname', 'i_email', 'i_phone', 'i_address'].forEach(id => {
+['i_fname', 'i_lname', 'i_email', 'i_phone'].forEach(id => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener('blur', scheduleTrack);
     el.addEventListener('input', scheduleTrack);
   }
 });
+
+// The home address autosaves on blur or a Places pick, never mid-typing (leads
+// W1, 2026-12-11). SAGE keeps the first address it is sent, and a save that
+// fired while the visitor was still typing (their own keystroke, or the timer a
+// phone or name field set 1.5 s earlier) froze a 3-6 character fragment on the
+// contact. While the line is being edited, every autosave (trackPartial and the
+// exit flush) sends the address as it stood at the last blur or pick.
+// var, not let: an autosave can run before this line does.
+var _addrEditing = false;
+var _addrCommitted = { address: '', city: '', zip: '' };
+function _liveTrackAddress() {
+  return { address: v('i_address_street') || v('i_address'), city: v('i_city'), zip: v('i_zip') };
+}
+function trackAddress() {
+  return _addrEditing ? _addrCommitted : _liveTrackAddress();
+}
+function commitTrackAddress() {
+  _addrEditing = false;
+  _addrCommitted = _liveTrackAddress();
+}
+(function bindAddressAutosave() {
+  const el = document.getElementById('i_address');
+  if (!el) return;
+  // Before any keystroke of this visit to the field: what was last committed
+  // (a restored draft or an earlier pick included).
+  el.addEventListener('focus', () => { if (!_addrEditing) _addrCommitted = _liveTrackAddress(); });
+  el.addEventListener('input', () => {
+    // A value set while the field is not focused (browser autofill) is whole.
+    if (document.activeElement === el) _addrEditing = true;
+    else { commitTrackAddress(); scheduleTrack(); }
+  });
+  el.addEventListener('blur', () => {
+    // A tab or app switch blurs the focused field too, but the field stays the
+    // document's active element (it gets focus back on return), while a real
+    // blur (tab, click elsewhere) has already moved focus off it. The line is
+    // still half-typed then: keep the last committed value; the real blur, a
+    // pick or Continue commits it later.
+    if (document.activeElement === el) return;
+    commitTrackAddress(); scheduleTrack();
+  });
+})();
 
 // ── Exit flush ──────────────────────────────────────────────────────────────
 // Any field typed since the last successful /track (step-3 risk answers
@@ -2908,10 +2982,16 @@ function _flushTrackOnExit() {
   const firstName = v('i_fname'), lastName = v('i_lname');
   const email = v('i_email'), phone = v('i_phone');
   if (!firstName || !lastName || (!email && !phone) || mustDecline()) return;
+  // The same gates as trackPartial: a half-typed or refused phone ("1 (270)
+  // 555-014", "(127) 055-5014") or email never rides the exit save either, or
+  // SAGE fills an empty contact phone with it (leads W2, review r2).
+  if (email && !isValidEmail(email)) return;
+  if (phone && !isValidPhone(phone)) return;
   _fieldsDirtySinceTrack = false;
   // A ready /track token rides the exit save (SAGE CR-100), taken synchronously.
   const exitToken = _trackVerified ? '' : (_trackToken || '');
   _trackToken = null;
+  const _addr = trackAddress();
   try {
     fetch(SAGE_API + '/api/intake/track', {
       method: 'POST',
@@ -2919,7 +2999,7 @@ function _flushTrackOnExit() {
       keepalive: true,
       body: JSON.stringify({
         sessionId, firstName, lastName, email, phone,
-        address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
+        address: _addr.address, city: _addr.city, state: v('i_state'), zip: _addr.zip,
         products: selectedProducts, step: currentStep, agent: _agentParam, notify: false,
         businessName: businessNameToSend() || undefined,
         _hp_company: document.getElementById('_hp_company')?.value || '',
@@ -3084,13 +3164,13 @@ function revealOtherPanelIfSelected() {
 
 // ── Validation helpers ──────────────────────────────────────────────────────
 function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-// Mirrors normalizePhone() in sage (src/lib/phone.js): 10 digits, or 11 with a
-// leading 1. Sage's intake endpoints key on exactly this rule, so the two must
-// not drift — looser here loses leads to an unseen 400, tighter here turns away
-// someone who typed their own country code.
+// The site's one phone rule (TWA.isValidPhone, src/js/attribution.js): 10
+// digits, or 11 with a leading 1, and the area code and exchange may not start
+// with 0 or 1. That is sage's normalizePhone() (src/lib/phone.js) plus the
+// NANP area-code/exchange check; no real US number fails it, so it turns no one
+// away, and a "(1xx)" number cut from a longer entry no longer passes.
 function isValidPhone(p) {
-  const d = p.replace(/\D/g, '');
-  return d.length === 10 || (d.length === 11 && d.charAt(0) === '1');
+  return TWA.isValidPhone(p);
 }
 
 // ── Silent contact validation (Twilio Lookup + MX check) ────────────────────
@@ -3176,7 +3256,8 @@ function showStep(n) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   // Track step enter (includes virtual pageview for GA4 funnel reports)
   trackStepEnter(n);
-  // Auto-save step progress
+  // Auto-save step progress. Leaving a step ends any address edit on it.
+  commitTrackAddress();
   scheduleTrack();
 }
 
@@ -3309,8 +3390,10 @@ document.getElementById('i_email').addEventListener('input', function() {
 });
 document.getElementById('i_phone').addEventListener('input', function() {
   if (contactValidated) contactValidated = false;
-  const digits = this.value.replace(/\D/g, '');
-  if (digits.length > 0 && digits.length !== 10) {
+  // The one phone rule (it reads "+1 270 555 0142" before the mask below
+  // reformats it), so a correct +1 number is never painted as an error and
+  // "1 (270) 555-014" is.
+  if (this.value.trim() && !isValidPhone(this.value)) {
     this.style.borderColor = '#ef4444';
     this.style.background = '#fef2f2';
   } else {
@@ -4007,8 +4090,23 @@ function renderReview() {
 }
 
 // ── Quick Lead (skip details, submit from step 2) ───────────────────────────
+// A non-empty phone the rule refuses (e.g. from a draft saved before it) never
+// reaches a submit: back to step 1 with the step-1 message.
+function phoneRefused() {
+  const p = v('i_phone');
+  return !!p && !isValidPhone(p);
+}
+function showPhoneRefused() {
+  if (currentStep !== 1) showStep(1);
+  const err = document.getElementById('step1-error');
+  err.textContent = 'Please enter a valid 10-digit phone number.';
+  err.classList.remove('hidden');
+  trackValidationError(1, 'invalid_phone');
+}
+
 async function submitQuickLead() {
   const err = document.getElementById('step2-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
   if (!selectedProducts.length) {
     err.textContent = 'Please select at least one type of coverage.';
     err.classList.remove('hidden');
@@ -4253,6 +4351,7 @@ async function submitIntake() {
   const SUBMIT_LABEL = SHORT ? 'Get My Quote' : 'Submit Quote Request';
   const btn = document.getElementById(SHORT ? 'submit-btn-short' : 'submit-btn');
   const err = document.getElementById('step' + SUBMIT_STEP + '-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
 
   // Require Business Name when a commercial product is selected (captured on
   // Step 1 for commercial-line arrivals, else in the Step 3 Business Info section;
@@ -4453,11 +4552,10 @@ async function submitIntake() {
 }
 
 // ── Phone auto-format ───────────────────────────────────────────────────────
+// TWA.formatPhone (src/js/attribution.js): a leading country-code 1 is dropped
+// and a longer entry is never cut, so isValidPhone refuses it instead.
 document.getElementById('i_phone').addEventListener('input', function() {
-  const digits = this.value.replace(/\D/g, '');
-  if (digits.length <= 3) this.value = digits;
-  else if (digits.length <= 6) this.value = `(${digits.slice(0,3)}) ${digits.slice(3)}`;
-  else this.value = `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6,10)}`;
+  this.value = TWA.formatPhone(this.value);
 });
 
 // ── Mark filled fields ──────────────────────────────────────────────────────
@@ -4536,7 +4634,14 @@ function _bindPlacesAutocomplete(inputId, streetId, cityId, stateId, zipId) {
     ac.addListener('place_changed', () => {
       const place = ac.getPlace();
       // The home address is verified only by a full-street-address pick.
-      if (inputId === 'i_address') { onHomeAddressPlace(place, input); if (!mustDecline()) scheduleTrack(); return; }
+      // Only a verified pick commits and saves: Enter on an unsuggested entry fires
+      // place_changed with a { name } stub, and a street-only pick is refused by step 1,
+      // so either would save the typed fragment. The blur still commits the line.
+      if (inputId === 'i_address') {
+        onHomeAddressPlace(place, input);
+        if (addrVerify.place) { commitTrackAddress(); if (!mustDecline()) scheduleTrack(); }
+        return;
+      }
       if (!place.address_components) return;
       const p = _parsePlaceAddress(place);
       input.value = p.full;
@@ -4794,7 +4899,11 @@ function restoreDraft(draft) {
   // Store vehicles to restore when step 4 renders
   if (draft.vehicles?.length) window._draftVehicles = draft.vehicles;
   // Navigate to the step the user was on (but cap at step 2 — step 3/4 have dynamic content)
-  const targetStep = Math.min(draft.step || 1, 2);
+  let targetStep = Math.min(draft.step || 1, 2);
+  // A draft saved before the phone rule (the old mask kept "(127) 055-5014"
+  // from "1 270 555 0142") resumes on step 1 with the message, never on step 2,
+  // whose submits would post it.
+  if (phoneRefused()) { targetStep = 1; showPhoneRefused(); }
   if (targetStep > 1) showStep(targetStep);
   // Short form resumed on step 2 with a commercial cart: the draft does not keep
   // the business name, so show the field there now rather than at the first

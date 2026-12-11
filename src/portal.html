@@ -1119,8 +1119,9 @@ async function sendVerification(type) {
 
   // Validate format first
   if (type === 'phone') {
-    const digits = value.replace(/\D/g, '');
-    if (digits.length !== 10) {
+    // The site's one phone rule (the phone-rule block below): no code goes to
+    // a number that cannot exist, such as a (1xx) area code.
+    if (!isValidPhone(value)) {
       setVerifyStatus(type, 'error', 'Enter a valid 10-digit phone number');
       return;
     }
@@ -1222,6 +1223,11 @@ function skipVerification() {
   // Save the field values even without verification
   const phoneEl = document.getElementById('f_phone');
   const emailEl = document.getElementById('f_email');
+  // A typed phone that fails the site's phone rule is refused, never saved.
+  if (phoneEl && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
+    setVerifyStatus('phone', 'error', 'Enter a valid 10-digit phone number');
+    return;
+  }
   if (phoneEl) saveField('phone', phoneEl.value);
   if (emailEl) saveField('email', emailEl.value);
   nextStep();
@@ -1303,6 +1309,14 @@ function buildDocUploadPage(name) {
 function nextStep() {
   const stepData = STEPS[STEP];
   if (stepData && stepData.fields) {
+    // Continue copies each field as typed, so a phone the rule refuses (one
+    // digit too many, a (1xx) area code) stops here with the message instead of
+    // being submitted (review r2).
+    const phoneEl = stepData.fields.some(f => f.key === 'phone') && document.getElementById('f_phone');
+    if (phoneEl && !phoneEl.disabled && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
+      showPhoneError(phoneEl);
+      return;
+    }
     for (const f of stepData.fields) {
       const el = document.getElementById('f_' + f.key);
       if (el) FORM_DATA[f.key] = el.value.trim();
@@ -1316,8 +1330,31 @@ function prevStep() {
 }
 
 function saveField(key, value) {
+  // A phone is kept (and autosaved to SAGE) only once it passes the site's
+  // phone rule, so a half-typed or (1xx) number never reaches the contact.
+  // The last valid value is dropped too (no autosave): the field no longer
+  // shows it, so it must not ride /partial (a pending save reads FORM_DATA when
+  // it fires) or the submit (review r2).
+  if (key === 'phone' && value.trim() && !isValidPhone(value)) { delete FORM_DATA.phone; return; }
   FORM_DATA[key] = value.trim();
   autoSave();
+}
+
+// The phone message: under the verify step's box (status-phone), or the field
+// check's message on any other step.
+const PHONE_MSG = 'Enter a valid 10-digit phone number';
+function showPhoneError(el) {
+  if (document.getElementById('status-phone')) setVerifyStatus('phone', 'error', PHONE_MSG);
+  else onFieldBlur(el, 'phone');
+}
+// On the verify step: the message once the visitor leaves a refused phone, or
+// at once for one digit too many; cleared when the number becomes valid.
+function checkVerifyPhone(el, leaving) {
+  const status = document.getElementById('status-phone');
+  if (!status || el.disabled) return;
+  const value = el.value.trim();
+  if (value && !isValidPhone(value) && (leaving || nanpDigits(value).length > 10)) showPhoneError(el);
+  else if (status.classList.contains('error') && status.textContent === PHONE_MSG) setVerifyStatus('phone', '', '');
 }
 
 let saveTimer = null;
@@ -1460,7 +1497,7 @@ function showToast(msg) {
 function validateField(key, value) {
   if (!value) return null;
   const rules = {
-    phone: { test: v => /^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/.test(v.replace(/\s/g,'')), msg: 'Enter a valid 10-digit phone number' },
+    phone: { test: v => isValidPhone(v), msg: 'Enter a valid 10-digit phone number' },
     email: { test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: 'Enter a valid email address' },
     zip: { test: v => /^\d{5}(-\d{4})?$/.test(v), msg: 'Enter a valid 5-digit ZIP code' },
     dob: { test: v => { const d = new Date(v); return d instanceof Date && !isNaN(d) && d < new Date(); }, msg: 'Enter a valid date of birth' },
@@ -1517,12 +1554,28 @@ function attachValidation() {
 }
 
 // ─── Phone formatting ───
-function formatPhone(value) {
-  const digits = value.replace(/\D/g, '');
-  if (digits.length <= 3) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0,3)}) ${digits.slice(3)}`;
-  return `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6,10)}`;
+// The site's one phone rule. A copy of the block in src/js/attribution.js
+// (this token page's CSP loads no same-origin script); tests/phone-format.test.js
+// keeps the copies identical. A leading country-code 1 is dropped, a longer
+// entry is never cut, and no area code or exchange starts with 0 or 1.
+/* phone-rule:start */
+function nanpDigits(value) {
+  var d = String(value == null ? '' : value).replace(/\D/g, '');
+  return d.length === 11 && d.charAt(0) === '1' ? d.slice(1) : d;
 }
+function formatPhone(value) {
+  var d = nanpDigits(value);
+  if (d.length > 10) return d;
+  var cc = '';
+  if (d.length > 1 && d.charAt(0) === '1') { cc = '1 '; d = d.slice(1); }
+  if (d.length <= 3) return cc + d;
+  if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+  return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+}
+function isValidPhone(value) {
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(nanpDigits(value));
+}
+/* phone-rule:end */
 
 function attachPhoneFormatting() {
   const phoneEl = document.getElementById('f_phone');
@@ -1629,6 +1682,7 @@ document.addEventListener('input', function(e) {
   if (!key || el.tagName === 'SELECT') return;
   if (key === 'address') FORM_DATA.address_display = '';
   saveField(key, el.value);
+  if (key === 'phone') checkVerifyPhone(el, false);
   if (el.hasAttribute('data-verify-ready')) checkVerifyReady();
 });
 document.addEventListener('change', function(e) {
@@ -1640,6 +1694,7 @@ document.addEventListener('change', function(e) {
 document.addEventListener('focusout', function(e) {
   var el = e.target;
   if (el && el.tagName === 'INPUT' && el.dataset && el.dataset.fieldKey && !el.hasAttribute('data-verify-ready')) onFieldBlur(el, el.dataset.fieldKey);
+  else if (el && el.id === 'f_phone') checkVerifyPhone(el, true);
 });
 // error does not bubble; listen in the capture phase.
 document.addEventListener('error', function(e) {
