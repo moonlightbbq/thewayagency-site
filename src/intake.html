@@ -2959,7 +2959,15 @@ function commitTrackAddress() {
     if (document.activeElement === el) _addrEditing = true;
     else { commitTrackAddress(); scheduleTrack(); }
   });
-  el.addEventListener('blur', () => { commitTrackAddress(); scheduleTrack(); });
+  el.addEventListener('blur', () => {
+    // A tab or app switch blurs the focused field too, but the field stays the
+    // document's active element (it gets focus back on return), while a real
+    // blur (tab, click elsewhere) has already moved focus off it. The line is
+    // still half-typed then: keep the last committed value; the real blur, a
+    // pick or Continue commits it later.
+    if (document.activeElement === el) return;
+    commitTrackAddress(); scheduleTrack();
+  });
 })();
 
 // ── Exit flush ──────────────────────────────────────────────────────────────
@@ -2974,6 +2982,11 @@ function _flushTrackOnExit() {
   const firstName = v('i_fname'), lastName = v('i_lname');
   const email = v('i_email'), phone = v('i_phone');
   if (!firstName || !lastName || (!email && !phone) || mustDecline()) return;
+  // The same gates as trackPartial: a half-typed or refused phone ("1 (270)
+  // 555-014", "(127) 055-5014") or email never rides the exit save either, or
+  // SAGE fills an empty contact phone with it (leads W2, review r2).
+  if (email && !isValidEmail(email)) return;
+  if (phone && !isValidPhone(phone)) return;
   _fieldsDirtySinceTrack = false;
   // A ready /track token rides the exit save (SAGE CR-100), taken synchronously.
   const exitToken = _trackVerified ? '' : (_trackToken || '');
@@ -3377,8 +3390,10 @@ document.getElementById('i_email').addEventListener('input', function() {
 });
 document.getElementById('i_phone').addEventListener('input', function() {
   if (contactValidated) contactValidated = false;
-  const digits = this.value.replace(/\D/g, '');
-  if (digits.length > 0 && digits.length !== 10) {
+  // The one phone rule (it reads "+1 270 555 0142" before the mask below
+  // reformats it), so a correct +1 number is never painted as an error and
+  // "1 (270) 555-014" is.
+  if (this.value.trim() && !isValidPhone(this.value)) {
     this.style.borderColor = '#ef4444';
     this.style.background = '#fef2f2';
   } else {
@@ -4075,8 +4090,23 @@ function renderReview() {
 }
 
 // ── Quick Lead (skip details, submit from step 2) ───────────────────────────
+// A non-empty phone the rule refuses (e.g. from a draft saved before it) never
+// reaches a submit: back to step 1 with the step-1 message.
+function phoneRefused() {
+  const p = v('i_phone');
+  return !!p && !isValidPhone(p);
+}
+function showPhoneRefused() {
+  if (currentStep !== 1) showStep(1);
+  const err = document.getElementById('step1-error');
+  err.textContent = 'Please enter a valid 10-digit phone number.';
+  err.classList.remove('hidden');
+  trackValidationError(1, 'invalid_phone');
+}
+
 async function submitQuickLead() {
   const err = document.getElementById('step2-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
   if (!selectedProducts.length) {
     err.textContent = 'Please select at least one type of coverage.';
     err.classList.remove('hidden');
@@ -4321,6 +4351,7 @@ async function submitIntake() {
   const SUBMIT_LABEL = SHORT ? 'Get My Quote' : 'Submit Quote Request';
   const btn = document.getElementById(SHORT ? 'submit-btn-short' : 'submit-btn');
   const err = document.getElementById('step' + SUBMIT_STEP + '-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
 
   // Require Business Name when a commercial product is selected (captured on
   // Step 1 for commercial-line arrivals, else in the Step 3 Business Info section;
@@ -4861,7 +4892,11 @@ function restoreDraft(draft) {
   // Store vehicles to restore when step 4 renders
   if (draft.vehicles?.length) window._draftVehicles = draft.vehicles;
   // Navigate to the step the user was on (but cap at step 2 — step 3/4 have dynamic content)
-  const targetStep = Math.min(draft.step || 1, 2);
+  let targetStep = Math.min(draft.step || 1, 2);
+  // A draft saved before the phone rule (the old mask kept "(127) 055-5014"
+  // from "1 270 555 0142") resumes on step 1 with the message, never on step 2,
+  // whose submits would post it.
+  if (phoneRefused()) { targetStep = 1; showPhoneRefused(); }
   if (targetStep > 1) showStep(targetStep);
   // Short form resumed on step 2 with a commercial cart: the draft does not keep
   // the business name, so show the field there now rather than at the first

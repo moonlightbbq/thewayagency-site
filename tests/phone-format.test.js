@@ -139,8 +139,8 @@ const RULES = {
   stateNames: { KY: 'Kentucky', OH: 'Ohio' }, declineTemplate: "We aren't licensed in {{STATE}}.", stateToken: '{{STATE}}',
 };
 
-async function loadIntake(html = INTAKE) {
-  const tracks = [], autocompletes = [];
+async function loadIntake(html = INTAKE, { before } = {}) {
+  const tracks = [], autocompletes = [], requests = [];
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     url: 'https://www.thewayagency.com/intake/',
@@ -150,8 +150,10 @@ async function loadIntake(html = INTAKE) {
         addListener(ev, fn) { this.listeners[ev] = fn; }
         getPlace() { return this._place; }
       } } } };
+      if (before) before(w);
       w.fetch = (input, init) => {
         const href = String(input);
+        requests.push({ href, method: (init && init.method) || 'GET' });
         if (href.includes('/api/intake/rules')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(RULES) });
         if (href.includes('/api/intake/track')) { tracks.push(JSON.parse(init.body)); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true, sessionId: 's1' }) }); }
         return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
@@ -172,7 +174,7 @@ async function loadIntake(html = INTAKE) {
   const realSetTimeout = w.setTimeout.bind(w);
   w.setTimeout = (fn, ms, ...args) => realSetTimeout(fn, ms === 1500 ? 5 : ms, ...args);
   const homeAc = () => autocompletes.find((a) => a.input.id === 'i_address');
-  return { w, tracks, homeAc };
+  return { w, tracks, homeAc, requests };
 }
 
 const $ = (w, id) => w.document.getElementById(id);
@@ -268,6 +270,85 @@ describe('/intake/ phone box', () => {
     });
   }
 
+  test('the exit flush never sends a half-typed or refused phone (review r2)', async () => {
+    const { w, tracks } = await loadIntake();
+    try {
+      fillContact(w, '');                    // email first: the lead is saved with no phone
+      await w.trackPartial(false);
+      assert.equal(tracks.length, 1);
+      assert.equal(tracks[0].phone, '');
+      const phone = $(w, 'i_phone');
+      phone.focus();
+      typeInto(w, 'i_phone', '1270555014');  // one digit short, leading 1
+      assert.equal(phone.value, '1 (270) 555-014');
+      fire(w, w, 'pagehide');
+      Object.defineProperty(w.document, 'visibilityState', { value: 'hidden', configurable: true });
+      fire(w, w.document, 'visibilitychange');
+      await sleep(20);
+      for (const t of tracks) assert.equal(t.phone, '', 'no save carries the half-typed phone');
+      for (const t of ['(127) 055-5014', 'zz.phonetest@exa']) {
+        if (t.includes('@')) { $(w, 'i_email').value = t; phone.value = ''; } else phone.value = t;
+        fire(w, phone, 'input');
+        fire(w, w, 'pagehide');
+        await sleep(10);
+      }
+      assert.equal(tracks.length, 1, 'no exit save for a refused phone or email');
+      // A valid number still flushes.
+      $(w, 'i_email').value = 'zz.phonetest@example.com';
+      phone.value = '+1 270 555 0142'; fire(w, phone, 'input');
+      fire(w, w, 'pagehide');
+      await sleep(10);
+      assert.ok(tracks.length >= 2, 'the exit save went out');
+      for (const t of tracks.slice(1)) assert.equal(t.phone, '(270) 555-0142');
+    } finally { w.close(); }
+  });
+
+  test('the red border follows the rule: a +1 number is not marked, 1 plus 9 digits is (review r2)', async () => {
+    const { w } = await loadIntake();
+    try {
+      const el = $(w, 'i_phone');
+      const red = () => el.style.borderColor !== '';
+      typeInto(w, 'i_phone', '12705550142');
+      assert.equal(el.value, '(270) 555-0142');
+      assert.equal(red(), false, 'typed with a leading 1');
+      paste(w, 'i_phone', '+1 270 555 0142');
+      assert.equal(red(), false, 'autofilled as +1');
+      el.value = '';
+      typeInto(w, 'i_phone', '1270555014');
+      assert.equal(el.value, '1 (270) 555-014');
+      assert.equal(red(), true, '1 plus 9 digits');
+      paste(w, 'i_phone', '270555014299');
+      assert.equal(red(), true, '12 digits');
+      paste(w, 'i_phone', '');
+      assert.equal(red(), false, 'empty');
+    } finally { w.close(); }
+  });
+
+  test('a draft saved with a refused phone resumes on step 1 with the message, and no submit posts it (review r2)', async () => {
+    const draft = {
+      fields: { i_fname: 'Zz', i_lname: 'Phonetest', i_email: 'zz.phonetest@example.com', i_phone: '(127) 055-5014', i_state: 'KY', i_address: '100 Elm Rd' },
+      products: ['renters'], vehicles: [], step: 2, hoSameAddr: true, savedAt: Date.now() - 60000,
+    };
+    const { w, requests } = await loadIntake(INTAKE, { before(win) { win.localStorage.setItem('twa_intake_draft', JSON.stringify(draft)); } });
+    try {
+      $(w, 'draft-resume-btn').click();
+      await sleep(20);
+      assert.equal(w.eval('currentStep'), 1, 'resumed on step 1');
+      assert.equal($(w, 'step1-error').textContent, 'Please enter a valid 10-digit phone number.');
+      // On step 2 anyway (any route there): neither submit posts the phone.
+      for (const submit of ['submitQuickLead', 'submitShort']) {
+        w.showStep(2);
+        $(w, 'step1-error').textContent = '';
+        await Promise.race([w[submit](), sleep(300)]);
+        assert.equal(w.eval('currentStep'), 1, `${submit}: back to step 1`);
+        assert.equal($(w, 'step1-error').textContent, 'Please enter a valid 10-digit phone number.', submit);
+      }
+      await sleep(50);
+      const submits = requests.filter((r) => r.method === 'POST' && /\/api\/intake\/?(\?|$)/.test(r.href));
+      assert.deepEqual(submits, [], 'no intake submit went out');
+    } finally { w.close(); }
+  });
+
   test('a prefilled +1 number from the inline form arrives formatted', () => {
     const src = read('src/intake.html');
     assert.match(src, /setVal\('i_phone', TWA\.formatPhone\(sanitizePhone\(pre\.phone\)\)\)/);
@@ -335,6 +416,37 @@ describe('/intake/ home address autosaves on blur or a Places pick only', () => 
       assert.notEqual(tracks[0].address, '100 El');
       assert.match(tracks[0].address, /^100 Elm/);
       assert.equal(tracks[0].zip, '40202');
+    } finally { w.close(); }
+  });
+
+  test('a tab or app switch mid-typing (the field keeps focus) saves no fragment (review r2)', async () => {
+    const { w, tracks } = await loadIntake();
+    try {
+      fillContact(w);
+      await w.trackPartial(false);           // the lead exists (sessionId), address empty
+      const el = $(w, 'i_address');
+      el.focus();
+      typeInto(w, 'i_address', '12');
+      // The window loses focus: the browser fires blur on the field, which stays
+      // the active element; then the page is hidden.
+      w.document.hasFocus = () => false;
+      fire(w, el, 'blur');
+      assert.equal(w.document.activeElement, el);
+      await sleep(60);                       // a scheduled save would have run
+      Object.defineProperty(w.document, 'visibilityState', { value: 'hidden', configurable: true });
+      fire(w, w.document, 'visibilitychange');
+      fire(w, w, 'pagehide');
+      await sleep(20);
+      assert.ok(tracks.length >= 1);
+      for (const t of tracks) assert.equal(t.address, '', 'the fragment never rides a save');
+      // Back on the page: the visitor finishes the line and leaves the field.
+      delete w.document.hasFocus;
+      Object.defineProperty(w.document, 'visibilityState', { value: 'visible', configurable: true });
+      fire(w, el, 'focus');
+      typeInto(w, 'i_address', '0 Elm Rd');
+      el.blur();
+      await sleep(60);
+      assert.equal(tracks[tracks.length - 1].address, '120 Elm Rd', 'the real blur sends the finished line');
     } finally { w.close(); }
   });
 
@@ -502,7 +614,7 @@ describe('/about/careers/apply phone box', () => {
 
 // ── /portal/ (token page: verify step and autosave) ─────────────────────────
 describe('/portal/ phone box uses the phone rule', () => {
-  function loadPortal() {
+  function loadPortal(fieldsRequested = ['Phone Number']) {
     const calls = [];
     const dom = new JSDOM(read('src/portal.html'), {
       url: 'https://www.thewayagency.com/portal/?t=tok-phone', runScripts: 'dangerously', pretendToBeVisual: true,
@@ -511,7 +623,7 @@ describe('/portal/ phone box uses the phone rule', () => {
           const url = String(u);
           calls.push({ url, method: opts.method || 'GET', body: opts.body ? JSON.parse(opts.body) : null });
           const body = /\/api\/portal\/tok-phone$/.test(url) && !opts.method
-            ? { mode: 'missing_fields', fields_requested: ['Phone Number'], customer: {} }
+            ? { mode: 'missing_fields', fields_requested: fieldsRequested, customer: {} }
             : { ok: true };
           return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
         };
@@ -552,6 +664,50 @@ describe('/portal/ phone box uses the phone rule', () => {
       assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
       paste(w, 'f_phone', '+1 270 555 0142');
       assert.equal(w.eval('FORM_DATA.phone'), '(270) 555-0142', 'a valid number is kept');
+    } finally { w.close(); }
+  });
+
+  test('one digit too many: dropped from FORM_DATA, a message, and Continue refuses it (review r2)', async () => {
+    const { w } = loadPortal(['Phone Number', 'Email Address']);
+    try {
+      await ready(w);
+      const el = w.document.getElementById('f_phone');
+      el.focus();
+      typeInto(w, 'f_phone', '50255501991');
+      assert.equal(el.value, '50255501991');
+      assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'the stale 10-digit prefix is not kept');
+      assert.equal(w.buildPayload().customer.phone, undefined, 'not on /partial');
+      assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
+      w.markVerified('email');
+      const status = w.document.getElementById('status-phone');
+      for (const typed of ['50255501991', '(127) 055-5014', '1270555014']) {
+        paste(w, 'f_phone', typed);
+        status.textContent = '';
+        w.document.getElementById('btn-verify-continue').click();
+        await sleep(20);
+        assert.equal(w.eval('STEP'), 0, `${typed}: Continue refused`);
+        assert.equal(w.eval('FORM_DATA.phone || ""'), '', typed);
+        assert.equal(status.textContent, 'Enter a valid 10-digit phone number', typed);
+      }
+      paste(w, 'f_phone', '+1 502 555 0199');
+      assert.equal(status.textContent, '', 'the message clears once the number is valid');
+      w.document.getElementById('btn-verify-continue').click();
+      await sleep(20);
+      assert.equal(w.eval('FORM_DATA.phone'), '(502) 555-0199');
+      assert.equal(w.buildPayload().customer.phone, '(502) 555-0199');
+    } finally { w.close(); }
+  });
+
+  test('a refused phone gets the message when the visitor leaves the box', async () => {
+    const { w } = loadPortal();
+    try {
+      await ready(w);
+      const el = w.document.getElementById('f_phone');
+      el.focus();
+      typeInto(w, 'f_phone', '1270555014');
+      assert.equal(w.document.getElementById('status-phone').textContent, '', 'no message mid-typing');
+      el.blur();
+      assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
     } finally { w.close(); }
   });
 
