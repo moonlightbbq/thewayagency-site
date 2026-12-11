@@ -1048,6 +1048,11 @@ const SAGE_API = 'https://sage.thewayagency.com';
 // pushed at parse time: gtag replays the queued dataLayer once GA4 loads.
 window.dataLayer = window.dataLayer || [];
 if (!window.gtag) { window.gtag = function () { dataLayer.push(arguments); }; }
+// trackIntake() no longer calls gtag: a gtag() event pushes an `arguments`
+// object, and GTM's Google tag never forwarded those to the live stream
+// (lead-measurement CONV-02). It pushes plain {event: ...} objects to the
+// dataLayer, which GTM's Custom Event triggers can read. The shim stays only
+// for any other caller.
 
 // ── Offline Queue Processing ────────────────────────────────────────────────
 // Replay lives in flushIntakeQueue() in the main script: the queued Turnstile
@@ -1250,16 +1255,26 @@ let _abandonSent = false;   // intake_abandoned goes out at most once per page l
 
 // ─── Core intake event dispatcher ───────────────────────────────────────────
 function trackIntake(eventName, params) {
-  if (!window.gtag) return;
-  gtag('event', eventName, {
-    event_category: 'intake',
-    intake_source: _funnelData.source,
-    intake_agent: _funnelData.agent,
-    // Verified home address: 'verified' | 'fallback' (Places down / no pick,
-    // sent as address_verified=false) | 'pending' (not answered yet).
-    address_verified: addressVerifiedState(),
-    ...params,
-  });
+  try {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      event_category: 'intake',
+      intake_source: _funnelData.source,
+      intake_agent: _funnelData.agent,
+      // Verified home address: 'verified' | 'fallback' (Places down / no pick,
+      // sent as address_verified=false) | 'pending' (not answered yet).
+      address_verified: addressVerifiedState(),
+      // A fixed key set: GTM keeps the last value of every key, so each event
+      // names these (undefined clears) and a later one never inherits an
+      // earlier step's number, name or error.
+      step_number: params.step_number,
+      step_name: params.step_name,
+      error_message: params.error_message,
+      ...params,
+    });
+  } catch (e) { /* analytics never stops the wizard */ }
   if (window.CONFIG?.debug || new URLSearchParams(window.location.search).has('twa_debug')) {
     console.log(`%c[Intake] ${eventName}`, 'color:#0891b2;font-weight:bold', params || '');
   }
@@ -1273,13 +1288,8 @@ function trackStepEnter(step) {
     step_name: STEP_NAMES[step],
     time_on_form_sec: Math.round((Date.now() - _funnelData.entryTime) / 1000),
   });
-  // Virtual pageview for GA4 funnel reports (Phase 1: structural fix)
-  if (window.gtag) {
-    gtag('event', 'page_view', {
-      page_path: '/intake/step-' + step + '-' + STEP_NAMES[step],
-      page_title: 'Intake — ' + STEP_NAMES[step].charAt(0).toUpperCase() + STEP_NAMES[step].slice(1),
-    });
-  }
+  // No virtual page_view per step: intake_step_view above is the step event, and a
+  // synthetic page_view only inflated page counts (lead-measurement 3.3.9).
 }
 
 function trackStepComplete(step) {
@@ -1378,8 +1388,10 @@ window.addEventListener('pagehide', trackAbandonment);
 
 // Track initial intake start
 trackIntake('intake_start', {
-  referrer: document.referrer || 'direct',
-  landing_url: window.location.href,
+  // The referrer's host only, and no landing URL: after an inline-form hand-off
+  // a full URL could carry what a visitor typed, and GA4 redaction covers only
+  // page_location and page_referrer, not custom parameters (TRUST-08).
+  referrer_host: (function () { try { return document.referrer ? new URL(document.referrer).hostname : 'direct'; } catch (e) { return 'direct'; } })(),
   device: window.innerWidth < 768 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop',
 });
 
@@ -1404,9 +1416,15 @@ window.TWA = window.TWA || {
   getVisitorId: function () {
     try { return localStorage.getItem('twa_vid') || ''; } catch (e) { return ''; }
   },
+  // Only the resilience fallback for a page where attribution.js did not load:
+  // no GA ids, so SAGE sends no session. The real TWA.getTrackingIds reads them.
   getTrackingIds: function () { return {}; },
   assignVariant: function (name, variants) { return variants[0]; },
   pushExposure: function () {},
+  // The lead events are measurement only: with no module, none is sent, and the
+  // lead still goes to SAGE.
+  pushLeadEvent: function () {},
+  pushLeadError: function () {},
 };
 // The phone rule too: the wizard's phone mask and step-1 check call
 // TWA.formatPhone / TWA.isValidPhone, so they must exist when attribution.js
@@ -1439,7 +1457,26 @@ window.TWA = window.TWA || {
 })();
 TWA.captureAttribution();
 function getVisitorId() { return TWA.getVisitorId(); }
-function getTrackingIds() { return TWA.getTrackingIds(); }
+// Never throws: a failure here must not stop a lead reaching SAGE.
+function getTrackingIds() { try { return TWA.getTrackingIds() || {}; } catch (e) { return {}; } }
+// A preview build's every post to SAGE carries test_mode (CONV-11): SAGE stores
+// a flagged test row and sends nothing onward. Production sends no such key.
+function testModeField() { return window.TWA_ENV === 'preview' ? { test_mode: true } : {}; }
+// The lead event the browser pushes once SAGE answered ok:true (lead-measurement
+// 1.3): the line and personal/commercial product ids from SAGE's own map, so
+// life and health ids never ride (D6). Ids and enums only.
+function leadLineAndProducts(ids) {
+  const line = (id) => (RULES && RULES.productLines && RULES.productLines[id]) || 'other';
+  const list = Array.isArray(ids) ? ids : [];
+  const lines = [...new Set(list.map(line))];
+  return {
+    line_of_business: !lines.length ? 'unknown' : lines.length === 1 ? lines[0] : 'mixed',
+    products: list.filter((id) => ['personal', 'commercial'].includes(line(id))).join(',').slice(0, 100),
+  };
+}
+function pushLeadSuccess(formType, leadId, ids) {
+  try { TWA.pushLeadEvent('lead_submit_success', Object.assign({ lead_id: leadId || '', form_type: formType }, leadLineAndProducts(ids))); } catch (e) { /* measurement only */ }
+}
 
 // ── Intake-page A/B tests ───────────────────────────────────────────────────
 // Moved from app.js, which never loads on /intake/ — both tests were
@@ -2730,6 +2767,8 @@ async function flushIntakeQueue() {
     if (d.ok) {
       localStorage.removeItem('twa_intake_queue');
       try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
+      // A replayed offline lead is a lead the moment SAGE stores it; the id guard keeps it once.
+      pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products);
     }
   } catch (e) { /* still offline — the 'online' listener retries */ }
 }
@@ -2859,6 +2898,7 @@ async function trackPartial(notify, tokenWaitMs) {
         step: currentStep,
         agent: _agentParam,
         notify: !!notify,
+        ...testModeField(),
         _hp_company: document.getElementById('_hp_company')?.value || '',
         // SAGE CR-100: the /track token (never the step-4 widget's token).
         trackToken: trackToken || undefined,
@@ -3009,6 +3049,7 @@ function _flushTrackOnExit() {
         lead_page: window.location.pathname + window.location.search,
         lead_referrer: document.referrer || 'direct',
         trackToken: exitToken || undefined,
+        ...testModeField(),
       }),
     }).catch(() => {});
   } catch (e) { /* dying page — nothing to do */ }
@@ -4201,6 +4242,7 @@ async function submitQuickLead() {
         twa_vid: sessionId || getVisitorId(),
         _tracking: getTrackingIds(),
         attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
+        ...testModeField(),
       })
     });
     if (!res.ok) {
@@ -4233,8 +4275,8 @@ async function submitQuickLead() {
         msg.textContent = 'Thank you! A licensed agent will reach out to discuss your coverage options shortly.';
       }
       markSubmitted();
-      // Tracking
-      if (window.gtag) gtag('event', 'intake_quick_lead', { products: selectedProducts.join(','), product_count: selectedProducts.length });
+      // Tracking: the browser's success event, only now that SAGE said ok:true, once per lead.
+      pushLeadSuccess('quote_quick', data.sessionId || sessionId, selectedProducts);
       if (window.dataLayer) {
         dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: srcParam || 'intake' });
       }
@@ -4470,6 +4512,7 @@ async function submitIntake() {
         _tracking: getTrackingIds(),
         attribution: _fsAttr,
         ...referrerFields(),
+        ...testModeField(),
       })
     });
     if (!res.ok) {
@@ -4503,6 +4546,7 @@ async function submitIntake() {
       markSubmitted();
       trackStepComplete(SUBMIT_STEP);
       trackSubmitSuccess(data.reference, selectedProducts.length);
+      pushLeadSuccess('quote_full', data.sessionId || sessionId, selectedProducts);
       // Google Ads conversion (configured in GTM)
       if (window.dataLayer) {
         dataLayer.push({
@@ -4530,6 +4574,7 @@ async function submitIntake() {
       // flushIntakeQueue() acquires a FRESH one (the server gate is not
       // weakened for replays); identity/attribution snapshot ride along.
       twa_vid: getVisitorId(), _tracking: getTrackingIds(), attribution: TWA.getAttribution(),
+      ...testModeField(),
       offline_replay: true, queued_at: Date.now(),
       // No referrerFields() here: this payload is saved to localStorage
       // (twa_intake_queue, no age limit), and a third party's details never

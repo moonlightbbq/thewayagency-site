@@ -410,6 +410,8 @@
         payload._tracking = TWA.getTrackingIds();
         payload.attribution = TWA.getAttribution();
       }
+      // A preview build's message never becomes a real lead (CONV-11).
+      if (window.TWA_ENV === 'preview') payload.test_mode = true;
       if (subject === 'callback' && cbTime) {
         payload.message = (cbTime === 'text' ? 'Please text back instead of calling. ' : 'Preferred callback time: ' + cbTime + '. ') + (msg || '');
       }
@@ -456,9 +458,22 @@
         // Conversion events fire here, once, on server accept — not pre-flight,
         // and not from app.js (its handler is disabled via data-own-submit).
         try {
+          // D2: only a sales inquiry is a lead. A claim or billing message is a
+          // service request: its own event, never a lead or a conversion. Keep
+          // this list in sync with SAGE's LEAD_SUBJECTS (services/conversions.js).
+          var LEAD_SUBJECTS = ['quote', 'review', 'callback', 'other'];
+          var isLead = LEAD_SUBJECTS.indexOf(subject) !== -1;
+          if (window.TWA && TWA.pushLeadEvent) {
+            TWA.pushLeadEvent(isLead ? 'lead_submit_success' : 'service_request_submitted',
+              { lead_id: d.sessionId || '', form_type: isLead ? (subject === 'callback' ? 'callback' : 'contact') : 'service_request' });
+          }
+        } catch(e) {}
+        try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'lead_contact_submitted', category: 'conversion', source: payload.source, page_path: window.location.pathname });
-          window.dataLayer.push({ event: 'conversion', conversion_type: 'contact_form', conversion_reference: d.reference || '', conversion_source: payload.source });
+          if (['claim', 'billing'].indexOf(subject) === -1) {
+            window.dataLayer.push({ event: 'lead_contact_submitted', category: 'conversion', source: payload.source, page_path: window.location.pathname });
+            window.dataLayer.push({ event: 'conversion', conversion_type: 'contact_form', conversion_reference: d.reference || '', conversion_source: payload.source });
+          }
           if (window.fbq) fbq('track', 'Contact', { content_name: 'contact_form' });
           if (window.TWA) TWA.pushEnhancedConversion({ email: email, phone: phone, firstName: fname, lastName: lname });
         } catch(e) {}
@@ -470,6 +485,7 @@
         document.getElementById('contact-success-msg').textContent = successMsg + (d.reference ? ' Ref: #' + d.reference : '');
       } else {
         showErr(d.error || 'Submission failed. Please try again.');
+        pushSubmitError('http_4xx');
         btn.disabled = false; btn.textContent = 'Send Message';
         if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
         turnstileToken = null;

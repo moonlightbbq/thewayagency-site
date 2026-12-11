@@ -64,7 +64,7 @@ async function loadIntake({ url = 'https://www.thewayagency.com/intake/?product=
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const set = (w, id, v) => { const el = w.document.getElementById(id); el.value = v; el.dispatchEvent(new w.Event('input', { bubbles: true })); };
 const fillStep1 = (w) => { set(w, 'i_fname', FIRST); set(w, 'i_lname', LAST); set(w, 'i_email', EMAIL); set(w, 'i_phone', PHONE); w.document.getElementById('i_state').value = 'KY'; };
-const abandons = (w) => (w.dataLayer || []).filter((e) => e && e[0] === 'event' && e[1] === 'intake_abandoned').length;
+const abandons = (w) => (w.dataLayer || []).filter((e) => e && e.event === 'intake_abandoned').length;
 function hideAndShow(w) {
   for (const state of ['hidden', 'visible']) {
     Object.defineProperty(w.document, 'visibilityState', { configurable: true, get: () => state });

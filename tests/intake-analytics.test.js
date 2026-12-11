@@ -52,18 +52,52 @@ async function loadPage() {
   return w;
 }
 
-// gtag pushes an `arguments` object, so an event is ['event', name, params].
-const eventsIn = (w) => (w.dataLayer || [])
-  .filter((entry) => entry && entry[0] === 'event')
-  .map((entry) => entry[1]);
+// trackIntake() pushes plain {event, event_category: 'intake', ...params} objects (lead-measurement 3.3.9).
+const intakeEvents = (w) => (w.dataLayer || []).filter((e) => e && !Array.isArray(e) && e.event_category === 'intake');
+const eventsIn = (w) => intakeEvents(w).map((e) => e.event);
 
 describe('the intake funnel reaches the dataLayer', () => {
   let w;
   before(async () => { w = await loadPage(); });
 
-  test('window.gtag exists without app.js being loaded', () => {
-    assert.equal(typeof w.gtag, 'function', 'trackIntake() returns early without this');
+  test('the dataLayer exists without app.js or GTM being loaded', () => {
     assert.ok(Array.isArray(w.dataLayer), 'GTM would create this, but the page must not depend on load order');
+  });
+
+  // CONV-02 (lead-measurement 3.3.9): trackIntake() used to call gtag('event', ...), which
+  // pushes an `arguments` object that GTM's Custom Event triggers never see and the
+  // live stream never received. It pushes plain {event: ...} objects now.
+  test('events are plain {event} objects, not gtag argument lists', () => {
+    const entries = intakeEvents(w);
+    assert.ok(entries.length > 0);
+    for (const e of entries) {
+      assert.equal(Array.isArray(e), false);
+      assert.equal(Object.prototype.toString.call(e), '[object Object]');
+    }
+    assert.ok(!(w.dataLayer || []).some((e) => e && e[0] === 'event'), 'a gtag() argument list reached the dataLayer');
+  });
+
+  test('no virtual page_view per step', () => {
+    w.showStep(2);
+    assert.ok(!(w.dataLayer || []).some((e) => e && (e.event === 'page_view' || e[1] === 'page_view')));
+  });
+
+  test('intake_start carries no landing URL and no name=, email= or phone= text, only the referrer host', () => {
+    const start = intakeEvents(w).find((e) => e.event === 'intake_start');
+    assert.ok(start);
+    assert.ok(!('landing_url' in start));
+    assert.ok(!('referrer' in start));
+    assert.equal(start.referrer_host, 'direct');
+    assert.doesNotMatch(JSON.stringify(start), /name=|email=|phone=/);
+  });
+
+  test('every intake event names step_number, step_name and error_message, so GTM never reuses a stale one', () => {
+    w.trackValidationError(1, 'missing_email');
+    const last = intakeEvents(w).pop();
+    assert.equal(last.event, 'intake_validation_error');
+    for (const k of ['step_number', 'step_name', 'error_message']) assert.ok(k in last, k);
+    assert.equal(last.step_number, 1);
+    assert.equal(last.error_message, 'missing_email');
   });
 
   test('intake_start fires on page load', () => {

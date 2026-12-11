@@ -45,12 +45,57 @@
     return id;
   }
 
+  // ─── GA4 session (lead-measurement 3.3.7) ─────
+  // SAGE sends generate_lead from the server, and GA4 files it under the
+  // visitor's session only when it carries that session's id and number. They
+  // live in the _ga_<stream> cookie. Its layout is observed, not documented, so
+  // this reads the two known formats and on ANY surprise reports no session: a
+  // lead is never held back, and nothing here throws.
+  //   GS2.1.s1727800000$o3$g1$t1727800100$j0$l0$h0   s = session id, o = session number, t = last activity
+  //   GS1.1.1727800000.3.1.1727800100.0.0.0          id . number . engaged . last activity
+  function parseGaSession(v) {
+    v = String(v == null ? '' : v);
+    var m = /^GS2\.\d+\.(.+)$/.exec(v);
+    if (m) {
+      var f = {};
+      m[1].split('\x24').forEach(function (p) { if (p) f[p.charAt(0)] = p.slice(1); });
+      if (!/^\d{1,20}$/.test(f.s || '')) return null;
+      return { sid: f.s, sn: /^\d{1,6}$/.test(f.o || '') ? f.o : '', t: /^\d{1,20}$/.test(f.t || '') ? Number(f.t) : 0 };
+    }
+    m = /^GS1\.\d+\.(\d{1,20})\.(\d{1,6})\.\d+\.(\d{1,20})/.exec(v);
+    return m ? { sid: m[1], sn: m[2], t: Number(m[3]) } : null;
+  }
+  // (The separator is written \x24: tests inline this file with String.replace, where a dollar sign followed by a quote means something else.)
+  // The live stream's cookie when the build names it (window.TWA_GA4_COOKIE_SUFFIX,
+  // set on previews so the QA stream is read), else the most recently active _ga_*.
+  function getGaSession() {
+    var none = { sid: '', sn: '' };
+    try {
+      var suffix = window.TWA_GA4_COOKIE_SUFFIX;
+      var want = typeof suffix === 'string' && /^[A-Za-z0-9]{1,30}$/.test(suffix) ? '_ga_' + suffix : '';
+      var best = null;
+      String(document.cookie || '').split(';').forEach(function (c) {
+        try {
+          c = c.replace(/^\s+/, '');
+          var i = c.indexOf('=');
+          if (i < 0) return;
+          var name = c.slice(0, i);
+          if (name.indexOf('_ga_') !== 0 || (want && name !== want)) return;
+          var p = parseGaSession(decodeURIComponent(c.slice(i + 1)));
+          if (p && (!best || p.t > best.t)) best = p;
+        } catch (e) { /* one bad cookie never hides the others */ }
+      });
+      return best ? { sid: best.sid, sn: best.sn } : none;
+    } catch (e) { return none; }
+  }
+
   // ─── Ad-platform cookie ids ───────────────────
   function getTrackingIds() {
     function getCookieVal(name) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
       return m ? decodeURIComponent(m[1]) : '';
     }
+    var session = getGaSession();
     return {
       fbp: getCookieVal('_fbp'),
       fbc: getCookieVal('_fbc') || (function () {
@@ -58,6 +103,8 @@
         return fbclid ? 'fb.1.' + Date.now() + '.' + fbclid : '';
       })(),
       ga_client_id: (getCookieVal('_ga') || '').replace(/^GA\d+\.\d+\./, ''),
+      ga_session_id: session.sid,
+      ga_session_number: session.sn,
     };
   }
 
@@ -312,6 +359,9 @@
     };
     if (rf.ref_host) out.ref_host = rf.ref_host;
     if (rf.ai_source) out.ai_source = rf.ai_source;
+    // The first priority-market page this session (the head's page context
+    // stores it): SAGE files the lead's market from it.
+    out.session_market = sessionMarket();
     var flyer = flyerSource();
     if (flyer) out.campaign_src = flyer;
     var agentHeld = heldAgent();
@@ -348,6 +398,9 @@
     if (data.city) params.set('city', data.city);
     if (data.county) params.set('county', data.county);
     if (data.state) params.set('state', data.state);
+    // The market of the page the form sits on (lead-measurement 3.3.6): an enum
+    // value only, so the wizard's page context can name it. Nothing typed.
+    if (data.market !== 'none' && MARKETS.indexOf(data.market) !== -1) params.set('market', data.market);
     var agent = new URLSearchParams(pageSearch || '').get('agent');
     if (agent) params.set('agent', agent);
     params.set('src', data.src || 'inline');
@@ -402,6 +455,63 @@
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'ab_exposure', test_name: testName, variant: variant, visitor_id: getVisitorId() });
     _log('ab_exposure', { test_name: testName, variant: variant });
+  }
+
+  // ─── Lead events (lead-measurement 1.3, 3.3.7) ─
+  // Pushed ONLY after SAGE answered ok:true, so a refused or failed submit is
+  // never counted. SAGE sends the one generate_lead key event from the server;
+  // these are the browser's own, non-key events. Every push carries the full key
+  // set (undefined clears the one it does not use), so GTM's persistent data
+  // model never carries a stale value into the next event. Only ids and enums:
+  // never a name, email, phone, address or free text. Nothing here throws.
+  var MARKETS = ['owensboro', 'mt-washington', 'ky-other', 'in', 'tn', 'oh', 'none'];
+  var LEAD_EVENTS = ['lead_submit_success', 'service_request_submitted'];
+  function sessionMarket() {
+    var m = '';
+    try { m = sessionStorage.getItem('twa_mkt') || ''; } catch (e) { /* private browsing */ }
+    return MARKETS.indexOf(m) !== -1 ? m : 'none';
+  }
+  // A machine token: lower-case letters, digits, '_', '-' and ',' only.
+  function cleanToken(v, max) {
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_,-]/g, '');
+    return s.slice(0, max);
+  }
+  function pushLeadEvent(eventName, p) {
+    try {
+      if (LEAD_EVENTS.indexOf(eventName) === -1) return false;
+      p = p || {};
+      var id = /^[A-Za-z0-9-]{1,64}$/.test(String(p.lead_id || '')) ? String(p.lead_id) : '';
+      if (id) {
+        var k = 'twa_lead_evt:' + eventName + ':' + id;
+        try {
+          if (sessionStorage.getItem(k)) return false;
+          sessionStorage.setItem(k, '1');
+        } catch (e) { /* storage blocked: cannot dedupe, push anyway */ }
+      }
+      var market = MARKETS.indexOf(p.market) !== -1 ? p.market : sessionMarket();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        lead_id: id,
+        form_type: cleanToken(p.form_type, 30),
+        line_of_business: cleanToken(p.line_of_business, 20) || 'unknown',
+        products: cleanToken(p.products, 100),
+        market: market,
+        error_code: undefined,
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  function pushLeadError(formType, code) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'lead_submit_error',
+        form_type: cleanToken(formType, 30),
+        error_code: cleanToken(code, 40),
+        lead_id: undefined, line_of_business: undefined, products: undefined, market: undefined,
+      });
+    } catch (e) { /* analytics never blocks a form */ }
   }
 
   // ─── Phone numbers: one rule for every site form ───
@@ -491,6 +601,9 @@
     hashAssign: hashAssign,
     assignVariant: assignVariant,
     pushExposure: pushExposure,
+    parseGaSession: parseGaSession,
+    pushLeadEvent: pushLeadEvent,
+    pushLeadError: pushLeadError,
     sha256: sha256,
     pushEnhancedConversion: pushEnhancedConversion,
     SENSITIVE_PARAMS: SENSITIVE_PARAMS.slice(),
