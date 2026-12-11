@@ -29,7 +29,7 @@ Most independent agents recommend carrying at least 100/300/100 limits if your b
 
 ## What makes Kentucky a "choice no-fault" state
 
-In most states, you are either in a no-fault system or a tort (at-fault) system. Kentucky lets you choose. Every vehicle must still carry PIP ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032)): the choice is about your right to sue.
+In most states, you are either in a no-fault system or a tort (at-fault) system. Kentucky lets you choose. Every vehicle except a motorcycle must still carry PIP ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032), [KRS 304.39-110(3)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758)): the choice is about your right to sue.
 
 **No-fault (the default):** Your own PIP coverage pays your medical bills and lost wages after an accident, regardless of who caused it. You can sue for pain and suffering only once your medical expenses pass $1,000, or if the injury includes a broken bone, loss of a body part, permanent injury, permanent loss of a bodily function, permanent disfigurement or death ([KRS 304.39-060(2)(b)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
@@ -91,11 +91,11 @@ Kentucky requires 25/50/25 liability coverage ($25,000 per person, $50,000 per a
 
 ### FAQ: What does PIP cover in Kentucky?
 
-PIP (Personal Injury Protection) covers your medical expenses, lost wages, and funeral costs after an accident, regardless of who was at fault. Kentucky's default PIP limit is $10,000, and it applies to you and your passengers. Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (KRS 304.39-130).
+PIP (Personal Injury Protection) covers your medical expenses, lost wages, and funeral costs after an accident, regardless of who was at fault. Kentucky's default PIP limit is $10,000, and it applies to you and your passengers. Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (KRS 304.39-130; 2026 Ky. Acts ch. 149).
 
 ### FAQ: Can I reject PIP in Kentucky?
 
-Not on its own. Kentucky requires PIP on every vehicle (KRS 304.39-080). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). Talk to your agent before making this decision.
+Not on its own. Kentucky requires PIP on every vehicle except a motorcycle (KRS 304.39-080, KRS 304.39-110). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). Talk to your agent before making this decision.
 
 ### FAQ: How much does auto insurance cost in Kentucky?
 

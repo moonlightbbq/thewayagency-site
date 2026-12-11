@@ -55,12 +55,12 @@ Your lender will require comprehensive coverage if you are financing or leasing 
 
 ## Personal Injury Protection (PIP)
 
-PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky requires PIP on every vehicle ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032)). Kentucky is a choice no-fault state, but the choice is about your right to sue, not about PIP: you can reject the tort limitation by filing the Department of Insurance form before an accident, and you then generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
+PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky requires PIP on every vehicle except a motorcycle ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032), [KRS 304.39-110(3)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758)). Kentucky is a choice no-fault state, but the choice is about your right to sue, not about PIP: you can reject the tort limitation by filing the Department of Insurance form before an accident, and you then generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
 Kentucky requires a minimum of $10,000 in PIP. This covers:
 
 - Medical expenses
-- Lost wages (at most $500 a week on a policy issued or renewed on or after July 15, 2026, and $200 a week on a policy last issued or renewed before then, under [KRS 304.39-130](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855))
+- Lost wages (at most $500 a week on a policy issued or renewed on or after July 15, 2026, and $200 a week on a policy last issued or renewed before then, under [KRS 304.39-130](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855) and [2026 Ky. Acts ch. 149](https://apps.legislature.ky.gov/law/acts/26RS/documents/0149.pdf))
 - Funeral expenses
 - Substitute services (like paying someone to do household tasks you cannot do while injured)
 
@@ -135,7 +135,7 @@ Collision covers damage to your car from accidents with other vehicles or object
 
 ### FAQ: Should I reject PIP coverage in Kentucky?
 
-You can't reject PIP on its own: Kentucky requires it on every vehicle (KRS 304.39-080). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). PIP pays your medical bills and lost wages quickly, without waiting for fault to be determined, so talk to your agent before making that decision.
+You can't reject PIP on its own: Kentucky requires it on every vehicle except a motorcycle (KRS 304.39-080, KRS 304.39-110). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). PIP pays your medical bills and lost wages quickly, without waiting for fault to be determined, so talk to your agent before making that decision.
 
 ### FAQ: What does uninsured motorist coverage actually do?
 

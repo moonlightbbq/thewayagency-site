@@ -175,7 +175,7 @@
     {
       "id": "auto-pip-explained",
       "question": "What is PIP coverage on my auto insurance?",
-      "answer": "Personal Injury Protection (PIP) pays your medical expenses and lost wages regardless of who caused the accident. Some states require PIP coverage as part of their no-fault insurance system. In no-fault states, PIP is your primary coverage for medical bills after an accident. Some states are choice no-fault states. In Kentucky, for example, PIP is required, but you can reject the tort limitation (the limits on your right to sue) by filing the Department of Insurance form before an accident; you then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits. PIP pays faster than waiting for a liability claim to settle.",
+      "answer": "Personal Injury Protection (PIP) pays your medical expenses and lost wages regardless of who caused the accident. Some states require PIP coverage as part of their no-fault insurance system. In no-fault states, PIP is your primary coverage for medical bills after an accident. Some states are choice no-fault states. In Kentucky, for example, PIP is required on every vehicle except a motorcycle, but you can reject the tort limitation (the limits on your right to sue) by filing the Department of Insurance form before an accident; you then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits. PIP pays faster than waiting for a liability claim to settle.",
       "category": "personal",
       "product": "auto",
       "related_products": [],

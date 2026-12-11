@@ -41,7 +41,6 @@ Beyond the fines, an uninsured employer faces:
 
 - **Personal liability for all medical expenses and lost wages.** Without a policy, there is no carrier to pay the claim. You pay out of pocket, and workplace injuries are expensive. A single back injury can generate six figures in medical bills and lost wage payments.
 - **Lawsuits without the protections workers comp provides.** Workers comp is a trade-off: employees give up the right to sue in exchange for guaranteed benefits. If you do not have coverage, that trade-off disappears and the injured employee can sue you directly for the full extent of their damages, including pain and suffering.
-- **Stop-work orders.** The state can shut your operation down until you obtain coverage.
 
 The cost of a workers comp policy is almost always a fraction of what non-compliance would cost you.
 
