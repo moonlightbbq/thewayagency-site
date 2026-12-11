@@ -1,7 +1,7 @@
 ---
 title: "Auto Insurance in Mt. Washington, KY: How to Get the Best Rates in Bullitt County"
 slug: best-auto-insurance-rates-mt-washington-ky
-description: "Auto insurance rates in Mt. Washington and Bullitt County depend on your driving record, vehicle, and coverage. Here's how to get the best price without sacrificing coverage."
+description: "Auto insurance rates in Mt. Washington and Bullitt County depend on your driving record, vehicle, and coverage. Here's how to compare prices without giving up coverage."
 author: Audrey Lillpop
 author_slug: audrey-lillpop
 author_title: Licensed Agent
@@ -54,7 +54,7 @@ So what actually makes your premium go up or down? Here are the big ones for Mt.
 
 Nobody wants to overpay for [auto insurance](/personal/auto.html), and there are legitimate ways to bring your rate down without gutting your coverage.
 
-**Bundle your policies.** If you have homeowners or renters insurance, carrying both with the same company almost always triggers a multi-policy discount. It is one of the easiest savings available; ask how much it would take off your auto premium.
+**Bundle your policies.** If you have homeowners or renters insurance, ask whether carrying both with the same company earns a multi-policy discount. It is one of the easiest savings available; ask how much it would take off your auto premium.
 
 **Take a defensive driving course.** Kentucky recognizes approved defensive driving courses for insurance discounts. It is a few hours of your time, and the savings usually last for a couple of years. Ask your agent which courses qualify.
 

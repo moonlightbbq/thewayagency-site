@@ -278,7 +278,7 @@ if (jsonLdUrlIssues === 0) pass('JSON-LD URLs reference valid paths');
 }
 
 // 7e0. Raw markdown on built blog pages (site review 2026-12 follow-up): a
-// visitor never sees "[text](/url)", "**", "*x*" or a "---" rule printed as
+// visitor never sees "[text](/url)", "**" or "*x*" printed as
 // text (blog FAQ answers used to print them). Rules: scripts/lib/blog-raw-markdown.js.
 {
   const { rawMarkdownProblems } = require('./lib/blog-raw-markdown');
@@ -291,7 +291,7 @@ if (jsonLdUrlIssues === 0) pass('JSON-LD URLs reference valid paths');
       for (const p of rawMarkdownProblems(fs.readFileSync(path.join(blogDir, name), 'utf8'), `blog/${name}`)) { error(`Blog raw markdown: ${p}`); problems++; }
     }
   }
-  if (pages > 0 && problems === 0) pass(`Blog raw markdown: ${pages} blog pages print no markdown link, bold, italic or rule markup`);
+  if (pages > 0 && problems === 0) pass(`Blog raw markdown: ${pages} blog pages print no markdown link, bold or italic markup`);
 }
 
 // 7e1. Data-driven pages (security lap 2026-11, L5c-02 / L7b-02): the pages

@@ -1,8 +1,10 @@
 'use strict';
 /**
  * Raw markdown on a built blog page (site review 2026-12 follow-up). A visitor
- * never sees "[text](/url)", "**bold**", "__bold__", "*italic*" or a "---" rule
- * printed as text: blog FAQ answers used to print them. Reads the visible text
+ * never sees "[text](/url)", "**bold**", "__bold__" or "*italic*" printed as
+ * text: blog FAQ answers used to print them. (A "---" rule is not checked: a
+ * spaced dash or a table's "---" cell is honest text, and FAQ answers now end
+ * at a rule, scripts/generate-blog.js extractFAQs.) Reads the visible text
  * (scripts, styles, comments and tags removed, entities decoded).
  * scripts/validate-build.js runs it over every built blog page. Dependency-free.
  */
@@ -12,7 +14,6 @@ const RAW_MARKDOWN = Object.freeze([
   ['markdown bold', /\*\*[^*\n]{1,200}\*\*/],
   ['markdown bold', /(?:^|\s)__[^_\n]{1,200}__(?=\s|[.,;:!?)]|$)/],
   ['markdown italic', /(?:^|[\s(])\*(?=[^\s*])[^*\n]{1,200}[^\s*]\*(?=\s|[.,;:!?)]|$)/],
-  ['a markdown rule', /(?:^|\s)-{3,}(?=\s|$)/],
 ]);
 
 /** The text a reader sees in a built page. */

@@ -11,7 +11,7 @@ related_page: /commercial/general-liability.html
 tags: general liability, business insurance, commercial insurance, small business, kentucky
 ---
 
-If there is one type of insurance that nearly every business needs, it is general liability. It is the policy landlords require before you sign a lease. It is what general contractors demand before you set foot on a job site. It is what stands between your business and a lawsuit that could wipe out everything you have built.
+If there is one type of insurance that nearly every business needs, it is general liability. It is the policy many landlords ask for before you sign a lease, and what many general contractors ask for before you set foot on a job site. It is what stands between your business and a lawsuit that could wipe out everything you have built.
 
 Yet many small business owners in Kentucky do not fully understand what general liability covers, what it does not cover, and how it fits into a broader insurance program. Here is a clear explanation without the jargon.
 

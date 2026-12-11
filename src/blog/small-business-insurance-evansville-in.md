@@ -46,7 +46,7 @@ Some Indiana professions require proof of insurance to maintain a license. Contr
 - Personal and advertising injury, including libel, slander, and copyright infringement
 - Legal defense costs, even if the lawsuit is frivolous
 
-Commercial leases in Evansville often require tenants to carry general liability insurance, and clients and general contractors often ask for it before they will work with you. $1,000,000 per occurrence and $2,000,000 aggregate are common limits; the lease or contract states what it needs.
+Commercial leases in Evansville often require tenants to carry general liability insurance, and clients and general contractors often ask for it before they will work with you. Common limits are $1,000,000 per occurrence and $2,000,000 aggregate; the lease or contract states what it needs.
 
 ### Commercial property insurance
 

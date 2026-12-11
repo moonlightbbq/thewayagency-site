@@ -55,13 +55,18 @@ describe('an FAQ answer ends at a "---" rule', () => {
     const body = '### FAQ: Do I need it?\n\nUsually.\n\n---\n\n**Ready?** [Get a quote](/intake/) or call us.\n';
     assert.deepEqual(extractFAQs(body), [{ question: 'Do I need it?', answer: 'Usually.' }]);
   });
+
+  test('the rule renders as its own block and the call to action after it as a paragraph', () => {
+    const html = markdownToHtml('Usually.\n\n---\n\n**Ready?** [Get a quote](/intake/) or call us.');
+    assert.match(html, /<p>Usually\.<\/p>\s*<hr>\s*<p><strong>Ready\?<\/strong> <a href="\/intake\/">Get a quote<\/a> or call us\.<\/p>/);
+  });
 });
 
 describe('the build refuses raw markdown on a blog page', () => {
   const page = (inner) => `<!DOCTYPE html><html><head><script>var x = "[a](/b) **c**";</script><style>a{}</style></head><body><article>${inner}</article></body></html>`;
 
   test('a clean page passes; markup inside tags, scripts and styles is not text', () => {
-    assert.deepEqual(rawMarkdownProblems(page('<p>Use our <a href="/contact">contact page</a> or <strong>call</strong> - it is 5 * 3 = 15.</p><hr>'), 'blog/x.html'), []);
+    assert.deepEqual(rawMarkdownProblems(page('<p>Use our <a href="/contact">contact page</a> or <strong>call</strong> - it is 5 * 3 = 15.</p><hr><table><tr><td>---</td></tr></table><p>Coverage --- and more.</p>'), 'blog/x.html'), []);
   });
 
   for (const [what, inner] of [
@@ -71,7 +76,6 @@ describe('the build refuses raw markdown on a blog page', () => {
     ['markdown bold', '<p>**Yes.** It is.</p>'],
     ['markdown bold', '<p>It is __required__ here.</p>'],
     ['markdown italic', '<p>It is *optional* here.</p>'],
-    ['a markdown rule', '<p>Usually.  ---  Get a free quote.</p>'],
   ]) {
     test(`it refuses ${what}: ${inner}`, () => {
       const problems = rawMarkdownProblems(page(inner), 'blog/x.html');

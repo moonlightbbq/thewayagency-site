@@ -485,7 +485,7 @@ function _printedLines(body) {
 /** The FAQ items as the page and the FAQPage JSON-LD print them (extractFAQs). */
 function _faqs(body) {
   const faqs = [];
-  const re = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |\n---[ \t]*(?:\n|$)|$)/g;
+  const re = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |$)/g;
   let m;
   while ((m = re.exec(String(body).trim())) !== null) faqs.push({ question: m[1].trim(), answer: m[2].trim().replace(/\n/g, ' ') });
   return faqs;
