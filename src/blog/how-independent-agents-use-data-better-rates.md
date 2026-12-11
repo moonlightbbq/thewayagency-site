@@ -34,7 +34,7 @@ When we say we use data, we are talking about three things in particular.
 
 **Carrier appetite matching.** Every insurance carrier has an appetite, a profile of the risks they want to write. One carrier might be aggressively pursuing homeowners in western Kentucky. Another might have pulled back from writing auto policies for drivers under 25. A third might have a new program for small commercial accounts in the restaurant space.
 
-These appetites shift constantly. We track them so we can weigh price, coverage and long-term stability when we place your policy.
+These appetites shift constantly. We track them so we can weigh price, coverage, and long-term stability when we place your policy.
 
 **Loss ratio analysis.** A carrier's loss ratio tells us how much they are paying out in claims relative to premiums collected. When that ratio climbs in a particular line of business or area, rate increases usually follow. We watch these trends to steer you toward carriers with healthier books of business, the ones more likely to keep your rates stable at renewal.
 

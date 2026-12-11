@@ -76,6 +76,7 @@ describe('the build refuses raw markdown on a blog page', () => {
     ['markdown bold', '<p>**Yes.** It is.</p>'],
     ['markdown bold', '<p>It is __required__ here.</p>'],
     ['markdown italic', '<p>It is *optional* here.</p>'],
+    ['a markdown table row', '<p>| Coverage | Cost | |---|---| | GL | $500 |</p>'],
   ]) {
     test(`it refuses ${what}: ${inner}`, () => {
       const problems = rawMarkdownProblems(page(inner), 'blog/x.html');

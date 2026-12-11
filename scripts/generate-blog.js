@@ -1359,9 +1359,11 @@ const calendar = calendarEntries.calendar;
   const card = (calendarPost) => {
     const fm = frontMatterBySlug.get(String(calendarPost.slug));
     const post = fm ? { ...calendarPost, title: fm.title || calendarPost.title, description: fm.description || calendarPost.description } : calendarPost;
-    for (const [key, value] of [['title', post.title], ['description', post.description]]) {
+    // A markdown post's front matter is already checked when the post renders;
+    // only a card that prints calendar text needs this check.
+    for (const [key, value] of fm ? [] : [['title', post.title], ['description', post.description]]) {
       const found = contentGuard.reviewClaimIn(String(value === undefined || value === null ? '' : value), REVIEW_TEAM, { strict: true });
-      if (found) console.log(describeWordingWarning(String(post.slug), { field: `${fm ? 'card (front matter)' : 'calendar'} ${key}`, text: String(value).slice(0, 500), wording: found }));
+      if (found) console.log(describeWordingWarning(String(post.slug), { field: `calendar ${key}`, text: String(value).slice(0, 500), wording: found }));
     }
     // The date the card shows and sorts by: a display_date when the entry has
     // one (scripts/lib/display-date.js), else publish_date.

@@ -64,16 +64,7 @@ Accounting firms, consultants, real estate offices, and other professional servi
 
 ## How much does business insurance cost in Mt. Washington?
 
-Costs vary significantly by industry, size, and risk:
-
-| Coverage | Typical Cost |
-|---|---|
-| General liability | $500 - $3,000/year |
-| Workers compensation | $1,000 - $8,000/year |
-| Commercial auto | $1,200 - $4,000/year |
-| Bonds | $100 - $500/year (per $10K bond) |
-
-These are rough ranges. Your actual cost depends on your specific business. We get quotes from multiple carriers and present options side by side so you can see exactly what each covers and costs.
+Costs vary significantly by industry, size and risk. General liability follows your trade and revenue, workers compensation follows your payroll and job classes, commercial auto follows your vehicles and drivers, and a bond follows its amount and your credit. Your actual cost depends on your specific business. We get quotes from multiple carriers and present options side by side so you can see exactly what each covers and costs.
 
 ## Why an independent agent matters for commercial insurance
 

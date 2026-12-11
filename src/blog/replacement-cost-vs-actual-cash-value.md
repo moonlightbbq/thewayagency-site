@@ -37,13 +37,19 @@ Here is a side-by-side comparison for a Kentucky homeowner dealing with storm da
 
 **Scenario:** Hail damages a 15-year-old roof. Replacement cost for a new roof is $18,000. The roof had an expected lifespan of 30 years. The homeowner has a $2,000 deductible.
 
-| | Replacement Cost | Actual Cash Value |
-|---|---|---|
-| Cost to replace | $18,000 | $18,000 |
-| Depreciation (50%) | $0 | -$9,000 |
-| Deductible | -$2,000 | -$2,000 |
-| **You receive** | **$16,000** | **$7,000** |
-| **Out of pocket** | **$2,000** | **$11,000** |
+**With replacement cost coverage:**
+
+- Cost to replace: $18,000
+- Depreciation: none
+- Deductible: -$2,000
+- **You receive $16,000 and pay $2,000 out of pocket.**
+
+**With actual cash value coverage:**
+
+- Cost to replace: $18,000
+- Depreciation (half the roof's life used): -$9,000
+- Deductible: -$2,000
+- **You receive $7,000 and pay $11,000 out of pocket.**
 
 That is a $9,000 difference on one claim. For most families, that is the difference between getting a new roof and taking out a loan to pay for one.
 
