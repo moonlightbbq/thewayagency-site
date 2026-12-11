@@ -9,6 +9,7 @@ const { renderStatBandMarkers } = require('../lib/stat-band');
 const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates');
 const { renderProofMarkers } = require('../lib/proof');
 const { applyHeadAssets } = require('../lib/head-assets');
+const { applyHeroPhoto } = require('../lib/hero-photo');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -117,7 +118,7 @@ function injectNavContact(html, outputPath) {
   return html.slice(0, pos) + NAV_CONTACT_HTML + html.slice(pos);
 }
 
-function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM }) {
+function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos }) {
   const versionMeta = `<meta name="build-version" content="${buildVersion}">`;
   const versionComment = `<!-- build: ${buildVersion} | ${gitInfo.branch} | ${buildDate} -->`;
   const versionFooter = `<!-- build: ${buildVersion} -->`;
@@ -154,6 +155,9 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     // Self-hosted font, mark-only icons, per-section share card (SEO-11, DES-09,
     // SEO-05): one rewrite for every page, hand-made or generated.
     html = applyHeadAssets(html, outputPath);
+    // The hero photo slot (VIS-02): a page data/hero-photos.json maps gets its photo
+    // in the hero; every other page is unchanged (scripts/lib/hero-photo.js).
+    html = applyHeroPhoto(html, heroPhotos, outputPath);
     // Add hreflang if not already present
     if (!html.includes('hreflang')) {
       const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)">/);

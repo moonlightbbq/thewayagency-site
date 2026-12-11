@@ -1,0 +1,4 @@
+{
+  "_how": "Hero photo slot. Empty until photography is decided: a page with no entry prints no slot. To add a photo, put the image under /src/assets/images/hero/ and add \"/route\": { \"src\": \"/src/assets/images/hero/name.webp\", \"width\": 1600, \"height\": 900, \"alt\": \"what the photo shows\" } to photos. alt is required; a purely decorative photo uses \"alt\": \"\" with \"decorative\": true. Rules and markup: scripts/lib/hero-photo.js.",
+  "photos": {}
+}

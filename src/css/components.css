@@ -113,6 +113,18 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero--compact .hero__title{max-width:760px}
 .hero--compact .hero__subtitle{font-size:var(--text-body);line-height:1.65;max-width:600px;margin-bottom:var(--space-xl)}
 .hero--compact .hero__eyebrow{margin-bottom:var(--space-sm)}
+/* Hero photo slot (VIS-02). Empty until photography is decided: a page gets a
+   photo only when data/hero-photos.json maps its route (how to add one:
+   scripts/lib/hero-photo.js), and a page without one prints no slot at all.
+   The build puts <div class="hero__media"><img alt width height></div> right
+   after .hero__bg. The slot is absolute and the photo covers it, so the hero
+   keeps its height and layout with or without a photo. The photo multiplies
+   into the gradient: a multiplied pixel is never lighter than the gradient under
+   it, so the white, 88% white and cyan hero text keep their contrast over any
+   photo (A11Y-11). */
+.hero:has(>.hero__media){isolation:isolate}
+.hero__media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:multiply}
+.hero__media>img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:768px){.hero{min-height:60vh}.hero__content{padding:var(--space-3xl) var(--gutter)}}
 

@@ -189,4 +189,5 @@ strong,b{font-weight:600}
   body { background: white; color: black; }
   a { color: black; text-decoration: underline; }
   .hero { background: none; color: black; min-height: auto; }
+  .hero__media { display: none; }
 }

@@ -52,6 +52,16 @@ const seoData = loadJson(path.join(DATA, 'seo.json'));
 const landingData = loadJson(path.join(DATA, 'landing-pages.json'));
 // Guides, related industries and nearby hubs (LOCAL-01, BLOG-03, TECH-01, MKT-04).
 const internalLinks = loadJson(path.join(DATA, 'internal-links.json'));
+// Hero photos by route (VIS-02): empty until photography is decided; a page with no
+// entry prints no photo slot. How to add one: scripts/lib/hero-photo.js.
+const heroPhotosData = loadJson(path.join(DATA, 'hero-photos.json'));
+{
+  const problems = require('./lib/hero-photo').heroPhotosProblems(heroPhotosData, ROOT);
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+}
 const agency = locations.agency;
 const office = locations.offices[0];
 
@@ -78,7 +88,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos: heroPhotosData.photos });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.
