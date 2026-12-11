@@ -274,7 +274,7 @@ function parseFrontMatter(content) {
 // ─── Extract FAQ items from content ─────────
 function extractFAQs(body) {
   const faqs = [];
-  const faqRegex = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |$)/g;
+  const faqRegex = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |\n---[ \t]*(?:\n|$)|$)/g;
   let match;
   while ((match = faqRegex.exec(body)) !== null) {
     faqs.push({
@@ -1278,7 +1278,7 @@ if (fs.existsSync(BLOG_SRC)) {
       }
 
       const faqs = extractFAQs(body);
-      const cleanBody = body.replace(/### FAQ: .+?\n\n[\s\S]*?(?=\n###|\n## |$)/g, '');
+      const cleanBody = body.replace(/### FAQ: .+?\n\n[\s\S]*?(?=\n###|\n## |\n---[ \t]*(?:\n|$)|$)/g, '');
       let bodyHtml = markdownToHtml(cleanBody);
       // Enhance first paragraph with text-lg class (matches hand-crafted posts)
       bodyHtml = bodyHtml.replace(/^<p>/, '<p class="text-lg">');
@@ -1350,7 +1350,15 @@ const calendar = calendarEntries.calendar;
   // print on the index cards, the Related Articles cards and the RSS feed, so
   // they get the front-matter wording check, as a warning: the card prints
   // them as written (sage-server BL-07).
-  const card = (post) => {
+  // A markdown post's card prints the post's own title and description (its
+  // front matter, the words on the post page), so a correction to the post
+  // reaches its index, Related and feed cards (site review 2026-12 follow-up:
+  // the calendar kept a retracted carrier superlative and "most leases require" after the posts
+  // dropped them). A hand-made page has no front matter: its calendar text stays.
+  const frontMatterBySlug = new Map(posts.map((m) => [String(m.slug), m]));
+  const card = (calendarPost) => {
+    const fm = frontMatterBySlug.get(String(calendarPost.slug));
+    const post = fm ? { ...calendarPost, title: fm.title || calendarPost.title, description: fm.description || calendarPost.description } : calendarPost;
     for (const [key, value] of [['title', post.title], ['description', post.description]]) {
       const found = contentGuard.reviewClaimIn(String(value === undefined || value === null ? '' : value), REVIEW_TEAM, { strict: true });
       if (found) console.log(describeWordingWarning(String(post.slug), { field: `calendar ${key}`, text: String(value).slice(0, 500), wording: found }));

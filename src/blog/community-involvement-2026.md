@@ -70,7 +70,7 @@ Our name comes from John 14:6, and serving others is central to our values. We l
 
 ### FAQ: How can I get involved with The Way Agency's community efforts?
 
-Reach out to us through our [contact page](/about/) or on social media. We are always looking for partners, volunteers, and ideas for how to serve our community better. If there is an organization or cause in the Owensboro area you think we should know about, let us know.
+Reach out to us through our [contact page](/contact) or on social media. We are always looking for partners, volunteers, and ideas for how to serve our community better. If there is an organization or cause in the Owensboro area you think we should know about, let us know.
 
 ### FAQ: Does The Way Agency serve areas outside of Owensboro?
 

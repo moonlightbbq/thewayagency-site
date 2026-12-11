@@ -1,7 +1,7 @@
 ---
 title: "General Liability Insurance: The Foundation of Business Coverage"
 slug: general-liability-foundation-business-coverage
-description: General liability is the most common and most required type of business insurance. Learn what it covers, what it costs, and why almost every business in Kentucky needs it.
+description: General liability is the most common type of business insurance. Learn what it covers, what affects its cost, and why so many Kentucky businesses carry it.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-27
@@ -107,7 +107,7 @@ These are general liability costs only. A complete insurance program includes ad
 
 You will encounter general liability requirements from several sources:
 
-**Landlords.** Almost every commercial lease requires tenants to carry general liability and name the landlord as an additional insured.
+**Landlords.** Commercial leases often require tenants to carry general liability and name the landlord as an additional insured. Check yours.
 
 **General contractors.** Before you can work as a subcontractor, the GC will require proof of general liability (and usually workers comp). This is standard practice in construction and many other industries.
 

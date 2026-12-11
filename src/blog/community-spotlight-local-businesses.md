@@ -85,7 +85,7 @@ We insure a wide range of small and mid-size businesses across Kentucky, Indiana
 
 ### FAQ: Why should a small business work with an independent insurance agent?
 
-An independent agent is not tied to one carrier. We shop your coverage across multiple insurance companies and find the best combination of price, coverage, and service for your specific situation. We add no fee for our help. The carrier sets the premium.
+An independent agent is not tied to one carrier. We shop your coverage across multiple insurance companies and compare price, coverage and service for your situation. We add no fee for our help. The carrier sets the premium.
 
 ### FAQ: Does The Way Agency only serve businesses in Owensboro?
 

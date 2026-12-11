@@ -16,7 +16,7 @@ We are an independent agency licensed in Tennessee, and we work with Nashville-a
 
 ## Tennessee business insurance requirements
 
-Tennessee law does not require most businesses to carry general liability insurance, but that does not mean you can skip it. Landlords, clients, and contracts almost always require proof of coverage before you can sign a lease or start a job.
+Tennessee law does not require most businesses to carry general liability insurance, but that does not mean you can skip it. A lease, a client or a contract will often ask for proof of coverage before you can sign or start a job.
 
 Here is what Tennessee does require:
 
@@ -87,7 +87,7 @@ At minimum, most Nashville businesses need general liability, commercial propert
 
 ### FAQ: Does Tennessee require general liability insurance?
 
-Tennessee does not legally require general liability insurance for most businesses, but landlords, clients, and contracts almost always require it. It is practically essential for any business that interacts with the public or works on client sites.
+Tennessee does not legally require general liability insurance for most businesses, but leases, clients and contracts often ask for it. It is practically essential for any business that interacts with the public or works on client sites.
 
 ### FAQ: How many employees before Tennessee requires workers' comp?
 

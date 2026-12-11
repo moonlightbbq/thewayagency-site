@@ -37,7 +37,7 @@ The state minimums keep you legal. They do not keep you protected. Here are the 
 
 ### Uninsured/underinsured motorist coverage (UM/UIM)
 
-Kentucky's uninsured driver rate is around 12 percent. If one of those drivers hits you while you are on a motorcycle, the consequences are severe. Motorcyclists do not have the structural protection of a car, and injuries tend to be more serious and more expensive.
+Not every Kentucky driver is insured. If an uninsured driver hits you while you are on a motorcycle, the consequences are severe. Motorcyclists do not have the structural protection of a car, and injuries tend to be more serious and more expensive.
 
 UM/UIM coverage protects you when the at-fault driver has no insurance or not enough insurance to cover your injuries and damages. Given the vulnerability of motorcycle riders, this is arguably the most important optional coverage you can carry.
 
@@ -83,7 +83,7 @@ For a typical Kentucky rider with a mid-range cruiser, full coverage (liability,
 
 ## Saving money on motorcycle insurance
 
-**Take a safety course.** Kentucky's Motorcycle Safety Education Program offers courses for new and experienced riders. Many carriers offer a discount for completing an approved motorcycle safety course, typically 5 to 10 percent.
+**Take a safety course.** Kentucky's Motorcycle Safety Education Program offers courses for new and experienced riders. Many carriers offer a discount for completing an approved motorcycle safety course; ask what yours offers.
 
 **Bundle with your [auto insurance](/personal/auto.html).** Most carriers offer a multi-policy discount when you carry motorcycle and auto insurance with the same company. The discount varies by carrier, so ask what yours offers.
 

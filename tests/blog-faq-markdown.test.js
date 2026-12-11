@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { faqInlineHtml, faqPlainText, extractFAQs, generateBlogPost, markdownToHtml } = require('../scripts/generate-blog');
 const { blogHtmlProblems } = require('../scripts/lib/blog-html-guard');
+const { rawMarkdownProblems } = require('../scripts/lib/blog-raw-markdown');
 
 const ROOT = path.join(__dirname, '..');
 const meta = { title: 'SYNTHETIC', slug: 'test-faq', description: 'SYNTHETIC', date: '2026-01-07' };
@@ -49,10 +50,49 @@ describe('FAQ answer markdown', () => {
   });
 });
 
+describe('an FAQ answer ends at a "---" rule', () => {
+  test('the rule and the call to action after it stay in the body', () => {
+    const body = '### FAQ: Do I need it?\n\nUsually.\n\n---\n\n**Ready?** [Get a quote](/intake/) or call us.\n';
+    assert.deepEqual(extractFAQs(body), [{ question: 'Do I need it?', answer: 'Usually.' }]);
+  });
+});
+
 describe('the build refuses raw markdown on a blog page', () => {
-  test('validate-build.js checks the visible text of every built blog page', () => {
+  const page = (inner) => `<!DOCTYPE html><html><head><script>var x = "[a](/b) **c**";</script><style>a{}</style></head><body><article>${inner}</article></body></html>`;
+
+  test('a clean page passes; markup inside tags, scripts and styles is not text', () => {
+    assert.deepEqual(rawMarkdownProblems(page('<p>Use our <a href="/contact">contact page</a> or <strong>call</strong> - it is 5 * 3 = 15.</p><hr>'), 'blog/x.html'), []);
+  });
+
+  for (const [what, inner] of [
+    ['a markdown link', '<p>See our [contact page](/about/) today.</p>'],
+    ['a markdown link', '<p>Text us at [this number](sms:+15025550100).</p>'],
+    ['a markdown link', '<p>See [the guide](guide.html#top).</p>'],
+    ['markdown bold', '<p>**Yes.** It is.</p>'],
+    ['markdown bold', '<p>It is __required__ here.</p>'],
+    ['markdown italic', '<p>It is *optional* here.</p>'],
+    ['a markdown rule', '<p>Usually.  ---  Get a free quote.</p>'],
+  ]) {
+    test(`it refuses ${what}: ${inner}`, () => {
+      const problems = rawMarkdownProblems(page(inner), 'blog/x.html');
+      assert.equal(problems.length, 1, problems.join('; '));
+      assert.ok(problems[0].startsWith(`blog/x.html prints ${what}`), problems[0]);
+    });
+  }
+
+  test('validate-build.js runs it over every built blog page', () => {
     const src = fs.readFileSync(path.join(ROOT, 'scripts', 'validate-build.js'), 'utf8');
-    assert.match(src, /Blog raw markdown: blog\/\$\{name\} prints/);
+    assert.match(src, /require\('\.\/lib\/blog-raw-markdown'\)/);
+    assert.ok(src.includes("rawMarkdownProblems(fs.readFileSync(path.join(blogDir, name), 'utf8'), `blog/${name}`)"));
+  });
+
+  test('no built blog page prints raw markdown (npm test builds build/ first)', () => {
+    const dir = path.join(ROOT, 'build', 'blog');
+    const problems = [];
+    for (const name of fs.readdirSync(dir).filter((n) => n.endsWith('.html'))) {
+      problems.push(...rawMarkdownProblems(fs.readFileSync(path.join(dir, name), 'utf8'), `blog/${name}`));
+    }
+    assert.deepEqual(problems, []);
   });
 
   test('no post FAQ answer prints raw markdown once rendered', () => {
@@ -61,9 +101,19 @@ describe('the build refuses raw markdown on a blog page', () => {
     for (const name of fs.readdirSync(dir).filter((n) => n.endsWith('.md'))) {
       for (const f of extractFAQs(fs.readFileSync(path.join(dir, name), 'utf8'))) {
         const shown = faqInlineHtml(f.answer).replace(/<[^>]*>/g, '');
-        if (/\]\(|\*\*/.test(shown)) offenders.push(`${name}: ${f.question}`);
+        if (/\]\(|\*\*|(?:^|\s)-{3,}(?:\s|$)/.test(shown)) offenders.push(`${name}: ${f.question}`);
       }
     }
     assert.deepEqual(offenders, []);
+  });
+});
+
+describe("a markdown post's card prints the post's own title and description", () => {
+  test('the blog index shows the corrected title and none of the retracted calendar wording', () => {
+    const index = fs.readFileSync(path.join(ROOT, 'build', 'blog', 'index.html'), 'utf8');
+    assert.ok(index.includes('What Bullitt County Drivers Should Know'));
+    assert.doesNotMatch(index, /What I-65 Drivers Should Know/);
+    assert.doesNotMatch(index, /top-rated/i);
+    assert.doesNotMatch(index, /most Kentucky leases require/i);
   });
 });

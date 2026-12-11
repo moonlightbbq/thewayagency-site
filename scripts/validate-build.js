@@ -278,29 +278,20 @@ if (jsonLdUrlIssues === 0) pass('JSON-LD URLs reference valid paths');
 }
 
 // 7e0. Raw markdown on built blog pages (site review 2026-12 follow-up): a
-// visitor never sees "[text](/url)" or "**" in a post (its FAQ answers used to
-// print them). Reads the visible text: scripts, styles and tags removed.
+// visitor never sees "[text](/url)", "**", "*x*" or a "---" rule printed as
+// text (blog FAQ answers used to print them). Rules: scripts/lib/blog-raw-markdown.js.
 {
+  const { rawMarkdownProblems } = require('./lib/blog-raw-markdown');
   const blogDir = path.join(BUILD, 'blog');
-  const RAW_MD = [/\[[^\]\n]{1,200}\]\((?:\/|https?:|mailto:|tel:)[^)\s]*\)/, /\*\*[^*\n]{1,200}\*\*/];
   let pages = 0;
   let problems = 0;
   if (fs.existsSync(blogDir)) {
     for (const name of fs.readdirSync(blogDir).filter((n) => n.endsWith('.html'))) {
       pages++;
-      const text = fs.readFileSync(path.join(blogDir, name), 'utf8')
-        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-        .replace(/<!--[\s\S]*?-->/g, ' ')
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-      for (const re of RAW_MD) {
-        const m = re.exec(text);
-        if (m) { error(`Blog raw markdown: blog/${name} prints "${m[0].slice(0, 80)}"`); problems++; }
-      }
+      for (const p of rawMarkdownProblems(fs.readFileSync(path.join(blogDir, name), 'utf8'), `blog/${name}`)) { error(`Blog raw markdown: ${p}`); problems++; }
     }
   }
-  if (pages > 0 && problems === 0) pass(`Blog raw markdown: ${pages} blog pages print no markdown link or bold markup`);
+  if (pages > 0 && problems === 0) pass(`Blog raw markdown: ${pages} blog pages print no markdown link, bold, italic or rule markup`);
 }
 
 // 7e1. Data-driven pages (security lap 2026-11, L5c-02 / L7b-02): the pages

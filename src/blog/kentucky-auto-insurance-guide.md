@@ -45,7 +45,7 @@ The state minimum gets you legal, but it does not get you protected. Here are th
 
 **Comprehensive coverage** covers damage from things other than collisions: hail, theft, deer strikes, falling trees, vandalism. Kentucky sees plenty of severe weather, and [deer collisions are common in rural areas](/personal/auto.html).
 
-**Uninsured/underinsured motorist coverage (UM/UIM)** protects you when the other driver has no insurance or not enough. Kentucky's uninsured driver rate is around 12 percent. If one of them hits you, UM/UIM is the only thing standing between you and paying out of pocket.
+**Uninsured/underinsured motorist coverage (UM/UIM)** protects you when the other driver has no insurance or not enough. Not every Kentucky driver is insured. If an uninsured driver hits you, UM/UIM is the only thing standing between you and paying out of pocket.
 
 **[Umbrella insurance](/personal/umbrella.html)** adds an extra layer of liability protection above your auto and home policy limits. A $1 million umbrella policy typically costs $200 to $400 per year and is worth considering for anyone with assets to protect.
 
@@ -65,7 +65,7 @@ The biggest factors that affect your rate:
 
 **Carrying only minimum coverage.** The legal minimum exists to keep you driving, not to protect your finances. If you cause an accident with injuries exceeding your limits, you are personally responsible for the difference.
 
-**Skipping uninsured motorist coverage.** With roughly 1 in 8 Kentucky drivers uninsured, this coverage is not optional in any practical sense. It is inexpensive and could save you tens of thousands of dollars.
+**Skipping uninsured motorist coverage.** Not every Kentucky driver is insured, so this coverage is not optional in any practical sense. It is inexpensive and could save you tens of thousands of dollars.
 
 **Not reviewing coverage after life changes.** A new car, a teen driver, a move to a different county, or a change in commute all affect your insurance. Review your policy at least once a year. [Here is how to read your declarations page](/blog/understanding-your-insurance-declarations-page.html) to check what you actually have.
 

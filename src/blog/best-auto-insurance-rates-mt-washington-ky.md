@@ -6,7 +6,7 @@ author: Audrey Lillpop
 author_slug: audrey-lillpop
 author_title: Licensed Agent
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-11
 category: personal
 tags: [auto-insurance, mt-washington, bullitt-county, kentucky, car-insurance]
 status: published
@@ -20,7 +20,7 @@ Here is what actually drives your auto insurance rate in [Mt. Washington](/insur
 
 Your auto insurance premium is not one number pulled out of thin air. It is built from a combination of factors specific to you, your vehicle, and where you live. In Bullitt County, a few things come into play that are worth knowing about.
 
-Mt. Washington sits on US-31E between Louisville and Bardstown, a few miles east of I-65, and many Bullitt County residents make the daily commute north to Louisville and back. Interstate driving at highway speeds means higher accident severity when something does go wrong. Insurers know this, and your rate reflects it.
+Mt. Washington sits on US-31E between Louisville and Bardstown, east of I-65, and many Bullitt County residents make the daily commute north to Louisville and back. Interstate driving at highway speeds means higher accident severity when something does go wrong. Insurers know this, and your rate reflects it.
 
 Beyond the commute, Bullitt County has a mix of suburban neighborhoods and rural stretches. Those two-lane roads between Mt. Washington and Shepherdsville or out toward Taylorsville see their share of accidents, especially during morning fog or when someone takes a curve too fast. Rural roads also mean deer, but more on that below.
 
@@ -58,7 +58,7 @@ Nobody wants to overpay for [auto insurance](/personal/auto.html), and there are
 
 **Take a defensive driving course.** Kentucky recognizes approved defensive driving courses for insurance discounts. It is a few hours of your time, and the savings usually last for a couple of years. Ask your agent which courses qualify.
 
-**Work with an independent agent.** This is where we come in, honestly. A captive agent works for one company. An independent agent like The Way Agency shops your coverage across multiple carriers to find the best combination of price and protection. We are not married to one insurer, so if someone else has a better rate for your situation, we can move you there.
+**Work with an independent agent.** This is where we come in, honestly. A captive agent works for one company. An independent agent like The Way Agency shops your coverage across multiple carriers and compares price and protection. We are not married to one insurer, so if someone else has a better rate for your situation, we can move you there.
 
 **Ask about every discount.** Good student, low mileage, anti-theft devices, paying in full, paperless billing: there are discounts that people leave on the table simply because nobody told them to ask. A good agent will run through every one of them with you.
 

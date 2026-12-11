@@ -70,7 +70,7 @@ Indiana and Tennessee are tort (at-fault) states and do not have PIP in the same
 
 ## Uninsured motorist coverage (UM)
 
-Uninsured motorist coverage protects you when the driver who hits you has no insurance at all. In Kentucky, approximately 12 percent of drivers are uninsured. In Tennessee, the rate is similar.
+Uninsured motorist coverage protects you when the driver who hits you has no insurance at all. Not every driver on the road is insured, in Kentucky or in the other states we serve.
 
 If an uninsured driver causes an accident and you are injured, your UM coverage pays your medical bills and lost wages. UM property damage coverage pays to fix your car.
 
@@ -139,7 +139,7 @@ PIP (Personal Injury Protection) pays your medical bills and lost wages quickly 
 
 ### FAQ: What does uninsured motorist coverage actually do?
 
-Uninsured motorist coverage pays your medical bills, lost wages, and vehicle damage when the driver who hit you has no insurance. With about 12 percent of Kentucky drivers uninsured, this coverage is one of the most important and most affordable protections you can carry.
+Uninsured motorist coverage pays your medical bills, lost wages, and vehicle damage when the driver who hit you has no insurance. Because not every Kentucky driver is insured, this is one of the most important protections you can carry.
 
 ### FAQ: Is an umbrella policy worth it?
 

@@ -102,4 +102,4 @@ We serve Mt. Washington and Bullitt County as an independent agency. We work wit
 
 If you want to compare, [get a quote](/intake/?city=Mt%20Washington&state=KY) or [call](tel:+15024135335) or [text](sms:+15024135335) us at (502) 413-5335.
 
-For the deeper view of insurance in Mt. Washington, see our [Mt. Washington insurance overview](/insurance/mt-washington-ky.html). For background on the auto-insurance considerations specific to I-65 commuters, see [Auto Insurance for Mt. Washington Commuters](/blog/mt-washington-auto-insurance.html).
+For the deeper view of insurance in Mt. Washington, see our [Mt. Washington insurance overview](/insurance/mt-washington-ky.html). For background on auto insurance for Bullitt County commuters, see [Auto Insurance for Mt. Washington Commuters](/blog/mt-washington-auto-insurance.html).

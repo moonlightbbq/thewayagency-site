@@ -2,7 +2,7 @@
 title: "Auto Insurance for Mt. Washington Commuters: What Bullitt County Drivers Should Know"
 slug: mt-washington-auto-insurance
 date: 2026-03-26
-modified: 2026-03-26
+modified: 2026-12-11
 author: Jill Boone
 author_slug: jill-boone
 author_title: Licensed Agent
@@ -41,7 +41,7 @@ The cost difference between minimum and adequate coverage is often less than peo
 
 ## Uninsured motorist coverage matters in Kentucky
 
-Not every driver on Kentucky roads carries insurance, and many who do carry only the state minimum. If someone hits you, there is a real chance they do not have enough coverage to pay for your injuries.
+Not every driver on Kentucky roads carries insurance, and the state minimum may not cover a serious injury. If someone hits you, they may not have enough coverage to pay for your injuries.
 
 Uninsured/underinsured motorist (UM/UIM) coverage pays for your injuries and damages when the other driver cannot. Skipping UM/UIM coverage to save a few dollars a month is a gamble that does not make sense.
 

@@ -111,7 +111,7 @@ Renters insurance is straightforward to set up. You will need to know:
 - Your preferred deductible ($500 or $1,000 are the most common)
 - Whether you want replacement cost or actual cash value
 
-Because we are an independent agency, we can compare renters insurance rates from multiple carriers to find you the best coverage at the best price. The process usually takes about 15 minutes and coverage can start the same day.
+Because we are an independent agency, we can compare renters insurance rates and coverage from multiple carriers for you. The process usually takes about 15 minutes and coverage can start the same day.
 
 ### FAQ: Do I need renters insurance if my landlord has insurance?
 
