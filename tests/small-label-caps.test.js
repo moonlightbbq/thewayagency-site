@@ -51,7 +51,8 @@ describe('capitals for small labels only (BEN-15)', () => {
 
   test('upper case in every shared stylesheet is on small labels only', () => {
     // .blog-feature__place and .blog-cat: the small place and category labels on blog index cards (DES-11).
-    const allowed = ['.hero__eyebrow', '.carriers__label', '.footer__heading', '.section-header__eyebrow', '.badge', '.blog-feature__place', '.blog-cat'];
+    // .ky-table td::before: the column name above each cell of the Kentucky rules table on a phone (AEO-08).
+    const allowed = ['.hero__eyebrow', '.carriers__label', '.footer__heading', '.section-header__eyebrow', '.badge', '.blog-feature__place', '.blog-cat', '.ky-table td::before'];
     const files = fs.readdirSync(path.join(ROOT, 'src/css')).filter((f) => f.endsWith('.css'));
     assert.ok(files.includes('leadgen.css') && files.length >= 4, files.join(' '));
     for (const f of files) {
