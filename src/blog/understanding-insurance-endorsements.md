@@ -83,7 +83,7 @@ If you drive for Uber, Lyft, or another rideshare platform, your personal [auto 
 
 ### Additional insured endorsement
 
-This endorsement adds a third party, usually a client, landlord, or general contractor, as an insured on your policy. It gives them coverage rights under your policy for liability arising from your work. This is one of the most requested endorsements in commercial insurance, and most contracts require it.
+This endorsement adds a third party, usually a client, landlord, or general contractor, as an insured on your policy. It gives them coverage rights under your policy for liability arising from your work. Leases and construction contracts often ask for it, so check yours.
 
 ### Waiver of subrogation
 

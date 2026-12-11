@@ -51,7 +51,7 @@ If your home has a finished basement, consider whether a separate flood policy o
 
 ### Bundle strategically
 
-Most carriers offer a multi-policy discount when you bundle your [home and auto insurance](/personal/auto.html). In Indianapolis, this discount typically ranges from 5 to 15 percent on each policy. But bundling only makes sense if the combined cost with the discount is actually lower than buying from two separate carriers.
+Most carriers offer a multi-policy discount when you bundle your [home and auto insurance](/personal/auto.html). The size of the discount varies by carrier. But bundling only makes sense if the combined cost with the discount is actually lower than buying from two separate carriers.
 
 An independent agent can run the comparison both ways. Sometimes bundling wins. Sometimes splitting home and auto across two carriers saves more. The best approach depends on your specific risk profile and which carriers are most competitive for your situation.
 
@@ -83,7 +83,7 @@ An independent agent who understands the Indianapolis market can find carriers t
 
 ## Working with an independent agent in Indiana
 
-We are licensed in Indiana and work with homeowners across the [Indianapolis metro area](/insurance/indianapolis-in.html). As an independent agency, we are not tied to one carrier. We shop your coverage across top-rated carriers and find the best combination of price, coverage, and claims service for your situation.
+We are licensed in Indiana and work with homeowners across the [Indianapolis metro area](/insurance/indianapolis-in.html). As an independent agency, we are not tied to one carrier. We shop your coverage across several carriers and compare price, coverage, and claims service for your situation.
 
 If you are an Indianapolis homeowner who has not reviewed your coverage recently, a quick conversation can identify gaps, savings opportunities, or both. We are here to help.
 

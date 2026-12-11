@@ -22,7 +22,7 @@ The right insurance protects your business, your employees, and your ability to 
 - **Property damage:** A technician damages a customer's wall while installing ductwork. A refrigerant leak ruins inventory in a commercial building. A unit your company installed falls and damages a vehicle.
 - **Completed operations:** A furnace you installed six months ago malfunctions and causes a fire. Completed operations coverage handles claims that arise after you have finished a job and left the property.
 
-Most HVAC contractors need at least $1 million per occurrence and $2 million aggregate in general liability coverage. If you work as a subcontractor, the general contractor will almost certainly require proof of general liability insurance before you set foot on their job site.
+Many HVAC contractors carry $1 million per occurrence and $2 million aggregate in general liability coverage. If you work as a subcontractor, expect the general contractor to ask for proof of general liability insurance before you start on their job site, at the limits the contract sets.
 
 ## Workers compensation insurance
 
@@ -154,7 +154,7 @@ As an independent agency, we work with carriers that specialize in contractor in
 
 ### FAQ: Does Kentucky require HVAC contractors to carry insurance?
 
-Kentucky requires workers compensation for any employer with one or more employees. General liability and commercial auto are not legally required by the state, but most general contractors, commercial clients, and many residential customers require proof of insurance before you can work on their projects. In practice, you cannot operate a competitive HVAC business without it.
+Kentucky requires workers compensation for any employer with one or more employees. General liability and commercial auto are not legally required by the state, but general contractors, commercial clients and some residential customers often ask for proof of insurance before you can work on their projects. In practice, you cannot operate a competitive HVAC business without it.
 
 ### FAQ: How much does HVAC contractor insurance cost in Kentucky?
 
@@ -162,4 +162,4 @@ Costs vary based on your revenue, number of employees, types of work, and claims
 
 ### FAQ: Do I need insurance if I am a one-person HVAC operation?
 
-Yes. Even sole proprietors face liability risk, and most customers and general contractors will require proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but general contractors often require it anyway. Commercial auto and tools coverage protect your ability to earn a living.
+Yes. Even sole proprietors face liability risk, and customers and general contractors often ask for proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but some general contractors ask for it anyway. Commercial auto and tools coverage protect your ability to earn a living.

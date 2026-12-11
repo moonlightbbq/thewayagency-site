@@ -22,7 +22,7 @@ Insurance is one of the first things new business owners need to get right, and 
 
 General liability insurance is the foundation of your commercial coverage. It protects you when a third party (a customer, vendor, or visitor) is injured on your premises or claims your business caused them property damage. It also covers advertising injury, like accusations of slander or copyright infringement in your marketing.
 
-Kentucky does not technically mandate general liability by state law, but here is the reality: most commercial landlords require it before you sign a lease. Most contracts with larger companies require proof of coverage. Many local permits and licenses require it too.
+Kentucky does not require general liability by state law, but you will often be asked for it anyway: a commercial lease may require it before you sign, a larger customer may ask for proof of coverage in the contract, and some local permits and licenses call for it. Read each lease and contract for the exact requirement.
 
 A typical general liability policy for a small Kentucky business runs between $400 and $1,500 per year, depending on your industry and revenue. High-risk trades like construction will pay more; a home-based consulting firm will pay less.
 

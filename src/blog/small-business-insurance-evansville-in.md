@@ -46,7 +46,7 @@ Some Indiana professions require proof of insurance to maintain a license. Contr
 - Personal and advertising injury, including libel, slander, and copyright infringement
 - Legal defense costs, even if the lawsuit is frivolous
 
-Almost every commercial lease in Evansville requires tenants to carry general liability insurance. Many clients and general contractors also require it before they will work with you. Typical limits are $1,000,000 per occurrence and $2,000,000 aggregate.
+Commercial leases in Evansville often require tenants to carry general liability insurance, and clients and general contractors often ask for it before they will work with you. Common limits are $1,000,000 per occurrence and $2,000,000 aggregate; the lease or contract states what it needs.
 
 ### Commercial property insurance
 
@@ -88,9 +88,9 @@ Evansville's food and hospitality scene has grown significantly. Restaurants nee
 
 ## Why work with an independent agent across the river?
 
-You might wonder why an agency based in Owensboro serves businesses in Indiana. The answer is simple: we are licensed in Indiana, we are 30 minutes from downtown Evansville, and we represent top-rated carriers that write business in both states.
+You might wonder why an agency based in Owensboro serves businesses in Indiana. The answer is simple: we are licensed in Indiana, Owensboro is under an hour's drive from downtown Evansville, and we work with carriers that write business in both states.
 
-Being independent means we are not locked into a single insurance company. We shop your coverage across multiple carriers to find the best combination of coverage and price. If one carrier has a great rate for your general liability but another is more competitive on workers comp, we can mix and match.
+Being independent means we are not locked into a single insurance company. We shop your coverage across multiple carriers and compare coverage and price. If one carrier has a great rate for your general liability but another is more competitive on workers comp, we can mix and match.
 
 We also understand the Tri-State market. Many businesses operate across state lines, with locations or employees in both Kentucky and Indiana. We handle the complexity of multi-state coverage so you do not have to.
 

@@ -1,7 +1,7 @@
 ---
 title: "General Liability Insurance: The Foundation of Business Coverage"
 slug: general-liability-foundation-business-coverage
-description: General liability is the most common and most required type of business insurance. Learn what it covers, what it costs, and why almost every business in Kentucky needs it.
+description: General liability is the most common type of business insurance. Learn what it covers, what affects its cost, and why so many Kentucky businesses carry it.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-27
@@ -11,7 +11,7 @@ related_page: /commercial/general-liability.html
 tags: general liability, business insurance, commercial insurance, small business, kentucky
 ---
 
-If there is one type of insurance that nearly every business needs, it is general liability. It is the policy landlords require before you sign a lease. It is what general contractors demand before you set foot on a job site. It is what stands between your business and a lawsuit that could wipe out everything you have built.
+If there is one type of insurance that nearly every business needs, it is general liability. It is the policy many landlords ask for before you sign a lease, and what many general contractors ask for before you set foot on a job site. It is what stands between your business and a lawsuit that could wipe out everything you have built.
 
 Yet many small business owners in Kentucky do not fully understand what general liability covers, what it does not cover, and how it fits into a broader insurance program. Here is a clear explanation without the jargon.
 
@@ -77,7 +77,7 @@ A standard general liability policy has several limits you should understand:
 
 **Personal and advertising injury limit.** Usually matches the per occurrence limit.
 
-**Medical payments limit.** A smaller limit (typically $5,000 to $10,000) that pays medical expenses for minor injuries on your premises without requiring a liability determination. This is goodwill coverage designed to handle small claims quickly.
+**Medical payments limit.** A much smaller per-person limit that pays medical expenses for minor injuries on your premises without requiring a liability determination. This is goodwill coverage designed to handle small claims quickly.
 
 **Damage to rented premises.** Covers fire damage to a building you rent. The standard limit is $100,000.
 
@@ -107,7 +107,7 @@ These are general liability costs only. A complete insurance program includes ad
 
 You will encounter general liability requirements from several sources:
 
-**Landlords.** Almost every commercial lease requires tenants to carry general liability and name the landlord as an additional insured.
+**Landlords.** Commercial leases often require tenants to carry general liability and name the landlord as an additional insured. Check yours.
 
 **General contractors.** Before you can work as a subcontractor, the GC will require proof of general liability (and usually workers comp). This is standard practice in construction and many other industries.
 
@@ -140,7 +140,7 @@ The worst time to find out your general liability is inadequate is after a claim
 
 **Are you covered for completed operations?** If you perform work at customer locations, completed operations coverage protects you against claims that arise after the work is done.
 
-We work with top-rated carriers that write [general liability in Kentucky](/commercial/general-liability.html) and across our service area. Whether you are starting a new business or reviewing existing coverage, we can help you find the right policy at a competitive price.
+We work with several carriers that write [general liability in Kentucky](/commercial/general-liability.html) and across our service area. Whether you are starting a new business or reviewing existing coverage, we can help you find the right policy at a competitive price.
 
 ### FAQ: Do I need general liability insurance if I work from home?
 

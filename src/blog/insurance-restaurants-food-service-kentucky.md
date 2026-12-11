@@ -19,7 +19,7 @@ Here is what you need to know about protecting your food service business.
 
 ## The insurance every Kentucky restaurant needs
 
-**[General liability insurance](/commercial/general-liability.html)** is the foundation. It covers third-party bodily injury and property damage claims. When a customer slips on a wet floor, trips on a loose threshold, or gets hit by a swinging kitchen door, general liability pays for their medical bills and any resulting lawsuit. Most landlords and commercial leases require at least $1 million in general liability coverage.
+**[General liability insurance](/commercial/general-liability.html)** is the foundation. It covers third-party bodily injury and property damage claims. When a customer slips on a wet floor, trips on a loose threshold, or gets hit by a swinging kitchen door, general liability pays for their medical bills and any resulting lawsuit. Many commercial leases set a minimum general liability limit, so check yours before you choose one.
 
 **[Commercial property insurance](/commercial/commercial-property.html)** protects your physical assets — kitchen equipment, dining furniture, signage, inventory, and the building itself if you own it. Restaurants have a high concentration of expensive, specialized equipment, and replacing a commercial oven, walk-in cooler, or hood system is not cheap.
 

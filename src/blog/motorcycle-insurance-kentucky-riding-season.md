@@ -15,7 +15,7 @@ status: published
 
 Spring in Kentucky means dogwoods blooming, temperatures climbing, and motorcycles coming out of storage. Whether you ride a cruiser through the backroads of western Kentucky or commute on a sport bike in Louisville, the start of riding season is a good time to make sure your motorcycle insurance is actually set up the way you need it.
 
-Kentucky has specific insurance requirements for motorcycles, and they are different from what you might expect if you are used to auto insurance rules. Here is what you need to know before you hit the road this spring.
+Kentucky's insurance rules for motorcycles differ from its auto rules in ways that matter before you ride this spring.
 
 ## Kentucky motorcycle insurance requirements
 
@@ -37,7 +37,7 @@ The state minimums keep you legal. They do not keep you protected. Here are the 
 
 ### Uninsured/underinsured motorist coverage (UM/UIM)
 
-Kentucky's uninsured driver rate is around 12 percent. If one of those drivers hits you while you are on a motorcycle, the consequences are severe. Motorcyclists do not have the structural protection of a car, and injuries tend to be more serious and more expensive.
+Not every Kentucky driver is insured. If an uninsured driver hits you while you are on a motorcycle, the consequences are severe. Motorcyclists do not have the structural protection of a car, and injuries tend to be more serious and more expensive.
 
 UM/UIM coverage protects you when the at-fault driver has no insurance or not enough insurance to cover your injuries and damages. Given the vulnerability of motorcycle riders, this is arguably the most important optional coverage you can carry.
 
@@ -61,7 +61,7 @@ If your motorcycle is worth more than a few thousand dollars, comprehensive cove
 
 If you have added aftermarket parts to your motorcycle, such as exhaust systems, saddlebags, custom seats, or performance upgrades, standard motorcycle policies may not cover their full value. Accessory coverage (sometimes called custom parts and equipment coverage) extends your policy to cover the value of your aftermarket additions.
 
-Make sure your policy reflects what you have actually invested in your bike, not just its stock value.
+Make sure your policy reflects everything you have invested in your bike, including the parts you added after you bought it.
 
 ## How motorcycle insurance costs work in Kentucky
 
@@ -83,9 +83,9 @@ For a typical Kentucky rider with a mid-range cruiser, full coverage (liability,
 
 ## Saving money on motorcycle insurance
 
-**Take a safety course.** Kentucky's Motorcycle Safety Education Program offers courses for new and experienced riders. Many carriers offer a discount for completing an approved motorcycle safety course, typically 5 to 10 percent.
+**Take a safety course.** Kentucky's Motorcycle Safety Education Program offers courses for new and experienced riders. Many carriers offer a discount for completing an approved motorcycle safety course; ask what yours offers.
 
-**Bundle with your [auto insurance](/personal/auto.html).** Most carriers offer a multi-policy discount when you carry motorcycle and auto insurance with the same company. This can save 5 to 15 percent on each policy.
+**Bundle with your [auto insurance](/personal/auto.html).** Most carriers offer a multi-policy discount when you carry motorcycle and auto insurance with the same company. The size of that discount varies by carrier.
 
 **Increase your deductible.** Moving from a $250 deductible to a $500 or $1,000 deductible can reduce your collision and comprehensive premiums noticeably. Make sure you can afford the higher deductible if you need to use it.
 

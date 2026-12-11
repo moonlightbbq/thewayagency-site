@@ -1,7 +1,7 @@
 ---
 title: "Surety Bonds Explained: What They Are and When You Need One"
 slug: surety-bonds-explained
-description: "Surety bonds aren't insurance -- they're a guarantee. Learn how bonds work, the difference between bid, performance, and payment bonds, and when Kentucky businesses need them."
+description: "Surety bonds aren't insurance: they're a guarantee. Learn how bonds work, the difference between bid, performance, and payment bonds, and when Kentucky businesses need them."
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-08-22

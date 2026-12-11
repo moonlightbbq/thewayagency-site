@@ -198,7 +198,7 @@ function markdownToHtml(md) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     // Horizontal rules (--- on its own line)
-    .replace(/^\n?---\n?$/gm, '<hr>')
+    .replace(/^---[ \t]*$/gm, '\n\n<hr>\n\n')
     // Stat highlights: !!!stat Value | Label
     .replace(/^!!!stat (.+?) \| (.+)$/gm,
       '<div class="stat-highlight"><span class="stat-highlight__number">$1</span><span class="stat-highlight__label">$2</span></div>')
@@ -274,7 +274,7 @@ function parseFrontMatter(content) {
 // ─── Extract FAQ items from content ─────────
 function extractFAQs(body) {
   const faqs = [];
-  const faqRegex = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |$)/g;
+  const faqRegex = /### FAQ: (.+?)\n\n([\s\S]*?)(?=\n###|\n## |\n---[ \t]*(?:\n|$)|$)/g;
   let match;
   while ((match = faqRegex.exec(body)) !== null) {
     faqs.push({
@@ -283,6 +283,28 @@ function extractFAQs(body) {
     });
   }
   return faqs;
+}
+
+// ─── FAQ text (site review 2026-12, follow-up) ─────────
+// An FAQ answer is one paragraph of markdown. Its links, bold and italic render
+// as the body's do (they used to print as raw "[text](/url)" and "**"), and the
+// FAQPage JSON-LD and the review-credit printed text get the plain words.
+function faqInlineHtml(md) {
+  return String(md === undefined || md === null ? '' : md)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_m, text, url) => `<a href="${safeHref(canonicalHref(url))}">${text}</a>`);
+}
+
+function faqPlainText(md) {
+  return String(md === undefined || md === null ? '' : md)
+    .replace(/\[(.+?)\]\((.+?)\)/g, '$1')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\*(.+?)\*/g, '$1');
 }
 
 // ─── Load shared data and templates ──────────
@@ -533,11 +555,11 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
         ${faqs.map(f => `
         <div class="faq-item">
           <button class="faq-item__question" aria-expanded="false">
-            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(f.question)}</h3>
+            <h3 style="margin:0;font-size:var(--text-lg);pointer-events:none;">${esc(faqPlainText(f.question))}</h3>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;transition:transform 0.2s;pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="faq-item__answer">
-            <p>${esc(f.answer)}</p>
+            <p>${faqInlineHtml(f.answer)}</p>
           </div>
         </div>`).join('')}
       </section>` : '';
@@ -550,8 +572,8 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
     "mainEntity": [
       ${faqs.map(f => `{
         "@type": "Question",
-        "name": ${ldJson(f.question)},
-        "acceptedAnswer": { "@type": "Answer", "text": ${ldJson(f.answer)} }
+        "name": ${ldJson(faqPlainText(f.question))},
+        "acceptedAnswer": { "@type": "Answer", "text": ${ldJson(faqPlainText(f.answer))} }
       }`).join(',\n      ')}
     ]
   }
@@ -1056,7 +1078,7 @@ ${renderScripts()}
 // when this file is the program: `node scripts/generate-blog.js`, as
 // scripts/builders/blog-helpers.js runs it. (A top-level return is legal in a
 // CommonJS module.)
-module.exports = { esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
+module.exports = { faqInlineHtml, faqPlainText, esc, ldJson, cdata, safeSlug, sitePath, safeHref, printedText, markdownToHtml, wrapOrderedLists, parseFrontMatter, extractFAQs, generateBlogPost, generateBlogIndex, productSlugFromRelatedPage, intakeHref, injectMidPostCTA, midPostCtaOffset, productNameFor, productNameFromTags, sentenceCaseTopic };
 if (require.main !== module) return;
 
 // ─── Build ──────────────────────────────────
@@ -1256,7 +1278,7 @@ if (fs.existsSync(BLOG_SRC)) {
       }
 
       const faqs = extractFAQs(body);
-      const cleanBody = body.replace(/### FAQ: .+?\n\n[\s\S]*?(?=\n###|\n## |$)/g, '');
+      const cleanBody = body.replace(/### FAQ: .+?\n\n[\s\S]*?(?=\n###|\n## |\n---[ \t]*(?:\n|$)|$)/g, '');
       let bodyHtml = markdownToHtml(cleanBody);
       // Enhance first paragraph with text-lg class (matches hand-crafted posts)
       bodyHtml = bodyHtml.replace(/^<p>/, '<p class="text-lg">');
@@ -1268,7 +1290,7 @@ if (fs.existsSync(BLOG_SRC)) {
       // too, for any way the two differ.
       const wording = reviewWordingWarnings(decision.markdown, REVIEW_TEAM);
       if (!wording.some((w) => w.field === 'body' || w.field === 'FAQ')) {
-        const printed = [...printedText(bodyHtml).split('\n'), ...faqs.flatMap((f) => [f.question, f.answer])];
+        const printed = [...printedText(bodyHtml).split('\n'), ...faqs.flatMap((f) => [faqPlainText(f.question), faqPlainText(f.answer)])];
         for (const text of printed) {
           const found = text.trim() ? contentGuard.reviewClaimIn(text, REVIEW_TEAM) : null;
           if (found) wording.push({ field: 'rendered text', text: text.replace(/\s+/g, ' ').trim().slice(0, 500), wording: found });
@@ -1328,8 +1350,18 @@ const calendar = calendarEntries.calendar;
   // print on the index cards, the Related Articles cards and the RSS feed, so
   // they get the front-matter wording check, as a warning: the card prints
   // them as written (sage-server BL-07).
-  const card = (post) => {
-    for (const [key, value] of [['title', post.title], ['description', post.description]]) {
+  // A markdown post's card prints the post's own title and description (its
+  // front matter, the words on the post page), so a correction to the post
+  // reaches its index, Related and feed cards (site review 2026-12 follow-up:
+  // the calendar kept a retracted carrier superlative and "most leases require" after the posts
+  // dropped them). A hand-made page has no front matter: its calendar text stays.
+  const frontMatterBySlug = new Map(posts.map((m) => [String(m.slug), m]));
+  const card = (calendarPost) => {
+    const fm = frontMatterBySlug.get(String(calendarPost.slug));
+    const post = fm ? { ...calendarPost, title: fm.title || calendarPost.title, description: fm.description || calendarPost.description } : calendarPost;
+    // A markdown post's front matter is already checked when the post renders;
+    // only a card that prints calendar text needs this check.
+    for (const [key, value] of fm ? [] : [['title', post.title], ['description', post.description]]) {
       const found = contentGuard.reviewClaimIn(String(value === undefined || value === null ? '' : value), REVIEW_TEAM, { strict: true });
       if (found) console.log(describeWordingWarning(String(post.slug), { field: `calendar ${key}`, text: String(value).slice(0, 500), wording: found }));
     }
