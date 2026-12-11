@@ -2,8 +2,10 @@
    COMPONENTS — The Way Agency Brand
    ═══════════════════════════════════════════════ */
 
-/* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);padding:.8rem 1.8rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:2px solid transparent;border-radius:var(--border-radius);cursor:pointer;transition:all var(--transition-base);text-decoration:none;line-height:1}
+/* ── Buttons ──
+   Labels are set as written, never upper-cased: capitals are kept for the small
+   labels only (eyebrows, the carrier and footer headings) (BEN-15). */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);padding:.8rem 1.6rem;font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:.01em;border:2px solid transparent;border-radius:var(--border-radius);cursor:pointer;transition:all var(--transition-base);text-decoration:none;line-height:1}
 .btn--primary{background:var(--cyan);color:var(--navy-dark);border-color:var(--cyan)}
 .btn--primary:hover{background:var(--blue);border-color:var(--blue);color:var(--white);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .btn--outline{background:transparent;color:var(--navy);border-color:var(--navy)}
@@ -19,7 +21,7 @@
 .nav__logo{height:44px;display:flex;align-items:center}
 .nav__logo img{height:100%;width:auto}
 .nav__links{display:flex;align-items:center;gap:var(--space-xl)}
-.nav__link{font-family:var(--font-body);font-size:var(--text-sm);font-weight:500;color:var(--charcoal);text-transform:uppercase;letter-spacing:.04em;padding:var(--space-sm) 0;position:relative;transition:color var(--transition-fast)}
+.nav__link{font-family:var(--font-body);font-size:.9375rem;font-weight:500;color:var(--charcoal);padding:var(--space-sm) 0;position:relative;transition:color var(--transition-fast)}
 .nav__link:hover{color:var(--blue)}
 .nav__link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--cyan);transition:width var(--transition-base)}
 .nav__link:hover::after{width:100%}
@@ -111,6 +113,18 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero--compact .hero__title{max-width:760px}
 .hero--compact .hero__subtitle{font-size:var(--text-body);line-height:1.65;max-width:600px;margin-bottom:var(--space-xl)}
 .hero--compact .hero__eyebrow{margin-bottom:var(--space-sm)}
+/* Hero photo slot (VIS-02). Empty until photography is decided: a page gets a
+   photo only when data/hero-photos.json maps its route (how to add one:
+   scripts/lib/hero-photo.js), and a page without one prints no slot at all.
+   The build puts <div class="hero__media"><img alt width height></div> right
+   after .hero__bg. The slot is absolute and the photo covers it, so the hero
+   keeps its height and layout with or without a photo. The photo multiplies
+   into the gradient: a multiplied pixel is never lighter than the gradient under
+   it, so the white, 88% white and cyan hero text keep their contrast over any
+   photo (A11Y-11). */
+.hero:has(>.hero__media){isolation:isolate}
+.hero__media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:multiply}
+.hero__media>img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:768px){.hero{min-height:60vh}.hero__content{padding:var(--space-3xl) var(--gutter)}}
 

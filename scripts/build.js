@@ -52,6 +52,16 @@ const seoData = loadJson(path.join(DATA, 'seo.json'));
 const landingData = loadJson(path.join(DATA, 'landing-pages.json'));
 // Guides, related industries and nearby hubs (LOCAL-01, BLOG-03, TECH-01, MKT-04).
 const internalLinks = loadJson(path.join(DATA, 'internal-links.json'));
+// Hero photos by route (VIS-02): empty until photography is decided; a page with no
+// entry prints no photo slot. How to add one: scripts/lib/hero-photo.js.
+const heroPhotosData = loadJson(path.join(DATA, 'hero-photos.json'));
+{
+  const problems = require('./lib/hero-photo').heroPhotosProblems(heroPhotosData, ROOT);
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+}
 const agency = locations.agency;
 const office = locations.offices[0];
 
@@ -78,7 +88,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos: heroPhotosData.photos });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.
@@ -441,6 +451,18 @@ else console.warn('  ⚠ Review badge hidden: the Google rating is missing, has 
 // Network-optional by design: checkDeclineCopy() warns and returns no problems when
 // SAGE is unreachable, so a deploy is never blocked by a blip. The server enforces
 // the rules regardless; this is the tripwire that tells us the two sides drifted.
+// 11c. Guard: every hero photo in data/hero-photos.json reached its page (VIS-02).
+//      A key no built page has ("/personal/auto/" for /personal/auto, a typo)
+//      would otherwise build clean and never show.
+{
+  const unplaced = injectVersion.heroPhotosUnplaced();
+  if (unplaced.length) {
+    console.error('\n✗ Hero photo guard failed: data/hero-photos.json maps route(s) no built page has (use the page\'s canonical route exactly):');
+    unplaced.forEach((r) => console.error('  - ' + r));
+    process.exit(1);
+  }
+}
+
 (async () => {
   const { checkIntakeGate, checkDeclineCopy } = require('./check-intake-gate');
   const gateProblems = checkIntakeGate().concat(await checkDeclineCopy());
