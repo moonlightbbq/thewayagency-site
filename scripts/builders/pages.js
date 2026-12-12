@@ -14,6 +14,13 @@ const { flyerRedirectScript } = require('../lib/flyer-redirects');
 const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, renderIndustriesSection } = require('./internal-links');
 // Local proof modules; each renders nothing until verified data exists (LOCAL-05).
 const { renderHubTeam, renderHubCarriers, renderRatingLine, HUB_RATING_LINE_APPROVED } = require('./hub-proof');
+// Kentucky facts with their primary sources: the product pages' "If you live in
+// Kentucky" block (COPY-13, BEN-14) and the hubs' answer-first opening (AEO-08).
+const { renderProductBlock, renderHubAnswer, load: loadKyFacts } = require('../lib/ky-facts');
+// build.js passes data/ky-facts.json as ctx.kyFacts; a caller that builds one
+// page without it (tests, tools) gets the committed file.
+let _kyFactsDefault = null;
+const kyFactsOf = (ctx) => (ctx && ctx.kyFacts) || (_kyFactsDefault = _kyFactsDefault || loadKyFacts());
 // The Google rating badge: "<rating> on Google" linking to the listing, or nothing (TRUST-14).
 const { renderReviewBadge } = require('../lib/review-badge');
 // The proof strip under a hero and the review cards (BEN-04, DES-13).
@@ -680,7 +687,7 @@ ${renderScripts()}
 // ─── Product Page Template ──────────────────────
 
 function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
-  const { products, office, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews, richContent, seoData, renderNav, renderFooter, renderScripts } = ctx;
+  const { products, office, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews, richContent, seoData, renderNav, renderFooter, renderScripts, kyFacts, team } = ctx;
   const rc = richContent[product.id] || {};
   const faqs = rc.faqs || [];
   const kbFaqs = getFAQsForProduct(knowledgeBase, product.id);
@@ -731,15 +738,22 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
         ${product.common_exclusions.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : '');
 
+  // What drives the price, never an unsourced price figure (BEN-14): the old
+  // fallback printed products.json typical_cost_range ("In our experience:
+  // $X-$Y/year") with no source, date or state. tests/ky-facts.test.js keeps
+  // premium figures out of the cost copy.
   const costSection = rc.cost_narrative ? `
       <h2>What ${doesWord} ${pname} cost?</h2>
-      <p>${esc(rc.cost_narrative)}</p>` : (product.typical_cost_range ? `
+      <p>${esc(rc.cost_narrative)}</p>` : (product.cost_factors && product.cost_factors.length ? `
       <h2>What ${doesWord} ${pname} cost?</h2>
       <p>
-        In our experience: <strong>${esc(product.typical_cost_range)}</strong>.
-        ${product.cost_factors ? 'Key factors that affect your premium include: ' + esc(product.cost_factors.join(', ')) + '.' : ''}
+        Key factors that affect your premium include: ${esc(product.cost_factors.join(', '))}.
         As an independent agency, we compare the insurance companies we're appointed with and match you with the right one for your situation.
       </p>` : '');
+
+  // "If you live in Kentucky": the page's Kentucky rules, each with its source
+  // (data/ky-facts.json; '' for a page with none).
+  const kySection = renderProductBlock(kyFacts || kyFactsOf(ctx), product.url, { team });
 
   const faqSection = displayFaqs.length > 0 ? `
       <section class="faq-section" style="margin-top:var(--space-2xl);">
@@ -874,7 +888,7 @@ ${breadcrumbs.html}
     <article class="product-content">
       ${directAnswerSection}${healthHold ? `
       <p class="product-note">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
-      ${whoNeedsSection}
+      ${whoNeedsSection}${kySection}
       ${coversSection}
       ${doesntCoverSection}
       ${costSection}
@@ -1023,7 +1037,7 @@ ${crumbs.html}
 ${renderHubTrustBar(STATE_NAMES[city.state] || city.state, ctx)}
 
     <section class="section">
-      <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
+      <div class="container container--reading">${renderHubAnswer(city, city.city, kyFactsOf(ctx), { team: ctx.team })}${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
         <h2>Why ${esc(city.city)} families and businesses choose The Way Agency</h2>
 ${renderContext(city)}${renderHubCarriers(city, ctx)}
 
@@ -1157,7 +1171,7 @@ ${crumbs.html}
 ${renderHubTrustBar(stateFull, ctx)}
 
     <section class="section">
-      <div class="container container--reading">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
+      <div class="container container--reading">${renderHubAnswer(county, countyName, kyFactsOf(ctx), { team: ctx.team })}${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
         <h2>Why ${esc(countyName)} families and businesses choose The Way Agency</h2>
 ${renderContext(county)}${renderHubCarriers(county, ctx)}
 

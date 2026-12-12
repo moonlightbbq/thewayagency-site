@@ -25,11 +25,11 @@ Kentucky requires every registered motorcycle to carry at least:
 - **$50,000** per accident for bodily injury liability
 - **$25,000** per accident for property damage liability
 
-These are the same minimum liability limits required for cars. However, there is one significant difference: **Kentucky's PIP (Personal Injury Protection) requirement does not apply to motorcycles.** Motorcycles are exempt from the no-fault system that applies to auto insurance in Kentucky.
+These are the same minimum liability limits required for cars. However, there is one significant difference: **for a motorcycle, the required security is liability coverage only** ([KRS 304.39-110](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758)). PIP (Personal Injury Protection) is optional: every insurer writing motorcycle liability in Kentucky must offer it, along with uninsured and underinsured motorist coverage ([KRS 304.39-040](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30027)).
 
-This means if you are injured in a motorcycle accident, you do not have PIP to cover your medical bills regardless of fault. You are relying on the at-fault driver's liability insurance, your own health insurance, or optional medical payments coverage on your motorcycle policy.
+This means if you are injured in a motorcycle accident, you can't collect PIP unless that coverage was bought for the motorcycle or by you ([KRS 304.39-040](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30027)). Without it, you are relying on the at-fault driver's liability insurance, your own health insurance, or optional medical payments coverage on your motorcycle policy.
 
-That exemption makes certain optional coverages more important for motorcycle riders than for car drivers.
+That makes certain optional coverages more important for motorcycle riders than for car drivers.
 
 ## Coverage beyond the minimums
 
@@ -43,7 +43,7 @@ UM/UIM coverage protects you when the at-fault driver has no insurance or not en
 
 ### Medical payments coverage
 
-Since motorcycles are exempt from Kentucky's PIP requirement, medical payments coverage fills a critical gap. It pays your medical expenses after an accident regardless of who was at fault, up to the policy limit.
+Since PIP is optional on a motorcycle, medical payments coverage fills a critical gap if you don't buy it. It pays your medical expenses after an accident regardless of who was at fault, up to the policy limit.
 
 Medical payments coverage is inexpensive, typically $50 to $150 per year, and it pays on top of any health insurance you have. For a rider without PIP, this is an essential addition.
 
@@ -110,7 +110,7 @@ A $1 million umbrella policy typically costs $200 to $400 per year and covers th
 
 ### FAQ: Is motorcycle insurance required in Kentucky?
 
-Yes. Kentucky requires all registered motorcycles to carry liability insurance with minimum limits of 25/50/25 ($25,000 per person bodily injury, $50,000 per accident bodily injury, $25,000 property damage). Unlike auto insurance, PIP coverage is not required for motorcycles.
+Yes. Kentucky requires all registered motorcycles to carry liability insurance with minimum limits of 25/50/25 ($25,000 per person bodily injury, $50,000 per accident bodily injury, $25,000 property damage). Unlike auto insurance, PIP coverage is not required for motorcycles, though insurers must offer it as an option (KRS 304.39-040).
 
 ### FAQ: How much does motorcycle insurance cost in Kentucky?
 
@@ -118,7 +118,7 @@ Full coverage motorcycle insurance in Kentucky typically costs $400 to $1,200 pe
 
 ### FAQ: Do I need medical payments coverage on my motorcycle policy?
 
-It is strongly recommended. Since motorcycles are exempt from Kentucky's PIP requirement, you do not have the automatic medical coverage that car insurance provides. Medical payments coverage fills this gap by paying your medical expenses after an accident regardless of fault, and it is inexpensive to add.
+It is strongly recommended. Since PIP isn't required on a motorcycle, you don't have the automatic medical coverage that car insurance provides unless you buy PIP for the motorcycle. Medical payments coverage fills this gap by paying your medical expenses after an accident regardless of fault, and it is inexpensive to add.
 
 ---
 

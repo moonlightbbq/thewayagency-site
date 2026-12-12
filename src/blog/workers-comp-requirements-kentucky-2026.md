@@ -6,7 +6,7 @@ author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-11
 category: commercial
 tags: [workers-comp, kentucky, compliance, commercial-insurance, employers]
 status: published
@@ -18,31 +18,29 @@ Workers compensation is one of those things business owners know they probably n
 
 Kentucky law is clear on this: if you have one or more employees, you are generally required to carry [workers compensation insurance](/commercial/workers-compensation.html). That threshold is lower than many states, and it catches a lot of small businesses off guard.
 
-Under KRS Chapter 342, the requirement applies regardless of whether your employees are full-time, part-time, or seasonal. It does not matter how small your operation is. A restaurant owner with one dishwasher, a [contractor](/industries/general-contractors.html) with one laborer, a retailer with one cashier — they all need coverage.
+Under [KRS 342.630](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533), the requirement applies regardless of whether your employees are full-time, part-time, or seasonal. It does not matter how small your operation is. A restaurant owner with one dishwasher, a [contractor](/industries/general-contractors.html) with one laborer, a retailer with one cashier — they all need coverage.
 
-The law also applies to most corporate officers and LLC members who are actively involved in the business. You can elect to exclude yourself from coverage in some cases, but the default position is that you are covered.
+The law also applies to most corporate officers who are actively involved in the business. Owners work the other way: business owners, qualified partners and qualified LLC members aren't covered as employees unless they choose to be, through an endorsement on the policy ([KRS 342.012](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44523)).
 
 ## Exemptions from Kentucky workers comp requirements
 
 There are some narrow exemptions, and business owners often assume they qualify when they do not. The most common legitimate exemptions include:
 
 - **Sole proprietors with no employees.** If you truly work alone and have no one on your payroll, you are not required to carry workers comp. The moment you hire someone, you need a policy.
-- **Certain agricultural workers.** Farm labor has limited exemptions under Kentucky law, though the specifics depend on the size and nature of the operation. If you employ farm workers regularly, do not assume you are exempt without checking.
+- **Agricultural workers.** People employed in agriculture are exempt ([KRS 342.650](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51336)). If your business does other work besides farming, do not assume you are exempt without checking.
 - **Licensed real estate agents.** Independent real estate agents operating under a broker are generally exempt, provided they are truly independent contractors and not employees.
-- **Some domestic workers.** Household employees such as nannies or housekeepers may be exempt under certain conditions.
+- **Some domestic workers.** A domestic worker in a private home is exempt when the employer has fewer than two full-time domestic employees ([KRS 342.650](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51336)).
 
 A critical point: simply calling someone an independent contractor does not make them one. Kentucky, like most states, looks at the actual working relationship. If you control when, where, and how someone does their work, they are likely an employee regardless of what your contract says. Misclassifying workers to avoid workers comp obligations is one of the fastest ways to create legal and financial problems for yourself.
 
 ## Penalties for non-compliance
 
-This is where Kentucky gets serious. Operating without required workers comp coverage is a Class D felony under KRS 342.990. That is not a fine or a slap on the wrist — it is a criminal charge that can result in imprisonment.
+This is where Kentucky gets serious. An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)).
 
-Beyond criminal penalties, an uninsured employer faces:
+Beyond the fines, an uninsured employer faces:
 
 - **Personal liability for all medical expenses and lost wages.** Without a policy, there is no carrier to pay the claim. You pay out of pocket, and workplace injuries are expensive. A single back injury can generate six figures in medical bills and lost wage payments.
-- **Fines and penalties from the Kentucky Department of Workers' Claims.** The state actively investigates non-compliant employers, and the fines add up quickly.
 - **Lawsuits without the protections workers comp provides.** Workers comp is a trade-off: employees give up the right to sue in exchange for guaranteed benefits. If you do not have coverage, that trade-off disappears and the injured employee can sue you directly for the full extent of their damages, including pain and suffering.
-- **Stop-work orders.** The state can shut your operation down until you obtain coverage.
 
 The cost of a workers comp policy is almost always a fraction of what non-compliance would cost you.
 

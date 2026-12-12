@@ -4,7 +4,7 @@ slug: kentucky-auto-insurance-guide
 description: Kentucky is a choice no-fault state with unique auto insurance requirements. Learn about minimum coverage, PIP, and how to get the right protection without overpaying.
 author: The Way Agency
 date: 2026-04-01
-modified: 2026-04-01
+modified: 2026-12-11
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, kentucky, no-fault, PIP, car insurance
@@ -29,13 +29,13 @@ Most independent agents recommend carrying at least 100/300/100 limits if your b
 
 ## What makes Kentucky a "choice no-fault" state
 
-In most states, you are either in a no-fault system or a tort (at-fault) system. Kentucky lets you choose.
+In most states, you are either in a no-fault system or a tort (at-fault) system. Kentucky lets you choose. Every vehicle except a motorcycle must still carry PIP ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032), [KRS 304.39-110(3)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758)): the choice is about your right to sue.
 
-**No-fault (the default):** Your own PIP coverage pays your medical bills and lost wages after an accident, regardless of who caused it. You can only sue the other driver if your injuries meet a certain threshold (typically $1,000 in medical bills or a broken bone, disfigurement, or permanent injury).
+**No-fault (the default):** Your own PIP coverage pays your medical bills and lost wages after an accident, regardless of who caused it. You can sue for pain and suffering only once your medical expenses pass $1,000, or if the injury includes a broken bone, loss of a body part, permanent injury, permanent loss of a bodily function, permanent disfigurement or death ([KRS 304.39-060(2)(b)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
-**Tort (you opt out of no-fault):** You reject PIP and rely entirely on the at-fault driver's liability coverage. This gives you the right to sue for any injury, but you lose the guaranteed medical payment that PIP provides.
+**Tort (you reject the tort limitation):** You file the Department of Insurance form rejecting Kentucky's limits on your right to sue before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
-Most Kentucky drivers stay with the no-fault default. PIP pays your medical bills faster since you do not have to wait for a liability determination. But if you have strong health insurance and want lower premiums, rejecting PIP is an option worth discussing with your agent.
+Most Kentucky drivers stay with the no-fault default. PIP pays your medical bills faster since you do not have to wait for a liability determination. If you are thinking about rejecting the tort limitation, talk it through with your agent first: it changes who can sue you as well as what you can collect.
 
 ## Coverage beyond the minimums
 
@@ -91,11 +91,11 @@ Kentucky requires 25/50/25 liability coverage ($25,000 per person, $50,000 per a
 
 ### FAQ: What does PIP cover in Kentucky?
 
-PIP (Personal Injury Protection) covers your medical expenses, lost wages, and funeral costs after an accident, regardless of who was at fault. Kentucky's default PIP limit is $10,000, and it applies to you and your passengers.
+PIP (Personal Injury Protection) covers your medical expenses, lost wages, and funeral costs after an accident, regardless of who was at fault. Kentucky's default PIP limit is $10,000, and it applies to you and your passengers. Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (KRS 304.39-130; 2026 Ky. Acts ch. 149).
 
 ### FAQ: Can I reject PIP in Kentucky?
 
-Yes. Kentucky is a "choice no-fault" state, which means you can reject PIP coverage and opt into the tort system instead. This may lower your premium, but you lose the guaranteed medical payment benefit. Talk to your agent before making this decision.
+Not on its own. Kentucky requires PIP on every vehicle except a motorcycle (KRS 304.39-080, KRS 304.39-110). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). Talk to your agent before making this decision.
 
 ### FAQ: How much does auto insurance cost in Kentucky?
 

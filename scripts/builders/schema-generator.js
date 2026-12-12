@@ -152,6 +152,10 @@ function _buildHubNodes(html, place, kind, office) {
     '@id': `${url}#webpage`,
     url,
     ...(page.title ? { name: page.title } : {}),
+    // Only a date the page itself shows ("Updated <date>"), never the build
+    // date (AEO-08); sitemap.js reads it as the hub's lastmod.
+    ...(page.updated ? { dateModified: page.updated } : {}),
+    ...(page.updated && page.reviewedBy ? { reviewedBy: { '@type': 'Person', name: page.reviewedBy }, lastReviewed: page.updated } : {}),
     mainEntity: { '@id': `${url}#service` },
   };
   return [webPage, service];
@@ -251,7 +255,11 @@ function _readPage(html) {
     if (name && !lineCards.includes(name)) lineCards.push(name);
   }
   const hrefs = new Set([...src.matchAll(/\bhref="([^"]*)"/gi)].map((m) => m[1]));
-  return { title, h1, mainText: _text(mainHtml), lineCards, hrefs };
+  // The "Updated <date>" line the page shows (AEO-08: scripts/lib/ky-facts.js
+  // renderHubAnswer), and the reviewer it names, if any.
+  const updated = (mainHtml.match(/<time\b[^>]*\bclass="page-updated"[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"/i) || [])[1] || null;
+  const reviewedBy = _text((mainHtml.match(/<span\b[^>]*\bclass="page-reviewed-by"[^>]*>([\s\S]*?)<\/span>/i) || [])[1]) || null;
+  return { title, h1, mainText: _text(mainHtml), lineCards, hrefs, updated, reviewedBy };
 }
 
 module.exports = { createSchemaInjector, _buildHubNodes, _buildIndustryService, _readPage };

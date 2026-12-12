@@ -10,7 +10,6 @@
       "meta_description": "Home insurance protects your house, belongings, and liability. The Way Agency compares the carriers it represents to find the right coverage and price.",
       "h1": "What does home insurance cover?",
       "summary": "Covers your home's structure, personal belongings, and liability if someone is injured on your property. Required by most mortgage lenders. Does not include flood or earthquake damage.",
-      "typical_cost_range": "$1,200–$2,400/year",
       "cost_factors": [
         "home replacement cost",
         "age and roof condition",
@@ -44,7 +43,6 @@
       "meta_description": "Auto insurance with the right liability coverage for your situation. We compare the carriers we represent to find the right coverage and price.",
       "h1": "What auto insurance do you need?",
       "summary": "Covers liability for injuries and property damage you cause, plus optional collision, comprehensive, and uninsured motorist protection. Most states require minimum liability limits; we recommend much higher ones.",
-      "typical_cost_range": "$1,000–$2,800/year depending on driving record and coverage",
       "cost_factors": [
         "driving record",
         "vehicle type and age",
@@ -75,10 +73,9 @@
       "url": "/personal/renters",
       "icon": "key",
       "title_tag": "Renters Insurance | The Way Agency",
-      "meta_description": "Renters insurance protects your belongings and liability as a tenant. Affordable coverage starting around $15/month.",
+      "meta_description": "Renters insurance protects your belongings and your liability as a tenant, and pays extra living costs if a covered loss makes your rental unlivable.",
       "h1": "Do you need renters insurance?",
-      "summary": "Protects your personal belongings, provides liability coverage, and covers additional living expenses if your rental becomes unlivable. Typically $15–$30/month.",
-      "typical_cost_range": "$180–$360/year ($15–$30/month)",
+      "summary": "Protects your personal belongings, provides liability coverage, and covers additional living expenses if your rental becomes unlivable.",
       "cost_factors": [
         "coverage amount for belongings",
         "deductible",
@@ -171,10 +168,9 @@
       "url": "/personal/umbrella",
       "icon": "shield",
       "title_tag": "Umbrella Insurance | The Way Agency",
-      "meta_description": "Umbrella insurance adds extra liability protection beyond your home and auto policy limits. Policies start at $1M for around $200–$400/year.",
+      "meta_description": "Umbrella insurance adds liability protection above your home and auto policy limits, for lawsuits, legal fees and judgments those limits don't cover.",
       "h1": "What is umbrella insurance and do you need it?",
       "summary": "Adds an extra layer of liability protection above your home and auto policy limits. Covers lawsuits, legal fees, and judgments that exceed your underlying policy limits.",
-      "typical_cost_range": "$200–$500/year for $1M in coverage",
       "cost_factors": [
         "coverage amount ($1M–$5M)",
         "number of homes and vehicles",
@@ -205,7 +201,6 @@
       "meta_description": "Flood damage is not covered by standard homeowners insurance. Learn about NFIP and private flood insurance options.",
       "h1": "Is flood insurance required?",
       "summary": "Standard homeowners insurance does not cover flood damage. Separate flood policies are available through the National Flood Insurance Program (NFIP) or private carriers.",
-      "typical_cost_range": "$500–$2,500/year depending on flood zone and elevation",
       "cost_factors": [
         "FEMA flood zone designation",
         "elevation relative to base flood elevation",
@@ -236,7 +231,6 @@
       "meta_description": "Motorcycle insurance covers liability, collision, and comprehensive protection. Required by law for registered bikes in most states.",
       "h1": "What motorcycle insurance is required?",
       "summary": "Covers liability, collision, and comprehensive protection for your motorcycle. Most states require the same minimum liability limits as auto insurance.",
-      "typical_cost_range": "$300–$1,500/year depending on bike type and riding history",
       "cost_factors": [
         "motorcycle type and value",
         "riding experience",
@@ -268,7 +262,6 @@
       "meta_description": "Boat and watercraft insurance for your vessel, liability, and passengers. The Way Agency compares carriers to find the right coverage.",
       "h1": "Do you need boat insurance?",
       "summary": "Covers your watercraft, equipment, liability for injuries or property damage, and towing/salvage. Most states do not require boat insurance by law, but marinas and lenders typically do.",
-      "typical_cost_range": "$200–$1,000/year depending on boat type and value",
       "cost_factors": [
         "boat type, size, and value",
         "engine horsepower",
@@ -332,7 +325,6 @@
       "meta_description": "Classic and antique car insurance with agreed value coverage. Protect your investment with specialized policies from The Way Agency.",
       "h1": "How is classic car insurance different from regular auto insurance?",
       "summary": "Insures collector, antique, and classic vehicles at an agreed value rather than depreciated actual cash value. Typically requires limited-use mileage restrictions and enclosed storage.",
-      "typical_cost_range": "$200–$800/year for most classic vehicles",
       "cost_factors": [
         "agreed value of vehicle",
         "annual mileage limit",
@@ -363,13 +355,12 @@
       "meta_description": "Earthquake damage is not covered by homeowners insurance. Learn about earthquake coverage options and whether you need a separate policy.",
       "h1": "Do you need earthquake insurance?",
       "summary": "Standard homeowners insurance excludes earthquake damage. If you live near an active fault zone, separate earthquake policies or endorsements are available to protect your home and belongings.",
-      "typical_cost_range": "$100–$800/year",
       "cost_factors": [
         "proximity to active fault zones",
         "home construction type",
         "foundation type",
         "coverage amount",
-        "deductible (typically 5-15% of coverage)"
+        "deductible"
       ],
       "requirement": "Not required by law or lenders, but strongly recommended if you live near an active seismic zone.",
       "common_exclusions": [
@@ -391,10 +382,9 @@
       "url": "/personal/pet",
       "icon": "heart",
       "title_tag": "Pet Insurance | The Way Agency",
-      "meta_description": "Pet insurance covers veterinary costs for accidents and illness. Plans available for dogs and cats starting around $30/month.",
+      "meta_description": "Pet insurance covers veterinary costs for accidents and illness. Compare accident-only and comprehensive plans for dogs and cats.",
       "h1": "Is pet insurance worth it?",
-      "summary": "Reimburses veterinary costs for accidents, illnesses, and sometimes routine care. Helps avoid choosing between your pet's health and a surprise $3,000+ vet bill.",
-      "typical_cost_range": "$30–$80/month for dogs, $20–$50/month for cats",
+      "summary": "Reimburses veterinary costs for accidents, illnesses, and sometimes routine care. Helps you avoid choosing between your pet's health and a surprise vet bill.",
       "cost_factors": [
         "pet age and breed",
         "coverage type (accident-only vs. comprehensive)",
@@ -428,7 +418,6 @@
       "meta_description": "General liability covers bodily injury and property damage claims against your business. We set limits to match what your lease or contracts ask for.",
       "h1": "What does general liability insurance cover?",
       "summary": "Covers your business if a customer, vendor, or visitor is injured at your location, or if your work damages someone else's property. A lease or client contract may require it; send us the requirement and we match it.",
-      "typical_cost_range": "$500–$3,000/year for most small businesses",
       "cost_factors": [
         "industry and risk class",
         "annual revenue",
@@ -461,7 +450,6 @@
       "meta_description": "Commercial property insurance protects your building, equipment, inventory, and business income.",
       "h1": "What does commercial property insurance cover?",
       "summary": "Protects your business's physical assets: the building you own or lease, equipment, inventory, furniture, and business income lost during a covered event.",
-      "typical_cost_range": "$750–$5,000/year depending on property value and industry",
       "cost_factors": [
         "building value and construction type",
         "contents and equipment value",
@@ -494,7 +482,6 @@
       "meta_description": "Commercial auto insurance for business vehicles, fleets, and employees who drive for work.",
       "h1": "When do you need commercial auto insurance?",
       "summary": "Covers vehicles owned or used by your business, including company cars, trucks, vans, and fleets. Personal auto policies typically exclude vehicles used for business purposes.",
-      "typical_cost_range": "$1,200–$4,000/year per vehicle",
       "cost_factors": [
         "number and type of vehicles",
         "driver records",
@@ -526,7 +513,6 @@
       "meta_description": "Workers comp covers medical costs and lost wages for employees injured on the job. Required in most states for employers.",
       "h1": "Is workers compensation required?",
       "summary": "Covers medical expenses, rehabilitation, and lost wages for employees injured on the job. Most states require workers comp for employers with one or more employees.",
-      "typical_cost_range": "Varies by payroll and industry classification. Rates range from $0.30 to $15+ per $100 of payroll.",
       "cost_factors": [
         "industry classification code",
         "total payroll",
@@ -558,7 +544,6 @@
       "meta_description": "Cyber insurance covers data breaches, ransomware, and business interruption from cyber attacks. Essential for businesses handling customer data.",
       "h1": "Does your business need cyber insurance?",
       "summary": "Covers costs from data breaches, ransomware attacks, and cyber extortion: forensic investigation, customer notification, credit monitoring, legal defense, regulatory fines, and business income lost during an attack.",
-      "typical_cost_range": "$500–$5,000/year for most small businesses",
       "cost_factors": [
         "industry and data sensitivity",
         "annual revenue",
@@ -590,7 +575,6 @@
       "meta_description": "Surety bonds guarantee your contractual obligations. Required for contractors, notaries, and licensed professionals in most states.",
       "h1": "What is a surety bond and when do you need one?",
       "summary": "A three-party guarantee: the bonding company guarantees to a project owner (obligee) that your business (principal) will fulfill contractual obligations. If you don't, the bond pays the claim.",
-      "typical_cost_range": "1%–15% of the bond amount, depending on credit and bond type",
       "cost_factors": [
         "bond type and amount",
         "personal and business credit",
@@ -619,7 +603,6 @@
       "meta_description": "Builders risk insurance covers buildings and materials during construction. Essential for contractors and property owners.",
       "h1": "What is builders risk insurance?",
       "summary": "Covers a building under construction, renovation, or addition (including the structure, materials, and equipment on site) against fire, wind, theft, and other covered perils during the construction period.",
-      "typical_cost_range": "1%–4% of the total project cost",
       "cost_factors": [
         "total project value",
         "construction type",
@@ -652,7 +635,6 @@
       "meta_description": "Special event insurance covers liability, cancellation, and property damage for weddings, festivals, and corporate events.",
       "h1": "Do you need insurance for your event?",
       "summary": "Provides liability coverage and optional cancellation protection for one-time events: weddings, festivals, corporate events, fundraisers, and community gatherings. Your venue may ask for proof of event insurance.",
-      "typical_cost_range": "$75–$500 per event depending on size and type",
       "cost_factors": [
         "number of attendees",
         "event type",
@@ -683,7 +665,6 @@
       "meta_description": "Professional liability (E&O) insurance protects against claims of mistakes, negligence, or failure to perform professional services.",
       "h1": "What is professional liability insurance?",
       "summary": "Also called Errors & Omissions (E&O) insurance. Covers claims that your professional advice, services, or work product caused a client financial harm due to mistakes, negligence, or failure to deliver.",
-      "typical_cost_range": "$500–$3,000/year for most professionals",
       "cost_factors": [
         "profession and specialty",
         "annual revenue",
