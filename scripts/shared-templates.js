@@ -234,24 +234,69 @@ ${renderServiceAreasColumn()}
   </footer>`;
 }
 
-function renderHead_GTM() {
-  // GTM head snippet + Microsoft Clarity — goes in <head> before </head>
-  return `
-  <!-- Google Tag Manager -->
+// The inline script that gives every page its analytics context (lead-measurement
+// 3.3.3). It MUST come before the GTM snippet: the Google tag fires on gtm.init,
+// and the page_* push has no event key, so it has to be in the dataLayer by then.
+// Values are JSON-encoded with "<" escaped; the push carries no identity, only
+// the page's own type, line and market.
+const CTX_ENUM_LINES = ['personal', 'commercial', 'life', 'health'];
+const CTX_ENUM_MARKETS = ['owensboro', 'mt-washington', 'ky-other', 'in', 'tn', 'oh'];
+function jsLiteral(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+function renderPageContextScript(pageCtx, env) {
+  const e = env || {};
+  const parts = ['window.dataLayer=window.dataLayer||[];'];
+  if (e.preview) parts.push('window.TWA_ENV="preview";');
+  if (e.ga4CookieSuffix) parts.push(`window.TWA_GA4_COOKIE_SUFFIX=${jsLiteral(e.ga4CookieSuffix)};`);
+  if (pageCtx && pageCtx.page_type === 'quote_form') {
+    // /intake/: the line and market come from the hand-off URL, validated against
+    // the enums. Only these two keys are ever read: never a name, email or phone.
+    parts.push(`(function(){var q=new URLSearchParams(location.search),L=${jsLiteral(CTX_ENUM_LINES)},M=${jsLiteral(CTX_ENUM_MARKETS)};`
+      + 'window.TWA_PAGE_CTX={page_type:"quote_form",page_line:L.indexOf(q.get("line"))>-1?q.get("line"):"general",'
+      + 'page_market:M.indexOf(q.get("market"))>-1?q.get("market"):"none"};})();');
+  } else if (pageCtx) {
+    parts.push(`window.TWA_PAGE_CTX=${jsLiteral({ page_type: pageCtx.page_type, page_line: pageCtx.page_line, page_market: pageCtx.page_market })};`);
+  }
+  if (pageCtx) {
+    parts.push('(function(c){try{if(c.page_market!=="none"&&!sessionStorage.getItem("twa_mkt"))sessionStorage.setItem("twa_mkt",c.page_market)}catch(e){}'
+      + 'dataLayer.push({page_type:c.page_type,page_line:c.page_line,page_market:c.page_market})})(window.TWA_PAGE_CTX);');
+  }
+  return `  <script>${parts.join('\n  ')}</script>`;
+}
+
+// env = scripts/lib/build-env.js buildEnv(). Production (no env): the context
+// script, then GTM, then Clarity. Preview build: GTM only through its
+// "Preview builds" environment query string (none set: no GTM at all), never Clarity.
+function renderHead_GTM({ pageCtx, env, clarity = true } = {}) {
+  const e = env || {};
+  const out = [''];
+  if (pageCtx || e.preview || e.ga4CookieSuffix) out.push(renderPageContextScript(pageCtx, e));
+  if (!e.preview || e.gtmEnvQs) {
+    const qs = e.preview ? e.gtmEnvQs : '';
+    out.push(`  <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl${qs ? `+${jsLiteral(qs)}` : ''};f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-MCQG9SN3');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","w1trotz02p");</script>`;
+  <!-- End Google Tag Manager -->`);
+  }
+  if (clarity && !e.preview) {
+    out.push(`  <!-- Microsoft Clarity -->
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","w1trotz02p");</script>`);
+  }
+  return out.join('\n');
 }
 
-function renderBody_GTM() {
-  // GTM noscript — goes immediately after <body>
+function renderBody_GTM({ env } = {}) {
+  // GTM noscript — goes immediately after <body>. A preview build with no GTM
+  // environment loads no GTM, so it has no noscript frame either.
+  const e = env || {};
+  if (e.preview && !e.gtmEnvQs) return '';
+  const qs = e.preview ? e.gtmEnvQs.replace(/&/g, '&amp;') : '';
   return `  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCQG9SN3"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCQG9SN3${qs}"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->`;
 }
@@ -261,4 +306,4 @@ function renderScripts() {
   <script src="/src/js/app.js" defer></script>`;
 }
 
-module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER };
+module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderPageContextScript, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER };

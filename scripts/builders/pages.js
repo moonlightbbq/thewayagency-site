@@ -27,6 +27,7 @@ const { renderProofStrip, renderReviewGrid } = require('../lib/proof');
 const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety');
 // The call + text pair every CTA group ends with (VIS-15, UX-01).
 const { renderContactPair, renderContactActions } = require('../shared-templates');
+const { marketFor } = require('../lib/page-context');
 
 // Health line pages (/health/ and /health/*, Medicare included) keep their
 // pre-batch hero AND closing CTA band until the licensed health signer acts on
@@ -975,7 +976,7 @@ ${faqs.map(f => `      {
   }
   </script>` : '';
 
-  const cityFormHtml = renderInlineForm(city.slug, { city: city.city, state: city.state })
+  const cityFormHtml = renderInlineForm(city.slug, { city: city.city, state: city.state, market: marketFor(city.state, city.county) })
     .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(city.city)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 
@@ -1120,7 +1121,7 @@ ${faqs.map(f => `      {
   const defaultTitle = `Insurance in ${countyName}, ${stateAbbr} | The Way Agency`;
   const defaultDescription = `Insurance agency serving ${countyName}, ${stateAbbr}. Home, auto, commercial, farm, and life insurance.`;
 
-  const countyFormHtml = renderInlineForm(county.slug, { county: countyName, state: stateAbbr })
+  const countyFormHtml = renderInlineForm(county.slug, { county: countyName, state: stateAbbr, market: marketFor(stateAbbr, countyName) })
     .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(countyName)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 

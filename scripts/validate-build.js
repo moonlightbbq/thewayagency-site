@@ -965,6 +965,46 @@ if (fs.existsSync(redirectsPath)) {
   if (problems.length === 0) pass(`lastmod: ${entries.filter((e) => e.lastmodSource === 'manifest').length} pages dated from data/lastmod.json, ${entries.filter((e) => e.lastmodSource === 'page').length} from the page itself`);
 }
 
+// 17. Page context (lead-measurement 3.3.3, 4.3): on every built page that loads
+// GTM, the context script comes BEFORE gtm.js (the Google tag fires on gtm.init and
+// reads the page_* push); a literal context parses and uses only the Appendix A
+// enums; and a production build contains no TWA_ENV (that is what puts test_mode on
+// a form post). Separate from section 10's privacy checks.
+{
+  const { PAGE_TYPES, LINES, MARKETS } = require('./lib/page-context');
+  let env = 'production';
+  try { env = JSON.parse(fs.readFileSync(path.join(BUILD, 'version.json'), 'utf8')).env || 'production'; } catch (e) { /* older build: production */ }
+  const problems = [];
+  let withGtm = 0, literal = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    if (rel.startsWith('src/')) continue;
+    const h = fs.readFileSync(file, 'utf8');
+    const gtmAt = h.indexOf('googletagmanager.com/gtm.js');
+    const ctxAt = h.indexOf('TWA_PAGE_CTX');
+    if (gtmAt !== -1) {
+      withGtm++;
+      if (ctxAt === -1) problems.push(`${rel}: loads GTM with no page context`);
+      else if (ctxAt > gtmAt) problems.push(`${rel}: the page context comes after the GTM snippet`);
+    }
+    const lit = h.match(/window\.TWA_PAGE_CTX=(\{"[^;]*?\});/);
+    if (lit) {
+      literal++;
+      let c = null;
+      try { c = JSON.parse(lit[1]); } catch (e) { problems.push(`${rel}: the page context is not valid JSON`); }
+      if (c && (!PAGE_TYPES.includes(c.page_type) || !LINES.includes(c.page_line) || !MARKETS.includes(c.page_market))) {
+        problems.push(`${rel}: the page context is outside the enums (${lit[1].slice(0, 120)})`);
+      }
+    }
+    if (env === 'production' && h.includes('window.TWA_ENV=')) problems.push(`${rel}: a production build carries TWA_ENV`);
+    if (env === 'production' && /gtm_(auth|preview|cookies_win)=/.test(h)) problems.push(`${rel}: a production build carries a GTM environment`);
+    if (/^(portal|partner)\/index\.html$|^login\.html$/.test(rel) && ctxAt !== -1) problems.push(`${rel}: a token or sign-in page carries the page context`);
+  }
+  for (const p of problems.slice(0, 40)) error(`Page context: ${p}`);
+  if (problems.length > 40) error(`Page context: ... and ${problems.length - 40} more`);
+  if (problems.length === 0) pass(`Page context: ${withGtm} GTM pages carry it before gtm.js (${literal} literal, all in the enums); ${env} build`);
+}
+
 // Summary
 console.log(`\n${errors === 0 ? '✅' : '❌'} Validation complete: ${errors} errors, ${warnings} warnings, ${htmlFiles.length} pages checked`);
 process.exit(errors > 0 ? 1 : 0);

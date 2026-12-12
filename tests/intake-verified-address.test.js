@@ -126,7 +126,8 @@ async function step3(w, values = {}) {
   await w.nextStep(3);
   return { advanced: !$(w, 'step-4').classList.contains('hidden'), error: $(w, 'step3-error').textContent };
 }
-const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && e[0] === 'event').map((e) => [e[1], JSON.parse(JSON.stringify(e[2] || {}))]);
+// trackIntake() pushes {event, event_category:'intake', ...params} to the dataLayer (lead-measurement 3.3.9).
+const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && !Array.isArray(e) && e.event_category === 'intake').map((e) => { const { event, ...params } = JSON.parse(JSON.stringify(e)); return [event, params]; });
 const plain = (o) => JSON.parse(JSON.stringify(o));
 
 describe('every visitor gets the new step 3 (the A/B is concluded)', () => {

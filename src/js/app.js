@@ -1732,6 +1732,9 @@
       var botText = '';
       var botEl = null;
       var actionData = null;
+      // SAGE's id for the lead a connect_agent hand-off created: only a lead
+      // SAGE stored carries one (lead-measurement 3.3.8).
+      var leadSubmissionId = '';
 
       // BL-26: contact details travel with a Turnstile token (see above).
       var cfToken = '';
@@ -1761,7 +1764,9 @@
             _tracking: getTrackingIds(),
             attribution: getAttribution(),
             referrer: document.referrer || 'direct',
-            cfToken: cfToken || undefined
+            cfToken: cfToken || undefined,
+            // A preview build's chat never creates a real lead (CONV-11).
+            test_mode: window.TWA_ENV === 'preview' ? true : undefined
           })
         });
 
@@ -1805,6 +1810,7 @@
                 if (chunk.action === 'connect_agent' && chunk.data) {
                   // The reference marks a lead SAGE created (see addConfirmationCard).
                   actionData = Object.assign({}, chunk.data, { reference: chunk.reference || '' });
+                  leadSubmissionId = chunk.submissionId || '';
                   track('chatbot_agent_suggested', { category: 'engagement', agent: chunk.data.agent || '' });
                 }
               }
@@ -1824,6 +1830,7 @@
             if (lastChunk.done) noteVerified(lastChunk);
             if (lastChunk.done && lastChunk.action === 'connect_agent' && lastChunk.data) {
               actionData = Object.assign({}, lastChunk.data, { reference: lastChunk.reference || '' });
+              leadSubmissionId = lastChunk.submissionId || '';
               track('chatbot_agent_suggested', { category: 'engagement', agent: lastChunk.data.agent || '' });
             }
           } catch(pe2) {}
@@ -1842,6 +1849,15 @@
 
         if (actionData) {
           addConfirmationCard(actionData);
+          // The browser's success event, once per lead, after SAGE answered with
+          // a stored lead. A restored card (a page load) never reaches here.
+          if (leadSubmissionId && window.TWA && window.TWA.pushLeadEvent) {
+            window.TWA.pushLeadEvent('lead_submit_success', {
+              lead_id: leadSubmissionId,
+              form_type: 'chat',
+              line_of_business: ({ auto: 'personal', home: 'personal', renters: 'personal', commercial: 'commercial', life: 'life', health: 'health' })[detectProduct()] || 'unknown'
+            });
+          }
         }
 
       } catch(err) {

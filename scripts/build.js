@@ -76,6 +76,7 @@ for (const file of ['content-personal.json', 'content-commercial.json', 'content
 
 // ─── Shared Templates ───────────────────────────
 const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM } = require('./shared-templates');
+const { buildEnv } = require('./lib/build-env');
 const { googleRating } = require('./lib/review-badge');
 // The Google rating, or null when it is missing, has no listing URL or is more
 // than 30 days old: then no badge renders anywhere (TRUST-14).
@@ -88,7 +89,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos: heroPhotosData.photos });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, env: buildEnv(), heroPhotos: heroPhotosData.photos });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.
@@ -108,6 +109,7 @@ assets.writeVersionJson(BUILD, {
   commit: gitInfo.commit,
   branch: gitInfo.branch,
   builtAt: buildDate,
+  env: buildEnv().preview ? 'preview' : 'production',
 });
 
 // 2. Copy static assets

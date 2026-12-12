@@ -10,6 +10,7 @@ const { renderContactPair, CONTACT_PAIR_MARKER } = require('../shared-templates'
 const { renderProofMarkers } = require('../lib/proof');
 const { applyHeadAssets } = require('../lib/head-assets');
 const { applyHeroPhoto, heroPhotosUnplaced } = require('../lib/hero-photo');
+const { pageContextFor } = require('../lib/page-context');
 
 // Pages that load no third-party tags (TRUST-08). /portal/?t= and
 // /partner/?token= carry bearer tokens in the URL, and GA4, Clarity and the
@@ -118,7 +119,7 @@ function injectNavContact(html, outputPath) {
   return html.slice(0, pos) + NAV_CONTACT_HTML + html.slice(pos);
 }
 
-function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos }) {
+function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licensedStates, office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, heroPhotos, env }) {
   const versionMeta = `<meta name="build-version" content="${buildVersion}">`;
   const versionComment = `<!-- build: ${buildVersion} | ${gitInfo.branch} | ${buildDate} -->`;
   const versionFooter = `<!-- build: ${buildVersion} -->`;
@@ -198,9 +199,17 @@ function createInjectVersion({ buildVersion, gitInfo, buildDate, reviews, licens
     // A page that writes a person's name into its text from the URL fragment opts out
     // with <meta name="twa-analytics" content="none">: GTM's Clarity session replay
     // records page text and GA records document.title.
-    if (!isNoTagPage(outputPath) && !html.includes('gtm.js') && !/<meta name="twa-analytics" content="none">/.test(html)) {
-      html = html.replace('</head>', renderHead_GTM() + '\n</head>');
-      html = html.replace(/<body[^>]*>/, '$&\n' + renderBody_GTM());
+    // A page that already carries the head (the generated blog templates, which
+    // pass their own page context) has gtm.js, or on a preview build with no GTM
+    // environment, the context script alone.
+    if (!isNoTagPage(outputPath) && !html.includes('gtm.js') && !html.includes('TWA_PAGE_CTX') && !/<meta name="twa-analytics" content="none">/.test(html)) {
+      // The page's own address names its context: its canonical link, else the
+      // output path (lead-measurement 3.3.4). A page that is neither gets 'other'.
+      const canon = (html.match(/<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)">/) || [])[1];
+      const pageCtx = pageContextFor(canon || outputPath || '/page-without-an-address');
+      html = html.replace('</head>', renderHead_GTM({ pageCtx, env }) + '\n</head>');
+      const body = renderBody_GTM({ env });
+      if (body) html = html.replace(/<body[^>]*>/, '$&\n' + body);
     }
     return html;
   }

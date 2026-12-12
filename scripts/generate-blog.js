@@ -314,6 +314,10 @@ const agency = locations.agency;
 // The Google rating or null (stale, missing or no listing URL): TRUST-14.
 const _reviews = require('./lib/review-badge').googleRating(agency);
 const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderContactPair } = require('./shared-templates');
+const { pageContextFor } = require('./lib/page-context');
+const { buildEnv } = require('./lib/build-env');
+// Preview builds: GTM environment, no Clarity, TWA_ENV (lead-measurement 3.3.2). Read once.
+const BUILD_ENV = buildEnv();
 function renderFooter() { return _renderFooter(office, _reviews); }
 const { isHealthHeldPost } = require('./lib/health-hold');
 // data/content-taxonomy.json clusters: a post's category when nothing else names one.
@@ -735,10 +739,10 @@ function generateBlogPost(meta, bodyHtml, faqs, { team = [], photos = {}, calend
   <script type="application/ld+json">
   ${ldJson(articleLd, 2).replace(/\n/g, '\n  ')}
   </script>${faqSchema}
-${renderHead_GTM()}
+${renderHead_GTM({ pageCtx: pageContextFor('/blog/' + slug, { post: { slug, category, market: meta.market } }), env: BUILD_ENV })}
 </head>
 <body>
-${renderBody_GTM()}
+${renderBody_GTM({ env: BUILD_ENV })}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
   <main id="main">
@@ -933,10 +937,10 @@ function generateBlogIndex(entries, { featured = [] } = {}) {
     "publisher": ${ldJson(orgRef())}
   }
   </script>
-${renderHead_GTM()}
+${renderHead_GTM({ pageCtx: pageContextFor('/blog/'), env: BUILD_ENV })}
 </head>
 <body>
-${renderBody_GTM()}
+${renderBody_GTM({ env: BUILD_ENV })}
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
   <main id="main">
