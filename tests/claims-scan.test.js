@@ -463,7 +463,7 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
     const m = ctx.team.team.find((x) => x.slug === reviewer);
     if (!m || !on || !ref) return html;
     const line = kind === 'hub'
-      ? `Reviewed by <span class="page-reviewed-by">${escHtml(m.name)}</span>, ${escHtml(m.title)}</p>`
+      ? `Reviewed by <span class="page-reviewed-by" data-reviewed-on="${on}">${escHtml(m.name)}</span>, ${escHtml(m.title)}</p>`
       : ` Reviewed by ${escHtml(m.name)}, ${escHtml(m.title)}, on <time datetime="${on}">${longDate(on)}</time>.</p>`;
     return html.replace(line, '</p>');
   };

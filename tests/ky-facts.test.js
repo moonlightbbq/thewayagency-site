@@ -68,10 +68,19 @@ describe('data/ky-facts.json', () => {
     }
   });
 
-  test('licensed review: a reviewer is recorded only with the date and the sign-off record', () => {
-    // When a licensed P&C agent signs, set all three together; the validator then requires a team slug and a past date.
-    const r = data.review;
-    assert.ok((r.reviewer === null && r.reviewed_on === null && r.signoff_ref === null) || (r.reviewer && r.reviewed_on && r.signoff_ref));
+  test('licensed review: the recorded sign-off covers exactly this wording', () => {
+    // Changing a rule, a note, a hub answer or a table row (or who signed)
+    // fails here on purpose: get a new review, record it in review.* and the
+    // hubs' answer_first, then update SIGNED.
+    const SIGNED = {
+      review: { reviewer: 'kelly-mccallister', reviewed_on: '2026-12-11', signoff_ref: 'https://github.com/moonlightbbq/thewayagency-site/pull/148#issuecomment-7660706723' },
+      sha256: 'b63d825c7e0480915629edc56eb5a4a0c766fd551a9d40ea2664fb2bcae204d3',
+    };
+    const hubs = PRIORITY_HUBS.map((slug) => landingData.cities.find((c) => c.slug === slug).answer_first);
+    assert.deepEqual(data.review, SIGNED.review);
+    for (const a of hubs) assert.deepEqual({ reviewer: a.reviewed_by, reviewed_on: a.reviewed_on, signoff_ref: a.signoff_ref }, SIGNED.review);
+    const signed = { sources: data.sources, facts: data.facts, pages: data.pages, hub_rules: data.hub_rules, hubs: hubs.map((a) => ({ answer: a.answer, rows: a.rows })) };
+    assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(signed)).digest('hex'), SIGNED.sha256, 'the reviewed wording changed: it needs a new licensed review');
   });
 });
 
@@ -249,7 +258,7 @@ describe('renderHubAnswer', () => {
     assert.match(html, /href="https:\/\/msc\.fema\.gov\/portal\/home"/);
     const signer = team.team.find((m) => m.slug === owensboro.answer_first.reviewed_by);
     assert.equal(html.includes('Reviewed by'), Boolean(signer));
-    if (signer) assert.ok(html.includes(`Reviewed by <span class="page-reviewed-by">${signer.name}</span>, ${signer.title}</p>`));
+    if (signer) assert.ok(html.includes(`Reviewed by <span class="page-reviewed-by" data-reviewed-on="${owensboro.answer_first.reviewed_on}">${signer.name}</span>, ${signer.title}</p>`));
   });
   test('the table labels a federal rule as federal, never as a Kentucky rule', () => {
     const html = ky.renderHubAnswer(owensboro, owensboro.city, data, { team });
@@ -291,7 +300,7 @@ describe('renderHubAnswer', () => {
     h.answer_first.signoff_ref = null;
     assert.doesNotMatch(ky.renderHubAnswer(h, h.city, data, { team }), /Reviewed by/);
     h.answer_first.signoff_ref = 'PR comment';
-    assert.match(ky.renderHubAnswer(h, h.city, data, { team }), /Reviewed by <span class="page-reviewed-by">/);
+    assert.match(ky.renderHubAnswer(h, h.city, data, { team }), /Reviewed by <span class="page-reviewed-by" data-reviewed-on="2026-12-01">/);
   });
   test('an unknown rule id is skipped, never a TypeError', () => {
     const h = clone(owensboro);
@@ -323,8 +332,19 @@ describe('dates reach the WebPage markup and the sitemap', () => {
     assert.equal(without.dateModified, undefined);
   });
   test('a shown reviewer becomes reviewedBy', () => {
-    const [n] = _buildHubNodes(page('<p>Updated <time class="page-updated" datetime="2026-12-09">x</time> Reviewed by <span class="page-reviewed-by">A Person</span></p>'), place, 'city', office);
+    const [n] = _buildHubNodes(page('<p>Updated <time class="page-updated" datetime="2026-12-09">x</time> Reviewed by <span class="page-reviewed-by" data-reviewed-on="2026-12-01">A Person</span></p>'), place, 'city', office);
     assert.deepEqual(n.reviewedBy, { '@type': 'Person', name: 'A Person' });
+    assert.equal(n.lastReviewed, '2026-12-01', 'the review date, not the Updated date');
+    const [undated] = _buildHubNodes(page('<p>Updated <time class="page-updated" datetime="2026-12-09">x</time> Reviewed by <span class="page-reviewed-by">A Person</span></p>'), place, 'city', office);
+    assert.equal(undated.lastReviewed, undefined);
+    assert.equal(undated.reviewedBy, undefined);
+  });
+  test('a built hub publishes its recorded review date', () => {
+    for (const slug of PRIORITY_HUBS) {
+      const a = landingData.cities.find((c) => c.slug === slug).answer_first;
+      const html = fs.readFileSync(path.join(ROOT, 'build', 'insurance', `${slug}.html`), 'utf8');
+      assert.equal((html.match(/"lastReviewed":\s*"([^"]+)"/) || [])[1], a.reviewed_on, slug);
+    }
   });
   test('sitemap pageFacts reads a WebPage dateModified, and an Article date wins', () => {
     const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;

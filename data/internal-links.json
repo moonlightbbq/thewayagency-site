@@ -119,8 +119,10 @@
     "shepherdsville-ky": "Shepherdsville and Bullitt County"
   },
   "blocked_guides": {
+    "commercial-insurance-checklist-new-business": "unsourced general liability and workers' comp price figures",
+    "kentucky-auto-insurance-guide": "unsourced auto and umbrella price figures",
     "workers-comp-kentucky": "BLOG-05: retired into workers-comp-requirements-kentucky-2026",
-    "insurance-checklist-hvac-contractors": "BLOG-02: KRS 198B.668 correction not yet live",
+    "insurance-checklist-hvac-contractors": "not yet reviewed for linking: price figures (the KRS 198B.668 correction is live)",
     "insurance-guide-electrical-contractors": "BLOG-02 correction; folds into /industries/electrical-contractors (CONT-04)",
     "mt-washington-business-insurance": "unsourced $500 to $3,000 general liability price range",
     "mt-washington-home-insurance": "unsourced $1,100 to $2,200 range",

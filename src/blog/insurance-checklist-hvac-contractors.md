@@ -4,7 +4,7 @@ slug: insurance-checklist-hvac-contractors
 description: HVAC contractors in Kentucky face unique risks from equipment damage to worker injuries on rooftops. Here's the coverage you need and what general contractors require.
 author: The Way Agency
 date: 2026-05-27
-modified: 2026-05-27
+modified: 2026-12-12
 reading_time: 7 min read
 related_page: /commercial/general-liability.html
 tags: HVAC insurance, contractor insurance, commercial insurance, kentucky, workers comp
@@ -154,7 +154,7 @@ As an independent agency, we work with carriers that specialize in contractor in
 
 ### FAQ: Does Kentucky require HVAC contractors to carry insurance?
 
-Kentucky requires workers compensation for any employer with one or more employees. General liability and commercial auto are not legally required by the state, but general contractors, commercial clients and some residential customers often ask for proof of insurance before you can work on their projects. In practice, you cannot operate a competitive HVAC business without it.
+Yes. To hold a Kentucky HVAC license, a contractor must carry at least $500,000 of general liability insurance and $300,000 of property damage insurance ([KRS 198B.668](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46948)). Kentucky also requires workers compensation for an employer with one or more employees, and liability coverage on every registered vehicle. General contractors, commercial clients and some residential customers often ask for proof of insurance too before you can work on their projects.
 
 ### FAQ: How much does HVAC contractor insurance cost in Kentucky?
 

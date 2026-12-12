@@ -190,7 +190,7 @@ function renderHubAnswer(place, placeName, data, { team = null } = {}) {
   if (!a || !a.answer) return '';
   const where = `landing-pages.json ${place.slug} answer_first`;
   const rev = reviewer({ reviewer: a.reviewed_by, reviewed_on: a.reviewed_on, signoff_ref: a.signoff_ref }, team);
-  const reviewed = rev ? ` <span class="hub-answer__sep" aria-hidden="true">·</span> Reviewed by <span class="page-reviewed-by">${esc(rev.name)}</span>${rev.title ? `, ${esc(rev.title)}` : ''}` : '';
+  const reviewed = rev ? ` <span class="hub-answer__sep" aria-hidden="true">·</span> Reviewed by <span class="page-reviewed-by" data-reviewed-on="${esc(rev.on)}">${esc(rev.name)}</span>${rev.title ? `, ${esc(rev.title)}` : ''}` : '';
   // An unknown rule id is skipped, never a TypeError (validate() reports it).
   const hubRules = (data && data.hub_rules) || {};
   const rows = (Array.isArray(a.rows) ? a.rows : []).filter((r) => r && hubRules[r.rule]);
@@ -247,7 +247,7 @@ function checkReview(where, reviewerSlug, reviewedOn, signoff, ctx, report) {
   if (Boolean(reviewerSlug) !== Boolean(reviewedOn)) report.error(`${where}: reviewer and reviewed date are set together or not at all`);
   if (reviewerSlug && !ctx.teamSlugs.has(reviewerSlug)) report.error(`${where}: reviewer "${reviewerSlug}" is not a data/team.json slug`);
   if (reviewedOn && (!isRealDate(reviewedOn) || reviewedOn > ctx.today)) report.error(`${where}: reviewed date "${reviewedOn}" is not a past YYYY-MM-DD date`);
-  if (reviewerSlug && !signoff) report.error(`${where}: a reviewer needs signoff_ref (the written approval: PR comment URL or email date)`);
+  if (reviewerSlug && !signoff) report.error(`${where}: a reviewer needs signoff_ref (the record of the approval: a PR comment URL or email date)`);
 }
 
 /**

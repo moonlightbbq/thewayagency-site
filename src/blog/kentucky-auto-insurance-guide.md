@@ -16,7 +16,7 @@ If you drive in Kentucky, here is what you need to know about your coverage, you
 
 ## Kentucky's minimum auto insurance requirements
 
-Kentucky law requires every registered vehicle to carry at least:
+Kentucky law requires every registered vehicle to carry at least the following (a motorcycle needs the liability coverage only):
 
 - **$25,000** per person for bodily injury
 - **$50,000** per accident for bodily injury
