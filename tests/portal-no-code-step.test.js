@@ -87,6 +87,11 @@ describe('the contact step asks for the phone and email, and for nothing else', 
     assert.ok(w.document.getElementById(id), `${id} rendered`);
     await sleep(120);  // the page attaches the phone mask 50 ms after rendering the step
   }
+  /** Wait for a condition on the page (never a fixed delay), then require it. */
+  async function until(cond, what) {
+    for (let i = 0; i < 200 && !cond(); i++) await sleep(10);
+    assert.ok(cond(), what);
+  }
   function set(w, id, value) {
     const el = w.document.getElementById(id);
     el.value = value;
@@ -127,7 +132,7 @@ describe('the contact step asks for the phone and email, and for nothing else', 
       assert.match(review, /zz\.nocode@example\.com/);
       assert.doesNotMatch(review, /verified/i, 'the review claims no verification');
       click(d, '#submit-btn');
-      await sleep(50);
+      await until(() => /Thank You!/.test(d.getElementById('root').textContent), 'the submit finished and the thank-you shows');
       const submit = calls.filter((c) => c.method === 'POST' && /\/api\/portal\/tok-nocode$/.test(c.url));
       assert.equal(submit.length, 1);
       assert.deepEqual(submit[0].body, {
@@ -135,7 +140,6 @@ describe('the contact step asks for the phone and email, and for nothing else', 
         form_data: {},
       });
       assert.deepEqual(calls.filter((c) => ROUTE.test(c.url)), [], 'neither retired route was called');
-      assert.match(d.getElementById('root').textContent, /Thank You!/);
     } finally { w.close(); }
   });
 
@@ -155,7 +159,6 @@ describe('the contact step asks for the phone and email, and for nothing else', 
       await ready(w, 'f_phone');
       set(w, 'f_phone', '(270) 555-0142');
       set(w, 'f_email', 'zz.nocode@example.com');
-      await sleep(30);
       const root = d.getElementById('root');
       assert.doesNotMatch(root.textContent, /\d{6}|\bcode\b/i);
       assert.equal(d.getElementById('status-phone').textContent, '');
@@ -165,7 +168,7 @@ describe('the contact step asks for the phone and email, and for nothing else', 
       click(d, '[data-action="next-step"]');
       await ready(w, 'submit-btn');
       click(d, '#submit-btn');
-      await sleep(50);
+      await until(() => d.querySelector('.toast'), 'the failed submit raised its message');
       assert.equal(d.querySelector('.toast').textContent, 'Connection error \u2014 please try again');
       assert.doesNotMatch(root.textContent, /\d{6}|\bcode\b/i);
       assert.equal(d.getElementById('submit-btn').disabled, false, 'the visitor can submit again');
@@ -173,7 +176,11 @@ describe('the contact step asks for the phone and email, and for nothing else', 
     } finally { w.close(); }
   });
 
-  test('a mistyped email gets the field message when the visitor leaves the box; it clears once fixed', async () => {
+  // The email format message came only from the removed step's Verify click, so
+  // it went with the step: the contact step says nothing about the email box,
+  // and Continue does not wait on it (the address is saved as typed, as the
+  // autosave always did).
+  test('the email box shows no message, mid-typing or on leaving it, and Continue goes on', async () => {
     const { w, d } = loadPortal(CONTACT);
     try {
       await ready(w, 'f_phone');
@@ -183,9 +190,12 @@ describe('the contact step asks for the phone and email, and for nothing else', 
       set(w, 'f_email', 'zz.nocode@example');
       assert.equal(status.textContent, '', 'no message mid-typing');
       el.blur();
-      assert.equal(status.textContent, 'Enter a valid email address');
-      set(w, 'f_email', 'zz.nocode@example.com');
-      assert.equal(status.textContent, '');
+      assert.equal(status.textContent, '', 'no message on leaving the box');
+      assert.equal(status.className, 'field-status');
+      assert.equal(el.classList.contains('invalid'), false);
+      click(d, '[data-action="next-step"]');
+      await ready(w, 'f_firstName');
+      assert.equal(w.eval('STEP'), 1);
     } finally { w.close(); }
   });
 

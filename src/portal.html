@@ -1138,15 +1138,6 @@ function checkContactPhone(el, leaving) {
   if (value && !isValidPhone(value) && (leaving || nanpDigits(value).length > 10)) showPhoneError(el);
   else if (status.classList.contains('error') && status.textContent === PHONE_MSG) setFieldStatus('phone', '', '');
 }
-// On the contact step: the field check's email message once the visitor leaves
-// the box; cleared when the address passes. It does not hold Continue.
-function checkContactEmail(el, leaving) {
-  const status = document.getElementById('status-email');
-  if (!status) return;
-  const err = validateField('email', el.value.trim());
-  if (err && leaving) setFieldStatus('email', 'error', err);
-  else if (!err) setFieldStatus('email', '', '');
-}
 
 let saveTimer = null;
 function autoSave() {
@@ -1472,7 +1463,6 @@ document.addEventListener('input', function(e) {
   if (key === 'address') FORM_DATA.address_display = '';
   saveField(key, el.value);
   if (key === 'phone') checkContactPhone(el, false);
-  else if (key === 'email') checkContactEmail(el, false);
 });
 document.addEventListener('change', function(e) {
   var el = e.target;
@@ -1484,7 +1474,6 @@ document.addEventListener('focusout', function(e) {
   var el = e.target;
   if (el && el.tagName === 'INPUT' && el.dataset && el.dataset.fieldKey && !el.hasAttribute('data-contact-field')) onFieldBlur(el, el.dataset.fieldKey);
   else if (el && el.id === 'f_phone') checkContactPhone(el, true);
-  else if (el && el.id === 'f_email') checkContactEmail(el, true);
 });
 // error does not bubble; listen in the capture phase.
 document.addEventListener('error', function(e) {
