@@ -4,7 +4,7 @@ slug: kentucky-auto-insurance-guide
 description: Kentucky is a choice no-fault state with unique auto insurance requirements. Learn about minimum coverage, PIP, and how to get the right protection without overpaying.
 author: The Way Agency
 date: 2026-04-01
-modified: 2026-12-11
+modified: 2026-12-12
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, kentucky, no-fault, PIP, car insurance

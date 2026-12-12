@@ -154,7 +154,7 @@ As an independent agency, we work with carriers that specialize in contractor in
 
 ### FAQ: Does Kentucky require HVAC contractors to carry insurance?
 
-Yes. To hold a Kentucky HVAC license, a contractor must carry at least $500,000 of general liability insurance and $300,000 of property damage insurance ([KRS 198B.668](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46948)). Kentucky also requires workers compensation for an employer with one or more employees, and liability coverage on every registered vehicle. General contractors, commercial clients and some residential customers often ask for proof of insurance too before you can work on their projects.
+Yes. To hold a Kentucky HVAC license, a contractor must carry at least $500,000 of general liability insurance and $300,000 of property damage insurance ([KRS 198B.668](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46948)). Kentucky also requires workers compensation for an employer with one or more employees, and liability coverage on every registered vehicle. General contractors, commercial clients and some residential customers also often ask for proof of insurance before you can work on their projects.
 
 ### FAQ: How much does HVAC contractor insurance cost in Kentucky?
 

@@ -77,6 +77,8 @@ describe('data/ky-facts.json', () => {
       sha256: 'b63d825c7e0480915629edc56eb5a4a0c766fd551a9d40ea2664fb2bcae204d3',
     };
     const hubs = PRIORITY_HUBS.map((slug) => landingData.cities.find((c) => c.slug === slug).answer_first);
+    const credited = [...landingData.cities, ...(landingData.counties || [])].filter((c) => c.answer_first && c.answer_first.reviewed_by).map((c) => c.slug).sort();
+    assert.deepEqual(credited, [...PRIORITY_HUBS].sort(), 'only the hubs in this sign-off name a reviewer');
     assert.deepEqual(data.review, SIGNED.review);
     for (const a of hubs) assert.deepEqual({ reviewer: a.reviewed_by, reviewed_on: a.reviewed_on, signoff_ref: a.signoff_ref }, SIGNED.review);
     const signed = { sources: data.sources, facts: data.facts, pages: data.pages, hub_rules: data.hub_rules, hubs: hubs.map((a) => ({ answer: a.answer, rows: a.rows })) };
