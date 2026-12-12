@@ -651,7 +651,7 @@ describe('/about/careers/apply phone box', () => {
   });
 });
 
-// ── /portal/ (token page: verify step and autosave) ─────────────────────────
+// ── /portal/ (token page: contact step and autosave) ────────────────────────
 describe('/portal/ phone box uses the phone rule', () => {
   function loadPortal(fieldsRequested = ['Phone Number']) {
     const calls = [];
@@ -673,33 +673,35 @@ describe('/portal/ phone box uses the phone rule', () => {
   }
   async function ready(w) {
     for (let i = 0; i < 200 && !w.document.getElementById('f_phone'); i++) await sleep(10);
-    assert.ok(w.document.getElementById('f_phone'), 'the verify step rendered');
+    assert.ok(w.document.getElementById('f_phone'), 'the contact step rendered');
     await sleep(120);  // the page attaches the phone mask 50 ms after rendering the step
   }
-  const verifyPosts = (calls) => calls.filter((c) => c.method === 'POST' && /\/verify$/.test(c.url));
-
-  test('Verify sends no code to a 1xx number, or to 1 plus 9 digits; it does for a +1 number', async () => {
+  // The contact step has no code step (tests/portal-no-code-step.test.js): on a
+  // phone-only link, Continue alone decides whether the number goes on.
+  test('Continue refuses a 1xx number, or 1 plus 9 digits, with the message; it goes on for a +1 number', async () => {
     for (const [typed, ok] of [['(127) 055-5014', false], ['1270555014', false], ['+1 270 555 0142', true]]) {
-      const { w, calls } = loadPortal();
+      const { w } = loadPortal();
       try {
         await ready(w);
         paste(w, 'f_phone', typed);
-        w.document.getElementById('btn-verify-phone').click();
+        w.document.getElementById('btn-contact-continue').click();
         await sleep(30);
-        assert.equal(verifyPosts(calls).length, ok ? 1 : 0, typed);
+        assert.equal(w.eval('STEP'), ok ? 1 : 0, typed);
+        assert.equal(w.eval('FORM_DATA.phone || ""'), ok ? '(270) 555-0142' : '', typed);
         if (!ok) assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number', typed);
       } finally { w.close(); }
     }
   });
 
-  test('a 1xx number is never kept for the autosave, and skip refuses it', async () => {
+  test('a 1xx number is never kept for the autosave, and Continue refuses it', async () => {
     const { w } = loadPortal();
     try {
       await ready(w);
       paste(w, 'f_phone', '(127) 055-5014');
       assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'not kept for /partial');
-      w.skipVerification();
-      assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'skip did not save it');
+      w.document.getElementById('btn-contact-continue').click();
+      assert.equal(w.eval('STEP'), 0, 'Continue refused it');
+      assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'Continue did not save it');
       assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
       paste(w, 'f_phone', '+1 270 555 0142');
       assert.equal(w.eval('FORM_DATA.phone'), '(270) 555-0142', 'a valid number is kept');
@@ -717,12 +719,11 @@ describe('/portal/ phone box uses the phone rule', () => {
       assert.equal(w.eval('FORM_DATA.phone || ""'), '', 'the stale 10-digit prefix is not kept');
       assert.equal(w.buildPayload().customer.phone, undefined, 'not on /partial');
       assert.equal(w.document.getElementById('status-phone').textContent, 'Enter a valid 10-digit phone number');
-      w.markVerified('email');
       const status = w.document.getElementById('status-phone');
       for (const typed of ['50255501991', '(127) 055-5014', '1270555014']) {
         paste(w, 'f_phone', typed);
         status.textContent = '';
-        w.document.getElementById('btn-verify-continue').click();
+        w.document.getElementById('btn-contact-continue').click();
         await sleep(20);
         assert.equal(w.eval('STEP'), 0, `${typed}: Continue refused`);
         assert.equal(w.eval('FORM_DATA.phone || ""'), '', typed);
@@ -730,7 +731,7 @@ describe('/portal/ phone box uses the phone rule', () => {
       }
       paste(w, 'f_phone', '+1 502 555 0199');
       assert.equal(status.textContent, '', 'the message clears once the number is valid');
-      w.document.getElementById('btn-verify-continue').click();
+      w.document.getElementById('btn-contact-continue').click();
       await sleep(20);
       assert.equal(w.eval('FORM_DATA.phone'), '(502) 555-0199');
       assert.equal(w.buildPayload().customer.phone, '(502) 555-0199');
