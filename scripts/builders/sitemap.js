@@ -7,7 +7,8 @@
  * or removed page drops out with no change here.
  *
  * lastmod: only a true date. A markdown blog post's Article dateModified
- * (generate-blog.js: front matter `modified || date`), and /blog/, which takes
+ * (generate-blog.js: front matter `modified || date`), a hub's WebPage
+ * dateModified (the "Updated <date>" line it shows, AEO-08), and /blog/, which takes
  * the newest listed post's datePublished (a new card is what changes the
  * index). Every other page, the 12 frozen hand-made posts included
  * (scripts/lib/legacy-blog-pages.js: their dateModified equals datePublished
@@ -72,6 +73,9 @@ function pageFacts(html) {
       if (n && ['Article', 'BlogPosting'].includes(n['@type']) && W3C_DATE.test(String(n.dateModified || ''))) {
         dateModified = String(n.dateModified);
         datePublished = W3C_DATE.test(String(n.datePublished || '')) ? String(n.datePublished) : null;
+      } else if (n && n['@type'] === 'WebPage' && !dateModified && W3C_DATE.test(String(n.dateModified || ''))) {
+        // A hub's WebPage dateModified: the "Updated" date it shows (AEO-08). Never a datePublished.
+        dateModified = String(n.dateModified);
       }
     }
   }
