@@ -3022,7 +3022,7 @@
       "page_role": "seasonal",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "approved",
       "source": "queue-lock",
       "locked_at": "2026-10-03",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Overlaps kentucky-home-insurance-rates-rising-2026 in subject; its local rate figures in the research are dated, so use 2026 statewide figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-17 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-12 after the normal licensed review and shows 2026-10-17 (display_date).",
@@ -3082,7 +3082,14 @@
       "final_reminder_dates": [
         "2026-12-10",
         "2026-12-11"
-      ]
+      ],
+      "approved_by": "Sheilia Royal",
+      "approved_by_email": "sheilia@thewayagency.com",
+      "approved_sha256": "11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9",
+      "approved_date": "2026-12-12",
+      "approved_publish_date": "2026-12-12",
+      "approved_via": "silence",
+      "approval_mac": "mEU88j1UbuhtM7E9eDFusIrgRjf4nqfw36HF4iyZw58"
     },
     {
       "publish_date": "2026-12-19",
