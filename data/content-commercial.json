@@ -21,7 +21,7 @@
       "Pollution or environmental contamination (requires separate environmental liability)",
       "Cyber breaches and data loss (that requires cyber insurance)"
     ],
-    "cost_narrative": "For most small businesses, general liability runs between $500 and $3,000 per year. A low-risk office or consultant might pay $400–$700 annually, while a roofing or concrete contractor could see $2,000–$5,000 depending on revenue and payroll. Your classification code, annual revenue, claims history, and location all factor in. Higher-risk trades pay more because the exposure is higher. Prices for the same contractor can differ widely from one carrier to the next, which is why it pays to let us quote it with the commercial carriers we represent rather than taking the first number you find online.",
+    "cost_narrative": "What general liability costs depends on your classification code, annual revenue, payroll, claims history, and location. A low-risk office or consultant pays far less than a roofing or concrete contractor, because higher-risk trades carry more exposure. Prices for the same contractor can differ widely from one carrier to the next, which is why it pays to let us quote it with the commercial carriers we represent rather than taking the first number you find online.",
     "faqs": [
       {
         "question": "How much general liability coverage does a contractor need?",
@@ -67,7 +67,7 @@
       "Vehicles: those are covered under commercial auto",
       "Data and software: typically requires a cyber policy or specific endorsement"
     ],
-    "cost_narrative": "Small businesses typically pay $750 to $5,000 per year for commercial property coverage, though manufacturers, restaurants, and businesses with high-value equipment can pay more. The biggest cost drivers are building replacement value, construction type (frame buildings cost more to insure than masonry), your fire protection class, and the deductible you choose. A higher deductible ($2,500 or $5,000 instead of $1,000) lowers your premium; we can quote both so you see the difference. We regularly see significant price variation between carriers for the same property, which is why we quote every account with several of the commercial carriers we represent.",
+    "cost_narrative": "The biggest cost drivers are building replacement value, construction type (frame buildings cost more to insure than masonry), your fire protection class, and the deductible you choose. Manufacturers, restaurants, and businesses with high-value equipment usually pay more, and a higher deductible lowers your premium; we can quote both so you see the difference. We regularly see significant price variation between carriers for the same property, which is why we quote every account with several of the commercial carriers we represent.",
     "faqs": [
       {
         "question": "My landlord has insurance on the building. Do I still need commercial property coverage?",
@@ -114,7 +114,7 @@
       "Wear and tear, mechanical breakdown, or tire damage (normal use)",
       "Tools and equipment inside the vehicle: those need an inland marine floater"
     ],
-    "cost_narrative": "Commercial auto typically runs $1,200 to $4,000 per vehicle per year, but pricing swings widely based on vehicle type, driver records, and how far your vehicles travel. A contractor's pickup with a clean-record driver might cost $1,200–$1,800, while a heavy-duty work truck or a driver with violations can push past $4,000. Fleets of 5+ vehicles may qualify for fleet discounts. The biggest factors are driver MVR records, vehicle weight and type, radius of operation, and your claims history. We shop several carriers because commercial auto pricing varies widely from one carrier to the next.",
+    "cost_narrative": "Commercial auto pricing swings widely based on vehicle type, driver records, and how far your vehicles travel. A contractor's pickup with a clean-record driver costs far less to insure than a heavy-duty work truck or a driver with violations, and larger fleets may qualify for fleet discounts. The biggest factors are driver MVR records, vehicle weight and type, radius of operation, and your claims history. We shop several carriers because commercial auto pricing varies widely from one carrier to the next.",
     "faqs": [
       {
         "question": "Can my employees drive their personal cars for work and be covered?",
@@ -126,7 +126,7 @@
       },
       {
         "question": "What liability limits should a contractor carry on commercial auto?",
-        "answer": "State minimums are typically dangerously low for a work truck. General contractors may set auto limits for their subs in the contract, so check yours. A serious accident with injuries can easily generate claims exceeding $100,000. We recommend at least $500,000 CSL for most contractors, and $1 million if you work on commercial projects or for general contractors who require it."
+        "answer": "State minimums are typically dangerously low for a work truck. General contractors may set auto limits for their subs in the contract, so check yours. A serious accident with injuries can easily produce claims larger than a state minimum. We recommend at least $500,000 CSL for most contractors, and $1 million if you work on commercial projects or for general contractors who require it."
       },
       {
         "question": "Are my tools covered if they're stolen from my work truck?",
@@ -134,14 +134,14 @@
       },
       {
         "question": "How do driver records affect my commercial auto premium?",
-        "answer": "Significantly. Each driver on the policy is rated individually. A clean MVR keeps costs low, while DUIs, at-fault accidents, or multiple violations can double or triple the per-vehicle premium, or make a driver uninsurable on standard markets. We pull MVRs on all drivers at quoting to identify issues before they surprise you at renewal."
+        "answer": "Significantly. Each driver on the policy is rated individually. A clean MVR keeps costs low, while DUIs, at-fault accidents, or multiple violations can raise the per-vehicle premium sharply, or make a driver uninsurable on standard markets. We pull MVRs on all drivers at quoting to identify issues before they surprise you at renewal."
       }
     ]
   },
   "workers-compensation": {
     "closer": "Send us your payroll by job type and your current experience mod, and we'll quote workers compensation.",
     "direct_answer": "Workers compensation insurance pays medical expenses, rehabilitation costs, and a portion of lost wages for employees who are injured or become ill because of their job. It also protects your business from lawsuits by injured employees: in exchange for guaranteed benefits, employees give up the right to sue. Most states require workers compensation insurance. Requirements vary by state, but nearly every employer with one or more employees needs coverage.",
-    "who_needs_it": "Most states require workers compensation for businesses with one or more employees, with only narrow exceptions for certain agricultural and domestic workers. This applies to every industry: contractors, restaurants, manufacturers, offices, retail stores, and professional services firms. States take enforcement seriously, and operating without required workers comp can result in significant fines and legal penalties. Beyond legal compliance, the practical reality is that a single serious workplace injury (a roofer's fall, a kitchen burn, a repetitive-stress injury at a manufacturing plant) can generate $50,000 to $500,000+ in medical and wage-replacement costs. General contractors verify subcontractor workers comp certificates before allowing anyone on site; without coverage, you'll be locked out of jobs. We shop the commercial carriers we represent and work with the assigned risk pool when needed.",
+    "who_needs_it": "Most states require workers compensation for businesses with one or more employees, with only narrow exceptions for certain agricultural and domestic workers. This applies to every industry: contractors, restaurants, manufacturers, offices, retail stores, and professional services firms. States take enforcement seriously, and operating without required workers comp can result in significant fines and legal penalties. Beyond legal compliance, the practical reality is that a single serious workplace injury (a roofer's fall, a kitchen burn, a repetitive-stress injury at a manufacturing plant) can generate large medical and wage-replacement costs. General contractors verify subcontractor workers comp certificates before allowing anyone on site; without coverage, you'll be locked out of jobs. We shop the commercial carriers we represent and work with the assigned risk pool when needed.",
     "what_it_covers": [
       "Medical expenses for work-related injuries and illnesses: doctor visits, surgery, medication, physical therapy",
       "Lost wages (typically a percentage of the employee's average weekly wage, as determined by state law)",
@@ -159,7 +159,7 @@
       "Non-work-related injuries or illnesses that happen to occur at the workplace",
       "1099 workers (unless they're determined to be misclassified employees)"
     ],
-    "cost_narrative": "Workers comp premiums are calculated as a rate per $100 of payroll, and the rate varies dramatically by job classification. An office worker (clerical class code) might cost $0.30–$0.50 per $100 of payroll, while a roofer can cost $12–$18 per $100 of payroll. For a roofing company running $500,000 in annual payroll, that translates to $60,000–$90,000 per year in workers comp premium alone. Your experience modification rate (mod) is the single biggest controllable cost factor: a clean safety record can earn you a mod below 1.0, which lowers your premium (a 0.90 mod means paying 90% of the premium at a 1.0 mod). Conversely, frequent claims push your mod up and increase costs for three years. We shop the carriers we represent and advise on safety programs and return-to-work strategies to keep your mod low.",
+    "cost_narrative": "Workers comp premiums are calculated as a rate per hundred dollars of payroll, and the rate varies dramatically by job classification: a roofer's rate is many times a clerical office worker's. Your experience modification rate (mod) is the single biggest controllable cost factor: a clean safety record can earn you a mod below 1.0, which lowers your premium (a 0.90 mod means paying 90% of the premium at a 1.0 mod). Conversely, frequent claims push your mod up and increase costs for three years. We shop the carriers we represent and advise on safety programs and return-to-work strategies to keep your mod low.",
     "faqs": [
       {
         "question": "Is workers comp required for subcontractors?",
@@ -185,8 +185,8 @@
   },
   "cyber": {
     "closer": "Tell us what data you keep and the controls you have in place, and we'll quote cyber coverage.",
-    "direct_answer": "Cyber insurance covers the financial fallout from data breaches, ransomware attacks, and other cyber incidents. It pays for forensic investigation, customer notification, credit monitoring, legal defense, regulatory fines, ransom payments, and business income lost while your systems are down. A single breach can cost a small business $50,000 to $200,000+ between response costs, legal exposure, and lost revenue. Cyber insurance keeps that from being an existential event.",
-    "who_needs_it": "If your business stores customer names, email addresses, credit card numbers, Social Security numbers, or health information (electronically or in the cloud), you have cyber exposure. Restaurants processing card payments, medical practices handling patient records, professional services firms storing client financials, manufacturers running connected equipment, and retailers with e-commerce sites are all targets. Cybercriminals increasingly focus on small and mid-size businesses because they typically have weaker security than large corporations. Most states have data breach notification laws that require businesses to notify affected individuals when personal information is compromised, and notification alone costs $3–$5 per record before you factor in legal, forensic, and remediation costs. If a client contract or vendor agreement asks for cyber coverage, we set the policy to match it. We shop the commercial carriers we represent to find policies matched to your actual data exposure and industry.",
+    "direct_answer": "Cyber insurance covers the financial fallout from data breaches, ransomware attacks, and other cyber incidents. It pays for forensic investigation, customer notification, credit monitoring, legal defense, regulatory fines, ransom payments, and business income lost while your systems are down. A single breach can cost a small business heavily in response costs, legal exposure, and lost revenue. Cyber insurance keeps that from being an existential event.",
+    "who_needs_it": "If your business stores customer names, email addresses, credit card numbers, Social Security numbers, or health information (electronically or in the cloud), you have cyber exposure. Restaurants processing card payments, medical practices handling patient records, professional services firms storing client financials, manufacturers running connected equipment, and retailers with e-commerce sites are all targets. Cybercriminals increasingly focus on small and mid-size businesses because they typically have weaker security than large corporations. Most states have data breach notification laws that require businesses to notify affected individuals when personal information is compromised, and notification costs add up with every record before you factor in legal, forensic, and remediation costs. If a client contract or vendor agreement asks for cyber coverage, we set the policy to match it. We shop the commercial carriers we represent to find policies matched to your actual data exposure and industry.",
     "what_it_covers": [
       "Data breach response: forensic investigation to determine what happened and what was compromised",
       "Customer and regulatory notification costs (required by state law in most jurisdictions)",
@@ -206,11 +206,11 @@
       "Bodily injury claims arising from a cyber event (covered by GL)",
       "Failure to maintain minimum security standards outlined in the policy application"
     ],
-    "cost_narrative": "Cyber insurance for small businesses typically costs $500 to $5,000 per year, with most businesses under 50 employees falling in the $700–$2,500 range. Pricing depends on your industry, annual revenue, how much sensitive data you store, and what security measures you have in place. Businesses that use multi-factor authentication, encrypt data, maintain regular backups, and train employees on phishing see lower premiums. Retailers, healthcare, and financial services pay more because of higher regulatory exposure. Coverage limits of $1 million are standard for small businesses. Businesses with basic cybersecurity controls in place usually get better terms, and we quote them with several of the carriers we represent.",
+    "cost_narrative": "Pricing depends on your industry, annual revenue, how much sensitive data you store, and what security measures you have in place. Businesses that use multi-factor authentication, encrypt data, maintain regular backups, and train employees on phishing see lower premiums. Retailers, healthcare, and financial services pay more because of higher regulatory exposure. Coverage limits of $1 million are standard for small businesses. Businesses with basic cybersecurity controls in place usually get better terms, and we quote them with several of the carriers we represent.",
     "faqs": [
       {
         "question": "My business is small. Do hackers really target companies our size?",
-        "answer": "Yes. According to industry data, over 40% of cyber attacks target businesses with fewer than 250 employees. Small businesses are attractive targets because they often lack dedicated IT security, use outdated software, and don't train employees on phishing. A ransomware attack that locks your systems for a week can cost $50,000–$100,000+ in lost revenue and recovery costs alone, even before legal and notification expenses."
+        "answer": "Yes. Small businesses are attractive targets because they often lack dedicated IT security, use outdated software, and don't train employees on phishing. A ransomware attack that locks your systems for a week can cost a small business heavily in lost revenue and recovery costs alone, even before legal and notification expenses."
       },
       {
         "question": "Does general liability cover a data breach?",
@@ -251,7 +251,7 @@
       "Does not replace workers comp, auto, or liability coverage",
       "Personal guaranty is almost always required: your personal credit and finances are on the hook"
     ],
-    "cost_narrative": "Bond premiums typically run 1% to 3% of the bond amount for principals with strong credit (700+ score and solid financials). A $25,000 contractor's license bond might cost $250–$750 per year. Performance and payment bonds on a $500,000 construction project might cost $5,000–$15,000. For applicants with weaker credit or limited experience, premiums can reach 5–15% of the bond amount through specialty surety markets. The biggest factors are your personal credit score, business financial statements, industry experience, and project size. We work with multiple surety companies and can often find competitive rates even for contractors who've been turned down elsewhere.",
+    "cost_narrative": "A bond premium is a percentage of the bond amount, and the rate depends most on your personal credit score, business financial statements, industry experience, and project size. Principals with strong credit and solid financials get the lowest rates, while applicants with weaker credit or limited experience pay more through specialty surety markets. We work with multiple surety companies and can often find competitive rates even for contractors who've been turned down elsewhere.",
     "faqs": [
       {
         "question": "What's the difference between a bond and insurance?",
@@ -271,7 +271,7 @@
       },
       {
         "question": "Can I get bonded with bad credit?",
-        "answer": "Yes, though it costs more. Standard surety markets prefer credit scores above 680, but specialty and high-risk surety programs work with scores down to 500 or below. Expect to pay 5–15% of the bond amount instead of 1–3%. These programs are useful for contractors rebuilding credit or newer businesses without a financial track record. We have access to multiple surety markets specifically for these situations."
+        "answer": "Yes, though it costs more. Standard surety markets prefer credit scores above 680, but specialty and high-risk surety programs work with scores down to 500 or below. Expect to pay a higher percentage of the bond amount than a standard market would charge. These programs are useful for contractors rebuilding credit or newer businesses without a financial track record. We have access to multiple surety markets specifically for these situations."
       }
     ]
   },
@@ -297,7 +297,7 @@
       "Penalties and liquidated damages for project delays",
       "Liability for injuries to third parties (that's general liability)"
     ],
-    "cost_narrative": "Builders risk premiums typically run 1% to 4% of the total completed project value, depending on construction type, project size, and duration. A $300,000 custom home might cost $3,000–$6,000 for a 12-month builders risk policy. A $2 million commercial building could run $15,000–$40,000. Frame construction costs more than masonry or steel. Longer project timelines increase cost. Higher deductibles ($5,000 to $10,000) can lower the premium. We shop several carriers for builders risk because rates and appetite vary widely, especially for larger or longer-duration projects.",
+    "cost_narrative": "Builders risk premiums are usually figured as a percentage of the total completed project value, and the rate depends on construction type, project size, and duration. Frame construction costs more than masonry or steel. Longer project timelines increase cost. Higher deductibles can lower the premium. We shop several carriers for builders risk because rates and appetite vary widely, especially for larger or longer-duration projects.",
     "faqs": [
       {
         "question": "Who buys the builders risk policy: the contractor or the property owner?",
@@ -317,7 +317,7 @@
       },
       {
         "question": "Is builders risk required for residential home construction?",
-        "answer": "Most states don't require it by law, but virtually every construction lender does as a condition of the loan. Even if you're paying cash, a single fire or windstorm during framing can destroy months of work and hundreds of thousands of dollars in materials and labor. Builders risk typically runs 1–3% of project cost, which is small next to the cost of rebuilding after a loss during construction."
+        "answer": "Most states don't require it by law, but virtually every construction lender does as a condition of the loan. Even if you're paying cash, a single fire or windstorm during framing can destroy months of work and hundreds of thousands of dollars in materials and labor. Builders risk is small next to the cost of rebuilding after a loss during construction."
       }
     ]
   },
@@ -369,7 +369,7 @@
   "professional-liability": {
     "closer": "Tell us about your profession, your contracts and your current retroactive date, and we'll quote professional liability to match.",
     "direct_answer": "Professional liability insurance (also called Errors and Omissions (E&O)) covers claims that your professional advice, services, or work product caused a client financial harm due to a mistake, oversight, or failure to perform. General liability covers physical injury and property damage; professional liability covers financial losses from your professional work. If a client sues you for a missed deadline, an error in your deliverable, or advice that cost them money, this is the policy that responds.",
-    "who_needs_it": "Any business that provides advice, designs, plans, consulting, or professional services to clients needs professional liability coverage. This includes accountants, architects, engineers, IT consultants, real estate agents, insurance agents, marketing agencies, financial advisors, attorneys, healthcare practitioners, and technology companies. If a client contract asks for proof of E&O coverage before you start work, we set the policy to match it. Professional licensing boards for certain professions may also require or strongly recommend it. Even if it's not legally required, one dissatisfied client alleging your work cost them money can generate $50,000–$150,000+ in legal defense costs alone, regardless of whether the claim has merit. In our experience, professional services firms that skip E&O are betting their business on never making a mistake and never facing a disgruntled client. That's not a sustainable strategy. We shop the commercial carriers we represent to match E&O coverage to your specific profession and risk profile.",
+    "who_needs_it": "Any business that provides advice, designs, plans, consulting, or professional services to clients needs professional liability coverage. This includes accountants, architects, engineers, IT consultants, real estate agents, insurance agents, marketing agencies, financial advisors, attorneys, healthcare practitioners, and technology companies. If a client contract asks for proof of E&O coverage before you start work, we set the policy to match it. Professional licensing boards for certain professions may also require or strongly recommend it. Even if it's not legally required, one dissatisfied client alleging your work cost them money can generate large legal defense costs on its own, regardless of whether the claim has merit. In our experience, professional services firms that skip E&O are betting their business on never making a mistake and never facing a disgruntled client. That's not a sustainable strategy. We shop the commercial carriers we represent to match E&O coverage to your specific profession and risk profile.",
     "what_it_covers": [
       "Claims alleging errors or mistakes in your professional work product",
       "Claims of negligence in performing professional services",
@@ -389,7 +389,7 @@
       "Contractual guarantees of results or outcomes (e.g., guaranteeing a specific ROI)",
       "Personal injury claims: libel, slander outside professional services context"
     ],
-    "cost_narrative": "Professional liability insurance typically costs $500 to $3,000 per year, though some high-risk professions like architects, engineers, and medical practitioners pay more. Annual revenue is the primary rating factor: a solo consultant with $150,000 in revenue might pay $500–$800, while a 10-person firm with $1.5 million in revenue could pay $2,000–$5,000. Your profession, claims history, years in business, and the retroactive date on the policy all factor in. Claims-made policies (the standard form for E&O) require continuous coverage to maintain protection for past work. We shop the carriers we represent and make sure your retroactive date covers all the work you've done, past projects as well as current ones.",
+    "cost_narrative": "What professional liability costs depends most on your annual revenue, then on your profession, claims history, years in business, and the retroactive date on the policy. High-risk professions like architects, engineers, and medical practitioners pay more. Claims-made policies (the standard form for E&O) require continuous coverage to maintain protection for past work. We shop the carriers we represent and make sure your retroactive date covers all the work you've done, past projects as well as current ones.",
     "faqs": [
       {
         "question": "What's the difference between professional liability and general liability?",
@@ -401,7 +401,7 @@
       },
       {
         "question": "Do I need E&O insurance if I'm a sole proprietor or freelancer?",
-        "answer": "Yes, especially if your work involves advice, designs, or deliverables that a client relies on to make business decisions. A sole proprietor has no corporate shield: a professional liability claim could reach your personal assets. The cost for a solo professional is often $500–$1,000 per year, which is far less than a single demand letter from a client's attorney would cost to defend."
+        "answer": "Yes, especially if your work involves advice, designs, or deliverables that a client relies on to make business decisions. A sole proprietor has no corporate shield: a professional liability claim could reach your personal assets. For a solo professional the premium is often far less than defending a single demand letter from a client's attorney would cost."
       },
       {
         "question": "Does my professional liability policy cover past work?",

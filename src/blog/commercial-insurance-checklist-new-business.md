@@ -6,7 +6,7 @@ author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-12
 category: commercial
 tags: [commercial-insurance, new-business, kentucky, checklist, small-business]
 status: published
@@ -22,7 +22,7 @@ Insurance is one of the first things new business owners need to get right, and 
 
 General liability insurance is the foundation of your commercial coverage. It protects you when a third party (a customer, vendor, or visitor) is injured on your premises or claims your business caused them property damage. It also covers advertising injury, like accusations of slander or copyright infringement in your marketing.
 
-Kentucky does not require general liability by state law, but you will often be asked for it anyway: a commercial lease may require it before you sign, a larger customer may ask for proof of coverage in the contract, and some local permits and licenses call for it. Read each lease and contract for the exact requirement.
+Kentucky does not require general liability of every business, but HVAC, electrical and plumbing contractors must carry it to hold a state license ([minimum amounts](/commercial/general-liability)). Other businesses are often asked for it anyway: a commercial lease may require it before you sign, a larger customer may ask for proof of coverage in the contract, and some local permits and licenses call for it. Read each lease and contract for the exact requirement.
 
 A typical general liability policy for a small Kentucky business runs between $400 and $1,500 per year, depending on your industry and revenue. High-risk trades like construction will pay more; a home-based consulting firm will pay less.
 
@@ -44,11 +44,11 @@ Kentucky businesses should pay special attention to flood coverage, which is nev
 
 **Who needs it:** Any Kentucky business with one or more employees.
 
-This is where Kentucky law draws a hard line. If you have even a single employee, you are required to carry workers compensation insurance. This applies whether the employee is full-time, part-time, or seasonal. The only exceptions are sole proprietors with no employees and certain agricultural operations.
+This is where Kentucky law draws a hard line. If you have even a single employee, you are required to carry workers compensation insurance. This applies whether the employee is full-time, part-time, or seasonal. Exceptions include sole proprietors with no employees, people employed in agriculture, and some domestic workers in private homes ([KRS 342.650](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51336)).
 
 Workers comp covers medical expenses and lost wages when an employee is injured on the job. It also protects you from lawsuits related to workplace injuries.
 
-Penalties for operating without workers comp in Kentucky are serious. The state can issue stop-work orders, and business owners can face personal liability for injury costs plus fines.
+Penalties for operating without workers comp in Kentucky are serious. An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)). Business owners can also face personal liability for injury costs.
 
 Rates vary by industry. An office-based business might pay $0.20 per $100 of payroll, while a roofing contractor could pay $15 or more per $100. Your claims history and safety record also affect your premium.
 

@@ -444,6 +444,45 @@ p.field-error{margin:4px 0 0;font-size:var(--text-sm);font-weight:500;line-heigh
 .related-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);margin-top:var(--space-lg)}
 @media(max-width:600px){.related-posts{grid-template-columns:minmax(0,1fr)}}
 
+/* ── Kentucky facts: product-page block and hub rules table (COPY-13, BEN-14, AEO-08) ──
+   Source links are navy and underlined so they read as links at AA contrast on both backgrounds. */
+.ky-block{margin:var(--space-2xl) 0;padding:var(--space-xl);background:var(--light-bg);border:1px solid var(--border);border-left:4px solid var(--green-dark);border-radius:var(--border-radius-lg)}
+.product-content .ky-block h2{margin-top:0;margin-bottom:var(--space-lg)}
+.product-content .ky-block__list{list-style:none;padding:0;margin:0 0 var(--space-lg)}
+.product-content .ky-block__item{position:relative;padding-left:var(--space-lg);margin-bottom:var(--space-md);color:var(--charcoal);font-weight:400}
+.ky-block__item::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:var(--radius-full);background:var(--green-dark)}
+.ky-block__src{display:block;margin-top:2px;font-size:var(--text-sm);color:var(--slate);font-weight:400}
+.ky-block__src a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.ky-block__src a:hover{color:var(--blue-dark)}
+.ky-block__checked{font-size:var(--text-sm);color:var(--slate);font-weight:400;margin:var(--space-sm) 0 0;line-height:1.6}
+/* The note and the other-states line are copy, so 16px (--text-sm is for labels and meta, VIS-11). */
+.ky-block__note,.ky-block__other{font-size:var(--text-base);color:var(--slate);font-weight:400;margin:var(--space-sm) 0 0;line-height:1.6}
+.ky-block__note .ky-block__src{display:inline}
+.ky-block__other{color:var(--charcoal);font-weight:500}
+.hub-answer{margin-bottom:var(--space-3xl)}
+.hub-answer__text{font-size:var(--text-lg);line-height:1.8;color:var(--charcoal);font-weight:400;margin-bottom:var(--space-sm)}
+.hub-answer__meta{font-size:var(--text-sm);color:var(--slate);font-weight:400;margin-bottom:var(--space-xl)}
+.hub-answer__table-title{font-size:var(--text-xl);margin:var(--space-xl) 0 var(--space-md)}
+.ky-table{width:100%;border-collapse:collapse;font-size:var(--text-base);line-height:1.6;border:1px solid var(--border)}
+.ky-table th,.ky-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.ky-table thead th{background:var(--navy);color:var(--white);font-size:var(--text-sm);font-weight:600;letter-spacing:.02em;--focus-ring:var(--white)}
+.ky-table tbody th{width:22%;color:var(--navy);font-weight:600}
+.ky-table td{color:var(--charcoal);font-weight:400}
+.ky-table tbody tr:nth-child(even){background:var(--light-bg)}
+.ky-table__scope{font-weight:600;color:var(--navy)}
+.ky-table__checked{font-size:var(--text-sm);color:var(--slate);font-weight:400;margin-top:var(--space-sm)}
+@media(max-width:640px){
+  .ky-block{padding:var(--space-lg) var(--space-md);border-left-width:3px}
+  .product-content .ky-block__item{padding-left:18px}
+  .ky-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .ky-table,.ky-table tbody,.ky-table tr,.ky-table th,.ky-table td{display:block;width:100%}
+  .ky-table{border-width:1px 0 0}
+  .ky-table tbody tr{border-bottom:1px solid var(--border);padding:var(--space-sm) 0}
+  .ky-table tbody th,.ky-table td{border:0;padding:6px var(--space-md)}
+  .ky-table tbody th{width:100%;font-size:var(--text-base)}
+  .ky-table td::before{content:attr(data-label);content:attr(data-label) / "";display:block;font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--slate)}
+}
+
 /* ── Section Header ── */
 .section-header{text-align:center;max-width:640px;margin:0 auto var(--space-2xl)}
 /* The eyebrow is 13px text: on white and the light band it takes the muted ink (5.9:1 or more),
