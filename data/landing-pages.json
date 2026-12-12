@@ -12,10 +12,10 @@
       "meta_description": "Independent insurance agency serving Owensboro and Daviess County: home, auto and business insurance from several carriers. Call or text (502) 413-5335.",
       "answer_first": {
         "answer": "The Way Agency is an independent insurance agency serving Owensboro and the rest of Daviess County. Our licensed agents compare home, auto, farm, business and life coverage from the insurance companies we represent. We have no walk-in office; we work with you by phone, video, email, text, or in person at your home or business.",
-        "updated": "2026-12-09",
-        "reviewed_by": null,
-        "reviewed_on": null,
-        "signoff_ref": null,
+        "updated": "2026-12-12",
+        "reviewed_by": "kelly-mccallister",
+        "reviewed_on": "2026-12-12",
+        "signoff_ref": "https://github.com/moonlightbbq/thewayagency-site/pull/148#issuecomment-7660706723",
         "rows": [
           {
             "rule": "auto-liability",
@@ -434,10 +434,10 @@
       "meta_description": "Independent insurance for Mt. Washington families and Bullitt County businesses. Commuter auto, new-construction homeowners, commercial.",
       "answer_first": {
         "answer": "The Way Agency is an independent insurance agency serving Mt. Washington and the rest of Bullitt County. Our licensed agents compare home, auto, contractor, business and life coverage from the insurance companies we represent. We have no walk-in office; we work with you by phone, video, email, text, or in person at your home or business.",
-        "updated": "2026-12-09",
-        "reviewed_by": null,
-        "reviewed_on": null,
-        "signoff_ref": null,
+        "updated": "2026-12-12",
+        "reviewed_by": "kelly-mccallister",
+        "reviewed_on": "2026-12-12",
+        "signoff_ref": "https://github.com/moonlightbbq/thewayagency-site/pull/148#issuecomment-7660706723",
         "rows": [
           {
             "rule": "auto-liability",

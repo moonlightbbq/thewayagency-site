@@ -6,7 +6,7 @@ author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-12
 category: commercial
 tags: [commercial-insurance, new-business, kentucky, checklist, small-business]
 status: published
@@ -48,7 +48,7 @@ This is where Kentucky law draws a hard line. If you have even a single employee
 
 Workers comp covers medical expenses and lost wages when an employee is injured on the job. It also protects you from lawsuits related to workplace injuries.
 
-Penalties for operating without workers comp in Kentucky are serious. The state can issue stop-work orders, and business owners can face personal liability for injury costs plus fines.
+Penalties for operating without workers comp in Kentucky are serious. An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)). Business owners can also face personal liability for injury costs.
 
 Rates vary by industry. An office-based business might pay $0.20 per $100 of payroll, while a roofing contractor could pay $15 or more per $100. Your claims history and safety record also affect your premium.
 

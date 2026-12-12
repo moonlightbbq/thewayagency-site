@@ -68,7 +68,7 @@ describe('data/ky-facts.json', () => {
     }
   });
 
-  test('held for licensed review: no reviewer is recorded until a written sign-off exists', () => {
+  test('licensed review: a reviewer is recorded only with the date and the sign-off record', () => {
     // When a licensed P&C agent signs, set all three together; the validator then requires a team slug and a past date.
     const r = data.review;
     assert.ok((r.reviewer === null && r.reviewed_on === null && r.signoff_ref === null) || (r.reviewer && r.reviewed_on && r.signoff_ref));
@@ -163,7 +163,10 @@ describe('renderProductBlock', () => {
     for (const li of items) assert.match(li, /Source: <a href="https:\/\/apps\.legislature\.ky\.gov\/law\/statutes\/statute\.aspx\?id=\d+">KRS /);
     assert.match(html, /The state rules above are Kentucky's\. The other states we're licensed in set their own, so ask us about the rules where you live\./);
     assert.match(html, /Sources checked <time datetime="\d{4}-\d{2}-\d{2}">/);
-    assert.doesNotMatch(html, /Reviewed by/);
+    // The reviewer line follows the recorded sign-off (data.review): named and dated when recorded, absent when not.
+    const signer = team.team.find((m) => m.slug === data.review.reviewer);
+    assert.equal(html.includes('Reviewed by'), Boolean(signer));
+    if (signer) assert.ok(html.includes(`Reviewed by ${signer.name}, ${signer.title}, on <time datetime="${data.review.reviewed_on}">`));
   });
   test('commercial pages address the business', () => {
     const html = ky.renderProductBlock(data, '/commercial/workers-compensation', { team });
@@ -244,7 +247,9 @@ describe('renderHubAnswer', () => {
     assert.equal((html.match(/<tr role="row"><th scope="row"/g) || []).length, owensboro.answer_first.rows.length);
     assert.match(html, /<caption|aria-labelledby="ky-rules-owensboro-ky"/);
     assert.match(html, /href="https:\/\/msc\.fema\.gov\/portal\/home"/);
-    assert.doesNotMatch(html, /Reviewed by/);
+    const signer = team.team.find((m) => m.slug === owensboro.answer_first.reviewed_by);
+    assert.equal(html.includes('Reviewed by'), Boolean(signer));
+    if (signer) assert.ok(html.includes(`Reviewed by <span class="page-reviewed-by">${signer.name}</span>, ${signer.title}</p>`));
   });
   test('the table labels a federal rule as federal, never as a Kentucky rule', () => {
     const html = ky.renderHubAnswer(owensboro, owensboro.city, data, { team });

@@ -453,11 +453,38 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
   };
   const STATE = { KY: 'Kentucky', IN: 'Indiana', TN: 'Tennessee' };
   const scanHtml = (html, rel) => hard(scanText(html, rel)).map((f) => `${f.rule} "${f.match}"`);
+  // The one "Reviewed by" line these pages may print: the licensed sign-off
+  // recorded in data (ky-facts.json review on a page with Kentucky facts; a
+  // hub's own answer_first), to the letter: name, title and date. It is taken
+  // out once before the checks, so any other review line still fails.
+  const kyFacts = read('ky-facts.json');
+  const { longDate } = require('../scripts/lib/ky-facts');
+  const withoutRecordedCredit = (html, { reviewer, reviewed_on: on, signoff_ref: ref }, kind) => {
+    const m = ctx.team.team.find((x) => x.slug === reviewer);
+    if (!m || !on || !ref) return html;
+    const line = kind === 'hub'
+      ? `Reviewed by <span class="page-reviewed-by">${escHtml(m.name)}</span>, ${escHtml(m.title)}</p>`
+      : ` Reviewed by ${escHtml(m.name)}, ${escHtml(m.title)}, on <time datetime="${on}">${longDate(on)}</time>.</p>`;
+    return html.replace(line, '</p>');
+  };
+
+  test('only the recorded sign-off line is allowed: another name, a second line or no record still fails', () => {
+    const review = { reviewer: ctx.team.team[0].slug, reviewed_on: '2026-12-01', signoff_ref: 'record' };
+    const m = ctx.team.team[0];
+    const line = ` Reviewed by ${m.name}, ${m.title}, on <time datetime="2026-12-01">December 1, 2026</time>.</p>`;
+    const credited = (html, r) => /Reviewed by/.test(withoutRecordedCredit(html, r, 'product'));
+    assert.equal(credited(line, review), false);
+    assert.equal(credited(line + line, review), true);
+    assert.equal(credited(line.replace(m.name, 'Synthia Testerly'), review), true);
+    assert.equal(credited(line.replace(/2026-12-01/, '2026-12-02'), review), true);
+    assert.equal(credited(line, { ...review, signoff_ref: null }), true);
+  });
 
   test('every hub eyebrow states the licensed state, with no tenure, count or Medicare count', () => {
     const problems = [];
     for (const city of ctx.landingData.cities) {
-      const html = pages.generateCityPage(city, ctx);
+      const a = city.answer_first || {};
+      const html = withoutRecordedCredit(pages.generateCityPage(city, ctx), { reviewer: a.reviewed_by, reviewed_on: a.reviewed_on, signoff_ref: a.signoff_ref }, 'hub');
       const eyebrow = (html.match(/hero__eyebrow">([^<]*)</) || [])[1];
       if (eyebrow !== `Independent agency · Licensed in ${STATE[city.state]}`) problems.push(`${city.slug}: eyebrow "${eyebrow}"`);
       if (/twenty-five years|\b40\+/.test(html)) problems.push(`${city.slug}: tenure or count`);
@@ -488,7 +515,8 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         // health pages keep the line rule until the health copy review (PR #63).
         const wanted = lineKey === 'health' ? lineWanted
           : ctx.testimonials.testimonials.filter((t) => !blocked.has(t.id) && Array.isArray(t.products) && t.products.includes(product.id)).slice(0, 3);
-        const html = pages.generateProductPage(product, lineName, lineKey, lineKey, ctx);
+        const page = pages.generateProductPage(product, lineName, lineKey, lineKey, ctx);
+        const html = kyFacts.pages[product.url] ? withoutRecordedCredit(page, kyFacts.review, 'product') : page;
         const rel = `build/${lineKey}/${product.slug}.html`;
         if (/Reviewed by|Last reviewed|years experience/.test(html)) problems.push(`${rel}: review box`);
         if ((lineKey === 'life' || lineKey === 'health') && html.includes('carriers__label')) problems.push(`${rel}: P&C carrier strip`);

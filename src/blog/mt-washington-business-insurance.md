@@ -2,7 +2,7 @@
 title: "Business Insurance in Bullitt County: A Guide for Mt. Washington Companies"
 slug: mt-washington-business-insurance
 date: 2026-03-26
-modified: 2026-03-26
+modified: 2026-12-12
 author: Sheilia Royal
 author_slug: sheilia-royal
 author_title: Agency Principal / Licensed Agent
@@ -30,7 +30,7 @@ In Mt. Washington, most general liability policies cost between $500 and $3,000 
 
 **Kentucky requires workers compensation for any business with one or more employees.** This is not optional. Workers comp covers medical expenses and lost wages when an employee is injured on the job.
 
-Penalties for operating without workers comp in Kentucky include fines, stop-work orders, and personal liability for employee injuries. If you have employees, even part-time, you need this coverage.
+An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)). You can also be personally liable for employee injuries. If you have employees, even part-time, you need this coverage.
 
 For contractors in Bullitt County, workers comp classification codes matter. The rate you pay is based on your trade. An electrician pays a different rate than a roofer. Making sure your employees are classified correctly can save thousands of dollars per year without reducing coverage.
 
