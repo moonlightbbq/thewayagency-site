@@ -210,45 +210,8 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont
 .field .error-msg { font-size: 11px; color: var(--red); margin-top: 3px; display: none }
 .field .hint { font-size: 11px; color: #94a3b8; margin-top: 3px }
 
-/* ─── Verification ─── */
-.verify-row {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.verify-row input { flex: 1 }
-.verify-btn {
-  padding: 11px 16px;
-  border: none;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all .2s;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
-  color: var(--white);
-}
-.verify-btn:hover { box-shadow: 0 2px 8px rgba(26,111,181,.25) }
-.verify-btn:disabled { opacity: .5; cursor: not-allowed }
-.verify-btn.verified {
-  background: var(--mint);
-  cursor: default;
-}
-.code-input-wrap {
-  display: none;
-  margin-top: 8px;
-  animation: slideUp .25s ease-out;
-}
-.code-input-wrap.show { display: flex; gap: 8px; align-items: center }
-.code-input-wrap input {
-  flex: 1;
-  text-align: center;
-  letter-spacing: 6px;
-  font-size: 18px;
-  font-weight: 600;
-}
-.verify-status {
+/* ─── Contact step: the message under the phone or email box ─── */
+.field-status {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -256,10 +219,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont
   font-weight: 600;
   margin-top: 4px;
 }
-.verify-status.pending { color: var(--muted) }
-.verify-status.sent { color: var(--blue) }
-.verify-status.verified { color: #16a34a }
-.verify-status.error { color: var(--red) }
+.field-status.error { color: var(--red) }
 
 /* ─── Buttons ─── */
 .btn {
@@ -471,9 +431,6 @@ let STEP = 0;
 let FIELDS = [];
 let FORM_DATA = {};
 let STEPS = [];
-let VERIFIED = { phone: false, email: false };
-let VERIFY_CODES = {};
-let VERIFY_STEP_SHOWN = false;
 
 async function init() {
   if (!TOKEN) { showError('Invalid Link', 'Please open the link from your email or text message again. If it still does not work, contact the agency for a new link.'); return; }
@@ -623,20 +580,20 @@ function buildForm() {
   // L7a-07: one more pass so no builder can hand renderStep an unsafe key.
   FIELDS = FIELDS.map(f => Object.assign({}, f, { key: safeKey(f.key) }));
 
-  // Check if we need verification (phone or email fields present)
+  // Phone and email, when asked for, come first on their own step
   const hasPhone = FIELDS.some(f => f.key === 'phone');
   const hasEmail = FIELDS.some(f => f.key === 'email');
-  const needsVerify = hasPhone || hasEmail;
+  const hasContact = hasPhone || hasEmail;
 
   // Group fields into steps (3-4 fields per step)
-  // If verification needed, first step is verify, then remaining fields, then review
+  // With a phone or email: the contact step, then the remaining fields, then review
   STEPS = [];
   const visibleFields = FIELDS.filter(f => !f.hidden);
-  if (needsVerify) {
-    // Pull out phone and email for verification step
-    const verifyFields = visibleFields.filter(f => f.key === 'phone' || f.key === 'email');
+  if (hasContact) {
+    // Pull out phone and email for the contact step
+    const contactFields = visibleFields.filter(f => f.key === 'phone' || f.key === 'email');
     const otherFields = visibleFields.filter(f => f.key !== 'phone' && f.key !== 'email');
-    STEPS.push({ type: 'verify', fields: verifyFields });
+    STEPS.push({ type: 'contact', fields: contactFields });
     const PER_STEP = 3;
     for (let i = 0; i < otherFields.length; i += PER_STEP) {
       STEPS.push({ type: 'fields', fields: otherFields.slice(i, i + PER_STEP) });
@@ -957,11 +914,10 @@ function renderStep() {
     return;
   }
 
-  if (stepData.type === 'verify') {
-    root.innerHTML = renderVerifyStep(stepData.fields);
+  if (stepData.type === 'contact') {
+    root.innerHTML = renderContactStep(stepData.fields);
     setTimeout(() => {
       attachPhoneFormatting();
-      prefillVerifyFields(stepData.fields);
     }, 50);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
@@ -1026,8 +982,8 @@ function renderStep() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ─── Verification Step ───
-function renderVerifyStep(fields) {
+// ─── Contact Step (phone and email) ───
+function renderContactStep(fields) {
   const hasPhone = fields.some(f => f.key === 'phone');
   const hasEmail = fields.some(f => f.key === 'email');
   const name = CONFIG.customer?.firstName || 'there';
@@ -1046,55 +1002,29 @@ function renderVerifyStep(fields) {
 
   if (hasPhone) {
     const phoneVal = FORM_DATA.phone || '';
-    const phoneVerified = VERIFIED.phone;
     html += `
       <div class="field">
         <label>Phone Number</label>
-        <div class="verify-row">
-          <input id="f_phone" type="tel" value="${esc(phoneVal)}" placeholder="(555) 123-4567"
-            data-field-key="phone" data-verify-ready
-            ${phoneVerified ? 'disabled' : ''}>
-          <button class="verify-btn ${phoneVerified?'verified':''}" id="btn-verify-phone"
-            data-action="send-verify" data-channel="phone" ${phoneVerified?'disabled':''}>
-            ${phoneVerified ? '&#10003; Verified' : 'Verify'}
-          </button>
-        </div>
-        <div class="code-input-wrap" id="code-wrap-phone">
-          <input id="code-phone" type="text" maxlength="6" placeholder="------"
-            data-code-channel="phone">
-          <button class="verify-btn" data-action="send-verify" data-channel="phone" style="font-size:11px;padding:8px 12px">Resend</button>
-        </div>
-        <div class="verify-status" id="status-phone"></div>
+        <input id="f_phone" type="tel" value="${esc(phoneVal)}" placeholder="(555) 123-4567"
+          data-field-key="phone" data-contact-field>
+        <div class="field-status" id="status-phone"></div>
       </div>`;
   }
 
   if (hasEmail) {
     const emailVal = FORM_DATA.email || '';
-    const emailVerified = VERIFIED.email;
     html += `
       <div class="field">
         <label>Email Address</label>
-        <div class="verify-row">
-          <input id="f_email" type="email" value="${esc(emailVal)}" placeholder="you@example.com"
-            data-field-key="email" data-verify-ready
-            ${emailVerified ? 'disabled' : ''}>
-          <button class="verify-btn ${emailVerified?'verified':''}" id="btn-verify-email"
-            data-action="send-verify" data-channel="email" ${emailVerified?'disabled':''}>
-            ${emailVerified ? '&#10003; Verified' : 'Verify'}
-          </button>
-        </div>
-        <div class="code-input-wrap" id="code-wrap-email">
-          <input id="code-email" type="text" maxlength="6" placeholder="------"
-            data-code-channel="email">
-          <button class="verify-btn" data-action="send-verify" data-channel="email" style="font-size:11px;padding:8px 12px">Resend</button>
-        </div>
-        <div class="verify-status" id="status-email"></div>
+        <input id="f_email" type="email" value="${esc(emailVal)}" placeholder="you@example.com"
+          data-field-key="email" data-contact-field>
+        <div class="field-status" id="status-email"></div>
       </div>`;
   }
 
   html += `
       <div class="btn-row">
-        <button class="btn btn-primary" id="btn-verify-continue" data-action="next-step" disabled>
+        <button class="btn btn-primary" id="btn-contact-continue" data-action="next-step">
           Continue
         </button>
       </div>
@@ -1103,154 +1033,11 @@ function renderVerifyStep(fields) {
   return html;
 }
 
-function prefillVerifyFields(fields) {
-  // If phone/email already known, prefill
-  for (const f of fields) {
-    const el = document.getElementById('f_' + f.key);
-    if (el && FORM_DATA[f.key]) el.value = FORM_DATA[f.key];
-  }
-  checkVerifyReady();
-}
-
-async function sendVerification(type) {
-  const el = document.getElementById('f_' + type);
-  const value = el?.value?.trim();
-  if (!value) return;
-
-  // Validate format first
-  if (type === 'phone') {
-    // The site's one phone rule (the phone-rule block below): no code goes to
-    // a number that cannot exist, such as a (1xx) area code.
-    if (!isValidPhone(value)) {
-      setVerifyStatus(type, 'error', 'Enter a valid 10-digit phone number');
-      return;
-    }
-  }
-  if (type === 'email') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      setVerifyStatus(type, 'error', 'Enter a valid email address');
-      return;
-    }
-  }
-
-  const btn = document.getElementById('btn-verify-' + type);
-  if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-
-  try {
-    const res = await fetch(SAGE_API + '/api/portal/' + TOKEN + '/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, value }),
-    });
-    const data = await res.json();
-    if (res.ok) {
-      // Show code input
-      document.getElementById('code-wrap-' + type)?.classList.add('show');
-      setVerifyStatus(type, 'sent', `Code sent to your ${type === 'phone' ? 'phone' : 'email'}`);
-      document.getElementById('code-' + type)?.focus();
-      if (btn) { btn.textContent = 'Verify'; btn.disabled = false; }
-    } else {
-      setVerifyStatus(type, 'error', data.error || 'Failed to send code');
-      if (btn) { btn.textContent = 'Verify'; btn.disabled = false; }
-    }
-  } catch {
-    // If endpoint doesn't exist yet, simulate verification for UX
-    simulateVerification(type);
-  }
-}
-
-function simulateVerification(type) {
-  // Generate a 6-digit code and store it locally (fallback when API not ready)
-  const code = String(Math.floor(100000 + Math.random() * 900000));
-  VERIFY_CODES[type] = code;
-  document.getElementById('code-wrap-' + type)?.classList.add('show');
-  setVerifyStatus(type, 'sent', `Verification code: ${code}`);
-  document.getElementById('code-' + type)?.focus();
-  const btn = document.getElementById('btn-verify-' + type);
-  if (btn) { btn.textContent = 'Verify'; btn.disabled = false; }
-}
-
-async function checkCode(type, code) {
-  if (code.length !== 6) return;
-
-  // Try server verification first
-  try {
-    const res = await fetch(SAGE_API + '/api/portal/' + TOKEN + '/verify-code', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, code }),
-    });
-    const data = await res.json();
-    if (res.ok && data.verified) {
-      markVerified(type);
-      return;
-    }
-  } catch {
-    // Fallback to local check
-    if (VERIFY_CODES[type] && code === VERIFY_CODES[type]) {
-      markVerified(type);
-      return;
-    }
-  }
-
-  // Also check local codes as fallback
-  if (VERIFY_CODES[type] && code === VERIFY_CODES[type]) {
-    markVerified(type);
-    return;
-  }
-
-  setVerifyStatus(type, 'error', 'Invalid code. Please try again.');
-}
-
-function markVerified(type) {
-  VERIFIED[type] = true;
-  setVerifyStatus(type, 'verified', `${type === 'phone' ? 'Phone' : 'Email'} verified!`);
-  document.getElementById('code-wrap-' + type)?.classList.remove('show');
-
-  const input = document.getElementById('f_' + type);
-  if (input) { input.disabled = true; input.classList.add('filled'); }
-
-  const btn = document.getElementById('btn-verify-' + type);
-  if (btn) { btn.classList.add('verified'); btn.innerHTML = '&#10003; Verified'; btn.disabled = true; }
-
-  checkVerifyReady();
-}
-
-function skipVerification() {
-  // Allow proceeding without verification
-  const btn = document.getElementById('btn-verify-continue');
-  if (btn) btn.disabled = false;
-  // Save the field values even without verification
-  const phoneEl = document.getElementById('f_phone');
-  const emailEl = document.getElementById('f_email');
-  // A typed phone that fails the site's phone rule is refused, never saved.
-  if (phoneEl && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
-    setVerifyStatus('phone', 'error', 'Enter a valid 10-digit phone number');
-    return;
-  }
-  if (phoneEl) saveField('phone', phoneEl.value);
-  if (emailEl) saveField('email', emailEl.value);
-  nextStep();
-}
-
-function setVerifyStatus(type, status, msg) {
+function setFieldStatus(type, status, msg) {
   const el = document.getElementById('status-' + type);
   if (!el) return;
-  el.className = 'verify-status ' + status;
+  el.className = 'field-status ' + status;
   el.textContent = msg;
-}
-
-function checkVerifyReady() {
-  const btn = document.getElementById('btn-verify-continue');
-  if (!btn) return;
-  // Enable continue if at least one field is verified
-  const hasPhoneField = !!document.getElementById('f_phone');
-  const hasEmailField = !!document.getElementById('f_email');
-  const phoneOk = !hasPhoneField || VERIFIED.phone;
-  const emailOk = !hasEmailField || VERIFIED.email;
-  // Require at least one verification
-  const anyVerified = VERIFIED.phone || VERIFIED.email;
-  btn.disabled = !anyVerified;
 }
 
 // ─── Review ───
@@ -1274,11 +1061,6 @@ function renderReview() {
           <h3>Your Information</h3>
           ${rows || '<div style="color:var(--muted);font-size:13px;padding:8px 0">No fields filled in</div>'}
         </div>
-        ${VERIFIED.phone || VERIFIED.email ? `
-        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-          ${VERIFIED.phone ? '<span style="font-size:11px;padding:4px 10px;background:#f0fdf8;color:#16a34a;border-radius:20px;font-weight:600">&#10003; Phone verified</span>' : ''}
-          ${VERIFIED.email ? '<span style="font-size:11px;padding:4px 10px;background:#f0fdf8;color:#16a34a;border-radius:20px;font-weight:600">&#10003; Email verified</span>' : ''}
-        </div>` : ''}
         <div class="btn-row">
           <button class="btn btn-secondary" data-action="prev-step">Back</button>
           <button class="btn btn-primary" id="submit-btn" data-action="submit-portal">Submit</button>
@@ -1313,7 +1095,7 @@ function nextStep() {
     // digit too many, a (1xx) area code) stops here with the message instead of
     // being submitted (review r2).
     const phoneEl = stepData.fields.some(f => f.key === 'phone') && document.getElementById('f_phone');
-    if (phoneEl && !phoneEl.disabled && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
+    if (phoneEl && phoneEl.value.trim() && !isValidPhone(phoneEl.value)) {
       showPhoneError(phoneEl);
       return;
     }
@@ -1340,21 +1122,21 @@ function saveField(key, value) {
   autoSave();
 }
 
-// The phone message: under the verify step's box (status-phone), or the field
+// The phone message: under the contact step's box (status-phone), or the field
 // check's message on any other step.
 const PHONE_MSG = 'Enter a valid 10-digit phone number';
 function showPhoneError(el) {
-  if (document.getElementById('status-phone')) setVerifyStatus('phone', 'error', PHONE_MSG);
+  if (document.getElementById('status-phone')) setFieldStatus('phone', 'error', PHONE_MSG);
   else onFieldBlur(el, 'phone');
 }
-// On the verify step: the message once the visitor leaves a refused phone, or
+// On the contact step: the message once the visitor leaves a refused phone, or
 // at once for one digit too many; cleared when the number becomes valid.
-function checkVerifyPhone(el, leaving) {
+function checkContactPhone(el, leaving) {
   const status = document.getElementById('status-phone');
-  if (!status || el.disabled) return;
+  if (!status) return;
   const value = el.value.trim();
   if (value && !isValidPhone(value) && (leaving || nanpDigits(value).length > 10)) showPhoneError(el);
-  else if (status.classList.contains('error') && status.textContent === PHONE_MSG) setVerifyStatus('phone', '', '');
+  else if (status.classList.contains('error') && status.textContent === PHONE_MSG) setFieldStatus('phone', '', '');
 }
 
 let saveTimer = null;
@@ -1380,7 +1162,7 @@ function buildPayload() {
     if (f.target === 'customer') customer[f.key] = FORM_DATA[f.key];
     else form_data[f.key] = FORM_DATA[f.key];
   }
-  return { customer, form_data, verified: VERIFIED };
+  return { customer, form_data };
 }
 
 async function submitPortal() {
@@ -1665,25 +1447,22 @@ document.addEventListener('click', function(e) {
   var action = el.dataset.action;
   if (action === 'prev-step') prevStep();
   else if (action === 'next-step') nextStep();
-  else if (action === 'send-verify') sendVerification(el.dataset.channel);
   else if (action === 'submit-portal') submitPortal();
   else if (action === 'trigger-upload') document.getElementById('file-input').click();
   else if (action === 'dismiss-banner') el.style.display = 'none';
 });
 
 // Field events, delegated (L7a-07, L7a-06): the rendered fields carry only
-// data-field-key / data-code-channel, never an inline handler, so the strict
+// data-field-key, never an inline handler, so the strict
 // CSP needs no 'unsafe-inline' and no field value is ever compiled as script.
 document.addEventListener('input', function(e) {
   var el = e.target;
   if (!el || !el.dataset) return;
-  if (el.dataset.codeChannel) { checkCode(el.dataset.codeChannel, el.value); return; }
   var key = el.dataset.fieldKey;
   if (!key || el.tagName === 'SELECT') return;
   if (key === 'address') FORM_DATA.address_display = '';
   saveField(key, el.value);
-  if (key === 'phone') checkVerifyPhone(el, false);
-  if (el.hasAttribute('data-verify-ready')) checkVerifyReady();
+  if (key === 'phone') checkContactPhone(el, false);
 });
 document.addEventListener('change', function(e) {
   var el = e.target;
@@ -1693,8 +1472,8 @@ document.addEventListener('change', function(e) {
 });
 document.addEventListener('focusout', function(e) {
   var el = e.target;
-  if (el && el.tagName === 'INPUT' && el.dataset && el.dataset.fieldKey && !el.hasAttribute('data-verify-ready')) onFieldBlur(el, el.dataset.fieldKey);
-  else if (el && el.id === 'f_phone') checkVerifyPhone(el, true);
+  if (el && el.tagName === 'INPUT' && el.dataset && el.dataset.fieldKey && !el.hasAttribute('data-contact-field')) onFieldBlur(el, el.dataset.fieldKey);
+  else if (el && el.id === 'f_phone') checkContactPhone(el, true);
 });
 // error does not bubble; listen in the capture phase.
 document.addEventListener('error', function(e) {
