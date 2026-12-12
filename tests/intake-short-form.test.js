@@ -598,7 +598,7 @@ describe('the short form\'s business name', () => {
         w.eval(`selectedProducts = ${JSON.stringify(cart)}; turnstileToken = '${TOKEN}'`);
         await w.submitShort();
         assert.equal(posts.length, 1);
-        const q = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [q] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(q && q.payload, 'queued');
         assert.deepEqual(stepsOf(w, 'intake_validation_error', 'submit_queued_offline'), [2]);
         assert.equal($(w, 'step2-error').classList.contains('hidden'), false);
@@ -749,7 +749,7 @@ describe('?twa_form=long: the four-step form, as it always was', () => {
         w.showStep(4);
         await w.submitIntake();
         assert.equal(posts.length, 1);
-        const q = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [q] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(q && q.payload, 'queued');
         return { live: posts[0], queued: q.payload };
       } finally { w.close(); }

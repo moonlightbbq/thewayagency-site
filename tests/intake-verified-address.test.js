@@ -611,7 +611,7 @@ describe('the /api/intake payload', () => {
         w.showStep(4);
         await w.submitIntake();
         assert.equal(posts.length, 0, 'offline path ran');
-        const queued = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [queued] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(queued && queued.payload);
         assert.equal(queued.payload.city, 'Louisville', 'the address still rides the queue');
         assert.equal(queued.payload.formData.address_verified, true);

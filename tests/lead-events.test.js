@@ -272,6 +272,7 @@ const OK = { status: 200, body: { ok: true, reference: 'AAAAA', sessionId: UUID 
 const mintNow = (opts) => setTimeout(() => opts.callback(TOKEN), 0);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const quotes = (posts) => posts.filter((p) => p.url.endsWith('/api/intake'));
+const savedQuotes = (w) => [].concat(JSON.parse(w.localStorage.getItem(QUEUE) || '[]'));
 const queuedItem = (ageMs, attribution) => JSON.stringify({
   payload: { sessionId: 's-old', firstName: ID.fname, email: ID.email, products: ['auto'], formData: {}, attribution, offline_replay: true, queued_at: Date.now() - ageMs },
   ref: 'QTEST', ts: Date.now() - ageMs,
@@ -388,13 +389,13 @@ describe('a successful submit removes only its own queued quote', () => {
       sage.online = false;
       cart(w, ['homeowners']);
       await w.submitIntake();
-      assert.equal(JSON.parse(w.localStorage.getItem(QUEUE)).payload.sessionId, UUID);
+      assert.equal(savedQuotes(w)[0].payload.sessionId, UUID);
       sage.online = true;
       w.eval(`turnstileToken = '${TOKEN}'`);
       cart(w, ['auto']);
       await w.submitQuickLead();
       assert.equal(quotes(posts)[1].body.sessionId, UUID);
-      assert.deepEqual(JSON.parse(w.localStorage.getItem(QUEUE)).payload.products, ['homeowners']);
+      assert.deepEqual(savedQuotes(w).map((q) => q.payload.products), [['homeowners']]);
       await tokens.requested();
       tokens.mint();
       await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
@@ -491,6 +492,219 @@ describe('a replay removes only the quote it sent', () => {
   });
 });
 
+describe('the queue holds every quote that was saved', () => {
+  const two = () => JSON.stringify([JSON.parse(itemOf(OTHER)), JSON.parse(itemOf({ email: ID.email, phone: ID.phone, sessionId: UUID2 }))]);
+
+  for (const answer of ['fails on the network', 'never reaches SAGE while a replay is held back']) {
+    test(`another person's quote is queued and a full submit ${answer}: both are saved, both reach SAGE`, async () => {
+      const sage = fakeSage(), tokens = heldTokens();
+      const { w } = await load({ local: { [QUEUE]: itemOf(OTHER) }, reply: sage.reply, turnstileRender: tokens.render });
+      try {
+        sage.online = false;
+        if (answer.includes('held')) await tokens.requested();
+        cart(w, ['auto']);
+        const live = w.submitShort();
+        tokens.mint();
+        await live;
+        assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [OTHER.email, ID.email]);
+        sage.online = true;
+        for (let i = 0; i < 200 && w.localStorage.getItem(QUEUE); i++) { w.dispatchEvent(new w.Event('online')); tokens.mint(); await sleep(10); }
+        assert.deepEqual(sage.stored, [`${OTHER.email}: auto`, `${ID.email}: auto`]);
+        assert.equal(dl(w, SUCCESS).length, 2);
+      } finally { w.close(); }
+    });
+  }
+
+  test('storage that is full: the new quote is not saved, the one already there stays', async () => {
+    const stored = itemOf(OTHER);
+    const { w } = await load({ local: { [QUEUE]: stored }, reply: () => 'network' });
+    try {
+      w.eval("Storage.prototype.setItem = function () { throw new Error('QuotaExceededError'); }");
+      cart(w, ['auto']);
+      await w.submitShort();
+      assert.equal(w.localStorage.getItem(QUEUE), stored);
+      assert.deepEqual(dl(w, 'lead_submit_error').map((e) => e.error_code), ['network']);
+    } finally { w.close(); }
+  });
+
+  test('pressing Submit again offline keeps one copy of the same request, the newest; a different cart is added', async () => {
+    const { w } = await load({ reply: () => 'network' });
+    try {
+      for (const ids of [['auto'], ['auto', 'homeowners'], ['renters']]) {
+        w.eval(`turnstileToken = '${TOKEN}'`);
+        cart(w, ids);
+        await w.submitShort();
+      }
+      assert.deepEqual(savedQuotes(w).map((q) => q.payload.products), [['auto', 'homeowners'], ['renters']]);
+    } finally { w.close(); }
+  });
+
+  test('one quote refused or failing does not hold up the next; each is settled on its own', async () => {
+    for (const status of [400, 403, 500]) {
+      const { w, posts } = await load({ local: { [QUEUE]: two() }, turnstileRender: mintNow, reply: (b) => (b.email === OTHER.email ? { status, body: { error: 'no' } } : OK) });
+      try {
+        await w.flushIntakeQueue();
+        assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [OTHER.email], `${status}`);
+        assert.equal(dl(w, SUCCESS).length, 1);
+        assert.equal(quotes(posts).filter((p) => p.body.email === ID.email).length, 1);
+      } finally { w.close(); }
+    }
+  });
+
+  test('offline, over the hourly limit, or with no security token: one post per check, both quotes stay', async () => {
+    const noToken = (o) => setTimeout(() => o['error-callback']('110200'), 0);
+    for (const [reply, render] of [['network', mintNow], [{ status: 429, body: { error: 'Too many' } }, mintNow], [{ status: 403, body: { error: 'Verification failed' } }, noToken]]) {
+      const stored = two();
+      const { w, posts } = await load({ local: { [QUEUE]: stored }, reply: () => reply, turnstileRender: render });
+      try {
+        await w.flushIntakeQueue();
+        const sent = quotes(posts).length;
+        await w.flushIntakeQueue();
+        assert.equal(quotes(posts).length, sent + 1);
+        assert.equal(w.localStorage.getItem(QUEUE), stored);
+      } finally { w.close(); }
+    }
+  });
+
+  test('a quote over 30 days old goes unsent; the one beside it is sent', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: JSON.stringify([JSON.parse(itemOf(OTHER, 31 * DAY)), JSON.parse(itemOf({ email: ID.email }))]) }, turnstileRender: mintNow });
+    try {
+      await w.flushIntakeQueue();
+      assert.deepEqual(quotes(posts).map((p) => p.body.email), [ID.email]);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('what is stored is not readable: nothing is sent, and the next failed submit is still saved', async () => {
+    for (const junk of ['{oops', 'null', '7', '[null, {}]']) {
+      const { w, posts } = await load({ local: { [QUEUE]: junk }, reply: () => 'network', turnstileRender: mintNow });
+      try {
+        await w.flushIntakeQueue();
+        assert.equal(quotes(posts).length, 0);
+        cart(w, ['auto']);
+        await w.submitShort();
+        assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [ID.email], junk);
+      } finally { w.close(); }
+    }
+  });
+});
+
+describe('the same person\'s bigger cart while a replay is in flight', () => {
+  // A homeowners quote is queued under this page's session and its replay is out;
+  // release() lets SAGE's answer through (SAGE has stored it already when lateAnswer).
+  async function replayInFlight({ session = UUID } = {}) {
+    const sage = fakeSage();
+    let release, hold = false;
+    const ctx = await load({
+      turnstileRender: mintNow,
+      reply: (b) => {
+        if (b.offline_replay && hold) { hold = false; const r = sage.reply(b); return new Promise((ok) => { release = () => ok(r); }); }
+        return sage.reply(b);
+      },
+    });
+    const { w, posts } = ctx;
+    w.eval(`sessionId = ${JSON.stringify(session)}`);
+    sage.online = false;
+    cart(w, ['homeowners']);
+    await w.submitShort();
+    await w.flushIntakeQueue();
+    const sent = quotes(posts).length;
+    sage.online = true;
+    hold = true;
+    w.flushIntakeQueue();
+    await until(() => quotes(posts).length > sent && release, 'the replay');
+    w.eval(`turnstileToken = '${TOKEN}'`);
+    return { ...ctx, sage, release: () => release() };
+  }
+
+  test('submitted live: SAGE stores the bigger cart too', async () => {
+    const { w, sage, release } = await replayInFlight();
+    try {
+      cart(w, ['homeowners', 'auto']);
+      await w.submitShort();
+      release();
+      await w.flushIntakeQueue();
+      assert.deepEqual(sage.stored, [`${ID.email}: homeowners`, `${ID.email}: homeowners,auto`]);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('failed and queued: the next replay stores it', async () => {
+    const { w, sage, release } = await replayInFlight();
+    try {
+      cart(w, ['homeowners', 'auto']);
+      sage.online = false;
+      await w.submitShort();
+      sage.online = true;
+      release();
+      await w.flushIntakeQueue();
+      await w.flushIntakeQueue();
+      assert.deepEqual(sage.stored, [`${ID.email}: homeowners`, `${ID.email}: homeowners,auto`]);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('a quote already queued under the session a replay finishes goes as its own request', async () => {
+    const sage = fakeSage(), mine = { email: ID.email, phone: ID.phone, sessionId: UUID2 };
+    const { w } = await load({
+      local: { [QUEUE]: JSON.stringify([JSON.parse(itemOf({ ...mine, products: ['homeowners'] })), JSON.parse(itemOf({ ...mine, products: ['auto'] }))]) },
+      reply: sage.reply, turnstileRender: mintNow,
+    });
+    try {
+      await w.flushIntakeQueue();
+      assert.deepEqual(sage.stored, [`${ID.email}: homeowners`, `${ID.email}: auto`]);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('a replay SAGE refused did not finish the session: the bigger cart still goes under it', async () => {
+    const { w, posts } = await load({ reply: (b) => (b.offline_replay ? { status: 429, body: { error: 'Too many' } } : 'network'), turnstileRender: mintNow });
+    try {
+      w.eval(`sessionId = '${UUID}'`);
+      cart(w, ['homeowners']);
+      await w.submitShort();
+      await w.flushIntakeQueue();
+      w.eval(`turnstileToken = '${TOKEN}'`);
+      cart(w, ['homeowners', 'auto']);
+      await w.submitShort();
+      const live = quotes(posts).filter((p) => !p.body.offline_replay);
+      assert.deepEqual(live.map((p) => p.body.sessionId), [UUID, UUID]);
+    } finally { w.close(); }
+  });
+});
+
+describe('a page with no session id: Submit pressed again after the replay got through', () => {
+  for (const [label, ids, stored] of [['the same cart is one lead', ['auto'], ['auto']], ['a bigger cart is stored', ['auto', 'renters'], ['auto', 'auto,renters']]]) {
+    test(label, async () => {
+      const sage = fakeSage();
+      const { w } = await load({ reply: sage.reply, turnstileRender: mintNow });
+      try {
+        assert.equal(w.eval('sessionId'), null);
+        sage.online = false;
+        cart(w, ['auto']);
+        await w.submitShort();
+        sage.online = true;
+        await w.flushIntakeQueue();
+        await w.flushIntakeQueue();
+        assert.equal(w.localStorage.getItem(QUEUE), null);
+        w.eval(`turnstileToken = '${TOKEN}'`);
+        cart(w, ids);
+        await w.submitShort();
+        assert.deepEqual(sage.stored, stored.map((p) => `${ID.email}: ${p}`));
+        assert.equal(dl(w, SUCCESS).length, stored.length);
+      } finally { w.close(); }
+    });
+  }
+  test('a quote from an earlier visit does not give this page its session id', async () => {
+    const { w } = await load({ local: { [QUEUE]: itemOf({ sessionId: null }) }, turnstileRender: mintNow });
+    try {
+      await w.flushIntakeQueue();
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+      assert.equal(w.eval('sessionId'), null);
+    } finally { w.close(); }
+  });
+});
+
 describe('no replay while a live submit is in flight; one check when it has finished', () => {
   for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['quick lead', 'submitQuickLead', '?twa_form=long']]) {
     test(`${label}: held back while it runs, sent after it fails`, async () => {
@@ -572,9 +786,9 @@ describe('how long a queued quote is kept', () => {
     } finally { w.close(); }
   });
 
-  // Over 7 days old, or no usable save time: the next answer is final.
+  // Over 7 days old, or no usable save time: a refusal of the quote itself is final.
   const aged = (ts) => { const q = JSON.parse(queuedItem(0)); q.ts = ts; q.payload.queued_at = ts; return JSON.stringify(q); };
-  const LAST_TRY = {
+  const OVERDUE = {
     '8 days old': () => aged(Date.now() - 8 * DAY),
     '29 days old': () => aged(Date.now() - 29 * DAY),
     'no save time': () => aged(undefined),
@@ -582,9 +796,10 @@ describe('how long a queued quote is kept', () => {
     'a save time in the future': () => aged(Date.now() + 3 * DAY),
     'a save time from a reset device clock (1970)': () => aged(86400000),
   };
-  for (const [label, item] of Object.entries(LAST_TRY)) {
-    test(`${label}: one last try, then gone whatever SAGE answers`, async () => {
-      for (const [reply, leads] of [[OK, 1], [{ status: 403, body: { ok: false } }, 0], [{ status: 500, body: null }, 0]]) {
+  const REFUSED = { status: 400, body: { error: 'At least one product must be selected' } };
+  for (const [label, item] of Object.entries(OVERDUE)) {
+    test(`${label}: gone once SAGE accepts it or refuses its content`, async () => {
+      for (const [reply, leads] of [[OK, 1], [REFUSED, 0]]) {
         const { w, posts } = await load({ local: { [QUEUE]: item() }, reply: () => reply, turnstileRender: mintNow });
         try {
           await w.flushIntakeQueue();
@@ -593,6 +808,22 @@ describe('how long a queued quote is kept', () => {
           assert.equal(quotes(posts)[0].body.sessionId, 's-old');
           assert.equal(w.localStorage.getItem(QUEUE), null, `${reply.status}`);
           assert.equal(dl(w, SUCCESS).length, leads);
+        } finally { w.close(); }
+      }
+    });
+    test(`${label}: an answer that can change next time (403, 429, 5xx, a 400 that is not SAGE's) keeps it, and it is stored later`, async () => {
+      for (const reply of [{ status: 403, body: { error: 'Verification failed' } }, { status: 429, body: { error: 'Too many' } }, { status: 500, body: { error: 'Failed' } }, { status: 503, body: null }, { status: 400, body: null }]) {
+        const stored = item();
+        let answer = reply;
+        const { w, posts } = await load({ local: { [QUEUE]: stored }, reply: () => answer, turnstileRender: mintNow });
+        try {
+          await w.flushIntakeQueue();
+          assert.ok(quotes(posts).length >= 1);
+          assert.equal(w.localStorage.getItem(QUEUE), stored, `${reply.status}: a saved quote was thrown away`);
+          answer = OK;
+          await w.flushIntakeQueue();
+          assert.equal(w.localStorage.getItem(QUEUE), null);
+          assert.equal(dl(w, SUCCESS).length, 1);
         } finally { w.close(); }
       }
     });
@@ -610,17 +841,16 @@ describe('how long a queued quote is kept', () => {
     });
   }
 
-  test('the last try is not spent on a post SAGE always refuses (no security token)', async () => {
-    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(8 * DAY) }, reply: () => ({ status: 403, body: { ok: false } }), turnstileRender: (o) => setTimeout(() => o['error-callback']('110200'), 0) });
-    try {
-      await w.flushIntakeQueue();
-      assert.equal(quotes(posts).length, 0);
-      assert.ok(w.localStorage.getItem(QUEUE));
-      w.eval("_turnstileSiteKey = ''"); // Turnstile switched off at SAGE: no token is needed
-      await w.flushIntakeQueue();
-      assert.equal(quotes(posts).length, 1);
-      assert.equal(w.localStorage.getItem(QUEUE), null);
-    } finally { w.close(); }
+  test('a fresh quote, or one saved by a clock a little fast, stays even when SAGE refuses its content', async () => {
+    for (const ts of [Date.now() - 6 * DAY, Date.now() + 2 * 60 * 1000, Date.now() + 23 * 60 * 60 * 1000]) {
+      const stored = aged(ts);
+      const { w, posts } = await load({ local: { [QUEUE]: stored }, reply: () => REFUSED, turnstileRender: mintNow });
+      try {
+        await w.flushIntakeQueue();
+        assert.ok(quotes(posts).length >= 1);
+        assert.equal(w.localStorage.getItem(QUEUE), stored);
+      } finally { w.close(); }
+    }
   });
 
   test('31 days old: deleted and never sent', async () => {
