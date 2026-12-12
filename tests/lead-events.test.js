@@ -37,7 +37,7 @@ const RULES = {
 // Distinctive synthetic identity: none of it may reach a pushed event.
 const ID = { fname: 'Qzfirstname', lname: 'Qzlastname', email: 'qz.leadevents@example.com', phone: '(555) 555-0188' };
 
-/** reply(): what POST /api/intake answers: { status, body } or 'network'. */
+/** reply(body): what POST /api/intake answers: { status, body } or 'network', or a promise of one. */
 async function load({ query = '', preview = false, stub = false, reply = () => ({ status: 200, body: { ok: true, reference: 'AAAAA', sessionId: UUID } }), host = 'www.thewayagency.com', local = {}, session = {}, headCtx = false, turnstileRender = () => {} } = {}) {
   const posts = [];
   const html = stub ? HTML : PAGE;
@@ -53,9 +53,10 @@ async function load({ query = '', preview = false, stub = false, reply = () => (
         if (href.includes('/api/intake/rules')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(RULES) });
         if (href.includes('sage.thewayagency.com') && init && init.method === 'POST') posts.push({ url: href, body: JSON.parse(init.body) });
         if (href.endsWith('/api/intake')) {
-          const r = reply(posts[posts.length - 1].body);
-          if (r === 'network') return Promise.reject(new TypeError('Failed to fetch'));
-          return Promise.resolve({ ok: r.status < 400, status: r.status, json: () => Promise.resolve(r.body) });
+          return Promise.resolve(reply(posts[posts.length - 1].body)).then((r) => {
+            if (r === 'network') throw new TypeError('Failed to fetch');
+            return { ok: r.status < 400, status: r.status, json: () => Promise.resolve(r.body) };
+          });
         }
         return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true, sessionId: 's1' }) });
       };
@@ -304,13 +305,13 @@ describe('a queued quote is not sent again once the request got through', () => 
   test('a replay still waiting for its security token when the retry succeeds sends nothing', async () => {
     const waiting = [];
     let online = false;
-    const { w, posts } = await load({ reply: () => (online ? OK : 'network'), turnstileRender: (opts) => waiting.push(opts) });
+    const { w, posts } = await load({ reply: () => (online ? OK : 'network'), turnstileRender: (opts) => { if (opts.size === 'invisible') waiting.push(opts); } });
     try {
       cart(w, ['auto']);
       await w.submitShort();
       assert.ok(w.localStorage.getItem(QUEUE));
       online = true;
-      waiting.length = 0;
+      // The failed submit's own replay check is already running; this one waits behind it.
       const replay = w.flushIntakeQueue();
       for (let i = 0; i < 100 && !waiting.length; i++) await sleep(5);
       assert.equal(waiting.length, 1, 'the replay is waiting for a token');
@@ -324,7 +325,219 @@ describe('a queued quote is not sent again once the request got through', () => 
   });
 });
 
-describe('a queued quote is replayed for 7 days, then deleted unsent', () => {
+// SAGE's own rule (finalSubmitSessionAction in sage-server): a submit under a
+// session a final submit already finished, with the same email and phone, is
+// answered ok and NOT stored, whatever products it names.
+function fakeSage() {
+  const sage = { online: true, stored: [], finished: {} };
+  sage.reply = (b) => {
+    if (!sage.online) return 'network';
+    const who = `${b.email}|${String(b.phone || '').replace(/\D/g, '')}`;
+    if (b.sessionId && sage.finished[b.sessionId] === who) return { status: 200, body: { ok: true, reference: 'RPLAY', sessionId: b.sessionId } };
+    const id = b.sessionId && !sage.finished[b.sessionId] ? b.sessionId : `00000000-0000-4000-8000-${String(sage.stored.length).padStart(12, '0')}`;
+    sage.finished[id] = who;
+    sage.stored.push(`${b.email}: ${b.products.join()}`);
+    return { status: 200, body: { ok: true, reference: 'AAAAA', sessionId: id } };
+  };
+  return sage;
+}
+const OTHER = { email: 'qz.otherperson@example.com', phone: '(555) 555-0199' };
+const itemOf = (payload, ageMs = DAY) => {
+  const q = JSON.parse(queuedItem(ageMs));
+  Object.assign(q.payload, payload);
+  return JSON.stringify(q);
+};
+// Holds the replay's security tokens until mint() is called.
+function heldTokens() {
+  const held = [];
+  return {
+    render: (o) => { if (o.size === 'invisible') held.push(o); },
+    requested: () => until(() => held.length, 'a replay token request'),
+    mint: () => { for (const o of held.splice(0)) o.callback(TOKEN); },
+  };
+}
+async function until(cond, what) {
+  for (let i = 0; i < 400 && !cond(); i++) await sleep(5);
+  assert.ok(cond(), 'timed out waiting for ' + what);
+}
+
+describe('a successful submit removes only its own queued quote', () => {
+  for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['quick lead', 'submitQuickLead', '?twa_form=long']]) {
+    test(`another person's queued quote survives a ${label} and is replayed later`, async () => {
+      const sage = fakeSage(), tokens = heldTokens(), stored = itemOf(OTHER);
+      const { w, posts } = await load({ query, local: { [QUEUE]: stored }, reply: sage.reply, turnstileRender: tokens.render });
+      try {
+        cart(w, ['auto']);
+        await w[submit]();
+        assert.deepEqual(sage.stored, [`${ID.email}: auto`]);
+        assert.equal(w.localStorage.getItem(QUEUE), stored, 'the other person\'s saved quote was thrown away');
+        await tokens.requested();
+        tokens.mint();
+        await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
+        assert.deepEqual(sage.stored, [`${ID.email}: auto`, `${OTHER.email}: auto`]);
+        assert.equal(quotes(posts).length, 2);
+      } finally { w.close(); }
+    });
+  }
+
+  test('a queued homeowners quote survives a quick auto-only lead, and SAGE stores it', async () => {
+    const sage = fakeSage(), tokens = heldTokens();
+    const { w, posts } = await load({ query: '?twa_form=long', reply: sage.reply, turnstileRender: tokens.render });
+    try {
+      w.eval(`sessionId = '${UUID}'`);
+      sage.online = false;
+      cart(w, ['homeowners']);
+      await w.submitIntake();
+      assert.equal(JSON.parse(w.localStorage.getItem(QUEUE)).payload.sessionId, UUID);
+      sage.online = true;
+      w.eval(`turnstileToken = '${TOKEN}'`);
+      cart(w, ['auto']);
+      await w.submitQuickLead();
+      assert.equal(quotes(posts)[1].body.sessionId, UUID);
+      assert.deepEqual(JSON.parse(w.localStorage.getItem(QUEUE)).payload.products, ['homeowners']);
+      await tokens.requested();
+      tokens.mint();
+      await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
+      assert.deepEqual(sage.stored, [`${ID.email}: auto`, `${ID.email}: homeowners`]);
+      assert.equal(dl(w, SUCCESS).length, 2);
+    } finally { w.close(); }
+  });
+
+  test('a replay finished the page\'s session: the same cart re-sent is still a replay, a bigger cart is stored', async () => {
+    for (const [ids, stored] of [[['homeowners'], ['homeowners']], [['homeowners', 'auto'], ['homeowners', 'homeowners,auto']]]) {
+      const sage = fakeSage();
+      const { w } = await load({ reply: sage.reply, turnstileRender: mintNow });
+      try {
+        w.eval(`sessionId = '${UUID}'`);
+        sage.online = false;
+        cart(w, ['homeowners']);
+        await w.submitShort();
+        sage.online = true;
+        await w.flushIntakeQueue();
+        await w.flushIntakeQueue();
+        assert.equal(w.localStorage.getItem(QUEUE), null);
+        w.eval(`turnstileToken = '${TOKEN}'`);
+        cart(w, ids);
+        await w.submitShort();
+        assert.deepEqual(sage.stored, stored.map((p) => `${ID.email}: ${p}`));
+      } finally { w.close(); }
+    }
+  });
+
+  test('the same request, typed differently and with one more product, clears the queue', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: itemOf({ email: ' QZ.LeadEvents@Example.com', phone: '1-555-555-0188' }) } });
+    try {
+      cart(w, ['auto', 'homeowners']);
+      await w.submitShort();
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+      assert.equal(quotes(posts).length, 1);
+    } finally { w.close(); }
+  });
+
+  test('what was posted decides, not what the form says when SAGE answers', async () => {
+    const mine = { email: ID.email, phone: ID.phone };
+    for (const [queued, kept] of [[mine, false], [OTHER, true]]) {
+      let answer;
+      const { w, posts } = await load({ local: { [QUEUE]: itemOf(queued) }, reply: () => new Promise((r) => { answer = r; }) });
+      try {
+        cart(w, ['auto']);
+        const submit = w.submitShort();
+        await until(() => quotes(posts).length, 'the post');
+        w.document.getElementById('i_email').value = OTHER.email;
+        w.document.getElementById('i_phone').value = OTHER.phone;
+        w.eval("selectedProducts.length = 0; selectedProducts.push('renters')");
+        answer(OK);
+        await submit;
+        assert.equal(!!w.localStorage.getItem(QUEUE), kept);
+      } finally { w.close(); }
+    }
+  });
+
+  test('a different phone, a product that was not posted, or a queued quote with no contact or no products is not a match', async () => {
+    for (const payload of [{ email: ID.email, phone: OTHER.phone }, { email: OTHER.email, phone: ID.phone }, { email: '', phone: '' }, { email: ID.email, phone: ID.phone, products: ['auto', 'homeowners'] }, { email: ID.email, phone: ID.phone, products: [] }, { email: ID.email, phone: ID.phone, products: undefined }]) {
+      const stored = itemOf(payload);
+      const { w } = await load({ local: { [QUEUE]: stored } });
+      try {
+        w.settleIntakeQueue(w.postedRequest({ email: payload.email && ID.email, phone: payload.phone && ID.phone, products: ['auto'] }));
+        assert.equal(w.localStorage.getItem(QUEUE), stored, JSON.stringify(payload));
+      } finally { w.close(); }
+    }
+  });
+});
+
+describe('a replay removes only the quote it sent', () => {
+  for (const [label, age] of [['a fresh one', DAY], ['a last try', 8 * DAY]]) {
+    test(`a newer quote queued while ${label} is in flight survives`, async () => {
+      const answers = [], newer = itemOf(OTHER, 0);
+      const { w, posts } = await load({ local: { [QUEUE]: queuedItem(age) }, reply: () => new Promise((r) => answers.push(r)), turnstileRender: mintNow });
+      try {
+        await until(() => quotes(posts).length, 'the replay');
+        w.localStorage.setItem(QUEUE, newer);
+        answers[0](OK);
+        await until(() => dl(w, SUCCESS).length, 'the replayed lead');
+        assert.equal(w.localStorage.getItem(QUEUE), newer);
+        w.dispatchEvent(new w.Event('online'));
+        await until(() => quotes(posts).length === 2, 'the newer quote\'s replay');
+        assert.equal(quotes(posts)[1].body.email, OTHER.email);
+      } finally { w.close(); }
+    });
+  }
+  test('two triggers at once send it once', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(DAY) }, turnstileRender: mintNow });
+    try {
+      await Promise.all([w.flushIntakeQueue(), w.flushIntakeQueue()]);
+      assert.equal(quotes(posts).length, 1);
+    } finally { w.close(); }
+  });
+});
+
+describe('no replay while a live submit is in flight; one check when it has finished', () => {
+  for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['quick lead', 'submitQuickLead', '?twa_form=long']]) {
+    test(`${label}: held back while it runs, sent after it fails`, async () => {
+      const tokens = heldTokens();
+      let answer;
+      const { w, posts } = await load({
+        query, local: { [QUEUE]: itemOf(OTHER) }, turnstileRender: tokens.render,
+        reply: (b) => (b.email === OTHER.email ? OK : new Promise((r) => { answer = r; })),
+      });
+      try {
+        await tokens.requested();      // the page-load check is waiting for its token
+        cart(w, ['auto']);
+        const live = w[submit]();
+        await until(() => quotes(posts).length, 'the live post');
+        tokens.mint();                 // and gets it while the live submit runs
+        w.dispatchEvent(new w.Event('online'));
+        await sleep(100);
+        tokens.mint();
+        await sleep(50);
+        assert.deepEqual(quotes(posts).map((p) => p.body.email), [ID.email]);
+        answer({ status: 500, body: { ok: false } });
+        await live;
+        await tokens.requested();
+        tokens.mint();
+        await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
+        assert.deepEqual(quotes(posts).map((p) => p.body.email), [ID.email, OTHER.email]);
+      } finally { w.close(); }
+    });
+    test(`${label} that throws: the queue is still replayed and the next submit still goes`, async () => {
+      const tokens = heldTokens();
+      const { w, posts } = await load({ query, local: { [QUEUE]: itemOf(OTHER) }, turnstileRender: tokens.render });
+      try {
+        cart(w, ['auto']);
+        w.eval("window._attr = TWA.getAttribution; TWA.getAttribution = function () { throw new Error('boom'); }");
+        await assert.rejects(w[submit](), /boom/);
+        w.eval('TWA.getAttribution = window._attr');
+        await tokens.requested();
+        tokens.mint();
+        await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
+        await w[submit]();
+        assert.deepEqual(quotes(posts).map((p) => p.body.email), [OTHER.email, ID.email]);
+      } finally { w.close(); }
+    });
+  }
+});
+
+describe('how long a queued quote is kept', () => {
   test('6 days old, back online: replayed on page load with a fresh token, counted once, then cleared', async () => {
     const { w, posts } = await load({ local: { [QUEUE]: queuedItem(6 * DAY) }, turnstileRender: mintNow });
     try {
@@ -350,11 +563,71 @@ describe('a queued quote is replayed for 7 days, then deleted unsent', () => {
     } finally { w.close(); }
   });
 
-  test('8 days old: deleted and never sent', async () => {
-    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(8 * DAY) }, turnstileRender: mintNow });
+  test('6 days old and SAGE refuses: kept', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(6 * DAY) }, reply: () => ({ status: 403, body: { ok: false } }), turnstileRender: mintNow });
     try {
       await w.flushIntakeQueue();
-      await sleep(400);
+      assert.ok(quotes(posts).length >= 1);
+      assert.ok(w.localStorage.getItem(QUEUE));
+    } finally { w.close(); }
+  });
+
+  // Over 7 days old, or no usable save time: the next answer is final.
+  const aged = (ts) => { const q = JSON.parse(queuedItem(0)); q.ts = ts; q.payload.queued_at = ts; return JSON.stringify(q); };
+  const LAST_TRY = {
+    '8 days old': () => aged(Date.now() - 8 * DAY),
+    '29 days old': () => aged(Date.now() - 29 * DAY),
+    'no save time': () => aged(undefined),
+    'an unreadable save time': () => aged('last Tuesday'),
+    'a save time in the future': () => aged(Date.now() + 3 * DAY),
+    'a save time from a reset device clock (1970)': () => aged(86400000),
+  };
+  for (const [label, item] of Object.entries(LAST_TRY)) {
+    test(`${label}: one last try, then gone whatever SAGE answers`, async () => {
+      for (const [reply, leads] of [[OK, 1], [{ status: 403, body: { ok: false } }, 0], [{ status: 500, body: null }, 0]]) {
+        const { w, posts } = await load({ local: { [QUEUE]: item() }, reply: () => reply, turnstileRender: mintNow });
+        try {
+          await w.flushIntakeQueue();
+          await w.flushIntakeQueue();
+          assert.equal(quotes(posts).length, 1, `${reply.status}: sent once`);
+          assert.equal(quotes(posts)[0].body.sessionId, 's-old');
+          assert.equal(w.localStorage.getItem(QUEUE), null, `${reply.status}`);
+          assert.equal(dl(w, SUCCESS).length, leads);
+        } finally { w.close(); }
+      }
+    });
+    test(`${label}, no answer at all (offline): kept, and tried again`, async () => {
+      const stored = item();
+      const { w, posts } = await load({ local: { [QUEUE]: stored }, reply: () => 'network', turnstileRender: mintNow });
+      try {
+        await w.flushIntakeQueue();
+        const tries = quotes(posts).length;
+        assert.ok(tries >= 1);
+        assert.equal(w.localStorage.getItem(QUEUE), stored);
+        await w.flushIntakeQueue();
+        assert.equal(quotes(posts).length, tries + 1);
+      } finally { w.close(); }
+    });
+  }
+
+  test('the last try is not spent on a post SAGE always refuses (no security token)', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(8 * DAY) }, reply: () => ({ status: 403, body: { ok: false } }), turnstileRender: (o) => setTimeout(() => o['error-callback']('110200'), 0) });
+    try {
+      await w.flushIntakeQueue();
+      assert.equal(quotes(posts).length, 0);
+      assert.ok(w.localStorage.getItem(QUEUE));
+      w.eval("_turnstileSiteKey = ''"); // Turnstile switched off at SAGE: no token is needed
+      await w.flushIntakeQueue();
+      assert.equal(quotes(posts).length, 1);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('31 days old: deleted and never sent', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(31 * DAY) }, turnstileRender: mintNow });
+    try {
+      await w.flushIntakeQueue();
+      await sleep(300);
       assert.equal(w.localStorage.getItem(QUEUE), null);
       assert.equal(quotes(posts).length, 0);
       assert.equal(dl(w, SUCCESS).length, 0);
@@ -429,7 +702,7 @@ describe('the ?src= value is cleaned before it reaches the dataLayer', () => {
       assert.equal(dl(w, 'intake_start')[0].intake_source, 'flyer-stm');
       for (const v of [RAW, 'inline', 'A,b_c-9', '']) {
         w.TWA.pushLeadEvent(SUCCESS, { form_type: v });
-        assert.equal(w.eventSource(v), dl(w, SUCCESS).pop().form_type);
+        assert.equal(w.eventToken(v), dl(w, SUCCESS).pop().form_type);
       }
     } finally { w.close(); }
     const junk = await load({ headCtx: true, query: '?src=%40%40' });
@@ -437,6 +710,39 @@ describe('the ?src= value is cleaned before it reaches the dataLayer', () => {
       assert.equal(dl(junk.w, 'intake_entry')[0].source, 'direct');
       assert.equal(dl(junk.w, 'intake_start')[0].intake_source, 'direct');
     } finally { junk.w.close(); }
+  });
+});
+
+describe('?product=, ?city=, ?line= and ?agent= are cleaned the same way', () => {
+  const RAW = 'Jordan Q <jordan@example.com> ' + 'x'.repeat(60);
+  const CLEAN = 'jordanqjordanexamplecomxxxxxxxxxxxxxxx'.slice(0, 30);
+  test('no raw value reaches the dataLayer; SAGE gets the agent as it came', async () => {
+    const q = ['product', 'city', 'line', 'agent'].map((k) => `${k}=${encodeURIComponent(RAW)}`).join('&');
+    const { w, posts } = await load({ query: '?' + q });
+    try {
+      cart(w, ['auto']);
+      await w.submitShort();
+      const { product, city, line } = dl(w, 'intake_entry')[0];
+      assert.deepEqual({ product, city, line }, { product: CLEAN, city: CLEAN, line: CLEAN });
+      for (const e of ['intake_start', 'intake_complete']) assert.equal(dl(w, e)[0].intake_agent, CLEAN, e);
+      const all = JSON.stringify(w.dataLayer);
+      assert.ok(!all.includes('jordan@example.com') && !all.includes('x'.repeat(31)));
+      assert.equal(quotes(posts)[0].body.agent, RAW);
+    } finally { w.close(); }
+  });
+  test('ordinary values keep their meaning; absent ones stay empty', async () => {
+    const a = await load({ query: '?product=commercial_auto&city=Owensboro&line=life-health&agent=sheilia-royal' });
+    try {
+      const { product, city, line } = dl(a.w, 'intake_entry')[0];
+      assert.deepEqual({ product, city, line }, { product: 'commercial_auto', city: 'owensboro', line: 'life-health' });
+      assert.equal(dl(a.w, 'intake_start')[0].intake_agent, 'sheilia-royal');
+    } finally { a.w.close(); }
+    const b = await load();
+    try {
+      const { product, city, line } = dl(b.w, 'intake_entry')[0];
+      assert.deepEqual({ product, city, line }, { product: '', city: '', line: '' });
+      assert.equal(dl(b.w, 'intake_start')[0].intake_agent, '');
+    } finally { b.w.close(); }
   });
 });
 

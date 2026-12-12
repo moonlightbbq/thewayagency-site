@@ -1223,7 +1223,7 @@ function showIntakeBanner(color, msg) {
 
   // Track entry source
   if (window.dataLayer) {
-    dataLayer.push({ event: 'intake_entry', source: eventSource(src) || 'direct', product: product || '', city: city || '', line: line || '' });
+    dataLayer.push({ event: 'intake_entry', source: eventToken(src) || 'direct', product: eventToken(product), city: eventToken(city), line: eventToken(line) });
   }
 })();
 
@@ -1243,11 +1243,11 @@ function showIntakeBanner(color, msg) {
 // All events include intake_source and intake_agent for attribution.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// The ?src= value as an event field: the machine-token rule and 30-character cap
-// of TWA.pushLeadEvent's form_type (cleanToken in src/js/attribution.js), copied
-// because this page must work without that script. Events only: SAGE gets the
-// value as it came (intakeLeadSource).
-function eventSource(v) {
+// A URL value (?src=, ?product=, ?city=, ?line=, ?agent=) as an event field: the
+// machine-token rule and 30-character cap of TWA.pushLeadEvent's form_type
+// (cleanToken in src/js/attribution.js), copied because this page must work
+// without that script. Events only: SAGE gets the values as they came.
+function eventToken(v) {
   return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_,-]/g, '').slice(0, 30);
 }
 
@@ -1255,8 +1255,8 @@ const STEP_NAMES = { 1: 'contact', 2: 'products', 3: 'details', 4: 'review' };
 const _stepTimestamps = {};
 const _funnelData = {
   entryTime: Date.now(),
-  source: eventSource(new URLSearchParams(window.location.search).get('src')) || 'direct',
-  agent: new URLSearchParams(window.location.search).get('agent') || '',
+  source: eventToken(new URLSearchParams(window.location.search).get('src')) || 'direct',
+  agent: eventToken(new URLSearchParams(window.location.search).get('agent')),
 };
 let _submitted = false;
 let _abandonSent = false;   // intake_abandoned goes out at most once per page load
@@ -1371,15 +1371,14 @@ function sendMetaLead() {
 // Leave-site prompt, no abandonment event, no exit flush, no draft re-created.
 // Both success paths (quick lead and full submit) call it. The quick lead never
 // reached trackSubmitSuccess(), so a visitor who had just been told "we'll reach
-// out" was then asked whether to leave without saving.
-function markSubmitted() {
+// out" was then asked whether to leave without saving. posted: postedRequest() of
+// the body SAGE just accepted.
+function markSubmitted(posted) {
   _submitted = true;
   _fieldsDirtySinceTrack = false;
   window.removeEventListener('beforeunload', onBeforeUnload);
   clearDraft();
-  // An earlier failed try of this request may still be queued for replay: SAGE
-  // has the request now, so the copy must not be sent again or kept.
-  clearIntakeQueue();
+  settleIntakeQueue(posted);
 }
 
 // ─── Form field focus tracking (Phase 2: friction detection) ────────────────
@@ -2761,45 +2760,113 @@ async function _freshReplayToken() {
     } catch (e) { finish(''); }
   });
 }
-// A lead saved offline is replayed for 7 days; after that it is deleted unsent.
-const INTAKE_QUEUE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-function clearIntakeQueue() {
-  try { localStorage.removeItem('twa_intake_queue'); } catch (e) { /* storage blocked: nothing was saved */ }
+// The queue holds one quote a visitor was told was saved, so it is removed only
+// when SAGE has that same quote, or at the age limits below. In doubt it stays:
+// SAGE answers a re-sent submit (same session, email and phone) as a replay.
+const INTAKE_QUEUE_KEY = 'twa_intake_queue';
+const INTAKE_QUEUE_LAST_TRY_MS = 7 * 24 * 60 * 60 * 1000;   // older: whatever SAGE answers next is final
+const INTAKE_QUEUE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;   // older: deleted unsent
+const INTAKE_QUEUE_EPOCH = Date.UTC(2026, 0, 1);            // a save time before this is a device clock that was reset
+function queuedRaw() {
+  try { return localStorage.getItem(INTAKE_QUEUE_KEY); } catch (e) { return null; }
 }
+// Removes the stored quote only while it is still the one given: a newer quote
+// may have been queued since it was read.
+function removeQueued(raw) {
+  try { if (queuedRaw() === raw) localStorage.removeItem(INTAKE_QUEUE_KEY); } catch (e) { /* storage blocked: nothing was saved */ }
+}
+// The queued quote as { raw, payload, lastTry }, or null. lastTry: over 7 days
+// old, or no usable save time (missing, unreadable, or in the future).
 function readIntakeQueue() {
+  const raw = queuedRaw();
   let queued;
-  try { queued = JSON.parse(localStorage.getItem('twa_intake_queue') || 'null'); } catch (e) { return null; }
+  try { queued = JSON.parse(raw || 'null'); } catch (e) { return null; }
   if (!queued || !queued.payload) return null;
-  if (Date.now() - Number(queued.ts || queued.payload.queued_at) > INTAKE_QUEUE_MAX_AGE_MS) { clearIntakeQueue(); return null; }
-  return queued;
+  const now = Date.now();
+  const savedAt = [queued.ts, queued.payload.queued_at].map(Number).find(t => t >= INTAKE_QUEUE_EPOCH && t <= now);
+  if (savedAt && now - savedAt > INTAKE_QUEUE_MAX_AGE_MS) { removeQueued(raw); return null; }
+  return { raw, payload: queued.payload, lastTry: !savedAt || now - savedAt > INTAKE_QUEUE_LAST_TRY_MS };
 }
-async function flushIntakeQueue() {
-  if (!readIntakeQueue()) return;
+// Who and what a request body was for, copied when it is sent: the form can
+// change while SAGE answers.
+function postedRequest(body) {
+  return {
+    sessionId: body.sessionId || null,
+    email: String(body.email || '').trim().toLowerCase(),
+    phone: String(body.phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''),
+    products: Array.isArray(body.products) ? body.products.slice() : [],
+  };
+}
+// SAGE just accepted `posted`. The queued quote goes only when it is the same
+// request: same email and phone, and every product it asked for was posted.
+function settleIntakeQueue(posted) {
+  const queued = readIntakeQueue();
+  if (!queued) return;
+  const old = postedRequest(queued.payload);
+  if (!(old.email || old.phone) || old.email !== posted.email || old.phone !== posted.phone) return;
+  if (old.products.length && old.products.every(p => posted.products.includes(p))) { removeQueued(queued.raw); return; }
+  // The same person's other quote. Under the session SAGE just finished it would
+  // be answered as a replay and its products dropped, so it goes as its own request.
+  if (!old.sessionId || old.sessionId !== posted.sessionId) return;
+  try {
+    const item = JSON.parse(queued.raw);
+    item.payload.sessionId = null;
+    localStorage.setItem(INTAKE_QUEUE_KEY, JSON.stringify(item));
+  } catch (e) { /* storage blocked: the item stays as it was */ }
+}
+// The session id for a live submit. Once a replay has finished this page's session,
+// a cart with other products needs a request of its own for the same reason.
+let _replayedRequest = null;
+function submitSessionId() {
+  const r = _replayedRequest;
+  return r && r.sessionId === sessionId && !selectedProducts.every(p => r.products.includes(p)) ? null : sessionId;
+}
+// Runs a live submit. No replay is sent while one is in flight; the replay check
+// runs when it has finished, however it finished.
+let _liveSubmits = 0;
+async function asLiveSubmit(submit) {
+  _liveSubmits++;
+  try { return await submit(); } finally { _liveSubmits--; flushIntakeQueue(); }
+}
+// One replay check at a time, so two triggers never send the same quote twice.
+let _replayChecks = Promise.resolve();
+function flushIntakeQueue() {
+  _replayChecks = _replayChecks.then(replayIntakeQueue).catch(() => {});
+  return _replayChecks;
+}
+async function replayIntakeQueue() {
+  if (_liveSubmits || !readIntakeQueue()) return;
   // Wait for the config fetch that carries the sitekey (usually <1s), and load
   // api.js for the fresh token (it is not loaded at page entry, SEO-04).
   for (let i = 0; i < 20 && _turnstileSiteKey === null; i++) await new Promise(r => setTimeout(r, 250));
   if (_turnstileSiteKey) await loadTurnstileScript();
   const cfToken = await _freshReplayToken();
-  // Read again after the wait: a submit that succeeded meanwhile cleared the queue.
+  // Look again after the wait: a live submit may have started (its end runs this
+  // check again), or finished and settled the queue.
   const queued = readIntakeQueue();
-  if (!queued) return;
+  if (_liveSubmits || !queued) return;
+  // SAGE refuses a post with no token ('' = Turnstile switched off), and on the
+  // last try that refusal would delete the quote: wait for a visit that has one.
+  if (queued.lastTry && !cfToken && _turnstileSiteKey !== '') return;
   const payload = queued.payload;
   payload.cfToken = cfToken;
   payload.twa_vid = payload.twa_vid || getVisitorId();
   payload._tracking = payload._tracking || getTrackingIds();
+  let res;
   try {
-    const d = await fetch(SAGE_API + '/api/intake', {
+    res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-    }).then(r => r.json());
-    if (d.ok) {
-      clearIntakeQueue();
-      try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
-      // A replayed offline lead is a lead the moment SAGE stores it; the id guard keeps it once.
-      // Its market is the one saved with it, which SAGE just received, not this session's.
-      pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products, (payload.attribution || {}).session_market || 'none');
-    }
-  } catch (e) { /* still offline — the 'online' listener retries */ }
+    });
+  } catch (e) { return; /* no answer: kept for the next 'online' event or visit */ }
+  const d = (await res.json().catch(() => null)) || {};
+  if (d.ok || queued.lastTry) removeQueued(queued.raw);
+  if (!d.ok) return;
+  if (payload.sessionId && payload.sessionId === sessionId) _replayedRequest = postedRequest(payload);
+  try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
+  // A replayed offline lead is a lead the moment SAGE stores it; the id guard keeps it once.
+  // Its market is the one saved with it, which SAGE just received, not this session's.
+  pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products, (payload.attribution || {}).session_market || 'none');
 }
 window.flushIntakeQueue = flushIntakeQueue;
 flushIntakeQueue();
@@ -4174,7 +4241,8 @@ function showPhoneRefused() {
   trackValidationError(1, 'invalid_phone');
 }
 
-async function submitQuickLead() {
+function submitQuickLead() { return asLiveSubmit(sendQuickLead); }
+async function sendQuickLead() {
   const err = document.getElementById('step2-error');
   if (phoneRefused()) { showPhoneRefused(); return; }
   if (!selectedProducts.length) {
@@ -4249,30 +4317,32 @@ async function submitQuickLead() {
   if (window._intakeCounty) formData.geo_county = window._intakeCounty;
 
   try {
+    const body = {
+      sessionId: submitSessionId(),
+      firstName: v('i_fname'),
+      lastName: v('i_lname'),
+      email: v('i_email'),
+      phone: v('i_phone'),
+      // The quick lead fires from step 2, and the State field now sits on step 1
+      // — so by here we always have it. It was never sent, which left the server
+      // gating a personal-lines quick lead with no state to judge.
+      state: v('i_state'),
+      products: selectedProducts,
+      formData,
+      notes: '',
+      agent: agentParam || '',
+      _hp_company: document.getElementById('_hp_company')?.value || '',
+      cfToken: turnstileToken || '',
+      twa_vid: sessionId || getVisitorId(),
+      _tracking: getTrackingIds(),
+      attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
+      ...testModeField(),
+    };
+    const posted = postedRequest(body);
     const res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId,
-        firstName: v('i_fname'),
-        lastName: v('i_lname'),
-        email: v('i_email'),
-        phone: v('i_phone'),
-        // The quick lead fires from step 2, and the State field now sits on step 1
-        // — so by here we always have it. It was never sent, which left the server
-        // gating a personal-lines quick lead with no state to judge.
-        state: v('i_state'),
-        products: selectedProducts,
-        formData,
-        notes: '',
-        agent: agentParam || '',
-        _hp_company: document.getElementById('_hp_company')?.value || '',
-        cfToken: turnstileToken || '',
-        twa_vid: sessionId || getVisitorId(),
-        _tracking: getTrackingIds(),
-        attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
-        ...testModeField(),
-      })
+      body: JSON.stringify(body),
     });
     if (!res.ok) {
       // Do NOT throw: the catch below reports a network error, and a decline is not
@@ -4303,11 +4373,11 @@ async function submitQuickLead() {
       } else {
         msg.textContent = 'Thank you! A licensed agent will reach out to discuss your coverage options shortly.';
       }
-      markSubmitted();
+      markSubmitted(posted);
       // Tracking: the browser's success event, only now that SAGE said ok:true, once per lead.
       pushLeadSuccess('quote_quick', data.sessionId || sessionId, selectedProducts);
       if (window.dataLayer) {
-        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: eventSource(srcParam) || 'intake' });
+        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: eventToken(srcParam) || 'intake' });
       }
       if (window.fbq && sendMetaLead()) fbq('track', 'Lead', { content_category: 'quick_lead', currency: 'USD' }, { eventID: data.reference });
     } else {
@@ -4418,7 +4488,8 @@ async function submitShort() {
   await submitIntake();
 }
 
-async function submitIntake() {
+function submitIntake() { return asLiveSubmit(sendIntake); }
+async function sendIntake() {
   // The short form submits from step 2 (submitShort): its own button, its own
   // error box (an error written to the hidden #step4-error is a silent dead end).
   const SHORT = isShortForm();
@@ -4521,32 +4592,34 @@ async function submitIntake() {
   }
 
   try {
+    const body = {
+      sessionId: submitSessionId(),
+      firstName: v('i_fname'),
+      lastName: v('i_lname'),
+      email: v('i_email'),
+      phone: v('i_phone'),
+      address: v('i_address_street') || v('i_address'),
+      city: v('i_city'),
+      state: v('i_state'),
+      zip: v('i_zip'),
+      businessName: businessNameToSend() || undefined,
+      products: selectedProducts,
+      formData,
+      notes: v('i_notes'),
+      agent: agentParam || '',
+      _hp_company: document.getElementById('_hp_company')?.value || '',
+      cfToken: turnstileToken || '',
+      twa_vid: getVisitorId(),
+      _tracking: getTrackingIds(),
+      attribution: _fsAttr,
+      ...referrerFields(),
+      ...testModeField(),
+    };
+    const posted = postedRequest(body);
     const res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId,
-        firstName: v('i_fname'),
-        lastName: v('i_lname'),
-        email: v('i_email'),
-        phone: v('i_phone'),
-        address: v('i_address_street') || v('i_address'),
-        city: v('i_city'),
-        state: v('i_state'),
-        zip: v('i_zip'),
-        businessName: businessNameToSend() || undefined,
-        products: selectedProducts,
-        formData,
-        notes: v('i_notes'),
-        agent: agentParam || '',
-        _hp_company: document.getElementById('_hp_company')?.value || '',
-        cfToken: turnstileToken || '',
-        twa_vid: getVisitorId(),
-        _tracking: getTrackingIds(),
-        attribution: _fsAttr,
-        ...referrerFields(),
-        ...testModeField(),
-      })
+      body: JSON.stringify(body),
     });
     if (!res.ok) {
       // 400 OUT_OF_AREA is the decline, and the applicant has to read the words —
@@ -4576,7 +4649,7 @@ async function submitIntake() {
         const msg = document.getElementById('confirm-message');
         if (msg) msg.textContent = 'Thank you for choosing The Way Agency. ' + a.name.split(' ')[0] + ' will review your information and reach out with your personalized quote within one business day.';
       }
-      markSubmitted();
+      markSubmitted(posted);
       trackStepComplete(SUBMIT_STEP);
       trackSubmitSuccess(data.reference, selectedProducts.length);
       pushLeadSuccess('quote_full', data.sessionId || sessionId, selectedProducts);
@@ -4587,7 +4660,7 @@ async function submitIntake() {
           conversion_type: 'quote_request',
           conversion_products: selectedProducts.join(','),
           conversion_reference: data.reference,
-          conversion_source: eventSource(srcParam) || 'intake',
+          conversion_source: eventToken(srcParam) || 'intake',
         });
       }
     } else {
@@ -4598,7 +4671,7 @@ async function submitIntake() {
     // Queue for offline retry
     const queueRef = 'Q' + Date.now().toString(36).toUpperCase();
     const payload = {
-      sessionId, firstName: v('i_fname'), lastName: v('i_lname'), email: v('i_email'), phone: v('i_phone'),
+      sessionId: submitSessionId(), firstName: v('i_fname'), lastName: v('i_lname'), email: v('i_email'), phone: v('i_phone'),
       address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
       businessName: (SHORT ? businessNameToSend() : v('i_biz_name')) || undefined,
       products: selectedProducts, formData, notes: v('i_notes'), agent: agentParam || '',
@@ -4610,7 +4683,7 @@ async function submitIntake() {
       ...testModeField(),
       offline_replay: true, queued_at: Date.now(),
       // No referrerFields() here: this payload is saved to localStorage
-      // (twa_intake_queue, up to 7 days), and a third party's details never
+      // (twa_intake_queue, up to 30 days), and a third party's details never
       // go to storage. A referrer lost on an offline replay is acceptable.
     };
     let queuedForReplay = false;
