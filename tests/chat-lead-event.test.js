@@ -21,12 +21,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const IN_HOURS = '2026-10-06T16:00:00Z';
 const UUID = '0b6e1c34-7d52-4a98-b3f0-5c8a9e2d1f77';
 
-async function loadApp({ final, url = 'https://www.thewayagency.com/auto-insurance', storage = {}, preview = false } = {}) {
+async function loadApp({ final, url = 'https://www.thewayagency.com/auto-insurance', storage = {}, preview = false, pageLine } = {}) {
   const posts = [];
   const dom = new JSDOM('<!DOCTYPE html><html><head></head><body><section class="hero"><h1 class="hero__title">t</h1></section></body></html>', {
     url, runScripts: 'outside-only', pretendToBeVisual: true,
     beforeParse(w) {
       if (preview) w.TWA_ENV = 'preview';
+      if (pageLine) w.TWA_PAGE_CTX = { page_type: 'product', page_line: pageLine, page_market: 'none' };
       for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
       w.TextDecoder = TextDecoder;
       w.fetch = (u, opts = {}) => {
@@ -66,7 +67,7 @@ async function say(w, posts, text) {
   assert.equal(posts.length, before + 1, 'the message was not sent');
   await sleep(40);
 }
-const ev = (w, name) => (w.dataLayer || []).filter((e) => e && e.event === name).map((e) => JSON.parse(JSON.stringify(e)));
+const ev = (w, name) => Array.from(w.dataLayer || []).filter((e) => e && e.event === name).map((e) => JSON.parse(JSON.stringify(e)));
 const connect = (extra = {}) => () => ({ action: 'connect_agent', data: { agent: 'audrey-lillpop' }, reference: 'AB123', ...extra });
 
 describe('chat lead event', () => {
@@ -79,6 +80,24 @@ describe('chat lead event', () => {
       assert.deepEqual(e[0], { event: 'lead_submit_success', lead_id: UUID, form_type: 'chat', line_of_business: 'personal', products: '', market: 'none' });
       assert.equal(ev(w, 'chatbot_lead_submitted').length, 1, 'the existing engagement event is unchanged');
     } finally { w.close(); }
+  });
+
+  test('the line: from the URL first, else the page context, else unknown (general is not a line)', async () => {
+    const at = (p) => 'https://www.thewayagency.com' + p;
+    for (const [url, pageLine, want] of [
+      [at('/personal/umbrella'), 'personal', 'personal'],
+      [at('/industries/trucking'), 'commercial', 'commercial'],
+      [at('/blog/medicare-guide'), 'health', 'health'],
+      [at('/auto-insurance'), 'commercial', 'personal'],
+      [at('/insurance/owensboro-ky'), 'general', 'unknown'],
+      [at('/insurance/owensboro-ky'), undefined, 'unknown'],
+    ]) {
+      const { w, posts } = await loadApp({ final: connect({ submissionId: UUID }), url, pageLine });
+      try {
+        await say(w, posts, 'I need a quote');
+        assert.deepEqual(ev(w, 'lead_submit_success').map((e) => e.line_of_business), [want], `${url} ${pageLine}`);
+      } finally { w.close(); }
+    }
   });
 
   test('a second reply for the same lead does not push again', async () => {

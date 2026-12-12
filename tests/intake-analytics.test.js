@@ -124,5 +124,11 @@ describe('the intake funnel reaches the dataLayer', () => {
     w.trackAbandonment();
     assert.ok(eventsIn(w).includes('intake_abandoned'),
       'without this, 47% of sessions leave no trace in analytics');
+    // GTM's funnel tag reads step_number and step_name on every intake event.
+    const e = intakeEvents(w).find((x) => x.event === 'intake_abandoned');
+    assert.equal(e.step_number, 2);
+    assert.equal(e.step_name, 'products');
+    assert.equal(e.abandoned_at_step, 2);
+    assert.equal(e.abandoned_at_name, 'products');
   });
 });

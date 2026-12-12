@@ -22,6 +22,9 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'src', 'intake.html'), 'utf8');
 const ATTR = fs.readFileSync(path.join(ROOT, 'src', 'js', 'attribution.js'), 'utf8');
+const { renderHead_GTM } = require('../scripts/shared-templates.js');
+// The context script the build writes into the head of /intake/ (its first script).
+const HEAD_CTX = renderHead_GTM({ pageCtx: { page_type: 'quote_form', page_line: 'general', page_market: 'none' } }).match(/<script>[\s\S]*?<\/script>/)[0];
 const PAGE = HTML.replace('<script src="/src/js/attribution.js"></script>', '<script>' + ATTR + '</script>');
 
 const UUID = '3f0c9a52-5b7e-4a53-9c1f-0a6f2f1d7b11';
@@ -35,13 +38,16 @@ const RULES = {
 const ID = { fname: 'Qzfirstname', lname: 'Qzlastname', email: 'qz.leadevents@example.com', phone: '(555) 555-0188' };
 
 /** reply(): what POST /api/intake answers: { status, body } or 'network'. */
-async function load({ query = '', preview = false, stub = false, reply = () => ({ status: 200, body: { ok: true, reference: 'AAAAA', sessionId: UUID } }), host = 'www.thewayagency.com' } = {}) {
+async function load({ query = '', preview = false, stub = false, reply = () => ({ status: 200, body: { ok: true, reference: 'AAAAA', sessionId: UUID } }), host = 'www.thewayagency.com', local = {}, session = {}, headCtx = false, turnstileRender = () => {} } = {}) {
   const posts = [];
-  const dom = new JSDOM(stub ? HTML : PAGE, {
+  const html = stub ? HTML : PAGE;
+  const dom = new JSDOM(headCtx ? html.replace('</head>', () => HEAD_CTX + '</head>') : html, {
     runScripts: 'dangerously',
     url: `https://${host}/intake/${query}`,
     beforeParse(w) {
       if (preview) w.TWA_ENV = 'preview';
+      for (const [k, v] of Object.entries(local)) w.localStorage.setItem(k, v);
+      for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
       w.fetch = (input, init) => {
         const href = String(input);
         if (href.includes('/api/intake/rules')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(RULES) });
@@ -56,7 +62,7 @@ async function load({ query = '', preview = false, stub = false, reply = () => (
       w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
       w.scrollTo = () => {};
       Object.defineProperty(w.HTMLElement.prototype, 'scrollIntoView', { value: () => {} });
-      w.turnstile = { render() { return 'w1'; }, reset() {} };
+      w.turnstile = { render(_el, opts) { turnstileRender(opts); return 'w1'; }, reset() {} };
     },
   });
   const w = dom.window;
@@ -70,7 +76,8 @@ async function load({ query = '', preview = false, stub = false, reply = () => (
   return { w, posts };
 }
 const cart = (w, ids) => w.eval(`selectedProducts = ${JSON.stringify(ids)}`);
-const dl = (w, event) => (w.dataLayer || []).filter((e) => e && e.event === event).map((e) => JSON.parse(JSON.stringify(e)));
+// Copied into this realm, so deepEqual compares values only.
+const dl = (w, event) => Array.from(w.dataLayer || []).filter((e) => e && e.event === event).map((e) => JSON.parse(JSON.stringify(e)));
 const SUCCESS = 'lead_submit_success';
 
 describe('lead_submit_success: after SAGE says ok, once per lead', () => {
@@ -202,9 +209,9 @@ describe('a refused or failed submit pushes an error and never a success', () =>
     } finally { w.close(); }
   };
 
-  test('OUT_OF_AREA is a decline, not an error: no error event (as before) and no success', async () => {
+  test('OUT_OF_AREA: one out_of_area error and no success', async () => {
     const r = await run(() => ({ status: 400, body: { ok: false, code: 'OUT_OF_AREA', error: 'We are not licensed there.' } }));
-    assert.equal(r.errors.length, 0);
+    assert.deepEqual(r.errors, [{ event: 'lead_submit_error', form_type: 'quote_full', error_code: 'out_of_area' }]);
     assert.equal(r.successes.length, 0);
   });
   test('403: http_403 (existing code)', async () => {
@@ -226,6 +233,16 @@ describe('a refused or failed submit pushes an error and never a success', () =>
     const r = await run(() => ({ status: 200, body: { ok: false, error: 'Server error' } }));
     assert.equal(r.successes.length, 0);
     assert.equal(r.conversions.length, 0);
+    assert.deepEqual(r.errors, [{ event: 'lead_submit_error', form_type: 'quote_full', error_code: 'http_4xx' }]);
+  });
+  test('a full quote that could not be stored for replay (storage blocked): network, not offline_queued', async () => {
+    const { w } = await load({ reply: () => 'network' });
+    try {
+      cart(w, ['auto']);
+      w.Storage.prototype.setItem = () => { throw new Error('blocked'); };
+      await w.submitShort();
+      assert.deepEqual(dl(w, 'lead_submit_error'), [{ event: 'lead_submit_error', form_type: 'quote_full', error_code: 'network' }]);
+    } finally { w.close(); }
   });
   test('the offline queue is not a lead; replaying it once SAGE answers ok is, exactly once', async () => {
     let online = false;
@@ -243,6 +260,183 @@ describe('a refused or failed submit pushes an error and never a success', () =>
       assert.equal(w.localStorage.getItem('twa_intake_queue'), null);
       assert.ok(posts.length >= 2);
     } finally { w.close(); }
+  });
+});
+
+// The offline queue (localStorage twa_intake_queue).
+const QUEUE = 'twa_intake_queue';
+const DAY = 24 * 60 * 60 * 1000;
+const TOKEN = 'test-token-test-token-test-token-test-token';
+const OK = { status: 200, body: { ok: true, reference: 'AAAAA', sessionId: UUID } };
+const mintNow = (opts) => setTimeout(() => opts.callback(TOKEN), 0);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const quotes = (posts) => posts.filter((p) => p.url.endsWith('/api/intake'));
+const queuedItem = (ageMs, attribution) => JSON.stringify({
+  payload: { sessionId: 's-old', firstName: ID.fname, email: ID.email, products: ['auto'], formData: {}, attribution, offline_replay: true, queued_at: Date.now() - ageMs },
+  ref: 'QTEST', ts: Date.now() - ageMs,
+});
+
+describe('a queued quote is not sent again once the request got through', () => {
+  for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['quick lead', 'submitQuickLead', '?twa_form=long']]) {
+    test(`failed submit, then a successful ${label}: the queue is gone and nothing is replayed`, async () => {
+      let online = false;
+      const { w, posts } = await load({ query, reply: () => (online ? OK : 'network'), turnstileRender: mintNow });
+      try {
+        cart(w, ['auto']);
+        await w.submitIntake();
+        assert.ok(w.localStorage.getItem(QUEUE), 'the failed submit was queued');
+        assert.deepEqual(dl(w, 'lead_submit_error').map((e) => e.error_code), ['offline_queued']);
+        online = true;
+        w.eval(`turnstileToken = '${TOKEN}'`);
+        await w[submit]();
+        assert.equal(dl(w, SUCCESS).length, 1);
+        assert.equal(w.localStorage.getItem(QUEUE), null, 'the visitor\'s details stayed in storage');
+        const sent = quotes(posts).length;
+        assert.equal(sent, 2);
+        w.dispatchEvent(new w.Event('online'));
+        await sleep(400);
+        assert.equal(quotes(posts).length, sent, 'the old copy was sent as a second submission');
+        assert.equal(dl(w, SUCCESS).length, 1);
+      } finally { w.close(); }
+    });
+  }
+
+  test('a replay still waiting for its security token when the retry succeeds sends nothing', async () => {
+    const waiting = [];
+    let online = false;
+    const { w, posts } = await load({ reply: () => (online ? OK : 'network'), turnstileRender: (opts) => waiting.push(opts) });
+    try {
+      cart(w, ['auto']);
+      await w.submitShort();
+      assert.ok(w.localStorage.getItem(QUEUE));
+      online = true;
+      waiting.length = 0;
+      const replay = w.flushIntakeQueue();
+      for (let i = 0; i < 100 && !waiting.length; i++) await sleep(5);
+      assert.equal(waiting.length, 1, 'the replay is waiting for a token');
+      w.eval(`turnstileToken = '${TOKEN}'`);
+      await w.submitShort();
+      assert.equal(quotes(posts).length, 2);
+      waiting[0].callback(TOKEN);
+      await replay;
+      assert.equal(quotes(posts).length, 2);
+    } finally { w.close(); }
+  });
+});
+
+describe('a queued quote is replayed for 7 days, then deleted unsent', () => {
+  test('6 days old, back online: replayed on page load with a fresh token, counted once, then cleared', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(6 * DAY) }, turnstileRender: mintNow });
+    try {
+      for (let i = 0; i < 200 && w.localStorage.getItem(QUEUE); i++) await sleep(10);
+      assert.equal(quotes(posts).length, 1, 'a real offline lead was lost');
+      const b = quotes(posts)[0].body;
+      assert.equal(b.sessionId, 's-old');
+      assert.equal(b.firstName, ID.fname);
+      assert.equal(b.offline_replay, true);
+      assert.equal(b.cfToken, TOKEN);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+      assert.equal(dl(w, SUCCESS).length, 1);
+    } finally { w.close(); }
+  });
+
+  test('6 days old and still offline: kept for the next try', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(6 * DAY) }, reply: () => 'network', turnstileRender: mintNow });
+    try {
+      for (let i = 0; i < 200 && !quotes(posts).length; i++) await sleep(10);
+      await sleep(30);
+      assert.equal(quotes(posts).length, 1);
+      assert.ok(w.localStorage.getItem(QUEUE));
+    } finally { w.close(); }
+  });
+
+  test('8 days old: deleted and never sent', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: queuedItem(8 * DAY) }, turnstileRender: mintNow });
+    try {
+      await w.flushIntakeQueue();
+      await sleep(400);
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+      assert.equal(quotes(posts).length, 0);
+      assert.equal(dl(w, SUCCESS).length, 0);
+    } finally { w.close(); }
+  });
+
+  test('the replay\'s event carries the market SAGE receives, not the later session\'s', async () => {
+    const { w, posts } = await load({
+      local: { [QUEUE]: queuedItem(DAY, { session_market: 'owensboro' }) }, session: { twa_mkt: 'tn' }, turnstileRender: mintNow,
+    });
+    try {
+      for (let i = 0; i < 200 && w.localStorage.getItem(QUEUE); i++) await sleep(10);
+      assert.equal(quotes(posts)[0].body.attribution.session_market, 'owensboro');
+      assert.equal(dl(w, SUCCESS)[0].market, 'owensboro');
+    } finally { w.close(); }
+  });
+});
+
+describe('the market of the page whose form was used', () => {
+  const run = async (query, stored) => {
+    const { w, posts } = await load({ query, headCtx: true, session: stored ? { twa_mkt: stored } : {} });
+    try {
+      cart(w, ['auto']);
+      await w[query.includes('twa_form=long') ? 'submitQuickLead' : 'submitShort']();
+      return { stored: w.sessionStorage.getItem('twa_mkt'), event: dl(w, SUCCESS)[0].market, sage: quotes(posts)[0].body.attribution.session_market };
+    } finally { w.close(); }
+  };
+  test('a valid ?market= replaces the stored one, in the event and in what SAGE receives', async () => {
+    const want = { stored: 'mt-washington', event: 'mt-washington', sage: 'mt-washington' };
+    assert.deepEqual(await run('?market=mt-washington&src=inline', 'owensboro'), want);
+    assert.deepEqual(await run('?market=mt-washington&src=inline&twa_form=long', 'owensboro'), want);
+    assert.deepEqual(await run('?market=mt-washington&src=inline'), want);
+  });
+  test('none, junk or no ?market= keeps the stored one', async () => {
+    for (const q of ['', '?market=none', '?market=Jordan%20Q', '?market=']) {
+      assert.deepEqual(await run(q, 'owensboro'), { stored: 'owensboro', event: 'owensboro', sage: 'owensboro' }, q);
+    }
+  });
+  test('any other page still keeps the session\'s first market', () => {
+    const script = renderHead_GTM({ pageCtx: { page_type: 'geo_hub', page_line: 'general', page_market: 'tn' } }).match(/<script>[\s\S]*?<\/script>/)[0];
+    for (const [stored, want] of [['owensboro', 'owensboro'], [null, 'tn']]) {
+      const { window: w } = new JSDOM(`<!DOCTYPE html><html><head>${script}</head><body></body></html>`, {
+        url: 'https://www.thewayagency.com/insurance/nashville-tn?market=in', runScripts: 'dangerously',
+        beforeParse(x) { if (stored) x.sessionStorage.setItem('twa_mkt', stored); },
+      });
+      assert.equal(w.sessionStorage.getItem('twa_mkt'), want);
+      w.close();
+    }
+  });
+});
+
+describe('the ?src= value is cleaned before it reaches the dataLayer', () => {
+  const RAW = 'Jordan Q <jordan@example.com> ' + 'x'.repeat(60);
+  const CLEAN = 'jordanqjordanexamplecomxxxxxxxxxxxxxxx'.slice(0, 30);
+  for (const [submit, extra, stub] of [['submitShort', '', false], ['submitQuickLead', '&twa_form=long', false], ['submitShort', '', true]]) {
+    test(`${submit}${stub ? ' without attribution.js' : ''}: every event is clean, SAGE gets the value as before`, async () => {
+      const { w, posts } = await load({ query: '?src=' + encodeURIComponent(RAW) + extra, stub });
+      try {
+        cart(w, ['auto']);
+        await w[submit]();
+        assert.equal(dl(w, 'intake_start')[0].intake_source, CLEAN);
+        assert.equal(dl(w, 'conversion')[0].conversion_source, CLEAN);
+        assert.ok(!JSON.stringify(w.dataLayer).includes('jordan@example.com') && !JSON.stringify(w.dataLayer).includes('x'.repeat(31)));
+        assert.equal(quotes(posts)[0].body.formData.lead_source, RAW);
+      } finally { w.close(); }
+    });
+  }
+  test('the same rule and cap as form_type; an ordinary code is unchanged; nothing usable is direct', async () => {
+    const { w } = await load({ headCtx: true, query: '?src=flyer-stm' });
+    try {
+      assert.equal(dl(w, 'intake_entry')[0].source, 'flyer-stm');
+      assert.equal(dl(w, 'intake_start')[0].intake_source, 'flyer-stm');
+      for (const v of [RAW, 'inline', 'A,b_c-9', '']) {
+        w.TWA.pushLeadEvent(SUCCESS, { form_type: v });
+        assert.equal(w.eventSource(v), dl(w, SUCCESS).pop().form_type);
+      }
+    } finally { w.close(); }
+    const junk = await load({ headCtx: true, query: '?src=%40%40' });
+    try {
+      assert.equal(dl(junk.w, 'intake_entry')[0].source, 'direct');
+      assert.equal(dl(junk.w, 'intake_start')[0].intake_source, 'direct');
+    } finally { junk.w.close(); }
   });
 });
 

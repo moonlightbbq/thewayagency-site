@@ -1223,7 +1223,7 @@ function showIntakeBanner(color, msg) {
 
   // Track entry source
   if (window.dataLayer) {
-    dataLayer.push({ event: 'intake_entry', source: src || 'direct', product: product || '', city: city || '', line: line || '' });
+    dataLayer.push({ event: 'intake_entry', source: eventSource(src) || 'direct', product: product || '', city: city || '', line: line || '' });
   }
 })();
 
@@ -1243,11 +1243,19 @@ function showIntakeBanner(color, msg) {
 // All events include intake_source and intake_agent for attribution.
 // ═══════════════════════════════════════════════════════════════════════════════
 
+// The ?src= value as an event field: the machine-token rule and 30-character cap
+// of TWA.pushLeadEvent's form_type (cleanToken in src/js/attribution.js), copied
+// because this page must work without that script. Events only: SAGE gets the
+// value as it came (intakeLeadSource).
+function eventSource(v) {
+  return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_,-]/g, '').slice(0, 30);
+}
+
 const STEP_NAMES = { 1: 'contact', 2: 'products', 3: 'details', 4: 'review' };
 const _stepTimestamps = {};
 const _funnelData = {
   entryTime: Date.now(),
-  source: new URLSearchParams(window.location.search).get('src') || 'direct',
+  source: eventSource(new URLSearchParams(window.location.search).get('src')) || 'direct',
   agent: new URLSearchParams(window.location.search).get('agent') || '',
 };
 let _submitted = false;
@@ -1323,6 +1331,8 @@ function trackAbandonment() {
   if (_submitted || _abandonSent) return;
   _abandonSent = true;
   trackIntake('intake_abandoned', {
+    step_number: currentStep,
+    step_name: STEP_NAMES[currentStep],
     abandoned_at_step: currentStep,
     abandoned_at_name: STEP_NAMES[currentStep],
     time_on_form_sec: Math.round((Date.now() - _funnelData.entryTime) / 1000),
@@ -1367,6 +1377,9 @@ function markSubmitted() {
   _fieldsDirtySinceTrack = false;
   window.removeEventListener('beforeunload', onBeforeUnload);
   clearDraft();
+  // An earlier failed try of this request may still be queued for replay: SAGE
+  // has the request now, so the copy must not be sent again or kept.
+  clearIntakeQueue();
 }
 
 // ─── Form field focus tracking (Phase 2: friction detection) ────────────────
@@ -1474,8 +1487,9 @@ function leadLineAndProducts(ids) {
     products: list.filter((id) => ['personal', 'commercial'].includes(line(id))).join(',').slice(0, 100),
   };
 }
-function pushLeadSuccess(formType, leadId, ids) {
-  try { TWA.pushLeadEvent('lead_submit_success', Object.assign({ lead_id: leadId || '', form_type: formType }, leadLineAndProducts(ids))); } catch (e) { /* measurement only */ }
+// market: only for a replayed lead; otherwise pushLeadEvent uses the session's.
+function pushLeadSuccess(formType, leadId, ids, market) {
+  try { TWA.pushLeadEvent('lead_submit_success', Object.assign({ lead_id: leadId || '', form_type: formType, market: market }, leadLineAndProducts(ids))); } catch (e) { /* measurement only */ }
 }
 
 // ── Intake-page A/B tests ───────────────────────────────────────────────────
@@ -2747,16 +2761,30 @@ async function _freshReplayToken() {
     } catch (e) { finish(''); }
   });
 }
-async function flushIntakeQueue() {
+// A lead saved offline is replayed for 7 days; after that it is deleted unsent.
+const INTAKE_QUEUE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+function clearIntakeQueue() {
+  try { localStorage.removeItem('twa_intake_queue'); } catch (e) { /* storage blocked: nothing was saved */ }
+}
+function readIntakeQueue() {
   let queued;
-  try { queued = JSON.parse(localStorage.getItem('twa_intake_queue') || 'null'); } catch (e) { return; }
-  if (!queued || !queued.payload) return;
+  try { queued = JSON.parse(localStorage.getItem('twa_intake_queue') || 'null'); } catch (e) { return null; }
+  if (!queued || !queued.payload) return null;
+  if (Date.now() - Number(queued.ts || queued.payload.queued_at) > INTAKE_QUEUE_MAX_AGE_MS) { clearIntakeQueue(); return null; }
+  return queued;
+}
+async function flushIntakeQueue() {
+  if (!readIntakeQueue()) return;
   // Wait for the config fetch that carries the sitekey (usually <1s), and load
   // api.js for the fresh token (it is not loaded at page entry, SEO-04).
   for (let i = 0; i < 20 && _turnstileSiteKey === null; i++) await new Promise(r => setTimeout(r, 250));
   if (_turnstileSiteKey) await loadTurnstileScript();
+  const cfToken = await _freshReplayToken();
+  // Read again after the wait: a submit that succeeded meanwhile cleared the queue.
+  const queued = readIntakeQueue();
+  if (!queued) return;
   const payload = queued.payload;
-  payload.cfToken = await _freshReplayToken();
+  payload.cfToken = cfToken;
   payload.twa_vid = payload.twa_vid || getVisitorId();
   payload._tracking = payload._tracking || getTrackingIds();
   try {
@@ -2765,10 +2793,11 @@ async function flushIntakeQueue() {
       body: JSON.stringify(payload),
     }).then(r => r.json());
     if (d.ok) {
-      localStorage.removeItem('twa_intake_queue');
+      clearIntakeQueue();
       try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
       // A replayed offline lead is a lead the moment SAGE stores it; the id guard keeps it once.
-      pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products);
+      // Its market is the one saved with it, which SAGE just received, not this session's.
+      pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products, (payload.attribution || {}).session_market || 'none');
     }
   } catch (e) { /* still offline — the 'online' listener retries */ }
 }
@@ -4168,7 +4197,7 @@ async function submitQuickLead() {
   const gate = turnstileToken ? 'ready' : await turnstileGate();
   if (gate === 'no-config' || gate === 'no-script') {
     showContactFallback(err, TURNSTILE_GATE_COPY[gate]);
-    pushSubmitError('intake_quick', 'turnstile_unavailable');
+    pushSubmitError('quote_quick', 'turnstile_unavailable');
     restoreLink();
     return;
   }
@@ -4189,7 +4218,7 @@ async function submitQuickLead() {
     }
     if (!turnstileToken) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
-      pushSubmitError('intake_quick', turnstileErrorCode());
+      pushSubmitError('quote_quick', turnstileErrorCode());
       restoreLink();
       return;
     }
@@ -4249,7 +4278,7 @@ async function submitQuickLead() {
       // Do NOT throw: the catch below reports a network error, and a decline is not
       // a network error. Render the server's own words.
       const d = await res.json().catch(() => ({}));
-      renderSubmitError(err, res.status, d, 'intake_quick');
+      renderSubmitError(err, res.status, d, 'quote_quick');
       link.textContent = origText;
       link.style.pointerEvents = '';
       return;
@@ -4278,15 +4307,15 @@ async function submitQuickLead() {
       // Tracking: the browser's success event, only now that SAGE said ok:true, once per lead.
       pushLeadSuccess('quote_quick', data.sessionId || sessionId, selectedProducts);
       if (window.dataLayer) {
-        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: srcParam || 'intake' });
+        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: eventSource(srcParam) || 'intake' });
       }
       if (window.fbq && sendMetaLead()) fbq('track', 'Lead', { content_category: 'quick_lead', currency: 'USD' }, { eventID: data.reference });
     } else {
-      renderSubmitError(err, res.status, data, 'intake_quick');
+      renderSubmitError(err, res.status, data, 'quote_quick');
     }
   } catch (e) {
     showContactFallback(err, 'Network error. Please check your connection and try again, or reach us directly:', { email: true });
-    pushSubmitError('intake_quick', 'network');
+    pushSubmitError('quote_quick', 'network');
   }
 
   link.textContent = origText;
@@ -4304,7 +4333,12 @@ async function submitQuickLead() {
 // their wifi. Render what the server actually said, where the decline already
 // lives, and never dress it up as a broken connection.
 function renderSubmitError(errEl, status, data, formType) {
-  if (data && data.code === 'OUT_OF_AREA' && data.error) {
+  const outOfArea = !!(data && data.code === 'OUT_OF_AREA');
+  // One event per refusal, whatever the visitor is shown. The last case is a 400,
+  // or a 200 whose body says ok:false.
+  pushSubmitError(formType, outOfArea ? 'out_of_area' : status === 403 ? 'http_403' : status === 429 ? 'http_429'
+    : status >= 500 ? 'http_5xx' : 'http_4xx');
+  if (outOfArea && data.error) {
     if (errEl) errEl.classList.add('hidden');   // the decline speaks for itself
     showOutOfArea(null, data.error);
     return;
@@ -4312,14 +4346,12 @@ function renderSubmitError(errEl, status, data, formType) {
   if (!errEl) return;
   // A refusal the visitor cannot fix by editing the form gets an accurate message
   // and a working way to reach us (CONV-10). 400 field messages stay as they are.
-  const refusal = status === 403 ? ['http_403', 'We couldn\'t verify this submission, so it wasn\'t sent.']
-    : status === 429 ? ['http_429', 'We\'ve had several requests from this connection recently. Please try again later.']
-    : status >= 500 ? ['http_5xx', 'Our system didn\'t accept the request just now, so it wasn\'t sent.']
-    : (status > 400 && status < 500) ? ['http_4xx', 'Our system didn\'t accept the request just now, so it wasn\'t sent.']
+  const refusal = status === 403 ? 'We couldn\'t verify this submission, so it wasn\'t sent.'
+    : status === 429 ? 'We\'ve had several requests from this connection recently. Please try again later.'
+    : status > 400 ? 'Our system didn\'t accept the request just now, so it wasn\'t sent.'
     : null;
   if (refusal) {
-    showContactFallback(errEl, refusal[1]);
-    if (formType) pushSubmitError(formType, refusal[0]);
+    showContactFallback(errEl, refusal);
     return;
   }
   errEl.textContent = (data && data.error) || ('Submission failed (HTTP ' + status + '). Please try again.');
@@ -4338,7 +4370,8 @@ function showContactFallback(el, lead, opts) {
   el.append('.');
   el.classList.remove('hidden');
 }
-// One lead_submit_error per failure: form and code only, no text and no PII.
+// One lead_submit_error per failed attempt: form and code only, no text and no PII.
+// form_type is lead_submit_success's own value (quote_quick, quote_full).
 function pushSubmitError(formType, code) {
   try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: formType, error_code: code }); } catch (e) {}
 }
@@ -4415,7 +4448,7 @@ async function submitIntake() {
   const gate = turnstileToken ? 'ready' : await turnstileGate();
   if (gate === 'no-config' || gate === 'no-script') {
     showContactFallback(err, TURNSTILE_GATE_COPY[gate]);
-    pushSubmitError('intake_final', 'turnstile_unavailable');
+    pushSubmitError('quote_full', 'turnstile_unavailable');
     btn.textContent = SUBMIT_LABEL;
     btn.disabled = false;
     return;
@@ -4433,7 +4466,7 @@ async function submitIntake() {
     }
     if (!turnstileToken) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
-      pushSubmitError('intake_final', turnstileErrorCode());
+      pushSubmitError('quote_full', turnstileErrorCode());
       btn.textContent = SUBMIT_LABEL;
       btn.disabled = false;
       return;
@@ -4520,7 +4553,7 @@ async function submitIntake() {
       // not "Submission failed (HTTP 400)", which is what validate() flattening
       // the message into a VALIDATION_ERROR envelope used to leave them with.
       const d = await res.json().catch(() => ({}));
-      renderSubmitError(err, res.status, d, 'intake_final');
+      renderSubmitError(err, res.status, d, 'quote_full');
       btn.textContent = SUBMIT_LABEL;
       btn.disabled = false;
       if (window.turnstile && turnstileWidgetId != null) { turnstile.reset(turnstileWidgetId); turnstileToken = null; }
@@ -4554,11 +4587,11 @@ async function submitIntake() {
           conversion_type: 'quote_request',
           conversion_products: selectedProducts.join(','),
           conversion_reference: data.reference,
-          conversion_source: srcParam || 'intake',
+          conversion_source: eventSource(srcParam) || 'intake',
         });
       }
     } else {
-      renderSubmitError(err, res.status, data, 'intake_final');
+      renderSubmitError(err, res.status, data, 'quote_full');
       trackValidationError(SUBMIT_STEP, 'submit_failed_server');
     }
   } catch (e) {
@@ -4577,13 +4610,17 @@ async function submitIntake() {
       ...testModeField(),
       offline_replay: true, queued_at: Date.now(),
       // No referrerFields() here: this payload is saved to localStorage
-      // (twa_intake_queue, no age limit), and a third party's details never
+      // (twa_intake_queue, up to 7 days), and a third party's details never
       // go to storage. A referrer lost on an offline replay is acceptable.
     };
-    try { localStorage.setItem('twa_intake_queue', JSON.stringify({ payload, ref: queueRef, ts: Date.now() })); } catch(qe) {}
+    let queuedForReplay = false;
+    try {
+      localStorage.setItem('twa_intake_queue', JSON.stringify({ payload, ref: queueRef, ts: Date.now() }));
+      queuedForReplay = true;
+    } catch(qe) {}
     showContactFallback(err, 'Saved! We\'ll submit when you\'re back online. Ref: ' + queueRef + '. If it\'s urgent:', { email: true });
     err.style.color = '#d97706';
-    pushSubmitError('intake_final', 'network');
+    pushSubmitError('quote_full', queuedForReplay ? 'offline_queued' : 'network');
     trackValidationError(SUBMIT_STEP, 'submit_queued_offline');
   } finally {
     btn.textContent = SUBMIT_LABEL;
