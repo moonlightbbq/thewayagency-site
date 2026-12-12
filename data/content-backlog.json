@@ -961,6 +961,408 @@
       "approved_by": null,
       "status": "proposed",
       "notes": "Proposed by the smart calendar: the tax-season window is open on 2026-12-02, the first Wednesday the queue can use. Needs approval before the queue can schedule it."
+    },
+    {
+      "slug": "fortified-roof-kentucky-home-insurance-discount",
+      "title": "Kentucky's FORTIFIED Roof Law: Get the Discount Your Insurer Must Offer",
+      "description": "What Kentucky HB 256 requires every insurer to offer, how to qualify for the Strengthen Kentucky Homes grant of up to $10,000, and why most Bullitt and Daviess County homeowners have never been told this discount exists.",
+      "primary_keyword": "FORTIFIED roof Kentucky home insurance discount",
+      "secondary_keywords": [
+        "Strengthen Kentucky Homes program grant",
+        "Kentucky HB 256 home insurance",
+        "FORTIFIED home endorsement Kentucky",
+        "how to lower home insurance Kentucky 2026"
+      ],
+      "pillar": "education",
+      "topic_type": "how-to",
+      "search_intent": "informational",
+      "funnel_stage": "middle",
+      "conversion_goal": "coverage-review",
+      "related_cluster": "personal-home",
+      "seasonality_window": null,
+      "target_month": "2027-01",
+      "target_product_page": "/personal/home.html",
+      "target_location_pages": [
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html",
+        "/insurance/shepherdsville-ky.html"
+      ],
+      "secondary_internal_links": [
+        "/personal/home.html",
+        "/blog/kentucky-home-insurance-rates-rising-2026",
+        "/blog/understanding-insurance-endorsements",
+        "/blog/replacement-cost-vs-actual-cash-value",
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1718bc4d-5370-40fa-a838-05276ea41be7",
+      "priority_score": 83,
+      "score_breakdown": {
+        "demand": 18,
+        "winnability": 23,
+        "business_value": 18,
+        "aeo": 14,
+        "timing": 10
+      },
+      "research_brief": {
+        "demand_evidence": "Kentucky's FORTIFIED discount requirement took effect March 1, 2026 under HB 256 (confirmed: insurance.ky.gov Bulletin 2026-08, smarthomeamerica.org). Live searches show liveinsurancenews.com, goforko.com, and roofingcalculator.com ranking on page 1, all published in 2026, all national or inspection-company perspective. No local Kentucky independent agency blog post found on page 1. Home insurance rates rising is a top-performer cluster for this site (the 'kentucky-home-insurance-rates-rising-2026' post exists), and this is a direct actionable follow-up for the same audience.",
+        "serp_landscape": "Page 1 is split between inspection-company blogs (goforko.com, KO Inspections), a news aggregator (liveinsurancenews.com), a national advocacy org (smarthomeamerica.org), and a roofing cost calculator (roofingcalculator.com). No local independent insurance agency holds a position. Content is mostly news-angle or inspection-focused, not agent-perspective with local carrier context. The Kentucky DOI bulletin (insurance.ky.gov/PPC/Documents/2026-08 SKH Bulletin.pdf) is indexed but not a blog format. AI Overviews surface generic FORTIFIED program descriptions without mentioning the grant process or how to actually claim the insurer discount.",
+        "differentiation_angle": "Only a working Kentucky agent can explain which carriers have approved FORTIFIED endorsements (the DOI bulletin found some had non-compliant filings as of October 2026), how the discount is applied at renewal, what the IBHS certification process looks like for a Bullitt County or Daviess County home, and how to combine the grant with the renewal discount for maximum savings. This is first-hand E-E-A-T no aggregator can replicate.",
+        "direct_answer_target": "Kentucky HB 256 (signed 2024, effective March 1, 2026) requires every home insurer in the state to offer an actuarially justified premium discount for homes that earn an IBHS FORTIFIED designation, plus an optional endorsement that covers the cost to upgrade your roof to FORTIFIED standards after a covered loss. Most Kentucky homeowners have not been told this discount exists.",
+        "questions_to_answer": [
+          "What is the FORTIFIED roof discount in Kentucky and how do I get it?",
+          "How much can I save on home insurance with a FORTIFIED roof in Kentucky?",
+          "What is the Strengthen Kentucky Homes grant and who qualifies?",
+          "Does my current insurer have to give me a discount if I get FORTIFIED certified?",
+          "How do I get a home FORTIFIED certified in Bullitt County or Daviess County?",
+          "What is the difference between a FORTIFIED Roof designation and full FORTIFIED Home?",
+          "Will every Kentucky insurer apply the discount the same way?"
+        ],
+        "entities_to_cover": [
+          "Kentucky HB 256 (2024 Regular Session)",
+          "Strengthen Kentucky Homes Program (SKH)",
+          "IBHS FORTIFIED Home construction standard",
+          "Kentucky DOI Bulletin 2026-08",
+          "KRS 304.13-346",
+          "IBHS FORTIFIED Roof designation",
+          "extended replacement cost endorsement",
+          "Bullitt County",
+          "Daviess County",
+          "Kentucky Department of Insurance Commissioner Sharon Clark"
+        ],
+        "local_angle": "Kentucky home insurance rates have been climbing (the site already has a post on this). A Bullitt County homeowner replacing a roof after a hail claim, or a Daviess County homeowner near the Ohio River facing higher wind/hail exposure, can stack the Strengthen Kentucky Homes grant (up to $10,000) with the now-mandatory insurer discount. The Way Agency can run a replacement-cost estimator and confirm which of its carriers have compliant FORTIFIED endorsements on file, something a comparison aggregator cannot do.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article",
+          "HowTo"
+        ],
+        "internal_links": [
+          "/personal/home.html",
+          "/blog/kentucky-home-insurance-rates-rising-2026",
+          "/blog/understanding-insurance-endorsements",
+          "/blog/replacement-cost-vs-actual-cash-value",
+          "/insurance/mt-washington-ky.html",
+          "/insurance/owensboro-ky.html"
+        ],
+        "sources": [
+          "https://insurance.ky.gov/PPC/Documents/2026-08%20SKH%20Bulletin.pdf",
+          "https://www.smarthomeamerica.org/resources/kentucky",
+          "https://goforko.com/kentuckys-strengthen-kentucky-homes-program-how-to-get-up-to-10000-for-a-fortified-roof/",
+          "https://www.liveinsurancenews.com/new-kentucky-law-discount/8571684/",
+          "https://www.insurancejournal.com/news/southeast/2026/10/05/888021.htm",
+          "https://apps.legislature.ky.gov/recorddocuments/bill/24RS/HB256/HCS1.pdf"
+        ]
+      },
+      "proposed_at": "2026-12-12",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+    },
+    {
+      "slug": "commercial-auto-insurance-kentucky-small-business",
+      "title": "Commercial Auto Insurance for Kentucky Small Businesses: What You Need to Know",
+      "description": "When Kentucky's 25/50/25 commercial auto requirement applies, what it costs for contractors and service businesses, and why a personal auto policy will not pay a business-use claim in Bullitt or Daviess County.",
+      "primary_keyword": "affordable commercial auto insurance Kentucky",
+      "secondary_keywords": [
+        "commercial vehicle insurance Kentucky small business",
+        "Kentucky commercial auto requirements",
+        "work truck insurance Kentucky",
+        "commercial auto vs personal auto Kentucky"
+      ],
+      "pillar": "product",
+      "topic_type": "guide",
+      "search_intent": "informational",
+      "funnel_stage": "middle",
+      "conversion_goal": "quote-request",
+      "related_cluster": "commercial-core",
+      "seasonality_window": null,
+      "target_month": null,
+      "target_product_page": "/commercial/commercial-auto.html",
+      "target_location_pages": [
+        "/insurance/owensboro-ky.html",
+        "/insurance/mt-washington-ky.html",
+        "/insurance/shepherdsville-ky.html",
+        "/insurance/daviess-county-ky.html"
+      ],
+      "secondary_internal_links": [
+        "/commercial/commercial-auto.html",
+        "/commercial/general-liability.html",
+        "/commercial/workers-compensation.html",
+        "/blog/personal-auto-wont-cover-work-driving",
+        "/blog/understanding-certificates-of-insurance",
+        "/blog/workers-comp-requirements-kentucky-2026",
+        "/insurance/owensboro-ky.html",
+        "/insurance/mt-washington-ky.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1718bc4d-5370-40fa-a838-05276ea41be7",
+      "priority_score": 79,
+      "score_breakdown": {
+        "demand": 22,
+        "winnability": 20,
+        "business_value": 20,
+        "aeo": 10,
+        "timing": 7
+      },
+      "research_brief": {
+        "demand_evidence": "GSC shows 'affordable commercial auto insurance' at position 23.8 with 62 impressions and zero clicks, and 'affordable commercial vehicle insurance' at position 36.1 with 17 impressions, both with CTR below 2%. Combined 79 impressions with no existing blog post on the site. The 'personal-auto-wont-cover-work-driving' post (June 2026) confirms the query neighborhood is active. This is a pure content gap: impressions exist, the product page exists (/commercial/commercial-auto.html), and no blog post bridges them.",
+        "serp_landscape": "Progressive Commercial dominates positions 1-3 with Kentucky-specific carrier pages (progressivecommercial.com/commercial-auto-insurance/kentucky). NerdWallet and aggregators hold positions 4-6 with generic guides. EliteRiskAgent.com published an Owensboro-focused commercial auto post in July 2026, targeting Daviess County specifically. Nova Insurance Group published an electrician-specific commercial auto post (April 2026). No broad Kentucky small-business commercial auto guide exists from an independent agency serving Bullitt and Daviess counties. Progressive's carrier pages do not explain which businesses most commonly make the personal-to-commercial mistake, do not address PIP interaction on commercial policies, and do not mention Bullitt or Daviess County licensing context.",
+        "differentiation_angle": "Kentucky is one of the few states where PIP applies to commercial auto policies by default (confirmed: businessinsuranceusa.com). Most guides skip this. The post should anchor on the personal-policy-denial scenario (a vehicle used for business gets in an accident; personal policy denies the claim), walk through the Kentucky 25/50/25 commercial minimum under KRS 304.39-110, explain hired-and-non-owned auto (HNOA) for employees using personal vehicles on company business, and use Bullitt County contractor and Daviess County service-business examples throughout. The existing 'personal-auto-wont-cover-work-driving' post is the internal setup; this post is the solution.",
+        "direct_answer_target": "Kentucky requires commercial auto liability of at least 25/50/25 (or a $60,000 combined limit) plus $10,000 in PIP for business vehicles, the same framework as personal auto under KRS 304.39-110. Any vehicle used regularly for business, including pickups titled in your personal name, should be on a commercial policy. A personal auto claim for a work-related accident is routinely denied by carriers.",
+        "questions_to_answer": [
+          "Do I need commercial auto insurance for my work truck in Kentucky?",
+          "What is the Kentucky minimum for commercial auto coverage?",
+          "How much does commercial auto insurance cost for a small business in Kentucky?",
+          "What is hired and non-owned auto coverage and do I need it?",
+          "Can I put a commercial auto policy on a vehicle titled in my personal name?",
+          "What happens if I use my personal truck for work and get in an accident?",
+          "Does commercial auto include PIP in Kentucky?"
+        ],
+        "entities_to_cover": [
+          "Kentucky commercial auto minimums (KRS 304.39-110)",
+          "25/50/25 liability requirement",
+          "PIP (basic reparation benefits) on commercial policies",
+          "$60,000 combined single limit alternative",
+          "hired and non-owned auto (HNOA)",
+          "certificate of insurance (COI)",
+          "Bullitt County contractors",
+          "Daviess County service businesses",
+          "inland marine / tools and equipment coverage"
+        ],
+        "local_angle": "Bullitt County is one of the fastest-growing construction markets in Kentucky, with contractors along US-31E frequently crossing into Jefferson County for jobs. Daviess County has 222 construction establishments (confirmed: eliteriskagent.com). Both markets are dominated by small and solo contractors who may not realize their personal truck on a commercial job site is an uninsured exposure. The Way Agency writes commercial auto for both markets and can speak to what COIs on local job sites actually require.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article"
+        ],
+        "internal_links": [
+          "/commercial/commercial-auto.html",
+          "/commercial/general-liability.html",
+          "/commercial/workers-compensation.html",
+          "/blog/personal-auto-wont-cover-work-driving",
+          "/blog/understanding-certificates-of-insurance",
+          "/blog/workers-comp-requirements-kentucky-2026",
+          "/insurance/owensboro-ky.html",
+          "/insurance/mt-washington-ky.html"
+        ],
+        "sources": [
+          "https://www.businessinsuranceusa.com/kentucky-small-business-insurance",
+          "https://www.eliteriskagent.com/blog/commercial-auto-insurance-owensboro?hs_amp=true",
+          "https://www.theboswellagency.com/kentucky-contractor-insurance/",
+          "https://novainsurancegroup.com/blog/what-do-you-actually-need-for-contractor-insurance-in-kentucky/",
+          "https://www.progressivecommercial.com/commercial-auto-insurance/kentucky/"
+        ]
+      },
+      "proposed_at": "2026-12-12",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+    },
+    {
+      "slug": "fifth-wheel-travel-trailer-insurance-kentucky",
+      "title": "5th Wheel and Travel Trailer Insurance in Kentucky: What Your Auto Policy Misses",
+      "description": "Why Kentucky law does not require a separate policy for towable RVs but your auto policy still leaves a fifth wheel or travel trailer largely uncovered, and how to close that gap for Bullitt and Daviess County campers.",
+      "primary_keyword": "5th wheel insurance Kentucky",
+      "secondary_keywords": [
+        "travel trailer insurance Kentucky",
+        "Kentucky RV insurance fifth wheel",
+        "fifth wheel coverage gap Kentucky",
+        "RV insurance requirements Kentucky"
+      ],
+      "pillar": "product",
+      "topic_type": "explainer",
+      "search_intent": "informational",
+      "funnel_stage": "top",
+      "conversion_goal": "quote-request",
+      "related_cluster": "personal-specialty",
+      "seasonality_window": null,
+      "target_month": "2027-02",
+      "target_product_page": "/personal/boat.html",
+      "target_location_pages": [
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html",
+        "/insurance/elizabethtown-ky.html"
+      ],
+      "secondary_internal_links": [
+        "/personal/boat.html",
+        "/personal/motorcycle.html",
+        "/blog/boating-safety-insurance-ohio-river",
+        "/blog/understanding-insurance-endorsements",
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html",
+        "/insurance/elizabethtown-ky.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1718bc4d-5370-40fa-a838-05276ea41be7",
+      "priority_score": 72,
+      "score_breakdown": {
+        "demand": 14,
+        "winnability": 20,
+        "business_value": 14,
+        "aeo": 13,
+        "timing": 11
+      },
+      "research_brief": {
+        "demand_evidence": "GSC shows '5th wheel insurance' at position 5.9 with 8 impressions in striking distance. 'Allstate motorhome insurance' appears at position 16.2 with 6 impressions, suggesting a broader RV/specialty vehicle query cluster. No existing blog post on the site covers RVs, travel trailers, or fifth wheels. The motorcycle-insurance-kentucky-riding-season post is planned for March 2027, which confirms the site is building out the specialty vehicle cluster. This post is a natural sibling topic publishable in February, before the spring camping season.",
+        "serp_landscape": "Boswell Agency (theboswellagency.com) has a KY-specific fifth-wheel/RV post but the page is 864 days old and targets LBL and western Kentucky. Nova Insurance Group published two posts in October-November 2026 (how much is RV insurance in Kentucky, and specialty vehicle insurance in Kentucky), both targeting Central KY. State Farm agents in Owensboro and Mt. Washington each have thin product pages. InsuredBetter.com and Roark Insurance Agency have thin requirement-only pages. The page-1 weakness is: no post specifically frames the 'your auto policy covers the truck but not the fifth wheel' coverage gap in a Bullitt/Daviess County context. AI Overviews cite generic pages without mentioning KY's PIP requirement on motorhomes or the campsite liability angle for parked trailers.",
+        "differentiation_angle": "The core counterintuitive fact, confirmed by multiple sources, is that Kentucky does NOT require a separate policy for a towable fifth wheel or travel trailer, but that creates a false sense of security: the auto policy covers liability while the trailer is in tow, and nothing else. Physical damage on a $60,000 fifth wheel, campsite liability when parked, contents coverage, and storage-season risks (freeze damage, vandalism, fallen trees) are all uncovered without a dedicated RV policy. The post should lead with this gap, explain what a fifth-wheel-specific policy covers (confirmed: Foremost, Progressive, National General are the main specialty carriers), and distinguish motorized RV requirements from towable rules under Kentucky law.",
+        "direct_answer_target": "Kentucky does not require a separate insurance policy for a fifth wheel or travel trailer. Your tow vehicle's auto liability extends to the trailer while it is attached and in motion. But your auto policy does not cover physical damage to the trailer, your belongings inside it, campsite liability, or any loss while the fifth wheel is parked or in storage. A dedicated fifth-wheel policy fills all four gaps for roughly $300 to $800 per year.",
+        "questions_to_answer": [
+          "Is RV or fifth-wheel insurance required by law in Kentucky?",
+          "What does my auto insurance cover for my fifth wheel while towing?",
+          "What happens to my fifth wheel when it is parked at a campsite?",
+          "Does my homeowners policy cover my fifth wheel?",
+          "How much does fifth-wheel insurance cost in Kentucky?",
+          "Do I need full-timer coverage if I live in my fifth wheel part of the year?",
+          "What coverage should I have during the off-season when my trailer is in storage?"
+        ],
+        "entities_to_cover": [
+          "Kentucky no-fault PIP requirement on motorized RVs",
+          "25/50/25 Kentucky minimum (applies to Class A/B/C motorhomes only)",
+          "towable vs. motorized RV distinction under Kentucky law",
+          "campsite liability coverage",
+          "contents coverage for personal property inside the trailer",
+          "physical damage (comprehensive and collision) on towable RVs",
+          "storage-season coverage",
+          "full-timer endorsement",
+          "Foremost RV program",
+          "National General and Progressive as specialty RV carriers"
+        ],
+        "local_angle": "Bullitt County is within easy reach of Mammoth Cave National Park and multiple campgrounds along the Rolling Fork and Salt rivers. Daviess County residents frequently camp at Panther Creek or head to Land Between the Lakes. A fifth wheel stored in a Bullitt County garage from October through March faces Kentucky-specific risks: ice storms, rodent damage, and freeze damage, all typically excluded from a bare auto policy. The Way Agency, as an independent agency, can quote across multiple specialty RV carriers to match the right policy to a weekend camper or a seasonal full-timer.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article"
+        ],
+        "internal_links": [
+          "/personal/boat.html",
+          "/personal/motorcycle.html",
+          "/blog/boating-safety-insurance-ohio-river",
+          "/blog/understanding-insurance-endorsements",
+          "/insurance/mt-washington-ky.html",
+          "/insurance/owensboro-ky.html",
+          "/insurance/elizabethtown-ky.html"
+        ],
+        "sources": [
+          "https://www.theboswellagency.com/kentucky-rv-motorhome-insurance/",
+          "https://www.insuredbetter.com/l/kentucky/rv-insurance/",
+          "https://novainsurancegroup.com/blog/how-much-is-rv-insurance-in-kentucky-and-what-does-it-actually-cover/",
+          "https://novainsurancegroup.com/blog/specialty-vehicle-insurance-in-kentucky-the-complete-guide-to-rvs-boats-motorcycles-atvs-and-more/",
+          "https://www.foremost.com/products/fifth-wheel/"
+        ]
+      },
+      "proposed_at": "2026-12-12",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+    },
+    {
+      "slug": "renters-insurance-owensboro-ky",
+      "title": "Renters Insurance in Owensboro, KY: What Daviess County Tenants Actually Need",
+      "description": "Renters insurance in Owensboro runs about $14 to $24 per month, but Daviess County tenants face a legal gap Louisville and Lexington renters don't: Owensboro never adopted Kentucky's Uniform Residential Landlord and Tenant Act, which changes what your policy is actually protecting.",
+      "primary_keyword": "renters insurance Owensboro KY",
+      "secondary_keywords": [
+        "renters insurance Daviess County Kentucky",
+        "how much is renters insurance Owensboro",
+        "URLTA Owensboro Kentucky",
+        "cheap renters insurance Owensboro"
+      ],
+      "pillar": "local",
+      "topic_type": "local-guide",
+      "search_intent": "informational",
+      "funnel_stage": "top",
+      "conversion_goal": "quote-request",
+      "related_cluster": "kentucky-local",
+      "seasonality_window": null,
+      "target_month": "2027-01",
+      "target_product_page": "/personal/renters.html",
+      "target_location_pages": [
+        "/insurance/owensboro-ky.html",
+        "/insurance/daviess-county-ky.html"
+      ],
+      "secondary_internal_links": [
+        "/personal/renters.html",
+        "/personal/flood.html",
+        "/blog/renters-insurance-landlord-policy-gaps",
+        "/blog/ohio-river-flood-risk-henderson-owensboro",
+        "/blog/owensboro-flood-risk-neighborhood-fema-zones-2026",
+        "/insurance/owensboro-ky.html",
+        "/insurance/daviess-county-ky.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1718bc4d-5370-40fa-a838-05276ea41be7",
+      "priority_score": 65,
+      "score_breakdown": {
+        "demand": 12,
+        "winnability": 17,
+        "business_value": 14,
+        "aeo": 11,
+        "timing": 11
+      },
+      "research_brief": {
+        "demand_evidence": "The existing renters-insurance-landlord-policy-gaps post (April 2026) is general and not city-specific. GSC shows 'alfa vision insurance owensboro ky' at position 31.7 with 43 impressions, confirming Owensboro-specific insurance queries are reaching the site but not converting. Live searches confirm aggregators (Lemonade, SafeButler, MoneyGeek) have generic Owensboro pages with rate data but no local agency perspective. The agency's home base is Owensboro/Daviess County, making this a direct geographic priority. SafeButler shows real 2026 quote data for Owensboro ($8-10/month), confirming active search intent.",
+        "serp_landscape": "Page 1 for 'renters insurance Owensboro KY': Lemonade (generic Owensboro page, no URLTA context), SafeButler (rate-comparison page, Oct 2026), State Farm agent sites (Branden Haines, Candace Crossan, Ryan Vincent, Kathy Hudson, all thin product pages), Elite Risk Advisors (a dedicated Owensboro renters insurance page, the most substantive local result). The Way Agency has no Owensboro renters page. Elite Risk is the main local competitor but their page, while well-structured, focuses heavily on the URLTA gap without fully explaining the flood-contents NFIP option or bundling strategy. AI Overviews surface generic Kentucky renters insurance rates without mentioning URLTA or the Daviess County flood exposure near the Ohio River and Panther Creek.",
+        "differentiation_angle": "The genuine local differentiator is the URLTA gap: Owensboro and Daviess County have not adopted Kentucky's Uniform Residential Landlord and Tenant Act (confirmed by eliteriskagent.com, rentcheckme.com, KRS 383.500). Louisville and Lexington adopted it. This means Owensboro renters have fewer statutory protections if a landlord dispute arises, making renters insurance more valuable, not just for property replacement but as the renter's only documented baseline of coverage. Additionally, Daviess County participates in the NFIP, so renters near the Ohio River or Panther Creek can buy a contents-only flood policy through NFIP (up to $100K in belongings). No competitor page explains both the URLTA context and the NFIP tenant option together.",
+        "direct_answer_target": "Renters insurance in Owensboro, KY averages $14 to $24 per month in 2026. Kentucky law does not require it, but many Owensboro landlords now do. Unlike Louisville and Lexington, Owensboro and Daviess County have not adopted the Uniform Residential Landlord and Tenant Act, so your lease and your renters policy are your primary protections if a dispute or loss arises.",
+        "questions_to_answer": [
+          "How much does renters insurance cost in Owensboro, KY?",
+          "Is renters insurance required in Owensboro or Kentucky?",
+          "Does my landlord's insurance cover my belongings in Owensboro?",
+          "What is the URLTA and does it apply to Owensboro renters?",
+          "Does renters insurance cover flood damage from the Ohio River?",
+          "Can I get a contents-only flood policy as a renter in Daviess County?",
+          "How do I bundle renters insurance with auto insurance in Owensboro?"
+        ],
+        "entities_to_cover": [
+          "Kentucky URLTA (KRS 383.500)",
+          "Daviess County non-adoption of URLTA",
+          "NFIP contents-only flood policy (up to $100K for renters)",
+          "Panther Creek and Ohio River flood exposure",
+          "Owensboro local premium tax (10% city, 6% unincorporated Daviess County)",
+          "personal property coverage",
+          "liability coverage ($100K to $300K standard range)",
+          "additional living expenses (ALE)",
+          "bundling renters and auto insurance",
+          "Owensboro Health Regional Hospital (renter demographic anchor)"
+        ],
+        "local_angle": "Owensboro is The Way Agency's home base. The agency has served Daviess County since 1998 and meets clients throughout the county. Local references: Smothers Park area apartments (Ohio River proximity, flood risk), Owensboro Health Regional Hospital workers (a major renter demographic), Owensboro Community and Technical College students in off-campus housing. The 10% local premium tax inside Owensboro city limits versus 6% in unincorporated Daviess County is a real local nuance no aggregator page explains.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article"
+        ],
+        "internal_links": [
+          "/personal/renters.html",
+          "/personal/flood.html",
+          "/blog/renters-insurance-landlord-policy-gaps",
+          "/blog/ohio-river-flood-risk-henderson-owensboro",
+          "/blog/owensboro-flood-risk-neighborhood-fema-zones-2026",
+          "/insurance/owensboro-ky.html",
+          "/insurance/daviess-county-ky.html"
+        ],
+        "sources": [
+          "https://www.eliteriskagent.com/renters-insurance",
+          "https://www.lemonade.com/renters/explained/renters-insurance-in-owensboro-ky/",
+          "https://www.safebutler.com/cheap-best-renters-insurance-owensboro-ky",
+          "https://rentcheckme.com/articles/tenant-rights-in-owensboro-ky",
+          "https://choosefi.com/insurance/renters-insurance/renters-insurance-kentucky",
+          "https://www.moneygeek.com/insurance/renters/best-cheap-renters-insurance-in-kentucky/"
+        ]
+      },
+      "proposed_at": "2026-12-12",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
     }
   ]
 }
