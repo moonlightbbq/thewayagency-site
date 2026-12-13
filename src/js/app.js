@@ -1852,10 +1852,13 @@
           // The browser's success event, once per lead, after SAGE answered with
           // a stored lead. A restored card (a page load) never reaches here.
           if (leadSubmissionId && window.TWA && window.TWA.pushLeadEvent) {
+            // The URL names the line on product pages; elsewhere the page context does.
+            var pageLine = (window.TWA_PAGE_CTX || {}).page_line;
+            if (pageLine === 'general') pageLine = '';
             window.TWA.pushLeadEvent('lead_submit_success', {
               lead_id: leadSubmissionId,
               form_type: 'chat',
-              line_of_business: ({ auto: 'personal', home: 'personal', renters: 'personal', commercial: 'commercial', life: 'life', health: 'health' })[detectProduct()] || 'unknown'
+              line_of_business: ({ auto: 'personal', home: 'personal', renters: 'personal', commercial: 'commercial', life: 'life', health: 'health' })[detectProduct()] || pageLine || 'unknown'
             });
           }
         }

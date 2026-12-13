@@ -259,7 +259,10 @@ function renderPageContextScript(pageCtx, env) {
     parts.push(`window.TWA_PAGE_CTX=${jsLiteral({ page_type: pageCtx.page_type, page_line: pageCtx.page_line, page_market: pageCtx.page_market })};`);
   }
   if (pageCtx) {
-    parts.push('(function(c){try{if(c.page_market!=="none"&&!sessionStorage.getItem("twa_mkt"))sessionStorage.setItem("twa_mkt",c.page_market)}catch(e){}'
+    // The session keeps its first market page, except that a market handed over
+    // in the /intake/ URL wins: the lead belongs to the page whose form was used.
+    const keepFirst = pageCtx.page_type === 'quote_form' ? '' : '&&!sessionStorage.getItem("twa_mkt")';
+    parts.push('(function(c){try{if(c.page_market!=="none"' + keepFirst + ')sessionStorage.setItem("twa_mkt",c.page_market)}catch(e){}'
       + 'dataLayer.push({page_type:c.page_type,page_line:c.page_line,page_market:c.page_market})})(window.TWA_PAGE_CTX);');
   }
   return `  <script>${parts.join('\n  ')}</script>`;

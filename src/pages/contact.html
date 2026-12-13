@@ -378,7 +378,7 @@
         if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
         if (!window.turnstile) {
           showFallback('We couldn\'t run the security check in this browser, so your message wasn\'t sent.');
-          pushSubmitError('turnstile_unavailable');
+          pushSubmitError(subject, 'turnstile_unavailable');
           return;
         }
         if (turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
@@ -386,7 +386,7 @@
         for (var _i = 0; _i < 25 && !turnstileToken; _i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
         if (!turnstileToken) {
           showFallback('The security check didn\'t finish, so your message wasn\'t sent. Please try again in a moment, or reach us directly:');
-          pushSubmitError(turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
+          pushSubmitError(subject, turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
           return;
         }
       }
@@ -432,7 +432,7 @@
         // Only a request that never got an answer is a connection problem.
         resetAfterFailure();
         showFallback('We couldn\'t reach our server. Check your connection and try again, or reach us directly:', { email: true });
-        pushSubmitError('network');
+        pushSubmitError(subject, 'network');
         return;
       }
       var d = {};
@@ -440,11 +440,11 @@
       if (!r.ok) {
         // The server answered: say what happened, never "Connection error".
         resetAfterFailure();
-        if (r.status === 400) { showErr(d.error || 'Please check the form and try again.'); return; }
-        if (r.status === 403) { showFallback('We couldn\'t verify this submission, so it wasn\'t sent.'); pushSubmitError('http_403'); return; }
-        if (r.status === 429) { showFallback('We\'ve had several messages from this connection recently. Please try again later.'); pushSubmitError('http_429'); return; }
+        if (r.status === 400) { showErr(d.error || 'Please check the form and try again.'); pushSubmitError(subject, d.code === 'OUT_OF_AREA' ? 'out_of_area' : 'http_4xx'); return; }
+        if (r.status === 403) { showFallback('We couldn\'t verify this submission, so it wasn\'t sent.'); pushSubmitError(subject, 'http_403'); return; }
+        if (r.status === 429) { showFallback('We\'ve had several messages from this connection recently. Please try again later.'); pushSubmitError(subject, 'http_429'); return; }
         showFallback('Our system didn\'t accept the message just now, so it wasn\'t sent.');
-        pushSubmitError(r.status >= 500 ? 'http_5xx' : 'http_4xx');
+        pushSubmitError(subject, r.status >= 500 ? 'http_5xx' : 'http_4xx');
         return;
       }
       clearTimeout(reenableTimer);
@@ -458,14 +458,10 @@
         // Conversion events fire here, once, on server accept — not pre-flight,
         // and not from app.js (its handler is disabled via data-own-submit).
         try {
-          // D2: only a sales inquiry is a lead. A claim or billing message is a
-          // service request: its own event, never a lead or a conversion. Keep
-          // this list in sync with SAGE's LEAD_SUBJECTS (services/conversions.js).
-          var LEAD_SUBJECTS = ['quote', 'review', 'callback', 'other'];
-          var isLead = LEAD_SUBJECTS.indexOf(subject) !== -1;
+          var formType = formTypeFor(subject);
           if (window.TWA && TWA.pushLeadEvent) {
-            TWA.pushLeadEvent(isLead ? 'lead_submit_success' : 'service_request_submitted',
-              { lead_id: d.sessionId || '', form_type: isLead ? (subject === 'callback' ? 'callback' : 'contact') : 'service_request' });
+            TWA.pushLeadEvent(formType === 'service_request' ? 'service_request_submitted' : 'lead_submit_success',
+              { lead_id: d.sessionId || '', form_type: formType });
           }
         } catch(e) {}
         try {
@@ -485,7 +481,7 @@
         document.getElementById('contact-success-msg').textContent = successMsg + (d.reference ? ' Ref: #' + d.reference : '');
       } else {
         showErr(d.error || 'Submission failed. Please try again.');
-        pushSubmitError('http_4xx');
+        pushSubmitError(subject, 'http_4xx');
         btn.disabled = false; btn.textContent = 'Send Message';
         if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
         turnstileToken = null;
@@ -504,9 +500,18 @@
       errEl.append('.');
       errEl.style.display = 'block';
     }
-    // One event per failure: a code only, no message text and no form values.
-    function pushSubmitError(code) {
-      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: 'contact', error_code: code }); } catch (e) {}
+    // D2: only a sales inquiry is a lead. A claim or billing message is a service
+    // request: its own event, never a lead or a conversion. Keep this list in sync
+    // with SAGE's LEAD_SUBJECTS (services/conversions.js). The success and the
+    // error event name the form the same way.
+    var LEAD_SUBJECTS = ['quote', 'review', 'callback', 'other'];
+    function formTypeFor(subject) {
+      if (LEAD_SUBJECTS.indexOf(subject) === -1) return 'service_request';
+      return subject === 'callback' ? 'callback' : 'contact';
+    }
+    // One event per failed attempt: a code only, no message text and no form values.
+    function pushSubmitError(subject, code) {
+      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: formTypeFor(subject), error_code: code }); } catch (e) {}
     }
   })();
   </script>

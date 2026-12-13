@@ -109,6 +109,18 @@ describe('getTrackingIds: GA4 session id and number', () => {
   });
 });
 
+describe('getTrackingIds: a malformed ad or client-id cookie reads as absent', () => {
+  for (const [cookie, key] of [['_fbp', 'fbp'], ['_fbc', 'fbc'], ['_ga', 'ga_client_id']]) {
+    test(`${cookie}: '' instead of a throw, and the others are kept`, () => {
+      const good = { _fbp: 'fb.1.1.2', _fbc: 'fb.1.1.click', _ga: 'GA1.1.111.222' };
+      const want = { fbp: 'fb.1.1.2', fbc: 'fb.1.1.click', ga_client_id: '111.222' };
+      const t = ids(page({ cookies: { ...good, [cookie]: '%E0%A4%A', _ga_QA: GS2 } }));
+      assert.deepEqual({ fbp: t.fbp, fbc: t.fbc, ga_client_id: t.ga_client_id }, { ...want, [key]: '' });
+      assert.equal(t.ga_session_id, '1727800000');
+    });
+  }
+});
+
 describe('getAttribution: session market', () => {
   test('is none until a priority page stored one, then the stored enum value; junk is none', () => {
     const w = page();

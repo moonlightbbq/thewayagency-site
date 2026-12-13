@@ -23,12 +23,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UUID = '5d2f7a10-9c4e-4b66-a1d3-77e0c8b2f9aa';
 const IDENTITY = ['Qzfirst', 'Qzlast', 'qz.contact@example.com', '5555550144', '(555) 555-0144'];
 
-async function submit({ subject, answer = { status: 200, body: { ok: true, reference: 'AB123', sessionId: UUID } }, preview = false, withTwa = true } = {}) {
+async function submit({ subject, answer = { status: 200, body: { ok: true, reference: 'AB123', sessionId: UUID } }, preview = false, withTwa = true, cookies = {} } = {}) {
   const posts = [];
   const dom = new JSDOM(CONTACT, {
     runScripts: 'dangerously', url: 'https://www.thewayagency.com/contact',
     beforeParse(w) {
       if (preview) w.TWA_ENV = 'preview';
+      for (const [k, v] of Object.entries(cookies)) w.document.cookie = `${k}=${v};path=/`;
       w.dataLayer = [];
       w.fetch = (u, opts = {}) => {
         if (opts.method === 'POST') {
@@ -53,7 +54,7 @@ async function submit({ subject, answer = { status: 200, body: { ok: true, refer
   d.getElementById('subject').value = subject;
   d.getElementById('contactForm').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
   await sleep(350);
-  const ev = (name) => w.dataLayer.filter((e) => e && e.event === name).map((e) => JSON.parse(JSON.stringify(e)));
+  const ev = (name) => Array.from(w.dataLayer).filter((e) => e && e.event === name).map((e) => JSON.parse(JSON.stringify(e)));
   return { w, d, posts, ev };
 }
 
@@ -152,7 +153,36 @@ describe('/contact: a failed submit is an error, never a success', () => {
   });
 });
 
+describe('/contact: the error event names the form as the success event does', () => {
+  for (const [subject, form] of [['quote', 'contact'], ['review', 'contact'], ['other', 'contact'], ['callback', 'callback'], ['claim', 'service_request'], ['billing', 'service_request']]) {
+    test(`${subject}: form_type ${form} on a 400, a 500 and a network failure, one event each`, async () => {
+      for (const [answer, code] of [[{ status: 400, body: { error: 'Please check the form.' } }, 'http_4xx'], [{ status: 500, body: {} }, 'http_5xx'], ['reject', 'network']]) {
+        const { w, ev } = await submit({ subject, answer });
+        try {
+          assert.deepEqual(ev('lead_submit_error'), [{ event: 'lead_submit_error', form_type: form, error_code: code }]);
+        } finally { w.close(); }
+      }
+    });
+  }
+  test('an OUT_OF_AREA refusal: out_of_area', async () => {
+    const { w, d, ev } = await submit({ subject: 'quote', answer: { status: 400, body: { code: 'OUT_OF_AREA', error: 'We are not licensed there.' } } });
+    try {
+      assert.equal(d.getElementById('contact-error').textContent, 'We are not licensed there.');
+      assert.deepEqual(ev('lead_submit_error'), [{ event: 'lead_submit_error', form_type: 'contact', error_code: 'out_of_area' }]);
+    } finally { w.close(); }
+  });
+});
+
 describe('/contact: test mode and resilience', () => {
+  test('a malformed _fbp, _fbc or _ga cookie does not stop the message', async () => {
+    for (const name of ['_fbp', '_fbc', '_ga']) {
+      const { w, d, posts } = await submit({ subject: 'quote', cookies: { [name]: '%E0%A4%A' } });
+      try {
+        assert.equal(posts.length, 1, `${name}: the message was not posted`);
+        assert.equal(d.getElementById('contactForm').style.display, 'none');
+      } finally { w.close(); }
+    }
+  });
   test('a preview build posts test_mode:true; production does not', async () => {
     const p = await submit({ subject: 'quote', preview: true });
     const q = await submit({ subject: 'quote' });

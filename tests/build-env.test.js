@@ -11,6 +11,7 @@ const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const { buildEnv } = require('../scripts/lib/build-env');
 const { renderHead_GTM, renderBody_GTM } = require('../scripts/shared-templates');
@@ -178,6 +179,17 @@ describe('the real build, production and preview', () => {
       const h = read(previewQs, rel);
       assert.equal((h.match(/gtm_preview=env-1/g) || []).length, 2, `${rel}: head and noscript`);
       assert.ok(h.includes('window.TWA_GA4_COOKIE_SUFFIX="QA123456"') && !h.includes('clarity.ms'), rel);
+    }
+  });
+
+  test('the built /intake/ policy allows its own context script by hash', () => {
+    for (const b of [prod, previewQs]) {
+      const ctx = read(b, 'intake/index.html').match(/<script>([^<]*window\.TWA_PAGE_CTX=[^<]*)<\/script>/);
+      assert.ok(ctx, 'no context script on /intake/');
+      const hash = `'sha256-${crypto.createHash('sha256').update(ctx[1], 'utf8').digest('base64')}'`;
+      const headers = read(b, '_headers').split('\n');
+      const policy = headers.slice(headers.findIndex((l) => /^\/intake\b/.test(l))).find((l) => /^\s+Content-Security-Policy:/.test(l));
+      assert.ok(policy && policy.includes(hash), 'the context script would be blocked on /intake/');
     }
   });
 

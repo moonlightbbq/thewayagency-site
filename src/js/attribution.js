@@ -93,7 +93,8 @@
   function getTrackingIds() {
     function getCookieVal(name) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-      return m ? decodeURIComponent(m[1]) : '';
+      // A malformed value (a stray %) reads as absent: it must never stop a form.
+      try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
     }
     var session = getGaSession();
     return {
@@ -359,8 +360,9 @@
     };
     if (rf.ref_host) out.ref_host = rf.ref_host;
     if (rf.ai_source) out.ai_source = rf.ai_source;
-    // The first priority-market page this session (the head's page context
-    // stores it): SAGE files the lead's market from it.
+    // The session's market, as the head's page context stores it (the first
+    // market page, or the page whose quote form was used): SAGE files the
+    // lead's market from it.
     out.session_market = sessionMarket();
     var flyer = flyerSource();
     if (flyer) out.campaign_src = flyer;
