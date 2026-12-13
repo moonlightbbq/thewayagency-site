@@ -5,9 +5,12 @@
 1. Create a `.md` file in this directory (`src/blog/`)
 2. Add front matter at the top (see template below)
 3. Write your content in Markdown
-4. Run `node scripts/generate-blog.js` to convert to HTML
-5. Run `node scripts/build.js` to update the sitemap
-6. Commit and push — Cloudflare deploys automatically
+4. Check it converts and builds, from a worktree, in the sandbox (site code
+   never runs on the host; see `CLAUDE.md`). The HTML and sitemap are build
+   output: only the `.md` is committed.
+   - `~/scripts/site-sandbox-run.sh <worktree> node scripts/generate-blog.js`
+   - `~/scripts/site-sandbox-run.sh <worktree> node scripts/build.js`
+5. Commit and push. Cloudflare builds and deploys main automatically
 
 ## Front Matter Template
 
