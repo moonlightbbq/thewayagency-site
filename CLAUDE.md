@@ -49,18 +49,20 @@ beyond pure styling), you **must**:
    `2026.06`). Format: `YYYY.MM` or `YYYY.MM.N` for multiple revisions in
    the same month.
 2. **Set the `Updated` chip** on that page to today's date.
-3. **Write the snapshot from a sandbox build.** The build's
-   `scripts/snapshot-legal-pages.js` writes `legal-archive/<version>/`, but the
-   sandbox copies nothing back, so save the built page from its output (one
-   line per changed page; create the folder first with
-   `mkdir -p <worktree>/legal-archive/<version>`):
+3. **Write the snapshot with the host helper**, once per changed page:
 
    ```
-   ~/scripts/site-sandbox-run.sh <worktree> sh -c 'node scripts/build.js >&2 && cat build/<page>.html' > <worktree>/legal-archive/<version>/<page>.html
+   ~/scripts/site-legal-snapshot.sh <worktree> <version> <page>
    ```
 
-   Check that the build passed (any failure leaves the file empty) and read
-   the new file's diff before committing it.
+   (for example `~/scripts/site-legal-snapshot.sh ~/twa-worktrees/my-change 2027.01 privacy`).
+   It builds in the sandbox, keeps the output in a temp file outside the
+   worktree, and moves it to `legal-archive/<version>/<page>.html` only if the
+   build passed, the output is non-empty and carries that Version chip, the
+   file is not tracked or present yet, and no symlink sits on the path. Never
+   redirect sandbox output into the worktree yourself: a host redirect follows
+   a symlink committed to the repo. If the helper refuses, stop and report
+   why. Read the new file's diff before committing it.
 4. **Commit the new `legal-archive/<version>/` folder** in the same commit
    as the page change.
 
