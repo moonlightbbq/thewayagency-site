@@ -279,7 +279,8 @@ const queuedItem = (ageMs, attribution) => JSON.stringify({
 });
 
 describe('a queued quote is not sent again once the request got through', () => {
-  for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['quick lead', 'submitQuickLead', '?twa_form=long']]) {
+  // A quick lead carries less than the queued full quote: see 'a quick lead never clears a queued full quote'.
+  for (const [label, submit, query] of [['full submit', 'submitShort', ''], ['full wizard submit', 'submitIntake', '?twa_form=long']]) {
     test(`failed submit, then a successful ${label}: the queue is gone and nothing is replayed`, async () => {
       let online = false;
       const { w, posts } = await load({ query, reply: () => (online ? OK : 'network'), turnstileRender: mintNow });
@@ -461,6 +462,150 @@ describe('a successful submit removes only its own queued quote', () => {
       try {
         w.settleIntakeQueue(w.postedRequest({ email: payload.email && ID.email, phone: payload.phone && ID.phone, products: ['auto'] }));
         assert.equal(w.localStorage.getItem(QUEUE), stored, JSON.stringify(payload));
+      } finally { w.close(); }
+    }
+  });
+});
+
+describe('a quick lead never clears a queued full quote', () => {
+  test('failed full submit, then a successful quick lead: the full quote stays and SAGE stores it with its answers', async () => {
+    const sage = fakeSage(), tokens = heldTokens();
+    const { w, posts } = await load({ query: '?twa_form=long', reply: sage.reply, turnstileRender: tokens.render });
+    try {
+      w.eval(`sessionId = '${UUID}'`);
+      sage.online = false;
+      cart(w, ['auto']);
+      await w.submitIntake();
+      assert.equal(savedQuotes(w).length, 1, 'the failed full submit was queued');
+      sage.online = true;
+      w.eval(`turnstileToken = '${TOKEN}'`);
+      await w.submitQuickLead();
+      assert.equal(quotes(posts)[1].body.formData.quick_lead, 'true');
+      const kept = savedQuotes(w);
+      assert.deepEqual(kept.map((q) => q.payload.products), [['auto']], 'the quick lead threw the full quote away');
+      // Under the session the quick lead finished, SAGE would answer it as a replay and store nothing.
+      assert.equal(kept[0].payload.sessionId, null);
+      await tokens.requested();
+      tokens.mint();
+      await until(() => !w.localStorage.getItem(QUEUE), 'the replay');
+      assert.deepEqual(sage.stored, [`${ID.email}: auto`, `${ID.email}: auto`]);
+      const replayed = quotes(posts).filter((p) => p.body.offline_replay);
+      assert.equal(replayed.length, 1);
+      assert.notEqual(replayed[0].body.formData.quick_lead, 'true');
+    } finally { w.close(); }
+  });
+
+  test('settling: a quick lead removes a queued quick lead, a full submit removes both, a quick lead keeps a full quote', async () => {
+    const mine = { email: ID.email, phone: ID.phone };
+    for (const [queuedQuick, postedQuick, removed] of [[false, true, false], [true, true, true], [false, false, true], [true, false, true]]) {
+      const stored = itemOf({ ...mine, formData: queuedQuick ? { quick_lead: 'true' } : {} });
+      const { w } = await load({ local: { [QUEUE]: stored } });
+      try {
+        w.settleIntakeQueue(w.postedRequest({ ...mine, products: ['auto'], formData: postedQuick ? { quick_lead: 'true' } : {} }));
+        assert.equal(w.localStorage.getItem(QUEUE) === null, removed, `queued quick ${queuedQuick}, posted quick ${postedQuick}`);
+      } finally { w.close(); }
+    }
+  });
+});
+
+describe('a corrected resubmit from the same form replaces the queued one', () => {
+  const FIX = { email: 'qz.corrected@example.com', phone: '(555) 555-0177' };
+  for (const [label, session] of [['with a session id', UUID], ['with no session id', null]]) {
+    for (const field of ['email', 'phone']) {
+      test(`${label}: the ${field} corrected offline leaves one quote, the corrected one, and one lead`, async () => {
+        const sage = fakeSage();
+        const { w, posts } = await load({ reply: sage.reply, turnstileRender: mintNow });
+        try {
+          sage.online = false;
+          cart(w, ['auto']);
+          w.eval(`sessionId = ${JSON.stringify(session)}`);
+          await w.submitShort();
+          w.document.getElementById('i_' + field).value = FIX[field];
+          w.eval(`sessionId = ${JSON.stringify(session)}; turnstileToken = '${TOKEN}'`);
+          await w.submitShort();
+          const saved = savedQuotes(w);
+          assert.equal(saved.length, 1, 'both tries were kept');
+          assert.equal(saved[0].payload[field], FIX[field]);
+          sage.online = true;
+          await w.flushIntakeQueue();
+          assert.equal(w.localStorage.getItem(QUEUE), null);
+          const replayed = quotes(posts).filter((p) => p.body.offline_replay);
+          assert.equal(replayed.length, 1);
+          assert.equal(replayed[0].body[field], FIX[field]);
+          assert.equal(sage.stored.length, 1);
+        } finally { w.close(); }
+      });
+    }
+  }
+
+  test('genuinely different requests are both kept: another cart, another session, another visitor, or a quote from an earlier visit', async () => {
+    const vid = (w) => w.eval('getVisitorId()');
+    const cases = [
+      ['another cart', (w) => itemOf({ ...OTHER, sessionId: UUID, products: ['renters'], twa_vid: vid(w) })],
+      ['another session', (w) => itemOf({ ...OTHER, sessionId: UUID2, twa_vid: vid(w) })],
+      ['another visitor', (w) => itemOf({ ...OTHER, sessionId: UUID, twa_vid: 'v-someone-else' })],
+      ['no session, saved on an earlier visit', (w) => itemOf({ ...OTHER, sessionId: null, twa_vid: vid(w) })],
+    ];
+    for (const [label, make] of cases) {
+      const { w } = await load({ reply: () => 'network' });
+      try {
+        const stored = make(w);
+        w.localStorage.setItem(QUEUE, stored);
+        w.eval(`sessionId = ${label.startsWith('no session') ? 'null' : `'${UUID}'`}; turnstileToken = '${TOKEN}'`);
+        cart(w, ['auto']);
+        await w.submitShort();
+        assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [OTHER.email, ID.email], label);
+      } finally { w.close(); }
+    }
+  });
+});
+
+describe('replays per check are capped, and SAGE\'s hourly limit stops a check', () => {
+  const PEOPLE = [0, 1, 2].map((i) => ({ email: `qz.backlog${i}@example.com`, phone: `(555) 555-010${i}` }));
+  const backlog = () => JSON.stringify(PEOPLE.map((p, i) => JSON.parse(itemOf({ ...p, sessionId: null }, (3 - i) * DAY))));
+
+  // The page runs one check as it loads; pageCheck() waits for it.
+  const pageCheck = (w) => w.eval('_replayChecks');
+
+  test('three queued quotes: one check sends the two oldest, the next check the third', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: backlog() }, turnstileRender: mintNow });
+    try {
+      await pageCheck(w);
+      assert.deepEqual(quotes(posts).map((p) => p.body.email), [PEOPLE[0].email, PEOPLE[1].email]);
+      assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [PEOPLE[2].email]);
+      await w.flushIntakeQueue();
+      assert.deepEqual(quotes(posts).map((p) => p.body.email), PEOPLE.map((p) => p.email));
+      assert.equal(w.localStorage.getItem(QUEUE), null);
+    } finally { w.close(); }
+  });
+
+  test('two checks at once still send at most two each, never one quote twice', async () => {
+    const { w, posts } = await load({ local: { [QUEUE]: backlog() }, turnstileRender: mintNow });
+    try {
+      await Promise.all([w.flushIntakeQueue(), w.flushIntakeQueue()]);
+      const sent = quotes(posts).map((p) => p.body.email);
+      assert.deepEqual(sent, PEOPLE.map((p) => p.email));
+    } finally { w.close(); }
+  });
+
+  test('a rate-limit answer stops the check and keeps every quote, even a last try', async () => {
+    const answers = [
+      { status: 429, body: { error: 'Too many submissions. Please try again later.' } },
+      { status: 429, body: null },
+      { status: 400, body: { error: 'Too many submissions. Please try again later.' } },
+      { status: 400, body: { error: 'Slow down', code: 'RATE_LIMITED' } },
+    ];
+    for (const answer of answers) {
+      const stored = JSON.stringify(PEOPLE.map((p) => JSON.parse(itemOf({ ...p, sessionId: null }, 8 * DAY))));
+      const { w, posts } = await load({ local: { [QUEUE]: stored }, reply: () => answer, turnstileRender: mintNow });
+      try {
+        await pageCheck(w);
+        assert.equal(quotes(posts).length, 1, JSON.stringify(answer));
+        assert.equal(w.localStorage.getItem(QUEUE), stored, JSON.stringify(answer));
+        await w.flushIntakeQueue();
+        assert.equal(quotes(posts).length, 2, 'one post per check');
+        assert.equal(w.localStorage.getItem(QUEUE), stored);
+        assert.equal(dl(w, SUCCESS).length, 0);
       } finally { w.close(); }
     }
   });

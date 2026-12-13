@@ -2803,6 +2803,8 @@ function postedRequest(body) {
     email: String(body.email || '').trim().toLowerCase(),
     phone: String(body.phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''),
     products: Array.isArray(body.products) ? body.products.slice() : [],
+    // A quick lead carries contact and products only; a full quote carries the answers too.
+    quick: String((body.formData || {}).quick_lead) === 'true',
   };
 }
 function samePerson(a, b) {
@@ -2814,19 +2816,29 @@ function coversRequest(next, old) {
   return samePerson(old, next) && old.products.length > 0 && old.products.every(p => next.products.includes(p));
 }
 const _queuedHere = new Set();   // refs of the quotes queued since this page loaded
+// True when the queued quote `old` was saved from the same form session as `item`
+// (a resubmit, perhaps with the email or phone corrected): the same visitor, the
+// same session id (with none, saved on this page), and every product `old` asked for.
+function sameFormRequest(item, old) {
+  const p = item.payload, o = old.payload, next = postedRequest(p), prev = postedRequest(o);
+  if (!p.twa_vid || p.twa_vid !== o.twa_vid) return false;
+  const sameSession = o.sessionId ? o.sessionId === p.sessionId : !p.sessionId && _queuedHere.has(old.ref);
+  return sameSession && prev.products.length > 0 && prev.products.every(x => next.products.includes(x));
+}
 // Saves a quote that could not be sent. It replaces an earlier try of the same
 // request and nothing else. Throws when storage is blocked or full.
 function queueQuote(item) {
   const next = postedRequest(item.payload);
-  storeQuotes(storedQuotes().filter(q => !coversRequest(next, postedRequest(q.payload))).concat(item));
+  storeQuotes(storedQuotes().filter(q => !coversRequest(next, postedRequest(q.payload)) && !sameFormRequest(item, q)).concat(item));
   _queuedHere.add(item.ref);
 }
-// SAGE just accepted `posted`: every queued quote for the same request goes.
+// SAGE just accepted `posted`: every queued quote for the same request goes, unless
+// it carries more than was sent (a full quote stays after a quick lead).
 function settleIntakeQueue(posted) {
   let changed = false;
   const kept = storedQuotes().filter(q => {
     const old = postedRequest(q.payload);
-    if (coversRequest(posted, old)) { changed = true; return false; }
+    if (coversRequest(posted, old) && (!posted.quick || old.quick)) { changed = true; return false; }
     // The same person's other quote. Under the session SAGE just finished it would
     // be answered as a replay and its products dropped, so it goes as its own request.
     if (samePerson(old, posted) && old.sessionId && old.sessionId === posted.sessionId) { q.payload.sessionId = null; changed = true; }
@@ -2854,10 +2866,13 @@ function flushIntakeQueue() {
   _replayChecks = _replayChecks.then(replayIntakeQueue).catch(() => {});
   return _replayChecks;
 }
+// SAGE takes 5 submits an hour from one address: one check sends at most this many,
+// so a backlog never uses up the visitor's own submits.
+const INTAKE_REPLAYS_PER_CHECK = 2;
 // Sends each queued quote once, oldest first, each with its own security token.
 async function replayIntakeQueue() {
   const tried = new Set();
-  const next = () => (_liveSubmits ? undefined : readIntakeQueue().find(q => !tried.has(q.raw)));
+  const next = () => (_liveSubmits || tried.size >= INTAKE_REPLAYS_PER_CHECK ? undefined : readIntakeQueue().find(q => !tried.has(q.raw)));
   if (!next()) return;
   // Wait for the config fetch that carries the sitekey (usually <1s), and load
   // api.js for the fresh token (it is not loaded at page entry, SEO-04).
@@ -2893,11 +2908,13 @@ async function replayQuote(queued, cfToken) {
   } catch (e) { return false; /* no answer: kept for the next 'online' event or visit */ }
   const d = await res.json().catch(() => null);
   if (!d || !d.ok) {
+    // SAGE's hourly limit, whatever the status: this quote and the rest wait.
+    const limited = res.status === 429 || !!d && (d.code === 'RATE_LIMITED' || /^too many (submissions|requests)\b/i.test(String(d.error || '')));
     // Only a 400 is about the quote itself. A 403 (security check), a 429 or a 5xx
     // can pass next time, so the quote stays.
-    if (d && res.status === 400 && queued.overdue) removeQueued(queued.raw);
+    if (d && res.status === 400 && queued.overdue && !limited) removeQueued(queued.raw);
     if (d && res.status < 500) _replayedRequest = before;   // refused: the session is not finished
-    return !(res.status === 429 || (res.status === 403 && !cfToken));
+    return !(limited || (res.status === 403 && !cfToken));
   }
   removeQueued(queued.raw);
   settleIntakeQueue(posted);
