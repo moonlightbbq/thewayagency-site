@@ -5,7 +5,7 @@ description: Evansville sits just across the Ohio River from Owensboro, Kentucky
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-17
-modified: 2026-06-17
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /commercial/general-liability.html
 tags: business insurance, evansville, indiana, commercial insurance, small business
@@ -113,7 +113,7 @@ Yes. Your homeowners or renters insurance does not cover business activities, eq
 
 ### FAQ: How much does small business insurance cost in Evansville, Indiana?
 
-Costs vary widely by industry, revenue, number of employees, and coverage needs. A service-based business with no employees might pay $500 to $1,500 per year for a basic BOP. A construction company with employees could pay $5,000 to $15,000 or more for a full package including general liability, workers comp, and commercial auto. The best way to get an accurate estimate is to request a quote based on your specific situation.
+Costs vary widely by industry, revenue, number of employees, and coverage needs. A service-based business with no employees will usually pay far less for a basic BOP than a construction company with employees pays for a full package including general liability, workers comp, and commercial auto. The best way to get an accurate estimate is to request a quote based on your specific situation.
 
 ### FAQ: Can I get business insurance in Indiana from a Kentucky-based agent?
 

@@ -4,13 +4,13 @@ slug: insurance-nashville-small-business
 description: Nashville is booming, and new businesses need the right insurance from day one. Here's what Davidson County entrepreneurs should know about commercial coverage in Tennessee.
 author: The Way Agency
 date: 2026-07-29
-modified: 2026-07-29
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /commercial/general-liability.html
 tags: small business insurance, nashville, tennessee, commercial insurance, davidson county
 ---
 
-Nashville has grown quickly for years. New restaurants, creative agencies, tech startups, construction companies, and service businesses are opening every month. If you are starting or running a small business in Nashville, you need insurance that matches your risks — and Tennessee has its own requirements that differ from neighboring states.
+Nashville has grown quickly for years. New restaurants, creative agencies, tech startups, construction companies, and service businesses are opening every month. If you are starting or running a small business in Nashville, you need insurance that matches your risks, and Tennessee has its own requirements that differ from neighboring states.
 
 We are an independent agency licensed in Tennessee, and we work with Nashville-area business owners every day. Here is what you should know about getting the right coverage for your Davidson County business.
 
@@ -20,11 +20,11 @@ Tennessee law does not require most businesses to carry general liability insura
 
 Here is what Tennessee does require:
 
-**Workers' compensation.** Tennessee requires workers' comp for any business with five or more employees (or one or more employees in the construction and mining industries). Penalties for non-compliance are steep — including fines and personal liability for workplace injuries.
+**Workers' compensation.** Tennessee requires workers' comp for any business with five or more employees (or one or more employees in the construction and mining industries). Penalties for non-compliance are steep, including fines and personal liability for workplace injuries.
 
 **Commercial auto insurance.** If your business owns vehicles, Tennessee requires liability coverage with minimum limits of $25,000 per person, $50,000 per accident for bodily injury, and $15,000 for property damage. Most businesses should carry significantly more than the minimums.
 
-**Professional licensing requirements.** Some professions in Tennessee — contractors, real estate agents, healthcare providers — require specific insurance as a condition of licensure.
+**Professional licensing requirements.** Some professions in Tennessee, such as contractors, real estate agents and healthcare providers, require specific insurance as a condition of licensure.
 
 ## The coverage most Nashville businesses need
 
@@ -32,7 +32,7 @@ Regardless of what the state requires, here is the insurance that most Nashville
 
 **[General liability insurance](/commercial/general-liability.html)** is the foundation. It covers third-party bodily injury, property damage, and advertising injury claims. If a customer slips and falls in your shop, or your employee damages a client's property on a job site, general liability pays for the claim.
 
-**[Commercial property insurance](/commercial/commercial-property.html)** protects your physical assets — your building (if you own it), equipment, inventory, signage, and furniture. Nashville's severe thunderstorms and occasional tornado activity make this coverage essential.
+**[Commercial property insurance](/commercial/commercial-property.html)** protects your physical assets: your building (if you own it), equipment, inventory, signage, and furniture. Nashville's severe thunderstorms and occasional tornado activity make this coverage essential.
 
 **Business income coverage** replaces lost revenue if a covered event forces you to close temporarily. If your restaurant has a kitchen fire and you are shut down for two months, this coverage keeps your bills paid while you rebuild.
 
@@ -44,13 +44,13 @@ Regardless of what the state requires, here is the insurance that most Nashville
 
 Nashville's business landscape is diverse, and different industries face different risks:
 
-**Restaurants and bars.** Nashville's food and entertainment scene is massive. If you serve alcohol, you need liquor liability insurance — Tennessee's dram shop laws can hold you liable if an intoxicated patron causes harm after leaving your establishment.
+**Restaurants and bars.** Nashville's food and entertainment scene is massive. If you serve alcohol, you need liquor liability insurance. Tennessee's dram shop laws can hold you liable if an intoxicated patron causes harm after leaving your establishment.
 
 **Construction and trades.** Nashville's construction boom means contractors are in high demand. General contractors typically need general liability, workers' comp, commercial auto, inland marine (for tools and equipment), and an umbrella policy. General contractors often ask subcontractors for proof of general liability, at the limit the contract sets, before they will hire them.
 
-**Creative and professional services.** Nashville is home to thousands of creative professionals — designers, marketers, consultants, musicians, and tech companies. If your work involves professional advice or deliverables, errors and omissions (E&O) insurance protects you if a client claims your work caused them financial harm.
+**Creative and professional services.** Nashville is home to thousands of creative professionals: designers, marketers, consultants, musicians, and tech companies. If your work involves professional advice or deliverables, errors and omissions (E&O) insurance protects you if a client claims your work caused them financial harm.
 
-**Retail and e-commerce.** If you sell products — whether from a storefront on Broadway or an online shop — product liability coverage protects you if a product you sell injures someone or causes damage.
+**Retail and e-commerce.** If you sell products, whether from a storefront on Broadway or an online shop, product liability coverage protects you if a product you sell injures someone or causes damage.
 
 **Healthcare and wellness.** Nashville is a healthcare hub. Medical professionals, therapists, and wellness practitioners need professional liability (malpractice) insurance specific to their field.
 
@@ -66,12 +66,14 @@ Nashville's business landscape is diverse, and different industries face differe
 
 ## How much does small business insurance cost in Nashville?
 
-Costs depend on your industry, revenue, employee count, and coverage needs. Here are rough ranges for common coverages:
+Costs depend on your industry, revenue, employee count, and coverage needs. Here is what drives the price of common coverages:
 
-- **General liability:** $400 to $2,000 per year for most small businesses
-- **Business Owner's Policy (BOP):** $500 to $3,000 per year (bundles property and liability)
-- **Workers' compensation:** Varies by industry and payroll. Office-based businesses may pay $0.20 per $100 of payroll, while construction can be $5 to $15 per $100.
-- **Professional liability (E&O):** $500 to $3,000 per year depending on your profession and revenue
+- **General liability:** your industry, revenue and claims history
+- **Business Owner's Policy (BOP):** the property and liability it bundles for your business
+- **Workers' compensation:** your industry and payroll. Rates are set per $100 of payroll, and office-based businesses pay far less than construction.
+- **Professional liability (E&O):** your profession and revenue
+
+We can help you sort out which of these your business needs.
 
 ## Why work with an independent agent for Nashville business insurance?
 

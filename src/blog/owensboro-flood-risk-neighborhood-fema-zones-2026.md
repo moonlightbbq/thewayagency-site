@@ -6,7 +6,7 @@ author: Sheilia Royal
 author_slug: sheilia-royal
 author_title: Agency Principal / Licensed Agent
 date: 2026-05-15
-modified: 2026-05-15
+modified: 2026-12-13
 category: personal
 tags: [flood-insurance, owensboro, daviess-county, fema, nfip, ohio-river, kentucky]
 status: published
@@ -32,7 +32,7 @@ The Federal Emergency Management Agency maps flood risk using Flood Insurance Ra
 
 **Zone X (shaded)** is moderate risk, with a 0.2 to 1 percent annual chance of flooding. Flood insurance is not required here, but it is recommended. Lenders may still require it depending on individual policies.
 
-**Zone X (unshaded)** is minimal risk. Flood insurance is not required and not typically recommended by lenders. But nationally, more than 20 percent of NFIP flood claims come from properties outside high-risk zones. Floods do not check the map before they happen.
+**Zone X (unshaded)** is minimal risk. Flood insurance is not required and not typically recommended by lenders. But nationally, many NFIP flood claims come from properties outside high-risk zones. Floods do not check the map before they happen.
 
 ## How the major Owensboro areas tend to fall on the map
 
@@ -60,7 +60,7 @@ Daviess County and the City of Owensboro both participate in the National Flood 
 
 What that means in practical terms for an Owensboro homeowner: NFIP premiums in Owensboro are often lower than they would be in a community that does not participate in CRS, all else equal. The community-level work, not your individual policy, is doing some of the rate work.
 
-According to publicly reported NFIP statistics, the average flood insurance cost in Owensboro is roughly $700 per year, which is one of the lower averages in Kentucky among cities with significant NFIP participation. Owensboro had over 1,100 active NFIP policies and roughly $800,000 in total premium in recent reporting periods.
+Your own NFIP premium still depends on your property's flood risk and the coverage you choose.
 
 ## What NFIP coverage actually includes
 
@@ -113,7 +113,7 @@ A practical checklist for Owensboro homeowners whose property is in Zone A or AE
 A practical checklist for Owensboro homeowners whose property is in Zone X:
 
 1. Confirm the zone at [msc.fema.gov](https://msc.fema.gov).
-2. Decide whether the elevated cost of an NFIP policy ($300 to $500 per year for Zone X is typical in Owensboro) is worth the protection. Remember that 20 percent of NFIP claims nationally come from outside high-risk zones.
+2. Decide whether an NFIP policy is worth the protection. The price depends on your zone and the coverage you choose. Remember that NFIP claims also come from outside high-risk zones.
 3. Talk to neighbors about historical drainage and rain events. The FEMA map is correct but coarse; local knowledge fills in the gaps.
 4. Consider a sewer backup endorsement on your homeowners policy. Sewer backups are a real risk in Owensboro and are not covered by NFIP or by standard homeowners coverage without the endorsement.
 

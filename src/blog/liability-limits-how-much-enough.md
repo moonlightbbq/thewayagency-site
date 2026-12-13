@@ -6,7 +6,7 @@ author: Sheilia Royal
 author_slug: sheilia-royal
 author_title: Agency Principal / Licensed Agent
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-13
 category: personal
 tags: [liability-insurance, umbrella, kentucky, coverage-limits, asset-protection]
 status: published
@@ -28,11 +28,11 @@ These minimums exist to satisfy legal requirements. They were not designed to ac
 
 ## Why Minimums Are Not Enough
 
-Consider a straightforward car accident. You run a red light and T-bone another vehicle. The other driver needs surgery, physical therapy, and misses three months of work. Their medical bills alone could easily reach $80,000 to $150,000. Lost wages add another $15,000 to $30,000. If there is any permanent injury, a jury could award $200,000 or more in damages.
+Consider a straightforward car accident. You run a red light and T-bone another vehicle. The other driver needs surgery, physical therapy, and misses three months of work. Their medical bills and lost wages could easily run far past $25,000. If there is any permanent injury, a jury award could go much higher.
 
 Your 25/50/25 auto policy covers the first $25,000 of that person's injuries. You are personally responsible for everything above that number. The injured party's attorney will come after your savings, your home equity, your retirement accounts, and your future wages.
 
-The same principle applies at home. A guest slips on your icy front steps and fractures a hip. Between surgery, rehabilitation, and ongoing care, the claim could reach $300,000 or more. If your homeowners policy only carries $100,000 in liability, the remaining $200,000 comes out of your pocket.
+The same principle applies at home. A guest slips on your icy front steps and fractures a hip. Between surgery, rehabilitation, and ongoing care, say the claim reaches $300,000. If your homeowners policy only carries $100,000 in liability, the remaining $200,000 comes out of your pocket.
 
 These are not extreme scenarios. They are the kinds of claims that happen in Louisville, Lexington, and every small town across the Commonwealth every single day.
 
@@ -50,7 +50,7 @@ A general rule of thumb: your total liability coverage across all policies shoul
 
 I recommend that every client carry at least 100/300/100 on their [auto policy](/personal/auto.html). That is $100,000 per person for bodily injury, $300,000 per accident, and $100,000 for property damage.
 
-The cost difference between state-minimum 25/50/25 and 100/300/100 is often surprisingly small, sometimes as little as $20 to $40 more per month. For that modest increase, you get four times the protection.
+The cost difference between state-minimum 25/50/25 and 100/300/100 is often surprisingly small. For that modest increase, you get four times the protection.
 
 If you have significant assets or a higher income, consider going to 250/500/250 or even 500/500/500. The incremental cost continues to shrink as you move up in coverage tiers because the insurer's risk of paying out at those higher levels decreases.
 
@@ -60,7 +60,7 @@ One important note: if you plan to add an umbrella policy, most carriers require
 
 For [homeowners insurance](/personal/home.html), I recommend carrying at least $300,000 to $500,000 in personal liability coverage. If you own significant assets, push that to $500,000.
 
-Increasing your homeowners liability from the standard $100,000 to $300,000 or $500,000 typically adds only $20 to $50 per year to your premium. It is one of the most affordable upgrades you can make to any insurance policy.
+Increasing your homeowners liability from the standard $100,000 to $300,000 or $500,000 often adds less to your premium than people expect. It is one of the most affordable upgrades you can make to any insurance policy.
 
 Your homeowners liability does not just cover incidents inside your house. It follows you and your family members almost everywhere. If your child accidentally injures someone at a park, if your dog bites a neighbor while you are on a walk, or if you accidentally cause property damage while traveling, your homeowners liability is the policy that responds.
 
@@ -70,7 +70,7 @@ Make sure your coverage reflects that broad scope of protection.
 
 An [umbrella policy](/personal/umbrella.html) is the single most cost-effective way to protect yourself against a catastrophic liability claim. It sits on top of your auto and homeowners policies and provides an additional layer of coverage once those underlying limits are exhausted.
 
-A $1 million umbrella policy typically costs between $150 and $300 per year. For many families, that works out to roughly $200 annually, or less than $17 per month for an extra million dollars of protection.
+The price of a $1 million umbrella depends on your household and the policies it sits over. We can help you decide whether that extra million dollars of protection makes sense for you.
 
 Umbrella policies also cover some claims that your underlying policies may exclude, such as certain defamation or invasion of privacy claims. They provide broader protection in addition to higher limits.
 

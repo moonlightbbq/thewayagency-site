@@ -119,13 +119,8 @@
     "shepherdsville-ky": "Shepherdsville and Bullitt County"
   },
   "blocked_guides": {
-    "commercial-insurance-checklist-new-business": "unsourced general liability and workers' comp price figures",
-    "kentucky-auto-insurance-guide": "unsourced auto and umbrella price figures",
     "workers-comp-kentucky": "BLOG-05: retired into workers-comp-requirements-kentucky-2026",
-    "insurance-checklist-hvac-contractors": "not yet reviewed for linking: price figures (the KRS 198B.668 correction is live)",
     "insurance-guide-electrical-contractors": "BLOG-02 correction; folds into /industries/electrical-contractors (CONT-04)",
-    "mt-washington-business-insurance": "unsourced $500 to $3,000 general liability price range",
-    "mt-washington-home-insurance": "unsourced $1,100 to $2,200 range",
     "insurance-restaurants-food-service-kentucky": "content-accuracy D5 default: 301 into /industries/restaurants",
     "how-to-read-declarations-page": "BLOG-05: retired into understanding-your-insurance-declarations-page",
     "what-is-liability-insurance": "BLOG-05: retired into liability-limits-how-much-enough",
@@ -138,9 +133,6 @@
     "bowling-green-tornado-lessons-coverage": "BLOG-05: retired into tornado-season",
     "how-independent-agents-use-data-better-rates": "BLOG-05: retired into how-independent-agents-save-money",
     "what-is-ivans-insurance-data": "BLOG-05: noindexed agency-operations post",
-    "insurance-tips-louisville-homeowners": "MKT-04 hub-to-post link held: the post says 'top-rated carriers' (TRUST-05) and 'save 10-15%' (TRUST-10, no numeric savings)",
-    "best-auto-insurance-rates-mt-washington-ky": "TRUST-10: the post says a discount 'can knock 10 to 20 percent off your auto premium' (no numeric savings) until the claims stream removes it",
-    "insurance-first-time-homebuyers-kentucky": "TRUST-10 and TRUST-05: the post says 'can save 5 to 25 percent' and 'top-rated insurance companies' until the claims stream removes them",
     "medicare-open-enrollment-2027": "D16: no Medicare links until the TRUST-01 TPMO statement is live",
     "medicare-enrollment-guide": "D16: no Medicare links until the TRUST-01 TPMO statement is live",
     "medicare-enrollment-guide-louisville-2026": "D16 and BLOG-05: Medicare; retires into medicare-enrollment-guide after AEP"

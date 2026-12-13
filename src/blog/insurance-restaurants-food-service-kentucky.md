@@ -5,7 +5,7 @@ description: Restaurants face slip-and-fall claims, foodborne illness lawsuits, 
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-08-08
-modified: 2026-08-08
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /commercial/general-liability.html
 tags: restaurant insurance, food service, liquor liability, kentucky, commercial insurance
@@ -53,15 +53,15 @@ Here is what you need to know about protecting your food service business.
 
 ## How much does restaurant insurance cost in Kentucky?
 
-Restaurant insurance costs depend on your type of operation, location, number of employees, annual revenue, and whether you serve alcohol. Here are rough ranges:
+Restaurant insurance costs depend on your type of operation, location, number of employees, annual revenue, and whether you serve alcohol. Here is what drives each part:
 
-- **General liability:** $800 to $3,000 per year
-- **Commercial property:** $1,000 to $5,000 per year (depending on equipment value and building)
+- **General liability:** Depends on your type of operation and revenue.
+- **Commercial property:** Depends on equipment value and the building.
 - **Workers' compensation:** Varies by payroll and classification. Restaurant employees are typically classified at higher rates due to injury frequency.
-- **Liquor liability:** $300 to $2,000 per year depending on alcohol sales volume
-- **Business Owner's Policy (BOP):** $1,500 to $5,000 per year (bundles property and liability)
+- **Liquor liability:** Depends on alcohol sales volume.
+- **Business Owner's Policy (BOP):** Bundles property and liability in one policy, so its price follows the same factors as both.
 
-A full-service restaurant with a bar, 20 employees, and $1 million in annual revenue might pay $8,000 to $15,000 per year in total insurance costs. A small cafe with five employees and no alcohol service might pay $3,000 to $6,000.
+A full-service restaurant with a bar and 20 employees will usually pay more in total than a small cafe with five employees and no alcohol service. We can walk you through what drives the cost for your restaurant.
 
 ## Reducing your restaurant insurance costs
 

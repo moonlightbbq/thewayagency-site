@@ -1,12 +1,12 @@
 ---
 title: "Bundling Home and Auto Insurance: How Much Can You Really Save?"
 slug: bundling-home-auto-insurance-savings
-description: "Carriers typically advertise bundling discounts of 15-25% on home and auto premiums, though Insurance Information Institute data suggests actual savings often land closer to 14-18%. Learn how multi-policy discounts work, when bundling makes sense, and when it doesn't."
+description: "Many carriers offer a discount when you bundle home and auto, and the size varies by carrier. Learn how multi-policy discounts work, when bundling makes sense, and when it doesn't."
 author: Audrey Lillpop
 author_slug: audrey-lillpop
 author_title: Licensed Agent
 date: 2026-03-27
-modified: 2026-05-16
+modified: 2026-12-13
 category: personal
 tags: [bundling, home-insurance, auto-insurance, savings, kentucky]
 status: published
@@ -14,13 +14,13 @@ status: published
 
 If you have a house and a car, which describes most of our clients in Kentucky, you are paying for at least two separate insurance policies. And if those two policies are with different companies, you might be leaving money on the table every single month. Bundling your [home](/personal/home.html) and [auto](/personal/auto.html) insurance is one of the simplest ways to lower your overall premium, and it is something we help people do every day.
 
-But bundling is not always the right move. Sometimes it saves you hundreds of dollars a year, and sometimes it actually costs you more than keeping your policies separate. Here is how to tell the difference.
+But bundling is not always the right move. Sometimes it lowers your total premium, and sometimes it actually costs you more than keeping your policies separate. Here is how to tell the difference.
 
 ## How bundling discounts work
 
 When an insurance carrier talks about a "bundle," they are really talking about a multi-policy discount. You agree to carry more than one type of coverage with the same company, and in return, they reduce your premium on one or both policies. It is that straightforward.
 
-Carriers typically advertise multi-policy discounts of 15 to 25 percent. Insurance Information Institute data suggests actual savings tend to land a bit lower (around 14 percent when you switch both policies to a new carrier and around 18 percent when you add a second policy to an existing carrier), because some of the loyalty and claims-free discounts on your stand-alone policies may not all carry over. The exact number depends on the carrier, the policies involved, and where you live. Some companies apply the discount to both your home and auto premiums. Others apply it to just one. A few offer a flat dollar amount off rather than a percentage. Either way, for most households, we are talking about $300 to $700 in annual savings, sometimes more if you are insuring multiple vehicles.
+Many carriers offer a multi-policy discount; the size varies by carrier. What you actually save can come in lower than the advertised discount, because some of the loyalty and claims-free discounts on your stand-alone policies may not all carry over. The amount depends on the carrier, the policies involved, and where you live. Some companies apply the discount to both your home and auto premiums. Others apply it to just one. A few offer a flat dollar amount off rather than a percentage. Either way, the right answer depends on your household, and we can talk it through with you.
 
 Why do carriers offer this discount at all? Because they want your business across multiple lines. A customer with two policies is less likely to shop around than a customer with one. It costs the company less to retain you, so they pass part of that savings along. It is a win for both sides, as long as the underlying coverage and pricing are competitive.
 
@@ -28,7 +28,7 @@ Why do carriers offer this discount at all? Because they want your business acro
 
 Home and auto is the classic bundle, but it is not the only combination available. Most carriers that offer multi-policy discounts will let you stack several types of coverage together.
 
-If you rent instead of own, a [renters insurance](/personal/renters.html) policy paired with your auto coverage usually qualifies for the same kind of discount. Renters insurance is already inexpensive (often $15 to $30 a month), and a bundle discount can make it almost a no-brainer.
+If you rent instead of own, a [renters insurance](/personal/renters.html) policy paired with your auto coverage usually qualifies for the same kind of discount. Renters insurance is already inexpensive, and a bundle discount can make it almost a no-brainer.
 
 An [umbrella policy](/personal/umbrella.html) is another common addition. Umbrella coverage provides extra liability protection above what your home and auto policies cover, and many carriers actually require you to have your home and auto with them before they will write you an umbrella policy. So in that case, bundling is a requirement as well as a discount.
 
@@ -68,15 +68,15 @@ An independent agent has access to multiple carriers. That means we can run your
 
 We do this comparison work every day for clients across Kentucky. The insurance market shifts constantly (a carrier that was the cheapest option last year might not be this year), so it is worth re-running the numbers at every renewal, as well as when you first buy.
 
-## Real savings examples
+## Three common situations
 
-To give you a sense of what bundling can actually look like in practice, here are a few examples based on scenarios we see regularly.
+Here are three situations that show how the math can go either way.
 
-**Young family in Bullitt County.** A couple with two vehicles and a three-bedroom home was paying $1,800 a year for auto and $1,400 for home with two different carriers, $3,200 total. We moved both to a single carrier with a multi-policy discount and brought their total down to $2,650. That is $550 a year back in their pocket.
+**A family with two cars and a house.** Say a couple has two vehicles and a three-bedroom home, with auto at one carrier and home at another. Moving both to a single carrier with a multi-policy discount can lower their total, as long as that carrier's rates are competitive on both lines.
 
-**Single homeowner in Louisville.** A client with one car and a condo was paying about $2,100 combined across two companies. Bundling brought the total to $1,750, saving $350 annually. We also added an [umbrella policy](/personal/umbrella.html) for an extra $18 a month, which gave her an additional million dollars in liability protection.
+**A single homeowner with a condo.** Someone with one car and a condo, insured with two different companies, may pay less by bundling both with one carrier. It is also a good time to ask about an [umbrella policy](/personal/umbrella.html), which adds another layer of liability protection above the home and auto limits.
 
-**Split was the better deal.** A couple with a newer home and three vehicles came to us already bundled. Their carrier was competitive on auto but had recently raised home rates in their zip code. We kept the auto where it was and moved the home policy to a different carrier. Even without the bundle discount, they saved $400 a year because the home rate with the new carrier was that much better.
+**When a split is the better deal.** A couple with a newer home and three vehicles is already bundled. Their carrier is competitive on auto but has raised home rates in their zip code. Keeping the auto where it is and moving the home policy to a different carrier can cost less overall, even without the bundle discount, when the new home rate is enough better.
 
 The point is that the best answer depends on your specific situation. There is no universal rule that bundling always wins or always loses. The only way to know is to run the numbers.
 

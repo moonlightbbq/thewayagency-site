@@ -208,7 +208,7 @@ describe('product, line-hub and industry links (CONT-01 c, BLOG-03, TECH-01)', (
     assert.doesNotMatch(main(pages.generateProductPage(auto, 'Personal Insurance', 'personal', 'personal', none)), /data-links="guides"/);
   });
   test('a blocked or Medicare post never renders as a guide, even if listed', () => {
-    const listed = makeCtx({ internalLinks: { ...internalLinks, guides: { '/personal/auto': [{ slug: 'workers-comp-kentucky', anchor: 'Workers comp' }, { slug: 'insurance-checklist-hvac-contractors', anchor: 'HVAC' }] } }, publishedBlog: new Set(['workers-comp-kentucky', 'insurance-checklist-hvac-contractors']) });
+    const listed = makeCtx({ internalLinks: { ...internalLinks, guides: { '/personal/auto': [{ slug: 'workers-comp-kentucky', anchor: 'Workers comp' }, { slug: 'insurance-guide-electrical-contractors', anchor: 'Electrical' }] } }, publishedBlog: new Set(['workers-comp-kentucky', 'insurance-guide-electrical-contractors']) });
     assert.deepEqual(guidesFor('/personal/auto', listed), []);
     for (const g of Object.values(internalLinks.guides).flat()) {
       assert.doesNotMatch(g.slug, /medicare|workers-comp|hvac|electrical|after-car-accident/, g.slug);

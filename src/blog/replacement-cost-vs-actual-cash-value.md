@@ -5,7 +5,7 @@ description: The difference between replacement cost and actual cash value can m
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-09-19
-modified: 2026-09-19
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: replacement cost vs actual cash value, RCV vs ACV, replacement cost insurance, actual cash value depreciation
@@ -67,7 +67,7 @@ If you are unsure what your policy says, check your [declarations page](/blog/un
 
 ## Which one should you choose?
 
-For most homeowners, replacement cost is worth the extra premium. The cost difference between RCV and ACV coverage is typically 10 to 20 percent of your premium. On a policy that costs $1,500 per year, that might be $150 to $300 more for replacement cost.
+For most homeowners, replacement cost is worth the extra premium. How much more it costs than ACV depends on the carrier, your home and what is being covered.
 
 Consider what you are getting for that extra premium: full protection at claim time instead of a depreciated payout. If you ever file a significant claim, the difference in payout will far exceed the extra premium you paid over the years.
 
@@ -115,7 +115,7 @@ Replacement cost pays what it costs to replace or repair damaged property with n
 
 ### FAQ: Is replacement cost insurance worth the extra premium?
 
-For most homeowners, yes. The premium difference is typically 10 to 20 percent more, but the payout difference at claim time can be substantial. A replacement cost policy eliminates the depreciation penalty that reduces ACV payouts, especially on roofs, appliances, and electronics.
+For most homeowners, yes. It costs more than ACV, and the size of the difference depends on the carrier and your home, but the payout difference at claim time can be substantial. A replacement cost policy eliminates the depreciation penalty that reduces ACV payouts, especially on roofs, appliances, and electronics.
 
 ### FAQ: Does replacement cost cover my roof if it is old?
 

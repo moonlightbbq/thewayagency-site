@@ -2,7 +2,7 @@
 title: "Auto Insurance for Mt. Washington Commuters: What Bullitt County Drivers Should Know"
 slug: mt-washington-auto-insurance
 date: 2026-03-26
-modified: 2026-12-11
+modified: 2026-12-13
 author: Jill Boone
 author_slug: jill-boone
 author_title: Licensed Agent
@@ -28,7 +28,7 @@ These are the legal minimums. They are also almost certainly not enough if you a
 
 ## Why minimums are risky for commuters
 
-A highway accident at 70 mph is fundamentally different from a fender bender on Main Street. Medical bills from a serious interstate accident can reach six figures. If your liability limits are $25,000 per person and the other driver's injuries cost $150,000, you are personally responsible for the $125,000 difference.
+A highway accident at 70 mph is fundamentally different from a fender bender on Main Street. Medical bills from a serious interstate accident can run far past the state minimum. If your liability limits are $25,000 per person and the other driver's injuries cost $150,000, you are personally responsible for the $125,000 difference.
 
 For Mt. Washington residents who commute daily on US-31E, I-65 or the Gene Snyder, we typically recommend:
 
@@ -43,7 +43,7 @@ The cost difference between minimum and adequate coverage is often less than peo
 
 Not every driver on Kentucky roads carries insurance, and the state minimum may not cover a serious injury. If someone hits you, they may not have enough coverage to pay for your injuries.
 
-Uninsured/underinsured motorist (UM/UIM) coverage pays for your injuries and damages when the other driver cannot. Skipping UM/UIM coverage to save a few dollars a month is a gamble that does not make sense.
+Uninsured/underinsured motorist (UM/UIM) coverage pays for your injuries and damages when the other driver cannot. Skipping UM/UIM coverage to trim your premium is a gamble that does not make sense.
 
 ## How to save on auto insurance in Mt. Washington
 

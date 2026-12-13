@@ -2,7 +2,7 @@
 title: "Home Insurance for Mt. Washington Homeowners: A Bullitt County Guide"
 slug: mt-washington-home-insurance
 date: 2026-03-26
-modified: 2026-03-26
+modified: 2026-12-13
 author: Jill Boone
 author_slug: jill-boone
 author_title: Licensed Agent
@@ -45,7 +45,7 @@ Mt. Washington has a mix of both, and your insurance reflects that.
 
 ## How much does home insurance cost in Mt. Washington?
 
-Most homeowners in the area pay between $1,100 and $2,200 per year. The biggest factors are:
+It depends on your home and the coverage you choose. The biggest factors are:
 
 - Home value and replacement cost
 - Age and condition of the roof

@@ -1,11 +1,11 @@
 ---
 title: Why Kentucky Home Insurance Rates Are Rising and What to Do Now
 slug: kentucky-home-insurance-rates-rising-2026
-description: One 2026 rate study found Kentucky home insurance up 10.6 percent from 2025 to 2026. Why rates are climbing and what to check before your next renewal.
+description: Kentucky home insurance rates rose again in 2026. Why rates are climbing and what to check before your next renewal.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-10-10
-modified: 2026-10-10
+modified: 2026-12-13
 reading_time: 10 min read
 related_page: /personal/home
 tags: kentucky home insurance rates rising, why is my home insurance going up kentucky, home insurance increase kentucky 2026, how to lower home insurance kentucky, kentucky homeowners insurance cost 2026
@@ -57,10 +57,10 @@ Under Kentucky law, most insurers licensed in the state must file the rates they
 - **Insure for rebuilding cost, not market value.** The dwelling coverage you need depends on what it would cost to rebuild your home, not its market value (LendingTree), and the land under it is not at risk from fire or wind, so its value does not belong in the limit ([Insurance Information Institute](https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs)). If you bought a newly built home in Shepherdsville or Mt. Washington, make sure the limit came from a rebuilding estimate rather than the sale price, and revisit it after an addition or major renovation.
 - **Know your deductibles, including wind and hail.** Your policy may carry a separate wind and hail deductible, which can be a percentage of your home's insured value instead of a flat dollar amount ([United Policyholders](https://uphelp.org/claim-guidance-publications/whats-up-with-home-insurance-deductibles/)). On a $300,000 dwelling limit, a 2 percent deductible means the first $6,000 of a hail claim is yours. A higher deductible lowers your premium ([NAIC](https://content.naic.org/consumer/homeowners-insurance.htm)), but choose one you could pay tomorrow.
 - **Ask how your roof is covered.** Find out whether roof damage is paid at replacement cost or actual cash value, and whether a newer roof would change your price.
-- **Use the discounts you qualify for.** Some companies take 5 to 15 percent off when you buy two or more policies from them, though the Insurance Information Institute says to confirm the combined price is actually lower. Many insurers also discount for burglar alarms and deadbolts (NAIC). Here is [how much bundling home and auto really saves](/blog/bundling-home-auto-insurance-savings).
+- **Use the discounts you qualify for.** The Insurance Information Institute says some companies take 5 to 15 percent off when you buy two or more policies from them, and it advises checking that the combined price is actually lower ([Insurance Information Institute](https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs)). Many insurers also discount for burglar alarms and deadbolts (NAIC). Here is [how much bundling home and auto really saves](/blog/bundling-home-auto-insurance-savings).
 - **Check your credit report.** Kentucky does not prohibit insurers from using credit information to underwrite or price policies, according to the Department of Insurance. State law does bar an insurer from declining, canceling or nonrenewing a personal policy solely because of your credit history, a lack of credit history, or certain life events that hurt your credit, such as a serious illness, the death of a spouse, child or parent, or a divorce ([KRS 304.20-042](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40553)). The Department suggests correcting errors on your credit report and asking your insurer to re-evaluate you once your credit improves ([Kentucky Department of Insurance](https://insurance.ky.gov/ppc/Documents/KDOI%20CreditScoring060922mn.pdf)).
 - **Think before filing a small claim.** Claims history affects your price (LendingTree), and a home's insurance claim history is recorded in a CLUE (Comprehensive Loss Underwriting Exchange) report (Insurance Information Institute). For damage close to your deductible, ask your agent how a claim could affect your renewal before you decide. For serious damage, file the claim: that is what the policy is for.
-- **Compare carriers when a renewal jumps.** The same home can be priced very differently by different companies. In LendingTree's Kentucky data, the lowest-priced company it studied averaged about 40 percent below the state average.
+- **Compare carriers when a renewal jumps.** The same home can be priced very differently by different companies. In LendingTree's Kentucky data, the lowest-priced company it studied averaged well below the state average.
 
 ## A stronger roof under Kentucky's FORTIFIED law
 
@@ -83,7 +83,7 @@ To look at your renewal together, [request a quote](/intake/?product=home) or [c
 
 ### FAQ: How much does home insurance cost in Kentucky in 2026?
 
-It depends on the home and the study. Insurance.com put the 2026 Kentucky average at $4,471 a year for $300,000 of dwelling coverage, and LendingTree put it at $3,495 a year for $400,000 of dwelling coverage. Your ZIP code, roof, claims history, credit and coverage choices decide your actual price.
+It depends on the home and the study. [Insurance.com](https://www.insurance.com/home-and-renters-insurance/home-insurance-basics/average-homeowners-insurance-rates-by-state) put the 2026 Kentucky average at $4,471 a year for $300,000 of dwelling coverage, and [LendingTree](https://www.lendingtree.com/home-insurance/homeowners-insurance-kentucky/) put it at $3,495 a year for $400,000 of dwelling coverage. Your ZIP code, roof, claims history, credit and coverage choices decide your actual price.
 
 ### FAQ: Why did my Kentucky home insurance go up so much this year?
 

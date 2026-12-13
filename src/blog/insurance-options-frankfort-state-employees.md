@@ -4,7 +4,7 @@ slug: insurance-options-frankfort-state-employees
 description: "Kentucky state employees in Frankfort have group benefits, but they may still need personal policies to fill gaps. Here's what to consider beyond your state plan."
 author: The Way Agency
 date: 2026-08-15
-modified: 2026-08-15
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/umbrella.html
 tags: insurance for state employees kentucky, frankfort ky insurance, state employee insurance gaps, supplemental insurance state workers
@@ -48,7 +48,7 @@ If you or a family member has a chronic condition or needs specialty care, those
 
 Your state job has nothing to do with your personal liability exposure. If someone is injured on your property, if your teenager causes a serious car accident, or if you are sued for any reason, your personal assets are at risk.
 
-An [umbrella policy](/personal/umbrella.html) adds $1 million or more in liability protection above your auto and home insurance limits. It typically costs $200 to $400 per year and is one of the most cost-effective policies you can own. Your state benefits package does not include anything like this.
+An [umbrella policy](/personal/umbrella.html) adds $1 million or more in liability protection above your auto and home insurance limits. Its price depends on your household, your vehicles and drivers, and the limit you choose, and it is one of the most cost-effective policies you can own. Your state benefits package does not include anything like this.
 
 ### Auto and home insurance are entirely on you
 

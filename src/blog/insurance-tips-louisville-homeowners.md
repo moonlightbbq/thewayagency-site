@@ -5,7 +5,7 @@ description: Louisville has unique insurance risks from Ohio River flooding to s
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-05-06
-modified: 2026-05-06
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: home insurance, louisville, kentucky, flood insurance, jefferson county
@@ -21,7 +21,7 @@ Louisville's position along the Ohio River puts thousands of homes in or near fl
 
 **Standard homeowners insurance does not cover flooding.** This is true everywhere, but it is especially important in Louisville where flood risk is elevated. If your home is in a FEMA-designated flood zone, your mortgage lender almost certainly requires a separate [flood insurance policy](/personal/flood.html).
 
-Even if you are outside a designated flood zone, flash flooding from heavy rain is a real threat in Louisville. More than 20% of flood insurance claims come from outside high-risk zones. A flood policy is worth considering for any Louisville homeowner, especially in low-lying neighborhoods near waterways.
+Even if you are outside a designated flood zone, flash flooding from heavy rain is a real threat in Louisville. Many flood insurance claims come from outside high-risk zones. A flood policy is worth considering for any Louisville homeowner, especially in low-lying neighborhoods near waterways.
 
 ## Severe storm exposure
 
@@ -47,7 +47,7 @@ Louisville has neighborhoods full of beautiful historic and mid-century homes, f
 
 Water backup from sewers and drains is a common issue in Louisville, especially in older neighborhoods with aging infrastructure. Heavy rainstorms can overwhelm the combined sewer system, causing sewage to back up into basements.
 
-Standard homeowners insurance does not cover sewer backup. You need a separate endorsement, and it is one of the most important add-ons for Louisville homeowners. Water backup coverage typically costs $50 to $150 per year and covers damage from backed-up sewers, drains, and sump pump failures.
+Standard homeowners insurance does not cover sewer backup. You need a separate endorsement, and it is one of the most important add-ons for Louisville homeowners. Water backup coverage pays for damage from backed-up sewers, drains, and sump pump failures. Its price depends on the limit you choose and the carrier.
 
 If you have a basement, this coverage is not optional in any practical sense.
 
@@ -92,7 +92,7 @@ No. Standard homeowners insurance excludes flood damage everywhere, including Lo
 
 ### FAQ: Why is homeowners insurance more expensive in Louisville?
 
-Louisville's combination of severe storm exposure, older housing stock, higher property values, and urban crime rates contributes to higher premiums compared to rural Kentucky. However, an independent agent can compare rates across multiple carriers to find the best price for your specific home.
+Louisville's combination of severe storm exposure, older housing stock, higher property values, and urban crime rates contributes to higher premiums compared to rural Kentucky. However, an agent can explain what drives your rate and what coverage fits your home.
 
 ### FAQ: Do I need earthquake insurance in Louisville?
 

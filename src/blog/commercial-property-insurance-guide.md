@@ -4,7 +4,7 @@ slug: commercial-property-insurance-guide
 description: Your building, equipment, inventory, and income are all at risk. Learn what commercial property insurance covers, what it costs, and what most policies miss.
 author: The Way Agency
 date: 2026-07-25
-modified: 2026-07-25
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /commercial/commercial-property.html
 tags: commercial property insurance, business insurance, BOP, equipment coverage
@@ -64,7 +64,7 @@ There are two main ways commercial property policies pay out:
 
 ## How much does commercial property insurance cost?
 
-Costs vary widely based on your business type, location, building age and construction, property value, and claims history. As a rough ballpark for Kentucky, small businesses with modest property values often land somewhere between $500 and $3,000 per year for commercial property coverage — but businesses with high-value assets, frame construction, higher-risk operations, or prior claims can pay significantly more. The only way to get an accurate number is to quote your specific property.
+Costs vary widely based on your business type, location, building age and construction, property value, and claims history. Businesses with high-value assets, frame construction, higher-risk operations, or prior claims can pay more. We can walk you through what drives the price for your property.
 
 Factors that affect your premium:
 

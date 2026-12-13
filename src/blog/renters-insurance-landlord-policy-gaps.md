@@ -5,7 +5,7 @@ description: "Your landlord's insurance protects their building, not your belong
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-04-29
-modified: 2026-04-29
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/renters.html
 tags: renters insurance, landlord, coverage gaps, kentucky, apartment
@@ -33,7 +33,7 @@ A standard renters insurance policy (called an HO-4 policy) gives you three type
 
 This is the core of renters insurance. It covers your belongings against theft, fire, vandalism, windstorm, water damage from plumbing failures, and other covered perils.
 
-Think about everything you own: clothing, furniture, electronics, appliances, cookware, books, sporting equipment. Add it up and the total is usually higher than people expect. Most renters own between $20,000 and $50,000 worth of personal property.
+Think about everything you own: clothing, furniture, electronics, appliances, cookware, books, sporting equipment. Add it up and the total is usually higher than people expect.
 
 A renters policy pays to repair or replace covered items, up to your policy limit. You choose the coverage amount when you buy the policy.
 
@@ -70,7 +70,7 @@ Renters insurance has the same exclusions as most property policies:
 
 ## How much does renters insurance cost?
 
-Renters insurance is one of the most affordable types of insurance you can buy. In Kentucky, most renters pay between $12 and $30 per month depending on:
+Renters insurance is one of the most affordable types of insurance you can buy. What you pay depends on:
 
 - How much personal property coverage you choose
 - Your deductible amount
@@ -78,7 +78,7 @@ Renters insurance is one of the most affordable types of insurance you can buy. 
 - Your location and the building's age and construction
 - Your claims history and credit score
 
-For roughly the cost of a streaming subscription, you get protection for everything you own plus liability coverage. There are very few insurance products that offer this much value for the price.
+For a modest premium, you get protection for everything you own plus liability coverage. There are very few insurance products that offer this much value for the price.
 
 ## Why your lease may require it
 
@@ -119,7 +119,7 @@ Yes. Your landlord's insurance only covers the building and their liability as t
 
 ### FAQ: How much renters insurance do I need?
 
-The right amount depends on the total value of your belongings. Walk through your rental and estimate the replacement cost of everything you own: furniture, electronics, clothing, appliances, and personal items. Most renters need between $20,000 and $50,000 in personal property coverage.
+The right amount depends on the total value of your belongings. Walk through your rental and estimate the replacement cost of everything you own: furniture, electronics, clothing, appliances, and personal items. The total is usually higher than people expect, so add it up before you choose a limit.
 
 ### FAQ: Does renters insurance cover my belongings outside my apartment?
 

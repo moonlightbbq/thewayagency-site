@@ -28,18 +28,18 @@ const crypto = require('crypto');
 
 const LEGACY_BLOG_PAGES = Object.freeze({
   'after-car-accident-kentucky.html': '63bed3390b561242caa997db4e41145f205023facd3dad5a943e74cf737ff40d',
-  'bundling-home-auto.html': 'f6e1de94aa63c8661d50456eb006b791b0f68a1df00bd7717689637b986a8beb',
-  'cyber-safety.html': '13d41eae112c0a1fd8891a666ba91fba44010dd1723be6fcb73706a74c8f6386',
-  'earthquake-insurance.html': '82d6b925d999333ce036061ae44cb1e769f8d1f6a948a19f8fdd7433e8bc494f',
-  'home-vs-landlord-insurance.html': 'f7e76965ba1569d510a7d30156d84f717b36467ef9184759fff59095f9df214a',
-  'index.html': '14b3863e69652da5fdf393ce187f2cc02a1a50a0cfe17b14966aab795c278257',
-  'landlord-insurance.html': 'd6ad7b2986e31351d62fc868e555b5bd3cae9a50a87ab58616c4ab25c40e24eb',
+  'bundling-home-auto.html': '2b9101e9bd49fb4be503060abd1817b1c2c0de203ac126c715ed874c2d01b5dc',
+  'cyber-safety.html': 'a86e0a74520d10affde05ac067ef6d2c777a0eddfd6bb5e2bf4e12b72b6dffd6',
+  'earthquake-insurance.html': '65b53033de4d8279a21535d8df5be90755f417d93f03bd0e8dd6b7ca3a44480a',
+  'home-vs-landlord-insurance.html': '92550eeda0d30c93d9bdf33b4fd3b53edad6156f4066be5ec859597e2988bdd4',
+  'index.html': 'b3998ec3f086f1b7c8b27e521e87bff956d284d2bdcc84f9cd5945bfc7e07856',
+  'landlord-insurance.html': '44c4305d7007f7d1c28094739cdab14dab646876970ec70974117a064150694f',
   'medicare-enrollment-guide.html': 'c9c511e92e105a289fa1996238cc4e80f5ede4951ccb2a1c173adf0d95ccac28',
-  'pet-insurance-guide.html': 'a78ce7319f23ed6a3cd44071089f7fd967b4ce234b632b438963ce16f9d0f428',
+  'pet-insurance-guide.html': '029ab7005cf976abf473acd54b9dff445fe14461c4ccf622cd2efa6e7acddabe',
   'tornado-season.html': '9cd8c2b63504d984f91cbad0e4ccbf92470f3de22d68f2078b45f63b9367d66f',
-  'understanding-deductibles.html': 'a5e334ac426611e08fe179e912d4632eb902a4483d369ea33341620ea3e55f92',
-  'winter-storm.html': 'decf36bb0bde5d3589fa2857348cc3abbb9728a5e17949ed976b26aad7019dcb',
-  'workers-comp-kentucky.html': 'b172c84c2cc192613e6bce90122683153ad313cd0393ea6b22a64345a829b553',
+  'understanding-deductibles.html': 'c2f8a86332cefac7f9d454748d3924b9cc5990e914338870781717b6ba4c6e13',
+  'winter-storm.html': '1a1cac4690e8e356a498228b48df28496e50b14b3889dd3ebe98dbfd9e469a1a',
+  'workers-comp-kentucky.html': '3d219c4f765a051e2a43a09084ebca010a3ce80305f689c7e1b38bc6b8318e65',
 });
 
 // Each hand-made page's category for the blog index filters (VIS-16): the

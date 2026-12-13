@@ -5,7 +5,7 @@ description: The 2021 Bowling Green tornado showed Kentucky families the gaps in
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-03
-modified: 2026-06-03
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/home.html
 tags: tornado insurance, kentucky, bowling green, home insurance, storm damage
@@ -31,7 +31,7 @@ If you have not checked your policy recently, look at your declarations page. If
 
 ### Lesson 2: Many homes were underinsured for the cost of rebuilding
 
-Even homeowners with replacement cost policies ran into trouble. Their dwelling coverage limits had not kept up with construction costs. A home insured for $180,000 might cost $260,000 to rebuild in 2022 or 2023 because of lumber prices, labor shortages, and demand after a major disaster.
+Even homeowners with replacement cost policies ran into trouble. Their dwelling coverage limits had not kept up with construction costs. A home insured years earlier could cost far more than its dwelling limit to rebuild in 2022 or 2023 because of lumber prices, labor shortages, and demand after a major disaster.
 
 Your dwelling coverage should reflect the cost to rebuild your home from the ground up, not the market value or what you paid for it. These are different numbers, and the gap has grown in recent years.
 
@@ -91,7 +91,7 @@ Yes, standard homeowners insurance covers tornado damage to your home and belong
 
 ### FAQ: What is the difference between replacement cost and actual cash value?
 
-Replacement cost pays what it costs to repair or replace your property at current prices. Actual cash value deducts depreciation based on the age and condition of the item. For a roof, the difference can be tens of thousands of dollars. Replacement cost coverage costs more in premium but pays significantly more at claim time.
+Replacement cost pays what it costs to repair or replace your property at current prices. Actual cash value deducts depreciation based on the age and condition of the item. For an older roof, the difference can be large. Replacement cost coverage costs more in premium but pays significantly more at claim time.
 
 ### FAQ: How do I know if my home is underinsured?
 

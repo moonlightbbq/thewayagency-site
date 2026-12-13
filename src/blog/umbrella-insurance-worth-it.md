@@ -1,18 +1,18 @@
 ---
-title: "Umbrella Insurance: When $1 Million in Coverage Costs Less Than Your Phone Bill"
+title: "Umbrella Insurance: Is $1 Million of Extra Liability Coverage Worth It?"
 slug: umbrella-insurance-worth-it
-description: Umbrella insurance adds $1M+ in liability protection for $200-500 per year. Learn who needs it, what it covers, and why it's one of the best values in insurance.
+description: Umbrella insurance adds $1M+ in liability protection above your auto and home policies. Learn who needs it, what it covers, and why it's one of the best values in insurance.
 author: The Way Agency
 date: 2026-05-27
-modified: 2026-05-27
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/umbrella.html
 tags: umbrella insurance, liability, personal insurance, asset protection
 ---
 
-A personal umbrella policy adds $1 million or more in liability protection on top of your existing [auto](/personal/auto.html) and [homeowners](/personal/home.html) insurance. The typical cost is $200 to $500 per year.
+A personal umbrella policy adds $1 million or more in liability protection on top of your existing [auto](/personal/auto.html) and [homeowners](/personal/home.html) insurance. The price depends on your household, and it usually costs less than people expect.
 
-That is not a typo. For roughly the cost of a monthly phone bill, you get an extra million dollars in coverage. It is one of the best deals in insurance, and most people who need it do not have it.
+For the protection it adds, it is one of the best deals in insurance, and most people who need it do not have it.
 
 ## What umbrella insurance actually does
 
@@ -38,7 +38,7 @@ The short answer is anyone with more to lose than their current liability limits
 
 **You have teen drivers.** Teen drivers are statistically the most likely to cause an accident. If your teenager causes a serious multi-car accident, the damages can easily exceed your auto liability limits.
 
-**You have a swimming pool, trampoline, or dog.** These are called "attractive nuisances" in insurance terms, and they significantly increase your liability risk. Dog bites alone account for more than a third of all homeowners liability claims.
+**You have a swimming pool, trampoline, or dog.** These are called "attractive nuisances" in insurance terms, and they significantly increase your liability risk. Dog bites are a common source of homeowners liability claims.
 
 **You coach, volunteer, or serve on a board.** These activities expose you to liability that your homeowners policy may not fully cover.
 
@@ -63,13 +63,6 @@ To understand [how liability insurance works](/blog/what-is-liability-insurance.
 ## How much does umbrella insurance cost?
 
 Umbrella insurance is remarkably affordable because claims are rare. The policy only pays after your underlying auto and homeowners limits are exhausted, so the umbrella carrier's exposure is limited.
-
-Typical costs in Kentucky:
-
-- **$1 million policy:** $200 to $400 per year
-- **$2 million policy:** $300 to $550 per year
-- **$3 million policy:** $375 to $650 per year
-- **$5 million policy:** $500 to $900 per year
 
 Each additional million of coverage costs less than the first because the probability of a claim reaching that level decreases.
 
@@ -98,7 +91,7 @@ But also think about your future earning potential. A court judgment can garnish
 
 For most families, $1 million to $2 million in umbrella coverage provides solid protection. If you have significant assets, multiple properties, or high-risk exposures, $3 million to $5 million may be appropriate.
 
-## Real scenarios where umbrella insurance pays
+## Common scenarios where umbrella insurance pays
 
 **Multi-car accident.** You cause a three-car accident at an intersection. Three people are injured, and total medical bills exceed $500,000. Your auto liability covers $300,000. Your umbrella covers the remaining $200,000.
 
@@ -118,7 +111,7 @@ The process takes about 15 minutes, and coverage can start the same day. If you 
 
 ### FAQ: Is umbrella insurance worth the cost?
 
-For most homeowners and families, yes. A $1 million umbrella policy costs $200 to $400 per year and protects your assets, home equity, savings, and future earnings from a lawsuit that exceeds your auto or homeowners liability limits. The cost is minimal relative to the protection it provides.
+For most homeowners and families, yes. A $1 million umbrella policy protects your assets, home equity, savings, and future earnings from a lawsuit that exceeds your auto or homeowners liability limits. The cost is minimal relative to the protection it provides.
 
 ### FAQ: Does umbrella insurance cover car accidents?
 

@@ -6,13 +6,13 @@ author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-05-15
+modified: 2026-12-13
 category: commercial
 tags: [bourbon, distillery, commercial-insurance, kentucky, craft-spirits]
 status: published
 ---
 
-Kentucky makes over 95% of the world's bourbon. That's a fun fact, and it's also a massive concentration of risk sitting in rickhouses across Bardstown, Louisville, Frankfort, and the surrounding counties. If you're running a craft distillery in this state, you already know the business is complicated. The insurance side of it should not be an afterthought.
+Kentucky makes nearly all of the world's bourbon. That's a fun fact, and it's also a massive concentration of risk sitting in rickhouses across Bardstown, Louisville, Frankfort, and the surrounding counties. If you're running a craft distillery in this state, you already know the business is complicated. The insurance side of it should not be an afterthought.
 
 We've worked with distillery owners who assumed a standard commercial policy would cover them. It won't. Bourbon production involves flammable materials, years-long aging timelines, specialized equipment, public-facing tasting rooms, and environmental exposure that most businesses never deal with. A cookie-cutter policy leaves gaps that can put you out of business after a single event.
 
@@ -34,7 +34,7 @@ For Western Kentucky operations, the insurance considerations are the same as an
 
 ## Property coverage for aging warehouses and barrel storage
 
-Rickhouses are the backbone of bourbon production, and they're also a massive fire risk. Thousands of barrels of high-proof spirits stacked in a wooden structure: insurers take that seriously. The 2018 Jim Beam warehouse fire that destroyed 45,000 barrels is the kind of event that keeps underwriters up at night. Your operation may be smaller, but the physics are the same.
+Rickhouses are the backbone of bourbon production, and they're also a massive fire risk. Thousands of barrels of high-proof spirits stacked in a wooden structure: insurers take that seriously. The 2019 Jim Beam warehouse fire, which destroyed a full warehouse of barrels, is the kind of event that keeps underwriters up at night. Your operation may be smaller, but the physics are the same.
 
 [Commercial property insurance](/commercial/commercial-property.html) for a distillery needs to cover your rickhouses, production facilities, tasting room, equipment, and the building contents. But this is what most people miss: the barrels themselves are often your most valuable asset, and they need to be covered separately or specifically scheduled on your policy. A standard property policy might cap contents coverage far below the value of what's aging in your warehouse.
 
@@ -70,7 +70,7 @@ If you're running a tasting room alongside production, you've got employees in t
 
 Your barrel inventory is likely the single most valuable asset in your business. A craft distillery with even a modest operation might have hundreds of thousands of dollars in aging bourbon at any given time. Larger operations in the Bardstown area can have millions sitting in their rickhouses.
 
-Standard property coverage may not adequately address barrel inventory because the value changes over time. Bourbon increases in value as it ages, so a barrel that was worth $800 when you filled it might be worth $3,000 or more five years later. Your coverage needs to reflect current value, not cost at time of production.
+Standard property coverage may not adequately address barrel inventory because the value changes over time. Bourbon increases in value as it ages, so a barrel can be worth far more five years after you filled it. Your coverage needs to reflect current value, not cost at time of production.
 
 Stock throughput coverage is designed for exactly this situation. It covers your product from the time raw materials arrive through production, aging, and distribution. It is essentially a single policy that follows your bourbon from grain to glass. For distilleries shipping product across state lines, this eliminates gaps between your property coverage and your inland marine or transit coverage.
 
@@ -78,9 +78,9 @@ Stock throughput coverage is designed for exactly this situation. It covers your
 
 Distilleries produce wastewater, and in Kentucky, the runoff from bourbon production has been a real issue. Spent mash and stillage contain organic compounds that can deplete oxygen in waterways. Several Kentucky distilleries have faced EPA enforcement actions and fines related to wastewater discharge.
 
-Environmental liability insurance covers cleanup costs, regulatory fines, and third-party claims arising from pollution events. If you're operating near a creek or river, as many Kentucky distilleries are, this isn't optional. Even if you're compliant with your discharge permits today, an accidental spill or equipment failure can create a contamination event that costs hundreds of thousands to remediate.
+Environmental liability insurance covers cleanup costs, regulatory fines, and third-party claims arising from pollution events. If you're operating near a creek or river, as many Kentucky distilleries are, this isn't optional. Even if you're compliant with your discharge permits today, an accidental spill or equipment failure can create a contamination event that is expensive to clean up.
 
-Don't overlook the risk from barrel storage, either. A rickhouse collapse or fire can send bourbon runoff into nearby waterways. That 2018 Jim Beam fire sent thousands of gallons of bourbon and firewater into the Kentucky River, killing fish for miles downstream. The environmental cleanup and liability costs from an event like that are separate from your property losses.
+Don't overlook the risk from barrel storage, either. A rickhouse collapse or fire can send bourbon runoff into nearby waterways. That 2019 Jim Beam fire sent thousands of gallons of bourbon and firewater into the Kentucky River, killing fish for miles downstream. The environmental cleanup and liability costs from an event like that are separate from your property losses.
 
 ## Get the right coverage for your distillery
 

@@ -5,7 +5,7 @@ description: Lexington's horse farms and rural properties need specialized cover
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-15
-modified: 2026-07-15
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/home.html
 tags: horse farm insurance, rural property, lexington, fayette county, equine insurance, kentucky
@@ -48,11 +48,11 @@ This is the starting point for most horse farms. But larger or more complex oper
 
 ### Equine-specific coverage
 
-Horses are valuable, fragile, and unpredictable. Standard livestock coverage under a farm policy has per-head limits that may not adequately cover a Thoroughbred worth $100,000 or more. Equine-specific insurance fills the gap.
+Horses are valuable, fragile, and unpredictable. Standard livestock coverage under a farm policy has per-head limits that may not adequately cover a valuable Thoroughbred. Equine-specific insurance fills the gap.
 
-**Mortality insurance** covers the death of a horse from accident, illness, or disease. It is essentially life insurance for your horse. The premium is typically 3 to 5 percent of the horse's insured value per year. A horse valued at $50,000 costs roughly $1,500 to $2,500 per year to insure.
+**Mortality insurance** covers the death of a horse from accident, illness, or disease. It is essentially life insurance for your horse. The premium is figured from the horse's insured value.
 
-**Major medical and surgical coverage** pays veterinary bills for illness and injury. Equine vet care is expensive, with colic surgery alone costing $8,000 to $15,000. Medical coverage can be purchased as a standalone policy or as an add-on to mortality coverage.
+**Major medical and surgical coverage** pays veterinary bills for illness and injury. Equine vet care is expensive, and colic surgery alone can cost thousands of dollars. Medical coverage can be purchased as a standalone policy or as an add-on to mortality coverage.
 
 **Loss of use coverage** pays a percentage of the horse's insured value (typically 50 to 60 percent) if the horse survives an injury or illness but can no longer perform its intended purpose, whether that is racing, breeding, showing, or riding.
 
@@ -122,4 +122,4 @@ Kentucky's Equine Activity Liability Act (KRS 247.4027) provides limited immunit
 
 ### FAQ: How much does horse farm insurance cost?
 
-Costs vary widely based on the number and value of horses, the size and type of structures, the scale of business operations, and the liability exposure. A small hobby farm with a few horses might pay $2,000 to $5,000 per year for a farm policy with basic equine coverage. A commercial breeding or boarding operation could pay $15,000 to $50,000 or more for a comprehensive insurance program. The only way to get an accurate estimate is to have an agent evaluate your specific operation.
+Costs vary widely based on the number and value of horses, the size and type of structures, the scale of business operations, and the liability exposure. A small hobby farm with a few horses and a farm policy with basic equine coverage will usually pay far less than a commercial breeding or boarding operation that needs a comprehensive insurance program. The only way to get an accurate estimate is to have an agent evaluate your specific operation.

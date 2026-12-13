@@ -39,7 +39,7 @@ If it has been more than two years since you shopped, add this to your January t
 
 There are a few coverage gaps that are more common than they should be:
 
-**No umbrella policy.** If you own a home, have savings, or earn a solid income, a $1 million umbrella policy is one of the best values in insurance. It typically costs $200 to $400 per year and adds an extra layer of liability protection above your auto and home policies.
+**No umbrella policy.** If you own a home, have savings, or earn a solid income, a $1 million umbrella policy is one of the best values in insurance. It adds an extra layer of liability protection above your auto and home policies.
 
 **No flood insurance.** Standard homeowners policies do not cover flood damage. If you are in a flood-prone area of Kentucky, especially along the Ohio River or in low-lying areas, a separate flood policy is worth the conversation.
 

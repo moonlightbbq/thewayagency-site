@@ -1,17 +1,17 @@
 ---
 title: "Final Expense Insurance: A Practical Guide for Kentucky Families"
 slug: final-expense-insurance-guide
-description: Final expense insurance covers funeral costs so your family isn't burdened with a $7,000-$12,000 bill. Here's how it works, what it costs, and who should consider it.
+description: Final expense insurance covers funeral costs so your family isn't burdened with the bill. Here's how it works, what drives the price, and who should consider it.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-08-12
-modified: 2026-08-12
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /life/final-expense.html
 tags: final expense, burial insurance, funeral insurance, life insurance, kentucky
 ---
 
-Nobody likes talking about end-of-life costs. But ignoring them does not make them go away. Per the National Funeral Directors Association's 2024 General Price List Study, the U.S. median cost of a funeral with viewing and burial is about $7,848 and a funeral with cremation about $6,971. Once you add a burial plot, headstone, or outstanding medical bills, Kentucky families can easily land in the $7,000 to $12,000 range. When those costs hit a family all at once, the financial strain can be significant, especially if the person who passed was the primary income earner or on a fixed income.
+Nobody likes talking about end-of-life costs. But ignoring them does not make them go away. Per the National Funeral Directors Association's 2024 General Price List Study, the U.S. median cost of a funeral with viewing and burial is about $7,848 and a funeral with cremation about $6,971. Once you add a burial plot, headstone, or outstanding medical bills, the total climbs higher. When those costs hit a family all at once, the financial strain can be significant, especially if the person who passed was the primary income earner or on a fixed income.
 
 Final expense insurance exists to handle exactly this situation. It is a straightforward product with a specific purpose: paying for funeral and burial costs so your family does not have to.
 
@@ -61,12 +61,7 @@ If your health allows it, simplified issue is the better option. You get full co
 
 ## How much does final expense insurance cost?
 
-Premiums depend on your age, gender, health, tobacco use, and the death benefit amount. Here are rough monthly ranges for a $10,000 death benefit:
-
-- **Age 50, non-smoker:** $30 to $50 per month
-- **Age 60, non-smoker:** $50 to $80 per month
-- **Age 70, non-smoker:** $80 to $130 per month
-- **Age 75, non-smoker:** $100 to $170 per month
+Premiums depend on your age, gender, health, tobacco use, and the death benefit amount. The older you are when you buy, the more each month costs, and a larger death benefit costs more than a smaller one. We can help you decide how much coverage makes sense.
 
 Smokers and those with significant health conditions will pay more. Guaranteed issue policies cost more than simplified issue because the carrier takes on more risk.
 
@@ -112,7 +107,7 @@ Yes. Simplified issue policies require health questions but no medical exam, and
 
 ### FAQ: How much final expense insurance do I need?
 
-Per the NFDA 2024 General Price List Study, the U.S. median for a funeral with viewing and burial is around $7,848. Once you add a burial plot, headstone, and any outstanding bills, Kentucky totals typically land in the $7,000 to $12,000 range, and $10,000 to $15,000 is a reasonable target for most families. Some people choose higher amounts to leave a small amount to their family above funeral costs.
+Per the NFDA 2024 General Price List Study, the U.S. median for a funeral with viewing and burial is around $7,848. Once you add a burial plot, headstone, and any outstanding bills, the total climbs higher, and $10,000 to $15,000 is a reasonable target for most families. Some people choose higher amounts to leave a small amount to their family above funeral costs.
 
 ### FAQ: Are final expense insurance premiums tax-deductible?
 
