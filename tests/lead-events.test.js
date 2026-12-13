@@ -538,6 +538,39 @@ describe('a corrected resubmit from the same form replaces the queued one', () =
     }
   }
 
+  // Another person filling the form on the same device and session is a lead of their
+  // own (SAGE files a different email or phone as a new lead), never a correction.
+  for (const [label, session] of [['with a session id', UUID], ['with no session id', null]]) {
+    const changes = [
+      ['another person (name, email and phone)', { i_fname: 'Qzsecondfirst', i_lname: 'Qzsecondlast', i_email: OTHER.email, i_phone: OTHER.phone }],
+      ['the same name with both email and phone changed', { i_email: OTHER.email, i_phone: OTHER.phone }],
+      ['another name with the email kept', { i_fname: 'Qzsecondfirst', i_lname: 'Qzsecondlast', i_phone: OTHER.phone }],
+    ];
+    for (const [change, fields] of changes) {
+      test(`${label}: ${change} on the same cart keeps both quotes, and both are sent`, async () => {
+        const sage = fakeSage();
+        const { w, posts } = await load({ reply: sage.reply, turnstileRender: mintNow });
+        try {
+          sage.online = false;
+          cart(w, ['auto']);
+          w.eval(`sessionId = ${JSON.stringify(session)}`);
+          await w.submitShort();
+          for (const [id, val] of Object.entries(fields)) w.document.getElementById(id).value = val;
+          w.eval(`sessionId = ${JSON.stringify(session)}; turnstileToken = '${TOKEN}'`);
+          await w.submitShort();
+          const saved = savedQuotes(w);
+          assert.deepEqual(saved.map((q) => q.payload.firstName), [ID.fname, fields.i_fname || ID.fname], 'the first person\'s quote was thrown away');
+          assert.equal(saved[0].payload.phone, ID.phone);
+          sage.online = true;
+          await w.flushIntakeQueue();
+          assert.equal(w.localStorage.getItem(QUEUE), null);
+          assert.equal(quotes(posts).filter((p) => p.body.offline_replay).length, 2);
+          assert.equal(sage.stored.length, 2);
+        } finally { w.close(); }
+      });
+    }
+  }
+
   test('genuinely different requests are both kept: another cart, another session, another visitor, or a quote from an earlier visit', async () => {
     const vid = (w) => w.eval('getVisitorId()');
     const cases = [
@@ -585,6 +618,47 @@ describe('replays per check are capped, and SAGE\'s hourly limit stops a check',
       await Promise.all([w.flushIntakeQueue(), w.flushIntakeQueue()]);
       const sent = quotes(posts).map((p) => p.body.email);
       assert.deepEqual(sent, PEOPLE.map((p) => p.email));
+    } finally { w.close(); }
+  });
+
+  // A quote SAGE refuses for itself (a 400 before its last try, a 403 with a token, a
+  // 5xx) goes to the back, so it never holds a slot ahead of a quote SAGE would take.
+  const refusals = [
+    ['400 VALIDATION_ERROR', { status: 400, body: { ok: false, error: 'Invalid email', code: 'VALIDATION_ERROR' } }],
+    ['403 with a token', { status: 403, body: { ok: false, error: 'Security check failed' } }],
+    ['500', { status: 500, body: { ok: false, error: 'Server error' } }],
+    ['502 with no JSON', { status: 502, body: null }],
+  ];
+  for (const [label, refusal] of refusals) {
+    test(`two oldest quotes refused (${label}): the third goes out by the second check, and no check sends more than two`, async () => {
+      const refused = new Set([PEOPLE[0].email, PEOPLE[1].email]);
+      const { w, posts } = await load({ local: { [QUEUE]: backlog() }, reply: (b) => (refused.has(b.email) ? refusal : OK), turnstileRender: mintNow });
+      try {
+        await pageCheck(w);
+        assert.equal(quotes(posts).length, 2, 'first check');
+        await w.flushIntakeQueue();
+        assert.equal(quotes(posts).length, 4, 'second check');
+        assert.ok(quotes(posts).some((p) => p.body.email === PEOPLE[2].email), 'the valid quote never went out');
+        assert.deepEqual(savedQuotes(w).map((q) => q.payload.email).sort(), [PEOPLE[0].email, PEOPLE[1].email], 'the refused quotes stay');
+        assert.equal(dl(w, SUCCESS).length, 1);
+        for (let i = 0; i < 3; i++) await w.flushIntakeQueue();
+        const sent = quotes(posts).map((p) => p.body.email);
+        assert.equal(sent.filter((e) => e === PEOPLE[2].email).length, 1, 'the accepted quote was sent again');
+        assert.equal(sent.length, 10, 'two posts per check');
+      } finally { w.close(); }
+    });
+  }
+
+  test('a refused quote that went in the meantime is not put back', async () => {
+    const { w } = await load();
+    try {
+      const list = JSON.parse(backlog()), first = JSON.stringify(list[0]);
+      w.localStorage.setItem(QUEUE, JSON.stringify(list.slice(1)));
+      w.requeueLast(first);
+      assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [PEOPLE[1].email, PEOPLE[2].email]);
+      w.localStorage.setItem(QUEUE, JSON.stringify(list));
+      w.requeueLast(first);
+      assert.deepEqual(savedQuotes(w).map((q) => q.payload.email), [PEOPLE[1].email, PEOPLE[2].email, PEOPLE[0].email]);
     } finally { w.close(); }
   });
 

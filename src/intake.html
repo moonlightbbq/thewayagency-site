@@ -2760,9 +2760,10 @@ async function _freshReplayToken() {
     } catch (e) { finish(''); }
   });
 }
-// The queue holds the quotes visitors were told were saved, oldest first. One is
-// removed only when SAGE has that same quote, or at the limits below. In doubt it
-// stays: SAGE answers a re-sent submit (same session, email and phone) as a replay.
+// The queue holds the quotes visitors were told were saved, in the order they are
+// tried: oldest first, and a quote SAGE refused goes to the back. One is removed
+// only when SAGE has that same quote, or at the limits below. In doubt it stays:
+// SAGE answers a re-sent submit (same session, email and phone) as a replay.
 const INTAKE_QUEUE_KEY = 'twa_intake_queue';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const INTAKE_QUEUE_OVERDUE_MS = 7 * DAY_MS;        // older: gone as soon as SAGE refuses its content
@@ -2782,6 +2783,12 @@ function storeQuotes(list) {
 function removeQueued(raw) {
   const list = storedQuotes(), kept = list.filter(q => JSON.stringify(q) !== raw);
   try { if (kept.length < list.length) storeQuotes(kept); } catch (e) { /* it stays, and is sent again */ }
+}
+// Moves exactly the quote given (its JSON) to the back of the queue, so a quote SAGE
+// keeps refusing never holds a place ahead of the others. Gone already: nothing to do.
+function requeueLast(raw) {
+  const list = storedQuotes(), i = list.findIndex(q => JSON.stringify(q) === raw);
+  try { if (i >= 0 && i < list.length - 1) storeQuotes(list.slice(0, i).concat(list.slice(i + 1), list[i])); } catch (e) { /* it stays where it was */ }
 }
 // The quotes to replay, as { raw, ref, payload, overdue }. overdue: over 7 days
 // old, or no usable save time. A save time up to a day ahead is a clock that ran fast.
@@ -2816,14 +2823,21 @@ function coversRequest(next, old) {
   return samePerson(old, next) && old.products.length > 0 && old.products.every(p => next.products.includes(p));
 }
 const _queuedHere = new Set();   // refs of the quotes queued since this page loaded
+const normName = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
 // True when the queued quote `old` was saved from the same form session as `item`
-// (a resubmit, perhaps with the email or phone corrected): the same visitor, the
-// same session id (with none, saved on this page), and every product `old` asked for.
+// (a resubmit with the email or phone corrected): the same visitor, the same session
+// id (with none, saved on this page), the same first and last name, the email or the
+// phone unchanged, and every product `old` asked for. Another person on the same
+// device is never a resubmit: SAGE files them as a lead of their own. A resubmit that
+// changes the name or both contacts, or drops a product, keeps both quotes (two
+// leads rather than a lost one).
 function sameFormRequest(item, old) {
   const p = item.payload, o = old.payload, next = postedRequest(p), prev = postedRequest(o);
   if (!p.twa_vid || p.twa_vid !== o.twa_vid) return false;
   const sameSession = o.sessionId ? o.sessionId === p.sessionId : !p.sessionId && _queuedHere.has(old.ref);
-  return sameSession && prev.products.length > 0 && prev.products.every(x => next.products.includes(x));
+  const sameName = !!normName(o.firstName) && normName(o.firstName) === normName(p.firstName) && normName(o.lastName) === normName(p.lastName);
+  const sameContact = (!!prev.email && prev.email === next.email) || (!!prev.phone && prev.phone === next.phone);
+  return sameSession && sameName && sameContact && prev.products.length > 0 && prev.products.every(x => next.products.includes(x));
 }
 // Saves a quote that could not be sent. It replaces an earlier try of the same
 // request and nothing else. Throws when storage is blocked or full.
@@ -2866,10 +2880,12 @@ function flushIntakeQueue() {
   _replayChecks = _replayChecks.then(replayIntakeQueue).catch(() => {});
   return _replayChecks;
 }
-// SAGE takes 5 submits an hour from one address: one check sends at most this many,
-// so a backlog never uses up the visitor's own submits.
+// SAGE takes 5 submits an hour from one address. One check sends at most this many
+// quotes, and a rate-limit answer ends the check. Checks run at page load, on each
+// 'online' event and after each live submit, so this slows a backlog down; it is
+// not an hourly budget.
 const INTAKE_REPLAYS_PER_CHECK = 2;
-// Sends each queued quote once, oldest first, each with its own security token.
+// Sends queued quotes in queue order, each once and with its own security token.
 async function replayIntakeQueue() {
   const tried = new Set();
   const next = () => (_liveSubmits || tried.size >= INTAKE_REPLAYS_PER_CHECK ? undefined : readIntakeQueue().find(q => !tried.has(q.raw)));
@@ -2912,9 +2928,13 @@ async function replayQuote(queued, cfToken) {
     const limited = res.status === 429 || !!d && (d.code === 'RATE_LIMITED' || /^too many (submissions|requests)\b/i.test(String(d.error || '')));
     // Only a 400 is about the quote itself. A 403 (security check), a 429 or a 5xx
     // can pass next time, so the quote stays.
-    if (d && res.status === 400 && queued.overdue && !limited) removeQueued(queued.raw);
     if (d && res.status < 500) _replayedRequest = before;   // refused: the session is not finished
-    return !(limited || (res.status === 403 && !cfToken));
+    if (limited || (res.status === 403 && !cfToken)) return false;
+    // Any other refusal: a last try refused for its content (400) goes; otherwise the
+    // quote goes to the back, so it never holds a slot ahead of a newer quote.
+    if (d && res.status === 400 && queued.overdue) removeQueued(queued.raw);
+    else requeueLast(queued.raw);
+    return true;
   }
   removeQueued(queued.raw);
   settleIntakeQueue(posted);
