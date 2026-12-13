@@ -24,7 +24,7 @@ There are two parts:
 
 **Property damage liability** pays for damage you cause to someone else's vehicle, fence, building, or other property. A common limit is $100,000.
 
-Kentucky requires minimum limits of 25/50/25. Indiana requires 25/50/25. Tennessee requires 25/50/15. These are the legal minimums, but they are often not enough. A serious accident can easily exceed those limits, and when it does, you are personally responsible for the difference.
+Kentucky requires minimum limits of 25/50/25. Indiana requires 25/50/25. Tennessee requires 25/50/25 ([Tennessee Public Chapter 860 of 2022](https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB0504&GA=112)). These are the legal minimums, but they are often not enough. A serious accident can easily exceed those limits, and when it does, you are personally responsible for the difference.
 
 Most agents recommend at least 100/300/100 if you can afford it. The premium difference between minimum and higher limits is usually much smaller than people expect.
 

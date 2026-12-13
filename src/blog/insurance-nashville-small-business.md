@@ -22,7 +22,7 @@ Here is what Tennessee does require:
 
 **Workers' compensation.** Tennessee requires workers' comp for any business with five or more employees (or one or more employees in the construction and mining industries). Penalties for non-compliance are steep, including fines and personal liability for workplace injuries.
 
-**Commercial auto insurance.** If your business owns vehicles, Tennessee requires liability coverage with minimum limits of $25,000 per person, $50,000 per accident for bodily injury, and $15,000 for property damage. Most businesses should carry significantly more than the minimums.
+**Commercial auto insurance.** If your business owns vehicles, Tennessee requires liability coverage with minimum limits of $25,000 per person, $50,000 per accident for bodily injury, and $25,000 for property damage ([Tennessee Public Chapter 860 of 2022](https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB0504&GA=112)). Most businesses should carry significantly more than the minimums.
 
 **Professional licensing requirements.** Some professions in Tennessee, such as contractors, real estate agents and healthcare providers, require specific insurance as a condition of licensure.
 
