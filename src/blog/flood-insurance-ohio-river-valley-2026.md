@@ -6,7 +6,7 @@ author: Audrey Lillpop
 author_slug: audrey-lillpop
 author_title: Licensed Agent
 date: 2026-03-27
-modified: 2026-03-27
+modified: 2026-12-13
 category: personal
 tags: [flood-insurance, ohio-river, kentucky, indiana, NFIP]
 status: published
@@ -40,7 +40,7 @@ It doesn't matter which carrier you're with or how good your policy is. Every st
 
 Your homeowners policy covers things like burst pipes, wind-driven rain through a damaged roof, and appliance leaks. But the moment the damage comes from water rising on the ground and entering your home, you're looking at a flood claim, and without a separate [flood insurance policy](/personal/flood.html), you're paying for it yourself.
 
-The average flood claim runs into the tens of thousands of dollars. Even just a few inches of water in a finished basement or first floor can mean new flooring, drywall, appliances, and furniture. It adds up fast.
+Flood repairs get expensive. Even just a few inches of water in a finished basement or first floor can mean new flooring, drywall, appliances, and furniture. It adds up fast.
 
 ## FEMA flood zones explained
 
@@ -50,7 +50,7 @@ FEMA publishes Flood Insurance Rate Maps that assign flood zones to every proper
 
 **Zone X (shaded)** is moderate risk. You've got between a 0.2% and 1% annual chance of flooding. Your lender probably won't require flood insurance here, but that doesn't mean you don't need it.
 
-**Zone X (unshaded)** is considered minimal risk. Most people in this zone assume they're safe. But over 20% of all NFIP flood claims come from these "low-risk" zones. Water doesn't read maps.
+**Zone X (unshaded)** is considered minimal risk. Most people in this zone assume they're safe. But plenty of flood claims come from these "low-risk" zones. Water doesn't read maps.
 
 Along the Ohio River corridor, you'll find plenty of Zone AE close to the banks, but the moderate and low-risk zones extend much further than most people realize, especially in flat areas around Henderson and the west end of Louisville.
 
@@ -86,9 +86,9 @@ For many homeowners along the Ohio River, especially those with homes valued ove
 
 ## How much does flood insurance cost?
 
-This is the question everyone asks, and the honest answer is it depends. But here are some ballpark figures for the Ohio River Valley.
+This is the question everyone asks, and the honest answer is it depends. Here is what drives the price in the Ohio River Valley.
 
-**NFIP policies** under Risk Rating 2.0 are priced based on your specific property's flood risk: distance to the river, elevation, building type, and prior flood history. In high-risk zones, you might pay $1,200 to $3,000+ per year. In moderate or low-risk zones, NFIP policies can be as low as $400 to $700 per year.
+**NFIP policies** under Risk Rating 2.0 are priced based on your specific property's flood risk: distance to the river, elevation, building type, and prior flood history. A home in a high-risk zone will usually pay more than one in a moderate or low-risk zone.
 
 **Private flood policies** vary widely by carrier, but they're often competitive with or cheaper than NFIP for properties in moderate-risk zones. For higher-risk properties, private carriers may charge more, or may not offer coverage at all.
 

@@ -5,13 +5,13 @@ description: Most families are underinsured. Learn the simple formulas, common r
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-04
-modified: 2026-07-04
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /life/term-life.html
 tags: life insurance, coverage amount, financial planning, family protection, kentucky
 ---
 
-Most Americans with life insurance do not have enough. According to industry data, the average coverage gap, the difference between what families have and what they would actually need, is around $200,000. That gap means a lot of families would face serious financial hardship after losing a breadwinner, even with a policy in place.
+Most Americans with life insurance do not have enough. The gap between what families have and what they would actually need means a lot of families would face serious financial hardship after losing a breadwinner, even with a policy in place.
 
 The problem is usually not that people chose to be underinsured. It is that they picked a round number that felt reasonable without calculating what their family would actually need. A $250,000 policy sounds like a lot of money until you subtract a mortgage balance, a few years of lost income, and college costs for two kids.
 
@@ -31,7 +31,7 @@ A more thorough approach is the DIME method, which stands for Debt, Income, Mort
 
 Add up all your debts other than your mortgage: car loans, student loans, credit cards, personal loans, and medical debt. If you died tomorrow, your family would either need to pay these off or continue making payments from a reduced income.
 
-For most Kentucky families, this number ranges from $10,000 to $80,000.
+This number is different for every family, so use your real balances.
 
 ### I: Income replacement
 
@@ -48,13 +48,13 @@ Some financial planners adjust this number down because your family would invest
 
 ### M: Mortgage
 
-If you want your family to be able to pay off the mortgage and stay in the home, add your remaining mortgage balance. For many Kentucky families, this is $100,000 to $250,000.
+If you want your family to be able to pay off the mortgage and stay in the home, add your remaining mortgage balance. Your latest mortgage statement shows the number to use.
 
 If you rent, substitute the cost of rent for the number of years your family would need housing support.
 
 ### E: Education
 
-If you want to fund your children's college education, estimate the cost. In-state tuition at the University of Kentucky runs about $13,000 per year. A four-year degree costs roughly $50,000 to $60,000 in tuition alone, more when you add room, board, and fees. Private universities cost significantly more.
+If you want to fund your children's college education, estimate the cost. Start with current in-state tuition at a school like the University of Kentucky, then add room, board, and fees if you plan to cover them. Private universities cost significantly more.
 
 Multiply by the number of children, and you have your education component.
 
@@ -87,7 +87,7 @@ If both spouses work and earn similar incomes, each needs less life insurance th
 
 ### Stay-at-home parents need coverage too
 
-A stay-at-home parent may not earn a paycheck, but they provide services that cost real money to replace: childcare, cooking, cleaning, transportation, and household management. The cost of replacing those services can easily reach $30,000 to $50,000 per year. Life insurance on a stay-at-home parent ensures the working spouse can afford to keep the household running.
+A stay-at-home parent may not earn a paycheck, but they provide services that cost real money to replace: childcare, cooking, cleaning, transportation, and household management. Paying someone else to do all of that adds up quickly. Life insurance on a stay-at-home parent ensures the working spouse can afford to keep the household running.
 
 ### Your age and stage of life
 
@@ -120,7 +120,7 @@ A dollar today is worth more than a dollar in 20 years. Some families add 10 to 
 
 **Insuring only one spouse.** Both spouses need coverage, even if one does not work outside the home.
 
-**Waiting too long.** Every year you wait, premiums go up. A healthy 30-year-old pays roughly half what a healthy 40-year-old pays for the same coverage. The best time to buy life insurance is when you are young and healthy.
+**Waiting too long.** Every year you wait, premiums go up. A healthy 30-year-old usually pays less than a healthy 40-year-old for the same coverage. The best time to buy life insurance is when you are young and healthy.
 
 **Forgetting about [disability insurance](/life/disability.html).** Life insurance pays when you die. But what if you are injured or sick and cannot work? Disability insurance protects your income while you are alive. Both types of coverage work together.
 

@@ -5,7 +5,7 @@ description: Summer boating season on the Ohio River and Kentucky Lake means it'
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-05-20
-modified: 2026-05-20
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/boat.html
 tags: boat insurance, ohio river, kentucky, watercraft, boating safety
@@ -101,11 +101,7 @@ Standard boat policies have exclusions you should know about:
 
 ## How much does boat insurance cost in Kentucky?
 
-Boat insurance costs vary widely based on the type of boat, its value, the engine size, and how you use it. As a rough guide:
-
-- A $15,000 bass boat might cost $200 to $400 per year to insure
-- A $50,000 pontoon or ski boat might run $400 to $800 per year
-- Larger or high-performance boats cost more, sometimes significantly
+Boat insurance costs vary widely based on the type of boat, its value, the engine size, and how you use it. Larger or high-performance boats cost more, sometimes significantly. We can go over what drives the price for your boat.
 
 Factors that affect your rate include:
 
@@ -140,7 +136,7 @@ Most homeowners policies provide very limited coverage for boats, usually cappin
 
 ### FAQ: Do I need boat insurance in Kentucky?
 
-Kentucky does not legally require boat insurance for recreational boaters. However, if you have a loan on your boat, your lender will require it. Even without a loan, boat insurance is strongly recommended because a single boating accident can result in hundreds of thousands of dollars in injuries, property damage, and liability.
+Kentucky does not legally require boat insurance for recreational boaters. However, if you have a loan on your boat, your lender will require it. Even without a loan, boat insurance is strongly recommended because a single boating accident can result in large injury, property damage, and liability claims.
 
 ### FAQ: What should I do if I am in a boating accident on the Ohio River?
 

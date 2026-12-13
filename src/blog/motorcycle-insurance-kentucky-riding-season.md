@@ -45,7 +45,7 @@ UM/UIM coverage protects you when the at-fault driver has no insurance or not en
 
 Since PIP is optional on a motorcycle, medical payments coverage fills a critical gap if you don't buy it. It pays your medical expenses after an accident regardless of who was at fault, up to the policy limit.
 
-Medical payments coverage is inexpensive, typically $50 to $150 per year, and it pays on top of any health insurance you have. For a rider without PIP, this is an essential addition.
+Medical payments coverage is inexpensive to add, and it pays on top of any health insurance you have. For a rider without PIP, this is an essential addition.
 
 ### Collision coverage
 
@@ -79,7 +79,7 @@ Motorcycle insurance premiums vary widely based on:
 
 **Coverage limits and deductibles.** Higher limits cost more. Higher deductibles cost less. Adjust these to match your budget and risk tolerance.
 
-For a typical Kentucky rider with a mid-range cruiser, full coverage (liability, UM/UIM, collision, and comprehensive) runs roughly $400 to $1,200 per year. Sport bike riders can expect to pay significantly more.
+For full coverage (liability, UM/UIM, collision, and comprehensive), these factors set your price, and sport bike riders can expect to pay significantly more than cruiser riders.
 
 ## Saving money on motorcycle insurance
 
@@ -106,7 +106,7 @@ Before you ride, take care of a few things beyond insurance:
 
 If you ride a motorcycle, an [umbrella policy](/personal/umbrella.html) deserves a closer look. Motorcycle accidents tend to result in more serious injuries and higher liability claims than car accidents. If you cause an accident and the injuries exceed your motorcycle liability limits, your personal assets are at risk.
 
-A $1 million umbrella policy typically costs $200 to $400 per year and covers the excess above your motorcycle, auto, and home liability limits. For motorcycle riders with assets to protect, it is a practical safety net.
+A $1 million umbrella policy covers the excess above your motorcycle, auto, and home liability limits. For motorcycle riders with assets to protect, it is a practical safety net.
 
 ### FAQ: Is motorcycle insurance required in Kentucky?
 
@@ -114,7 +114,7 @@ Yes. Kentucky requires all registered motorcycles to carry liability insurance w
 
 ### FAQ: How much does motorcycle insurance cost in Kentucky?
 
-Full coverage motorcycle insurance in Kentucky typically costs $400 to $1,200 per year for cruisers and touring bikes. Sport bikes can cost significantly more due to higher accident rates. Your premium depends on your motorcycle type, riding experience, age, annual mileage, and coverage selections.
+There is no single price. Sport bikes can cost significantly more to insure than cruisers and touring bikes due to higher accident rates. Your premium depends on your motorcycle type, riding experience, age, annual mileage, and coverage selections.
 
 ### FAQ: Do I need medical payments coverage on my motorcycle policy?
 

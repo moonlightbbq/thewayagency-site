@@ -5,7 +5,7 @@ description: Your ability to earn income is worth more than your house or car. D
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-11
-modified: 2026-07-11
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /life/disability.html
 tags: disability insurance, income protection, short term disability, long term disability, kentucky
@@ -65,19 +65,19 @@ If you depend on your income to pay bills, you need disability insurance. That c
 
 **People without significant savings.** If you could not cover your expenses for more than two or three months without a paycheck, disability insurance is a safety net you need.
 
-**High-income earners.** The more you earn, the more you have to lose. And Social Security disability benefits cap at a relatively low amount (around $3,800 per month in 2026), regardless of your income.
+**High-income earners.** The more you earn, the more you have to lose. And Social Security disability benefits are capped, regardless of your income.
 
 ## What Social Security disability covers (and why it is not enough)
 
 Social Security Disability Insurance (SSDI) is a federal program that pays benefits to people who cannot work due to a severe disability expected to last at least 12 months or result in death.
 
-> **Important:** SSDI is not a substitute for private disability insurance. It has a strict definition, a 65% initial denial rate, a five-month waiting period, and average benefits of only $1,537/month.
+> **Important:** SSDI is not a substitute for private disability insurance. It has a strict definition of disability, many first applications are denied, there is a five-month waiting period, and the benefits are modest.
 
 The problems with relying on SSDI:
 
-**It is hard to qualify.** SSDI has a strict definition of disability. You must be unable to perform any substantial gainful activity, not just your own occupation. The initial denial rate for SSDI applications is around 65 percent, and the appeals process can take months or years.
+**It is hard to qualify.** SSDI has a strict definition of disability. You must be unable to perform any substantial gainful activity, in your own occupation or any other. Many first applications for SSDI are denied, and the appeals process can take months or years.
 
-**The benefits are modest.** The average SSDI payment in 2026 is approximately $1,537 per month. The maximum is around $3,800. If your expenses are higher than that, SSDI will not keep you afloat.
+**The benefits are modest.** SSDI benefits have a monthly maximum. If your expenses are higher than your benefit, SSDI will not keep you afloat.
 
 **There is a five-month waiting period.** Even if you are approved immediately, SSDI benefits do not start until the sixth full month after your disability begins. That is five months with no income.
 
@@ -113,11 +113,11 @@ This rider pays benefits if you can work but at reduced capacity and earning les
 
 ## How much does disability insurance cost?
 
-Individual disability insurance typically costs 1 to 3 percent of your annual income. For someone earning $60,000 per year, that is $50 to $150 per month for a policy that would pay $3,000 to $3,600 per month if you became disabled.
+What individual disability insurance costs depends on you and on the policy you choose, and we can help you weigh the options.
 
 Factors that affect cost include your age, health, occupation, benefit amount, benefit period, elimination period, and policy features. Smokers pay more. Higher-risk occupations pay more. Shorter elimination periods cost more.
 
-For context, consider what you would pay to replace your income for even three months if you could not work. For most families, $150 per month is a manageable premium for that kind of protection.
+For context, consider what you would pay to replace your income for even three months if you could not work. Then weigh that against the premium for a policy that would cover it.
 
 ## How disability insurance works with life insurance
 

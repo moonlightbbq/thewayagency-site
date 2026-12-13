@@ -5,7 +5,7 @@ description: General liability is the most common type of business insurance. Le
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-27
-modified: 2026-06-27
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /commercial/general-liability.html
 tags: general liability, business insurance, commercial insurance, small business, kentucky
@@ -45,7 +45,7 @@ This covers claims like libel, slander, copyright infringement in your advertisi
 
 ### Legal defense costs
 
-This is one of the most valuable parts of general liability. Even if a claim against your business is completely unfounded, the cost of hiring an attorney and defending yourself can be tens of thousands of dollars. General liability pays your defense costs in addition to any settlement or judgment, meaning defense costs do not reduce your policy limits in most cases.
+This is one of the most valuable parts of general liability. Even if a claim against your business is completely unfounded, the cost of hiring an attorney and defending yourself can be expensive. General liability pays your defense costs in addition to any settlement or judgment, meaning defense costs do not reduce your policy limits in most cases.
 
 ## What general liability does not cover
 
@@ -93,15 +93,9 @@ General liability premiums depend on several factors:
 - **Claims history.** A clean loss history keeps your rates low. Past claims increase them.
 - **Coverage limits.** Higher limits cost more, but the increase from $1M to $2M per occurrence is not proportional; it is often a modest additional cost.
 
-!!!stat $400 – $15,000+ per year | Typical general liability cost range for Kentucky businesses
+Because every business has a different mix of these factors, your cost depends on your own operations. We can walk you through how they apply to your business.
 
-General ranges for Kentucky businesses:
-
-- **Low-risk businesses** (consultants, offices, technology): $400 to $1,500 per year
-- **Moderate-risk businesses** (retail, restaurants, services): $1,000 to $4,000 per year
-- **Higher-risk businesses** (construction, manufacturing, contracting): $3,000 to $15,000+ per year
-
-These are general liability costs only. A complete insurance program includes additional coverages based on your specific situation.
+Keep in mind that general liability is only one part of the picture. A complete insurance program includes additional coverages based on your specific situation.
 
 ## Who requires you to have general liability?
 

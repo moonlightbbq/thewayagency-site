@@ -5,7 +5,7 @@ description: New drivers, college move-ins, and after-school activities all affe
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-01
-modified: 2026-07-01
+modified: 2026-12-13
 reading_time: 5 min read
 related_page: /personal/auto.html
 tags: back to school, teen driver, college insurance, auto insurance, home insurance, kentucky
@@ -31,11 +31,11 @@ Kentucky's graduated driver licensing (GDL) program restricts teen drivers:
 - No more than one unrelated passenger under 20 for the first year
 - Cell phone use is prohibited for drivers under 18
 
-Following these rules is not just the law. It reduces accidents, which keeps your premiums lower over time.
+These rules are the law, and following them also reduces accidents, which keeps your premiums lower over time.
 
 ### Look into discounts
 
-Most carriers offer discounts for teen drivers who maintain good grades (typically a B average or better). Some also offer discounts for completing a defensive driving course. Ask your agent about every available discount. On a premium increase of $1,000 to $2,000 per year, even a 10 percent discount matters.
+Most carriers offer discounts for teen drivers who maintain good grades (typically a B average or better). Some also offer discounts for completing a defensive driving course. Ask your agent about every available discount. With a teen on the policy, every discount matters.
 
 ### Consider which vehicle your teen drives
 
@@ -55,9 +55,9 @@ Review your personal property limit and consider whether it is adequate. If your
 
 ### Renters insurance for off-campus housing
 
-If your child moves into an off-campus apartment, your homeowners policy may not cover their belongings at all, or coverage may be limited. A [renters insurance](/personal/renters.html) policy in their name is inexpensive, typically $15 to $25 per month, and covers their personal property, provides liability protection, and covers additional living expenses if the apartment becomes uninhabitable.
+If your child moves into an off-campus apartment, your homeowners policy may not cover their belongings at all, or coverage may be limited. A [renters insurance](/personal/renters.html) policy in their name is inexpensive and covers their personal property, provides liability protection, and covers additional living expenses if the apartment becomes uninhabitable.
 
-Renters insurance is one of the best values in insurance. For the cost of a couple of fast food meals per month, your college student gets meaningful protection.
+Renters insurance is one of the best values in insurance. For a small monthly premium, your college student gets meaningful protection.
 
 ### Auto insurance when your student is away
 
@@ -104,7 +104,7 @@ None of these items take long to address, and most are a quick phone call to you
 
 ### FAQ: Will adding a teen driver raise my auto insurance premium?
 
-Yes. Per the Insurance Information Institute, adding a teen driver typically increases family auto premiums by 50 to 100 percent due to teens' higher risk profile. The actual increase varies by carrier, the vehicle, and available discounts — good student discounts, driver training discounts, and assigning the teen to your least expensive vehicle can help reduce the impact. Shopping your policy across multiple carriers when adding a teen is also a smart move, as rate increases vary significantly between companies.
+Yes. Adding a teen driver usually raises a family's auto premium sharply because teens are a higher risk. The actual increase varies by carrier, the vehicle, and available discounts. Good student discounts, driver training discounts, and assigning the teen to your least expensive vehicle can help reduce the impact. Shopping your policy across multiple carriers when adding a teen is also a smart move, as rate increases vary significantly between companies.
 
 ### FAQ: Does my homeowners insurance cover my child's belongings at college?
 

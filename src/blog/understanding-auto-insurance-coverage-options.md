@@ -4,7 +4,7 @@ slug: understanding-auto-insurance-coverage-options
 description: Liability, collision, comprehensive, PIP, uninsured motorist: auto insurance has a lot of parts. Here's what each one does and how to choose the right combination.
 author: The Way Agency
 date: 2026-08-01
-modified: 2026-12-11
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, coverage types, liability, collision, comprehensive, PIP, uninsured motorist
@@ -94,13 +94,13 @@ MedPay limits are typically $1,000 to $10,000. It is inexpensive to add and fill
 
 ## Rental reimbursement
 
-If your car is in the shop after a covered claim, rental reimbursement pays for a rental car while yours is being repaired. Without it, you are paying for a rental out of pocket, which can run $30 to $50 per day.
+If your car is in the shop after a covered claim, rental reimbursement pays for a rental car while yours is being repaired. Without it, you are paying for a rental out of pocket, and that adds up quickly.
 
-Rental reimbursement is an optional add-on and usually costs just a few dollars per month. It is one of the most practical coverages you can add to your policy.
+Rental reimbursement is an optional add-on. It is one of the most practical coverages you can add to your policy.
 
 ## Roadside assistance
 
-Most carriers offer a roadside assistance add-on that covers towing, flat tires, lockouts, jump starts, and fuel delivery. It is typically $2 to $5 per month and can save you $100 or more per tow.
+Most carriers offer a roadside assistance add-on that covers towing, flat tires, lockouts, jump starts, and fuel delivery. It can pay for a tow that would otherwise come out of your pocket.
 
 If you already have roadside assistance through AAA or your vehicle manufacturer, you may not need to add it to your insurance policy. But check the limits: insurance-based roadside assistance sometimes covers longer towing distances.
 
@@ -114,7 +114,7 @@ Gap coverage pays that difference. It is particularly important for new cars tha
 
 An umbrella policy is not auto insurance specifically, but it extends your auto (and home) liability limits by $1 million or more. If you cause a serious accident and the damages exceed your auto liability limits, your umbrella policy picks up the excess.
 
-Umbrella policies typically cost $200 to $400 per year for $1 million in coverage. They are worth considering for anyone who has assets to protect.
+The price of an umbrella depends on your household and the policies it sits over. Umbrella policies are worth considering for anyone who has assets to protect.
 
 ## How to choose the right combination
 
@@ -143,4 +143,4 @@ Uninsured motorist coverage pays your medical bills, lost wages, and vehicle dam
 
 ### FAQ: Is an umbrella policy worth it?
 
-If you have assets to protect (a home, savings, retirement accounts), an [umbrella policy](/personal/umbrella.html) is worth considering. It extends your liability coverage by $1 million or more for typically $200 to $400 per year. Without it, a serious at-fault accident could put your personal assets at risk.
+If you have assets to protect (a home, savings, retirement accounts), an [umbrella policy](/personal/umbrella.html) is worth considering. It extends your liability coverage by $1 million or more. Without it, a serious at-fault accident could put your personal assets at risk.

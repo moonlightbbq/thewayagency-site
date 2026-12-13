@@ -6,7 +6,7 @@ author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-12-11
+modified: 2026-12-13
 category: commercial
 tags: [workers-comp, kentucky, compliance, commercial-insurance, employers]
 status: published
@@ -39,7 +39,7 @@ This is where Kentucky gets serious. An employer that fails to carry required co
 
 Beyond the fines, an uninsured employer faces:
 
-- **Personal liability for all medical expenses and lost wages.** Without a policy, there is no carrier to pay the claim. You pay out of pocket, and workplace injuries are expensive. A single back injury can generate six figures in medical bills and lost wage payments.
+- **Personal liability for all medical expenses and lost wages.** Without a policy, there is no carrier to pay the claim. You pay out of pocket, and workplace injuries are expensive. A single back injury can generate large medical bills and lost wage payments.
 - **Lawsuits without the protections workers comp provides.** Workers comp is a trade-off: employees give up the right to sue in exchange for guaranteed benefits. If you do not have coverage, that trade-off disappears and the injured employee can sue you directly for the full extent of their damages, including pain and suffering.
 
 The cost of a workers comp policy is almost always a fraction of what non-compliance would cost you.
@@ -54,7 +54,7 @@ Workers compensation premiums are not arbitrary. They are calculated using a spe
 
 **Experience modification rate (EMR or mod).** This is the single biggest variable most employers can influence. Your mod compares your actual claims history to the expected claims for businesses of your size and type. A mod of 1.0 is average. Below 1.0 means fewer claims than expected, which lowers your premium. Above 1.0 means more claims than expected, which raises it.
 
-A business with a 0.80 mod pays 20 percent less than the base rate. A business with a 1.30 mod pays 30 percent more. Over time, a bad mod can cost you tens of thousands of dollars in excess premium — and it can also cost you contracts, since many general contractors will not hire subcontractors with high mods.
+A business with a 0.80 mod pays 20 percent less than the base rate. A business with a 1.30 mod pays 30 percent more. Over time, a bad mod adds up to a lot of excess premium. It can also cost you contracts, since many general contractors will not hire subcontractors with high mods.
 
 ## The claims process: what happens when an employee gets hurt
 

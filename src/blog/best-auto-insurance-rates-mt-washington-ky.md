@@ -6,7 +6,7 @@ author: Audrey Lillpop
 author_slug: audrey-lillpop
 author_title: Licensed Agent
 date: 2026-03-27
-modified: 2026-12-11
+modified: 2026-12-13
 category: personal
 tags: [auto-insurance, mt-washington, bullitt-county, kentucky, car-insurance]
 status: published
@@ -32,7 +32,7 @@ Kentucky is a choice no-fault state, and every registered vehicle must carry at 
 - **Property damage liability**: $25,000 per accident
 - **Personal Injury Protection (PIP)**: $10,000
 
-That 25/50/25 liability plus $10,000 in PIP is the legal floor. You cannot register a vehicle or drive legally in Kentucky without it. But those minimums were set a long time ago, and they have not kept up with the cost of medical care or vehicle repairs. A single ER visit after a highway accident can eat through $25,000 before you even see a specialist.
+That 25/50/25 liability plus $10,000 in PIP is the legal floor. You cannot register a vehicle or drive legally in Kentucky without it. But those minimums were set a long time ago, and they have not kept up with the cost of medical care or vehicle repairs. The medical bills from a single highway accident can use up those limits quickly.
 
 If you are commuting to Louisville every day, the state minimum is a starting point, not a plan. We typically recommend at least 100/300/100 for anyone who has assets worth protecting, and the monthly difference is usually less than you would expect.
 

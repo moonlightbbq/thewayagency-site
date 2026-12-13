@@ -5,7 +5,7 @@ description: Package theft, holiday decorations, and houseguests all create insu
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-12-05
-modified: 2026-12-05
+modified: 2026-12-13
 reading_time: 5 min read
 related_page: /personal/home.html
 tags: home insurance, holiday season, package theft, personal property, winter
@@ -91,7 +91,7 @@ Most homeowners policies cap coverage on specific categories:
 - **Firearms:** Typically limited to $2,500
 - **Musical instruments:** May have a $2,000 limit
 
-If a new gift exceeds these limits, you can schedule (itemize) the item on your policy for its full appraised value. Scheduling an engagement ring or high-end watch costs a few dollars per month and eliminates the sub-limit.
+If a new gift exceeds these limits, you can schedule (itemize) the item on your policy for its full appraised value. Scheduling an engagement ring or high-end watch eliminates the sub-limit, and the cost depends on the item's appraised value.
 
 ## A holiday insurance checklist
 

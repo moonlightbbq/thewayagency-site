@@ -1,12 +1,12 @@
 ---
 title: "Commercial Insurance Checklist: What Every New Kentucky Business Needs"
 slug: commercial-insurance-checklist-new-business
-description: "Starting a business in Kentucky? This step-by-step insurance checklist covers everything from general liability to workers comp, with KY-specific requirements and costs."
+description: "Starting a business in Kentucky? This step-by-step insurance checklist covers everything from general liability to workers comp, with KY-specific requirements and what drives the cost."
 author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-12-12
+modified: 2026-12-13
 category: commercial
 tags: [commercial-insurance, new-business, kentucky, checklist, small-business]
 status: published
@@ -24,7 +24,7 @@ General liability insurance is the foundation of your commercial coverage. It pr
 
 Kentucky does not require general liability of every business, but HVAC, electrical and plumbing contractors must carry it to hold a state license ([minimum amounts](/commercial/general-liability)). Other businesses are often asked for it anyway: a commercial lease may require it before you sign, a larger customer may ask for proof of coverage in the contract, and some local permits and licenses call for it. Read each lease and contract for the exact requirement.
 
-A typical general liability policy for a small Kentucky business runs between $400 and $1,500 per year, depending on your industry and revenue. High-risk trades like construction will pay more; a home-based consulting firm will pay less.
+The price of a general liability policy depends on your industry and revenue. High-risk trades like construction will pay more; a home-based consulting firm will pay less.
 
 **Bottom line:** If you only buy one policy, make it this one. [Learn more about general liability coverage](/commercial/general-liability.html).
 
@@ -50,7 +50,7 @@ Workers comp covers medical expenses and lost wages when an employee is injured 
 
 Penalties for operating without workers comp in Kentucky are serious. An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)). Business owners can also face personal liability for injury costs.
 
-Rates vary by industry. An office-based business might pay $0.20 per $100 of payroll, while a roofing contractor could pay $15 or more per $100. Your claims history and safety record also affect your premium.
+Rates are set per $100 of payroll and vary by industry. An office-based business pays far less than a roofing contractor. Your claims history and safety record also affect your premium.
 
 [Learn more about workers compensation coverage](/commercial/workers-compensation.html).
 
@@ -72,7 +72,7 @@ Kentucky requires minimum auto liability limits of 25/50/25 ($25,000 per person,
 
 General liability covers physical injuries and property damage. Professional liability covers financial harm caused by your professional mistakes, bad advice, or failure to deliver a promised service.
 
-If a client claims your work cost them money, whether through an error, an omission, or a missed deadline, professional liability insurance pays for your legal defense and any resulting settlements. Even frivolous claims can cost tens of thousands in legal fees without this coverage.
+If a client claims your work cost them money, whether through an error, an omission, or a missed deadline, professional liability insurance pays for your legal defense and any resulting settlements. Even frivolous claims can bring large legal bills without this coverage.
 
 [Learn more about professional liability coverage](/commercial/professional-liability.html).
 
@@ -82,7 +82,7 @@ If a client claims your work cost them money, whether through an error, an omiss
 
 If you collect customer names, email addresses, payment information, or health records, you are a target for data breaches. Cyber insurance covers the cost of responding to a breach: notifying affected customers, credit monitoring, forensic investigation, legal defense, and regulatory fines.
 
-Kentucky enacted a data breach notification law (KRS 365.732) that requires businesses to notify affected individuals "as soon as reasonably possible" after discovering a breach. The cost of compliance alone can run into the tens of thousands, even for a small business.
+Kentucky enacted a data breach notification law (KRS 365.732) that requires businesses to notify affected individuals "as soon as reasonably possible" after discovering a breach. The cost of compliance alone can be significant, even for a small business.
 
 This coverage has become increasingly important. Even businesses that think they are too small to be targeted frequently are, because attackers know small businesses tend to have weaker security.
 

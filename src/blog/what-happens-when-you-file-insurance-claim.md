@@ -5,7 +5,7 @@ description: From first phone call to final payment, here's exactly what happens
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-06
-modified: 2026-06-06
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: insurance claims, claims process, home insurance, auto insurance, how-to
@@ -44,7 +44,7 @@ There are two types of adjusters you might encounter:
 
 **Independent adjusters** are hired by the insurance company on a contract basis, often during busy periods or after large-scale events like storms. They work for the carrier, not for you, despite the name.
 
-You may also hear about **public adjusters**, who work for you, the policyholder, for a percentage of your settlement (usually 10 to 15 percent). You generally do not need a public adjuster for straightforward claims, but they can be helpful for large or complex losses where you feel the carrier's offer is too low.
+You may also hear about **public adjusters**, who work for you, the policyholder, for a percentage of your settlement. You generally do not need a public adjuster for straightforward claims, but they can be helpful for large or complex losses where you feel the carrier's offer is too low.
 
 ## Step 3: The adjuster inspects the damage
 

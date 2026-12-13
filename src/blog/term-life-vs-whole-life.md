@@ -5,7 +5,7 @@ description: Term life is affordable but temporary. Whole life lasts forever but
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-20
-modified: 2026-06-20
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /life/term-life.html
 tags: life insurance, term life, whole life, family planning, financial protection
@@ -23,7 +23,7 @@ Here is a straightforward comparison so you can make an informed decision.
 
 **What makes term life attractive:**
 
-- It is significantly cheaper than whole life. A healthy 35-year-old can get $500,000 of 20-year term coverage for $25 to $40 per month.
+- It is significantly cheaper than whole life for the same death benefit, especially when you buy young and healthy.
 - The premiums are level (fixed) for the entire term. Your rate at year one is your rate at year twenty.
 - It is simple. You pay a premium, and if you die during the term, your family gets the money. No investment component, no cash value, no complexity.
 
@@ -46,7 +46,7 @@ Here is a straightforward comparison so you can make an informed decision.
 
 **The limitations of whole life:**
 
-- It costs significantly more. That same $500,000 of coverage that costs $35 per month as term life might cost $400 to $600 per month as whole life.
+- It costs significantly more. For the same death benefit, whole life premiums can be many times higher than term premiums.
 - Cash value growth is slow in the early years. It can take 10 to 15 years before the cash value becomes meaningful.
 - It is more complex than term life. The investment component adds features but also adds complexity.
 - If you surrender the policy in the first several years, you may get back less than you paid in premiums due to surrender charges.
@@ -59,7 +59,7 @@ Term life is a strong choice when:
 
 **Your insurance need is temporary.** If you want coverage until your kids are grown, your mortgage is paid off, or you reach retirement, a 20- or 30-year term lines up perfectly with that timeline.
 
-**You are disciplined about investing the difference.** The classic advice is "buy term and invest the difference." If you would pay $400 per month for whole life but only $35 for term, you could invest the remaining $365. Over 20 or 30 years, a diversified investment portfolio has historically outperformed the guaranteed cash value growth of a whole life policy. But this only works if you actually invest the difference consistently.
+**You are disciplined about investing the difference.** The classic advice is "buy term and invest the difference." Instead of paying the higher whole life premium, you buy term and invest the difference. Over 20 or 30 years, a diversified investment portfolio has historically outperformed the guaranteed cash value growth of a whole life policy. But this only works if you actually invest the difference consistently.
 
 **You are covering a specific debt.** If you want to make sure your spouse can pay off the mortgage or your business partner can buy out your share if you die, a term policy matched to the debt amount and payoff timeline is a clean solution.
 
@@ -114,7 +114,7 @@ The policy expires and coverage ends. You do not receive any money back. You can
 
 ### FAQ: Is whole life insurance a good investment?
 
-Whole life should not be compared directly to investments like mutual funds or index funds. The guaranteed cash value growth rate is typically 2 to 4 percent, which is lower than historical stock market returns. However, it offers guarantees that investments do not: the cash value cannot go down, and the death benefit is certain. Whole life works best as part of a broader financial plan, not as a standalone investment.
+Whole life should not be compared directly to investments like mutual funds or index funds. The guaranteed cash value growth rate is modest and typically lower than historical stock market returns. However, it offers guarantees that investments do not: the cash value cannot go down, and the death benefit is certain. Whole life works best as part of a broader financial plan, not as a standalone investment.
 
 ### FAQ: How much life insurance can I get without a medical exam?
 

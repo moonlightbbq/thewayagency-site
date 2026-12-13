@@ -1,12 +1,12 @@
 ---
 title: "Cyber Insurance for Small Businesses: What Kentucky Companies Need to Know"
 slug: cyber-insurance-small-business-essentials
-description: "Kentucky's data breach notification law means every business with customer data needs a plan. Learn what cyber insurance covers, what it costs, and why small businesses are the biggest targets."
+description: "Kentucky's data breach notification law means every business with customer data needs a plan. Learn what cyber insurance covers, what it costs, and why small businesses are common targets."
 author: Kelly McCallister
 author_slug: kelly-mccallister
 author_title: Client Care Specialist
 date: 2026-03-27
-modified: 2026-05-16
+modified: 2026-12-13
 category: commercial
 tags: [cyber-insurance, small-business, kentucky, data-breach, commercial-insurance]
 status: published
@@ -20,7 +20,7 @@ If your business stores any customer data at all, names, email addresses, paymen
 
 Cybercriminals are not looking for the hardest target. They are looking for the easiest one. Small businesses fit that description because they typically lack dedicated IT security staff, run outdated software, and have employees who have never received phishing training.
 
-The numbers back this up. According to the Verizon Data Breach Investigations Report, over 40 percent of cyberattacks target small businesses. The average cost of a data breach for a small company ranges from $120,000 to $200,000, and nearly 60 percent of small businesses that suffer a major cyberattack close within six months.
+Industry breach studies, such as the Verizon Data Breach Investigations Report, regularly count small businesses among the victims. For a small company, the cost of responding to a breach can be large enough to threaten the business itself.
 
 Hackers use automated tools that scan thousands of businesses at once, looking for known vulnerabilities. They are not singling out your company. They are casting a wide net, and small businesses with weak defenses get caught in it every single day.
 
@@ -30,7 +30,7 @@ A [cyber insurance policy](/commercial/cyber.html) is designed to cover the fina
 
 ### Data breach response
 
-When customer data is compromised, you need to act fast. Cyber insurance pays for forensic investigation to determine what happened, notification to affected customers, credit monitoring services, and public relations costs to manage the damage to your reputation. These expenses add up quickly, often reaching five figures even for a small breach.
+When customer data is compromised, you need to act fast. Cyber insurance pays for forensic investigation to determine what happened, notification to affected customers, credit monitoring services, and public relations costs to manage the damage to your reputation. These expenses add up quickly, even for a small breach.
 
 ### Ransomware and cyber extortion
 
@@ -60,7 +60,7 @@ Even if your business is small, if you keep customer names alongside any sensiti
 
 ## What cyber insurance costs for small businesses
 
-This is where most business owners are surprised. As a rough ballpark, a small business with under $1 million in revenue and basic security measures in place can expect cyber insurance to run somewhere between $500 and $2,000 per year for $1 million in coverage — but actual premiums vary heavily by industry, the volume and type of data you handle, prior breach history, and the security controls you have in place. Healthcare, financial services, and businesses storing large customer databases tend to be at the high end of that range or above.
+Cyber premiums vary heavily by industry, the volume and type of data you handle, prior breach history, and the security controls you have in place. Healthcare, financial services, and businesses storing large customer databases tend to pay more.
 
 Several factors influence your premium:
 

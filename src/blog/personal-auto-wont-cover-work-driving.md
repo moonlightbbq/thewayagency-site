@@ -5,7 +5,7 @@ description: If you drive for work, deliver goods, or use your car for business,
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-13
-modified: 2026-06-13
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /commercial/commercial-auto.html
 tags: commercial auto, business insurance, personal auto, work driving, kentucky
@@ -91,7 +91,7 @@ This is not a theoretical risk. It happens to small business owners and independ
 
 ## The cost of commercial auto insurance
 
-Commercial auto insurance typically costs more than personal auto, but the difference is often less dramatic than people expect. For a single vehicle used for light business purposes (sales calls, client meetings, supply runs), the premium might be $1,200 to $2,500 per year.
+Commercial auto insurance typically costs more than personal auto, but the difference is often less dramatic than people expect. For a single vehicle used for light business purposes (sales calls, client meetings, supply runs), the premium depends on the vehicle, your driving record, and how you use it for work.
 
 For contractors with trucks and equipment, rates depend on the type of work, driving records, vehicle types, and coverage limits. Higher-risk operations like construction and delivery will pay more than a consultant who drives to meetings.
 
@@ -117,4 +117,4 @@ It depends. If your employer has hired and non-owned auto coverage on their comm
 
 ### FAQ: How much does commercial auto insurance cost in Kentucky?
 
-For a single vehicle with light business use, expect $1,200 to $2,500 per year. For contractors, delivery services, or multiple vehicles, costs vary widely based on vehicle type, use, driving records, and coverage limits. Getting quotes from multiple carriers through an independent agent is the best way to find competitive rates.
+It depends on the vehicle type, how you use it, driving records, and coverage limits. For contractors, delivery services, or multiple vehicles, costs vary widely. Getting quotes from multiple carriers through an independent agent is the best way to find competitive rates.
