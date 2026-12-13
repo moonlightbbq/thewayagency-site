@@ -40,9 +40,9 @@ You can buy supplemental life through the state plan, but the rates are not alwa
 
 ### Health insurance gaps
 
-State health plans, like all group plans, have networks, deductibles, copays, and out-of-pocket maximums. Depending on your plan tier and family size, your annual out-of-pocket exposure could be several thousand dollars.
+State health plans, like all group plans, have networks, deductibles, copays, and out-of-pocket maximums. Depending on your plan tier and family size, what you pay out of pocket in a year can be a large expense.
 
-If you or a family member has a chronic condition or needs specialty care, those costs add up. [Individual supplemental health policies](/health/individual-health.html) like hospital indemnity plans or critical illness policies pay a lump sum when you are hospitalized or diagnosed with a covered condition. That money helps cover deductibles, lost wages, or expenses that health insurance does not touch.
+If you or a family member has a chronic condition or needs specialty care, those costs add up. [Individual supplemental health policies](/health/supplemental-health.html) like hospital indemnity plans or critical illness policies pay a lump sum when you are hospitalized or diagnosed with a covered condition. That money can go toward deductibles, lost wages, or expenses that health insurance does not touch.
 
 ### No umbrella liability coverage
 
@@ -72,14 +72,14 @@ If you are reading this outside of open enrollment season, make a note for when 
 
 1. **Review your current usage.** Look at what you actually spent on health care this year. Did you hit your deductible? Did you use your dental benefits? That data tells you which plan tier makes sense for next year.
 2. **Run the numbers on supplemental life.** Compare the state's supplemental life rates to what you could get on the private market. A quick quote takes five minutes and could save you money while getting you more coverage.
-3. **Consider supplemental health products.** Hospital indemnity, critical illness, and accident policies are inexpensive and pay benefits that your major medical plan does not.
+3. **Consider supplemental health products.** Hospital indemnity, critical illness, and accident policies pay benefits that your major medical plan does not.
 4. **Do not ignore disability.** If you became unable to work for several months, could you pay your bills? The state's disability benefit may cover a portion of your income, but "a portion" and "enough" are not the same thing.
 
 ## The portability question
 
 Here is something state employees do not think about until it matters: what happens to your coverage if you leave state employment?
 
-Group health coverage ends when your employment ends (or transitions to COBRA, which is expensive). Group life coverage typically ends immediately. If you have developed a health condition during your employment, getting individual coverage afterward could be more expensive or more limited.
+Group health coverage ends when your employment ends (or continues through COBRA, where you pay the full premium yourself). Group life coverage typically ends immediately. If you have developed a health condition during your employment, getting individual life or disability coverage afterward could be more expensive or more limited.
 
 Owning personal policies alongside your state benefits means you have a safety net that does not depend on your employer. A term life policy, an individual disability policy, and an umbrella policy are all yours regardless of where you work.
 

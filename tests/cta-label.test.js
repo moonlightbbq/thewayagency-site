@@ -270,7 +270,7 @@ describe('built pages', () => {
         const m = MID.exec(html);
         if (!m) continue;
         seen.held.push(r);
-        assert.match(m[1], /^<a href="[^"]*" style="[^"]*text-transform:uppercase[^"]*">Get a Free Quote<\/a>$/, `${r}: held mid-post button`);
+        assert.match(m[1], /^<a href="[^"]*" style="[^"]*text-transform:uppercase[^"]*">Send a Request<\/a>$/, `${r}: held mid-post button (no "free" offer on health, 2026-12)`);
         continue;
       }
       // The off-system button label anywhere outside the held health pages (the home

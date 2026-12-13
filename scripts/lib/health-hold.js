@@ -1,8 +1,9 @@
 'use strict';
 /**
- * Health and Medicare pages keep their pre-batch calls to action until the
- * licensed health signer acts on the health copy (sage-server PR #63). The
- * owner's rule: no Medicare or health copy changes before then.
+ * Health and Medicare pages keep their own calls to action, apart from the
+ * site's one CTA system. Their wording was rewritten for the licensed health
+ * review (2026-12: a request, a licensed agent follows up, no "free" offer, no
+ * plan comparison, no partner name); the structure below stays held.
  *
  * What is held (the site-review 'chrome' batch, VIS-15 / UX-01 / BEN-08):
  * - generated health line pages (/health/ and /health/*, Medicare included):
@@ -11,7 +12,7 @@
  *   phone / text / email row);
  * - generated blog posts on a health topic: the closing CTA band keeps
  *   'Contact Us' and gets no call + text pair, and the mid-post quote box keeps
- *   its inline-styled 'Get a Free Quote' button.
+ *   its inline-styled 'Send a Request' button.
  * The sitewide header, menu, footer, sticky bar, the <main> landmark and the
  * focus ring are not health copy and apply everywhere.
  *

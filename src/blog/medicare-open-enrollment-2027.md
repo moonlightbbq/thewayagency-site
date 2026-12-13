@@ -5,7 +5,7 @@ description: Medicare open enrollment runs October 15 through December 7. Here's
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-22
-modified: 2026-07-22
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /health/medicare.html
 tags: medicare, open enrollment, kentucky, medicare advantage, 2027
@@ -13,7 +13,7 @@ tags: medicare, open enrollment, kentucky, medicare advantage, 2027
 
 Medicare open enrollment runs from October 15 through December 7 every year. During this window, you can switch between Original Medicare and Medicare Advantage, change your Part D prescription drug plan, or adjust your coverage in ways that are not available during the rest of the year.
 
-If you are a Kentucky Medicare beneficiary, this is the one time each year you should sit down and review what you have. Plans change. Costs change. The medications on your formulary may shift. What worked in 2026 may not be the best fit for 2027.
+If you are a Kentucky Medicare beneficiary, this is the one time each year you should sit down and review what you have. Plans change. Costs change. The medications on your formulary may shift. What worked in 2026 may not fit as well in 2027.
 
 Here is what you need to know heading into this enrollment period.
 
@@ -23,7 +23,7 @@ Here is what you need to know heading into this enrollment period.
 - **December 7, 2026:** Open enrollment ends. Any changes you make take effect January 1, 2027.
 - **January 1 - March 31, 2027:** Medicare Advantage Open Enrollment Period. If you are enrolled in a Medicare Advantage plan, you can switch to a different Advantage plan or return to Original Medicare during this window.
 
-If you miss the December 7 deadline, you are generally locked into your current plan until the next open enrollment period, with limited exceptions.
+If you miss the December 7 deadline, your options are limited until the next open enrollment period. The January 1 to March 31 window above applies only to people already in a Medicare Advantage plan.
 
 ## What typically changes each year
 
@@ -39,11 +39,11 @@ Every year, Medicare plans adjust their costs and coverage. Here is what to revi
 
 ## Original Medicare vs. Medicare Advantage: a quick refresher
 
-If you are unsure which path you are on — or wondering if you should switch — here is the fundamental difference.
+If you are unsure which path you are on, or wondering if you should switch, here is the fundamental difference.
 
-**Original Medicare (Parts A and B)** is administered by the federal government. You can see any doctor or hospital that accepts Medicare. There is no network restriction. Most people pair Original Medicare with a Medigap (Medicare Supplement) plan to cover deductibles and coinsurance, plus a standalone Part D plan for prescriptions.
+**Original Medicare (Parts A and B)** is administered by the federal government. You can see any doctor or hospital that accepts Medicare. There is no network restriction. Many people pair Original Medicare with a Medigap (Medicare Supplement) plan to cover deductibles and coinsurance, plus a standalone Part D plan for prescriptions.
 
-**Medicare Advantage (Part C)** is offered by private insurance companies approved by Medicare. These plans bundle Parts A, B, and usually D into a single plan. They often include extras like dental, vision, and hearing coverage. The trade-off is that you are limited to a provider network, and you may need referrals to see specialists.
+**Medicare Advantage (Part C)** is offered by private insurance companies approved by Medicare. These plans bundle Parts A, B, and usually D into a single plan. Coverage for dental, vision, and hearing varies by plan. The trade-off is that you are limited to a provider network, and you may need referrals to see specialists.
 
 Neither option is universally better. It depends on your health needs, your doctors, your medications, and your budget. For a deeper look at how Medicare works, read our [Medicare enrollment guide](/blog/medicare-enrollment-guide.html).
 
@@ -51,17 +51,17 @@ Neither option is universally better. It depends on your health needs, your doct
 
 **Rural provider access.** If you live in a rural part of Kentucky, Medicare Advantage network restrictions can be a real concern. Check whether your local hospital and doctors are in-network. In some areas, Original Medicare with a Medigap supplement gives you more flexibility.
 
-**Prescription drug costs.** Kentucky has a higher-than-average rate of chronic conditions that require ongoing medication. If you take multiple prescriptions, compare Part D plans carefully. The Medicare Plan Finder tool at medicare.gov lets you enter your specific medications and see which plans offer the best coverage.
+**Prescription drug costs.** If you take multiple prescriptions, compare Part D plans carefully. The Medicare Plan Finder tool at medicare.gov lets you enter your specific medications and see how each plan covers them.
 
-**kynect resources.** Kentucky's kynect program offers free assistance to Medicare beneficiaries. State Health Insurance Assistance Program (SHIP) counselors can help you compare plans, understand your options, and enroll. This service is free and unbiased.
+**SHIP counseling.** Kentucky's State Health Insurance Assistance Program (SHIP) counselors can help you compare plans, understand your options, and enroll. This service is free and unbiased.
 
-**Income-based assistance.** If you have limited income, you may qualify for Medicare Savings Programs or Extra Help with Part D costs. Kentucky's Department for Medicaid Services administers these programs. Do not assume you do not qualify — the income thresholds are higher than many people expect.
+**Income-based assistance.** If you have limited income, you may qualify for Medicare Savings Programs, which Kentucky's Department for Medicaid Services administers, or Extra Help with Part D costs, which Social Security administers. Do not assume you do not qualify. [Medicare.gov](https://www.medicare.gov) and [Social Security](https://www.ssa.gov) publish the current income limits.
 
 ## How to review your current coverage
 
 Before you make any changes, take stock of what you have now:
 
-1. **Pull out your Annual Notice of Change (ANOC).** Your current plan is required to send this by September 30. It lists every change to your plan for 2027 — premiums, copays, formulary changes, and network changes.
+1. **Pull out your Annual Notice of Change (ANOC).** Your current plan is required to send this by September 30. It lists every change to your plan for 2027: premiums, copays, formulary changes, and network changes.
 
 2. **List your current medications.** Write down every prescription, including dosage and frequency. You will need this to compare Part D plans.
 
@@ -73,25 +73,25 @@ Before you make any changes, take stock of what you have now:
 
 ## Common mistakes during open enrollment
 
-**Doing nothing.** The biggest mistake is assuming your current plan is still the best option. Plans change every year. A five-minute review could save you hundreds of dollars or prevent a surprise when you go to fill a prescription in January.
+**Doing nothing.** A common mistake is assuming your current plan still fits. Plans change every year. A short review can help you avoid a surprise when you go to fill a prescription in January.
 
-**Choosing based on premium alone.** A plan with a $0 premium may have higher copays, a more restrictive formulary, or a smaller network. Look at total estimated costs, not just the monthly premium.
+**Choosing based on premium alone.** A plan with a low premium may have higher copays, a more restrictive formulary, or a smaller network. Look at total estimated costs as well as the monthly premium.
 
 **Ignoring the formulary.** If your medication is no longer covered or moved to a higher tier, you could face significantly higher out-of-pocket costs. Check the formulary before you commit.
 
-**Missing the deadline.** December 7 is a hard deadline. If you miss it, you are stuck with your current plan until next fall. Mark it on your calendar and do not wait until the last week.
+**Missing the deadline.** Open enrollment ends December 7. After that, changes are limited. If you are in a Medicare Advantage plan, you can still switch plans or return to Original Medicare from January 1 to March 31. Mark the date on your calendar.
 
-## How we help with Medicare in Kentucky
+## Help with Medicare questions in Kentucky
 
-Medicare is complicated. There are dozens of plans available in most Kentucky counties, and the differences between them are not always obvious. As an independent agency, we are not tied to one insurance company. We can help you compare Medicare Supplement, Medicare Advantage, and Part D plans across multiple carriers.
+Medicare has a lot of moving parts, and the differences between plans are not always obvious. Questions about Medicare? Send us a request or call, and a licensed agent will follow up.
 
-We also help with:
+A licensed agent can also answer questions about:
 
 - [Individual health insurance](/health/individual-health.html) for those under 65 or between coverage
-- Understanding how Medicare coordinates with employer coverage or retiree benefits
-- Enrollment assistance so you do not miss deadlines or make costly mistakes
+- How Medicare coordinates with employer coverage or retiree benefits
+- Medicare enrollment windows and deadlines
 
-If you want help reviewing your Medicare options for 2027, [contact us for a consultation](/health/medicare.html). There is no pressure and no cost to sit down and compare your options.
+If you have questions about Medicare for 2027, [send us a request](/intake/?product=medicare) or call, and a licensed agent will follow up.
 
 ### FAQ: When is Medicare open enrollment for 2027?
 
@@ -99,12 +99,12 @@ Medicare open enrollment runs from October 15, 2026 through December 7, 2026. Ch
 
 ### FAQ: Should I switch from Medicare Advantage to Original Medicare?
 
-It depends on your situation. If you are finding that your Medicare Advantage plan's network is too restrictive, or you are having trouble seeing the doctors you want, Original Medicare with a Medigap supplement may give you more flexibility. The trade-off is that Original Medicare does not typically include dental, vision, or hearing, and Medigap premiums can be higher than Advantage premiums.
+It depends on your situation. If you are finding that your Medicare Advantage plan's network is too restrictive, or you are having trouble seeing the doctors you want, Original Medicare with a Medigap supplement may give you more flexibility. The trade-off is that Original Medicare does not typically include dental, vision, or hearing, and premiums vary by plan.
 
 ### FAQ: How do I check if my medications are covered under a new plan?
 
-Use the Medicare Plan Finder at medicare.gov/plan-compare. Enter your specific medications and the tool will show you which Part D plans cover them and at what cost tier. You can also call the plan directly or ask an independent agent to check for you.
+Use the Medicare Plan Finder at medicare.gov/plan-compare. Enter your specific medications and the tool will show you which Part D plans cover them and at what cost tier. You can also call the plan directly or call 1-800-MEDICARE.
 
 ### FAQ: Is there free help available for Medicare enrollment in Kentucky?
 
-Yes. Kentucky's State Health Insurance Assistance Program (SHIP) provides free, unbiased counseling to Medicare beneficiaries. You can also contact kynect for assistance. And independent agents like us can help you compare plans at no cost to you — we are compensated by the carriers, not by you.
+Yes. Kentucky's State Health Insurance Assistance Program (SHIP) provides free, unbiased counseling to Medicare beneficiaries. Medicare also answers questions at 1-800-MEDICARE.

@@ -5,18 +5,14 @@ description: "How Kentucky businesses with fewer than 10 employees can offer hea
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-10-14
-modified: 2026-12-09
+modified: 2026-12-13
 reading_time: 8 min read
 related_page: /health/group-health
 category: health
 tags: health insurance small business less than 10 employees kentucky, small group health insurance kentucky, QSEHRA kentucky small business, ICHRA kentucky employer, kynect SHOP small business, small business health care tax credit kentucky
-reviewer: Jill Boone
-reviewer_slug: jill-boone
-reviewer_title: Licensed Agent
-reviewed_date: 2026-12-09
 ---
 
-Health insurance for a small business with less than 10 employees in Kentucky is a choice, not a requirement: the federal employer mandate applies only to employers with an average of at least 50 full-time employees, counting full-time equivalents ([IRS](https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions)). If you want to offer a benefit anyway, you have three main routes: a small group plan, a QSEHRA, or an ICHRA. One thing has changed recently: the kynect SHOP marketplace no longer enrolls new employers, so a licensed agent is now the practical way to find group coverage.
+Health insurance for a small business with less than 10 employees in Kentucky is a choice, not a requirement: the federal employer mandate applies only to employers with an average of at least 50 full-time employees, counting full-time equivalents ([IRS](https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions)). If you want to offer a benefit anyway, you have three main routes: a small group plan, a QSEHRA, or an ICHRA. One thing has changed recently: the kynect SHOP marketplace no longer enrolls new employers, so employers now look for group coverage outside the marketplace.
 
 This guide walks through each option for a team of fewer than 10, and it does not repeat our broader post on [group health insurance for small businesses in Kentucky](/blog/group-health-insurance-small-business-kentucky), which covers plan tiers, pricing factors and setup steps for small groups of any size.
 
@@ -36,7 +32,7 @@ The exchange tells small businesses to work directly with Anthem or to talk with
 
 Yes. Kentucky law defines a small group as a small employer with two to 50 employees ([KRS 304.17A-005](https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=54530)), so a team of nine fits easily. The two-person minimum is the part that matters most to very small employers: a business with only an owner generally has no group to insure and looks at individual coverage instead.
 
-An independent agent can request quotes from the carriers that sell small group plans in your area and put them side by side. Our [group health page](/health/group-health.html) explains how that process works. For participation rules, rating factors and the setup checklist, use the broader post linked above.
+If you want a small group plan, send us a request or call, and a licensed agent will follow up. Our [group health page](/health/group-health.html) has more on group coverage. For participation rules, rating factors and the setup checklist, use the broader post linked above.
 
 With fewer than 10 people, one or two employees who decline or already have other coverage can change whether a plan works for you. Ask early how the carrier counts eligible employees and who may be waived.
 
@@ -44,9 +40,9 @@ With fewer than 10 people, one or two employees who decline or already have othe
 
 A QSEHRA (Qualified Small Employer Health Reimbursement Arrangement) is not insurance. You set a monthly allowance, employees buy their own individual coverage, and you reimburse them tax-free. HealthCare.gov describes it as an option for employers with generally fewer than 50 full-time employees that do not offer a group health plan ([HealthCare.gov](https://www.healthcare.gov/small-businesses/learn-more/qsehra/)).
 
-Key rules for 2026:
+Key rules:
 
-- **The cap.** For taxable years beginning in 2026, a QSEHRA cannot reimburse more than $6,450 a year for self-only coverage, or $13,100 when family members are covered ([IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), section 4.63).
+- **The cap.** The IRS sets a yearly limit on QSEHRA reimbursements, with separate limits for self-only coverage and for coverage that includes family members. It changes each year, so ask your tax preparer for the current figure.
 - **Same terms for everyone.** It must be offered on the same terms to all full-time employees. The amount may vary only by an employee's age and the number of people covered ([HealthCare.gov](https://www.healthcare.gov/small-businesses/learn-more/qsehra/)).
 - **No group plan alongside it.** You cannot offer a group health plan, including SHOP coverage or a flexible spending account, to any employees ([HealthCare.gov](https://www.healthcare.gov/small-businesses/learn-more/qsehra/)).
 - **Employees need coverage.** Employees must have qualifying health coverage, such as a marketplace plan, Medicare or Medicaid, before they can use the funds.
@@ -68,11 +64,11 @@ The same overview is dated 2020, so ask us or your benefits attorney to confirm 
 
 ## How does the Small Business Health Care Tax Credit work for a team under 10?
 
-The credit can be worth up to 50 percent of the premiums a small business pays, or up to 35 percent for a small tax-exempt employer ([IRS](https://www.irs.gov/affordable-care-act/employers/small-business-health-care-tax-credit-and-the-shop-marketplace)). To qualify, you generally need:
+The credit can cover part of the premiums paid by a small business or a small tax-exempt employer, and the law sets the maximum ([IRS](https://www.irs.gov/affordable-care-act/employers/small-business-health-care-tax-credit-and-the-shop-marketplace)). To qualify, you generally need:
 
 - **Fewer than 25 full-time equivalent employees** ([IRS](https://www.irs.gov/affordable-care-act/employers/small-business-health-care-tax-credit-and-the-shop-marketplace)). Owners, their family members and seasonal workers who work 120 or fewer days are not counted in that total ([Form 8941 instructions](https://www.irs.gov/instructions/i8941)).
-- **Average annual wages below an inflation-adjusted limit.** For taxable years beginning in 2026, the base dollar amount in the credit's formula is $34,100 ([IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), section 3.09).
-- **An employer contribution of at least half.** You must pay a uniform percentage, not less than 50 percent, of the premium cost ([Form 8941 instructions](https://www.irs.gov/instructions/i8941)).
+- **Average annual wages below an inflation-adjusted limit.** The IRS adjusts the dollar amount in the credit's formula each year.
+- **A minimum employer contribution.** You must pay a uniform percentage of the premium cost, at least the minimum share the law requires ([Form 8941 instructions](https://www.irs.gov/instructions/i8941)).
 
 The credit is also a sliding scale. It shrinks once you have more than 10 FTEs, and it shrinks again as average wages rise above that dollar amount ([Form 8941 instructions](https://www.irs.gov/instructions/i8941)). That is why a team of fewer than 10 with modest average wages is closest to the full credit. It is available for two consecutive tax years.
 
@@ -82,7 +78,7 @@ Here is the catch for Kentucky. The credit requires that you pay premiums throug
 
 There is no single right answer, but some patterns help:
 
-- **You want a traditional group plan** and have at least two eligible employees: ask an agent to quote small group plans.
+- **You want a traditional group plan** and have at least two eligible employees: talk with a licensed agent about small group plans.
 - **You want a fixed budget** and are comfortable with employees shopping for their own plans: a QSEHRA is built for that.
 - **You may grow past 50 employees or want different allowances by employee class:** look at an ICHRA.
 - **You are a sole owner with no employees:** group coverage generally does not apply, and individual coverage is the route.
@@ -91,7 +87,7 @@ Whatever you choose, keep health coverage separate in your mind from [workers' c
 
 ## Ready to look at your options?
 
-The Way Agency is an independent insurance agency serving [Mt. Washington](/insurance/mt-washington-ky.html) and Bullitt County, plus [Owensboro](/insurance/owensboro-ky.html) and Daviess County. We help business owners compare their options and talk through what fits. Questions about health coverage start with a consultation, because the right answer depends on your employees, your budget and your tax situation. Have questions about [group health insurance](/health/group-health.html)? The Way Agency is here to help. Reach out anytime.
+The Way Agency is an independent insurance agency serving [Mt. Washington](/insurance/mt-washington-ky.html) and Bullitt County, plus [Owensboro](/insurance/owensboro-ky.html) and Daviess County. The right answer depends on your employees, your budget and your tax situation. Have questions about [group health insurance](/health/group-health.html)? Send us a request or call, and a licensed agent will follow up.
 
 ### FAQ: Does a small business with fewer than 10 employees have to offer health insurance in Kentucky?
 
@@ -101,9 +97,9 @@ Not under the federal employer mandate, which applies to employers with an avera
 
 Not to start new coverage. The Kentucky Health Benefit Exchange says employers can no longer apply and enroll in SHOP coverage in Kentucky ([Kentucky Health Benefit Exchange](https://khbe.ky.gov/Enrollment/Pages/SHOP.aspx)). It points small businesses to Anthem directly or to a licensed agent or broker.
 
-### FAQ: What is the 2026 QSEHRA limit?
+### FAQ: Is there a limit on QSEHRA reimbursements?
 
-For taxable years beginning in 2026, a QSEHRA can reimburse up to $6,450 a year for self-only coverage and $13,100 for family coverage ([IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf)).
+Yes. The IRS sets a yearly cap, with separate limits for self-only and family coverage, and adjusts it each year. Ask your tax preparer for the current figure.
 
 ### FAQ: How many employees do you need for small group coverage in Kentucky?
 

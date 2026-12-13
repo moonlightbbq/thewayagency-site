@@ -102,13 +102,14 @@ describe('VIS-17: the mid-post CTA sits between sections', () => {
     assert.match(injectMidPostCTA(sections(4), 'personal', '', { tags: 'community, local' }), /Questions about personal insurance\?/);
   });
 
-  test('a health post keeps its words exactly (licensed health review pending) and adds no call or text link', () => {
+  test('a health post asks for a request and says a licensed agent follows up: no free offer, no comparison claim, no call or text link', () => {
     for (const [cat, rel, fmCat] of [['health', '', 'health'], ['health', '/health/group-health', ''], ['life_health', '', 'life_health']]) {
       const out = injectMidPostCTA(sections(4), cat, rel, { frontMatterCategory: fmCat });
       const label = { health: 'health insurance', life_health: 'life and health insurance', '': 'insurance' }[fmCat];
       assert.match(out, new RegExp(`Need help with ${label}\\?`), `${cat} ${rel}`);
-      assert.match(out, /Get a free quote from an independent agent\. We compare the insurance companies we represent for you\./);
-      assert.doesNotMatch(out, /tel:|sms:|Questions about/);
+      assert.match(out, /Send us your question, and a licensed agent will follow up\./);
+      assert.match(out, />Send a Request</);
+      assert.doesNotMatch(out, /tel:|sms:|Questions about|[Ff]ree|[Ww]e compare/);
     }
   });
 

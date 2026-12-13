@@ -26,9 +26,9 @@
     },
     "/health/": {
       "title": "Health Insurance | Medicare, Individual, Group & More | The Way Agency",
-      "description": "Health insurance and supplemental coverage: Medicare, Medicaid, individual and group health, family health, dental, vision, and supplemental health plans from top-rated carriers.",
+      "description": "Medicare, Medicaid, individual, family and group health, dental, vision and supplemental coverage: send us a request and a licensed agent will follow up.",
       "schema_types": ["Service", "ItemList", "BreadcrumbList"],
-      "last_reviewed": "2026-05"
+      "last_reviewed": "2026-12"
     },
     "/about/": {
       "title": "About The Way Agency | Independent Insurance in Kentucky",

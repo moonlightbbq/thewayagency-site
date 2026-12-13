@@ -88,10 +88,17 @@ describe('product pages name the coverage properly and close with their own line
       assert.equal((html.match(/class="testimonial-card"/g) || []).length, want, p.id);
     }
   });
-  test('held: health pages are unchanged by this batch (licensed health signer, PR #63)', () => {
+  test('health pages: licensed-reviewed wording, no plan comparison, no partner name, no stale figures (2026-12)', () => {
     const t = text(built('health/medicare.html'));
-    assert.match(t, /We're not just selling insurance\./);
-    assert.match(t, /Who needs medicare\?/);
+    assert.match(t, /Who needs Medicare\?/);
+    assert.match(t, /Questions about Medicare\?/);
+    assert.match(t, /a licensed agent will follow up/);
+    for (const page of ['health/index.html', 'health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html']) {
+      // The related-coverage list carries the life line's own disability summary (not health copy).
+      const p = text(built(page)).replace(/Disability Insurance - Replaces a portion of your income \(typically 50–70%\)/g, '');
+      assert.doesNotMatch(p, /not just selling insurance|find the right carriers|compare all available plans|find the right (medicare|medicaid|plan)|plan comparison|KeyLife|Key Life|[Ff]ree quote/i, page);
+      assert.doesNotMatch(p, /\$\d|\d+(\.\d+)?%/, `${page}: a dollar or percentage figure`);
+    }
   });
 });
 
@@ -169,9 +176,7 @@ describe('the second priority market has one short name and its official one (CO
   test('MUST-FAIL before: the hub mixed "Mt Washington" and "Mt. Washington"; only the held Medicare answer keeps the old form', () => {
     const t = text(built('insurance/mt-washington-ky.html'));
     const old = t.match(/\bMt Washington\b/g) || [];
-    // The one held string: the Bullitt County Medicare FAQ answer (licensed health signer, PR #63).
-    assert.ok(old.length <= 1, `${old.length} "Mt Washington" on the hub`);
-    if (old.length) assert.match(t, /We help Mt Washington and Bullitt County clients compare Medicare/);
+    assert.equal(old.length, 0, `${old.length} "Mt Washington" on the hub`);
     assert.ok((t.match(/\bMt\. Washington\b/g) || []).length > 10);
   });
   test('footers and home page use "Mt. Washington"', () => {

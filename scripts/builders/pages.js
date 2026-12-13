@@ -232,10 +232,10 @@ function balancedGridClass(n) {
 
 // A closing card for a product grid: not sure what you need? Call or text.
 // Every call link is paired with a text link (agency rule).
-function renderHelpCard(office) {
+function renderHelpCard(office, lineKey) {
   return `          <div class="card card--help">
             <h3 class="card__title">Not sure which coverage you need?</h3>
-            <p class="card__text">Call or text us. We'll ask a few questions and point you to the right coverage.</p>
+            <p class="card__text">${lineKey === 'health' ? 'Call or text us, and a licensed agent will follow up.' : 'Call or text us. We\'ll ask a few questions and point you to the right coverage.'}</p>
             <div class="card__actions">${renderContactActions(office.phone)}</div>
           </div>`;
 }
@@ -511,9 +511,9 @@ const hubConfig = {
     title: 'Health Insurance | Medicare, Individual, Group & More | The Way Agency',
     description: 'Health insurance and supplemental coverage: Medicare, Medicaid, individual and group health, family health, dental, vision, and supplemental coverage.',
     canonical: '/health/',
-    hero: { eyebrow: 'Health Insurance', title: 'Coverage built<br>around your care', subtitle: 'Medicare, Medicaid, individual and group health, dental, vision, and supplemental coverage. We help you navigate the options and choose with confidence.' },
+    hero: { eyebrow: 'Health Insurance', title: 'Coverage built<br>around your care', subtitle: 'Medicare, Medicaid, individual and group health, dental, vision, and supplemental coverage. Send us a request or call, and a licensed agent will follow up.' },
     ctaTitle: 'Get a health insurance quote',
-    ctaText: 'Tell us what you need and we\'ll walk you through your options in plain language.',
+    ctaText: 'Tell us what you need, and a licensed agent will follow up.',
     crossSell: [
       { href: '/life/', title: 'Life Insurance', text: 'Term life, whole life, annuities, disability, and final expense coverage.', label: 'Explore Life' },
       { href: '/personal/', title: 'Personal Insurance', text: 'Home, auto, umbrella, and specialty coverage for you and your family.', label: 'Explore Personal' },
@@ -564,7 +564,7 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
   } else {
     // A lone last card (13 personal products in rows of three) is closed out
     // with the call-or-text help card, so the last row reads as designed (VIS-09).
-    const helpCard = lineProducts.length % 3 === 1 ? `\n${renderHelpCard(office)}` : '';
+    const helpCard = lineProducts.length % 3 === 1 ? `\n${renderHelpCard(office, lineKey)}` : '';
     productSections = `
     <section class="section">
       <div class="container">
@@ -703,16 +703,20 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
       <p class="lead">${esc(rc.direct_answer)}</p>` : `
       <p class="lead">${esc(product.summary)}</p>`;
 
-  // Health pages keep their copy as it is: health and Medicare copy waits for
-  // the licensed health signer (PR #63). Everything below that changes wording
-  // (headings, the pull-line, the form subtext, the closer, reviews) skips them.
+  // Health pages have their own wording (licensed health review, 2026-12): no
+  // plan comparison or "find the right" claims, no partner name, and the form
+  // heading, form subtext and closer say a licensed agent follows up. Headings
+  // keep the product's own name, and health pages show the line's testimonials,
+  // not product reviews. The hero and CTA buttons stay held (health-hold.js).
   const healthHold = lineKey === 'health';
   // The product's name in running text (COPY-11): a display name with its
   // capitals kept ("RV insurance", not "rv insurance"), "insurance" added where
   // the product name leaves it off ("general liability insurance"), plural
   // where the product is plural ("surety bonds", "annuities").
   const plural = !healthHold && PLURAL_PRODUCTS.has(product.id);
-  const pname = healthHold ? esc(String(product.name).toLowerCase()) : esc(coverageName(product));
+  // Health headings: Medicare and Medicaid keep their capital; other health names read as running text.
+  const healthName = /^Medic/.test(String(product.name)) ? String(product.name) : String(product.name).toLowerCase();
+  const pname = healthHold ? esc(healthName) : esc(coverageName(product));
   const doesWord = plural ? 'do' : 'does';
 
   const whoNeedsSection = rc.who_needs_it ? `
@@ -727,7 +731,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
         ${rc.what_it_covers.map(c => `<li>${esc(c)}</li>`).join('\n        ')}
       </ul>` : '';
 
-  const notCoverHeading = healthHold ? `What ${pname} does NOT cover` : `What ${pname} ${doesWord} not cover`;
+  const notCoverHeading = healthHold ? `What ${pname} does not cover` : `What ${pname} ${doesWord} not cover`;
   const doesntCoverSection = (rc.what_it_doesnt_cover && rc.what_it_doesnt_cover.length > 0) ? `
       <h2>${notCoverHeading}</h2>
       <ul class="exclusion-list">
@@ -843,9 +847,9 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   </script>${faqSchema}`;
 
   const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey) })
-    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${healthHold ? pname : esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
+    .replace('%%FORM_HEADING%%', literal(healthHold ? `Questions about ${pname}?` : `Let's find the right ${esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
     .replace('%%FORM_SUBTEXT%%', healthHold
-      ? 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.'
+      ? 'Tell us a little about yourself, and a licensed agent will follow up.'
       : 'Tell us a little about yourself and we\'ll come back with options for your situation.');
 
   const breadcrumbs = renderBreadcrumbs([
@@ -886,8 +890,7 @@ ${renderLineProofStrip(lineKey, ctx)}
 ${breadcrumbs.html}
   ${generateCarrierMarquee(carriers, lineKey)}
     <article class="product-content">
-      ${directAnswerSection}${healthHold ? `
-      <p class="product-note">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
+      ${directAnswerSection}
       ${whoNeedsSection}${kySection}
       ${coversSection}
       ${doesntCoverSection}
@@ -907,9 +910,9 @@ ${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIn
       : generateProductReviews(testimonials, reviews, product.id, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])}
 
 ${renderCTA({
-      title: `Ready to talk about ${healthHold ? product.name.toLowerCase() : coverageName(product)}?`,
+      title: `Ready to talk about ${healthHold ? healthName : coverageName(product)}?`,
       text: healthHold
-        ? "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure."
+        ? 'Send us a request or call, and a licensed agent will follow up.'
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },

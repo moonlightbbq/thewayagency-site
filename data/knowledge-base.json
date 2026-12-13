@@ -1163,7 +1163,7 @@
     {
       "id": "medicare-how-works",
       "question": "How does Medicare work?",
-      "answer": "Medicare is federal health insurance for people 65 and older or with qualifying disabilities. Original Medicare has two parts: Part A covers hospital stays, Part B covers doctor visits and outpatient care. Most people also need additional coverage for gaps, which can come from a Medicare Supplement (Medigap) plan or a Medicare Advantage (Part C) plan. Part D covers prescription drugs. Enrollment timing matters  -  missing your initial enrollment period can mean permanent premium penalties.",
+      "answer": "Medicare is federal health insurance for people 65 and older or with qualifying disabilities. Original Medicare has two parts: Part A covers hospital stays, Part B covers doctor visits and outpatient care. Many people add a Medicare Supplement (Medigap) plan to help with costs Original Medicare does not pay, or choose a Medicare Advantage (Part C) plan instead. Part D covers prescription drugs. Signing up late can add a penalty to your premium. Medicare.gov explains your enrollment dates.",
       "category": "health",
       "product": "medicare",
       "tags": [
@@ -1173,12 +1173,12 @@
         "supplement"
       ],
       "source_page": "/health/medicare.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicare-supplement-vs-advantage",
       "question": "What is the difference between Medicare Supplement and Medicare Advantage?",
-      "answer": "Medicare Supplement (Medigap) plans fill the gaps in Original Medicare  -  you keep Parts A and B and the supplement covers copays, coinsurance, and deductibles. Medicare Advantage (Part C) replaces Original Medicare with a private plan that often includes drug coverage, dental, and vision. Supplement plans offer more provider freedom but cost more monthly. Advantage plans have lower premiums but use provider networks.",
+      "answer": "Medicare Supplement (Medigap) plans work alongside Original Medicare. You keep Parts A and B, and the supplement helps pay copays, coinsurance, and deductibles. Medicare Advantage (Part C) is a private plan you can choose instead of Original Medicare. Many include drug coverage, and coverage for dental, vision and hearing varies by plan. Supplement plans offer more freedom to choose providers. Advantage plans usually use provider networks. Premiums and out-of-pocket costs vary by plan.",
       "category": "health",
       "product": "medicare",
       "related_products": [
@@ -1191,12 +1191,12 @@
         "comparison"
       ],
       "source_page": "/health/medicare.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicare-enrollment-periods",
       "question": "When can I enroll in Medicare?",
-      "answer": "Your Initial Enrollment Period is a 7-month window starting 3 months before the month you turn 65 and ending 3 months after. Annual Enrollment (October 15-December 7) lets you change Medicare Advantage or Part D plans. Open Enrollment (January 1-March 31) lets you switch from Advantage back to Original Medicare. Missing your initial window can result in a 10% Part B premium penalty for each year you delayed.",
+      "answer": "Your Initial Enrollment Period is a 7-month window starting 3 months before the month you turn 65 and ending 3 months after. The Annual Enrollment Period (October 15-December 7) lets you change Medicare Advantage or Part D plans. The Medicare Advantage Open Enrollment Period (January 1-March 31) lets you switch from Medicare Advantage back to Original Medicare or to another Medicare Advantage plan (one change). Signing up for Part B after your initial window can add a late enrollment penalty to your premium, unless you had group coverage from current employment. Medicare.gov and Social Security explain when it applies.",
       "category": "health",
       "product": "medicare",
       "related_products": [],
@@ -1207,12 +1207,12 @@
         "timeline"
       ],
       "source_page": "/health/medicare.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicare-part-d",
       "question": "Do I need Medicare Part D prescription drug coverage?",
-      "answer": "If you do not have creditable drug coverage from another source (like an employer plan), you should enroll in Part D when first eligible. Late enrollment results in a permanent penalty of 1% per month for each month you delayed. Part D plans range from $10-$80 per month depending on the formulary. Even if you take few medications now, the late enrollment penalty makes delaying a costly gamble.",
+      "answer": "Part D covers prescription drugs. If you do not have creditable drug coverage from another source (like an employer plan) when you are first eligible, joining a Part D plan later can add a late enrollment penalty to your premium for as long as you have Part D. Premiums and the drugs each plan covers vary by plan. Medicare.gov has the current figures.",
       "category": "health",
       "product": "medicare",
       "related_products": [],
@@ -1223,12 +1223,12 @@
         "penalty"
       ],
       "source_page": "/health/medicare.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicare-cost",
       "question": "How much does Medicare cost?",
-      "answer": "Most people pay $0 for Part A (hospital). Part B costs $185/month in 2026 for most enrollees, with higher-income individuals paying more. Medicare Supplement plans range from $80-$300/month depending on the plan letter and your age. Medicare Advantage plans can have $0 premiums with copays at point of service. Part D drug plans range from $10-$80/month. We help compare total out-of-pocket costs across all options.",
+      "answer": "Costs depend on which parts and plans you have. Most people do not pay a premium for Part A. Part B has a monthly premium and a yearly deductible that change each year, and people with higher incomes pay more. Medigap, Medicare Advantage and Part D premiums vary by plan. Medicare.gov, 1-800-MEDICARE and Social Security publish the current amounts. Questions about Medicare? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "medicare",
       "related_products": [
@@ -1240,12 +1240,12 @@
         "supplement-cost"
       ],
       "source_page": "/health/medicare.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicaid-eligibility",
       "question": "Who qualifies for Medicaid?",
-      "answer": "In states that expanded Medicaid under the ACA, adults aged 19-64 with household income up to 138% of the federal poverty level generally qualify. Children, pregnant women, elderly, and disabled individuals have different income thresholds that are generally more generous. Eligibility rules vary by state. You can apply through your state's health insurance marketplace or at your local social services office.",
+      "answer": "In states that expanded Medicaid under the ACA, adults aged 19-64 with lower household incomes generally qualify. Children, pregnant women, older adults, and people with disabilities have their own eligibility rules. Income limits and other rules vary by state and change over time. You can apply through your state's health insurance marketplace (kynect in Kentucky) or at your local social services office.",
       "category": "health",
       "product": "medicaid",
       "related_products": [
@@ -1257,12 +1257,12 @@
         "marketplace"
       ],
       "source_page": "/health/medicaid.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "medicaid-vs-medicare",
       "question": "What is the difference between Medicare and Medicaid?",
-      "answer": "Medicare is federal health insurance based on age (65+) or disability, regardless of income. Medicaid is a state-federal program based on income  -  it covers low-income individuals and families. Some people qualify for both (dual eligible) and receive coverage from both programs. Medicare is administered federally; Medicaid programs are administered at the state level, often through managed care organizations.",
+      "answer": "Medicare is federal health insurance based on age (65+) or disability, regardless of income. Medicaid is a state-federal program based on income. It covers low-income individuals and families. Some people qualify for both (dual eligible) and receive coverage from both programs. Medicare is administered federally; Medicaid programs are administered at the state level, often through managed care organizations.",
       "category": "health",
       "product": "medicaid",
       "related_products": [
@@ -1274,7 +1274,7 @@
         "eligibility"
       ],
       "source_page": "/health/medicaid.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "supplemental-what-is",
@@ -1298,7 +1298,7 @@
     {
       "id": "supplemental-high-deductible",
       "question": "Should I get supplemental insurance if I have a high-deductible health plan?",
-      "answer": "Supplemental insurance pairs well with high-deductible health plans (HDHPs). If your deductible is $3,000-$7,000, a single ER visit or hospital stay means significant out-of-pocket costs. An accident or hospital indemnity plan costing $25-$75/month can pay cash benefits that offset your deductible. Combined with an HSA, this strategy gives you tax-advantaged savings plus protection against surprise medical costs.",
+      "answer": "Some people pair a high-deductible health plan (HDHP) with an accident or hospital indemnity plan. These plans pay cash benefits when a covered event occurs, and you can put that money toward your deductible or other costs. Deductibles and supplemental plan prices vary by plan. An HSA can also help you set aside tax-advantaged money for medical costs.",
       "category": "health",
       "product": "supplemental-health",
       "related_products": [
@@ -1311,12 +1311,12 @@
         "deductible-offset"
       ],
       "source_page": "/health/supplemental-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "group-health-small-business",
       "question": "Can my small business afford group health insurance?",
-      "answer": "Group health insurance is available for businesses with as few as 2 employees. Small businesses (under 50 employees) are not required by law to offer health insurance, but it is a powerful recruiting and retention tool. Average small group premiums run $500-$700 per employee per month. Tax credits may be available for businesses with fewer than 25 employees and average wages under $56,000.",
+      "answer": "Group health insurance is available for businesses with as few as 2 employees. Small businesses (under 50 employees) are not required by law to offer health insurance, but many offer it to help hire and keep employees. Premiums depend on the group and the plan. Tax credits may be available for some small employers, and HealthCare.gov explains who qualifies.",
       "category": "health",
       "product": "group-health",
       "related_products": [
@@ -1329,12 +1329,12 @@
         "employees"
       ],
       "source_page": "/health/group-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "group-health-employer-contribution",
       "question": "How much do employers typically contribute to group health insurance?",
-      "answer": "Employers offering group health insurance typically pay 50-80% of the employee-only premium. The minimum contribution required by most carriers is 50% of the employee premium. Many employers pay 100% of the employee premium and a percentage of dependent coverage. The employer contribution is tax-deductible as a business expense, and the employee's share is paid with pre-tax dollars through a Section 125 plan.",
+      "answer": "The amount varies. Carriers set a minimum share of the employee-only premium that the employer must pay, and many employers pay more, sometimes including part of dependent coverage. The employer contribution is tax-deductible as a business expense, and the employee's share is paid with pre-tax dollars through a Section 125 plan.",
       "category": "health",
       "product": "group-health",
       "related_products": [],
@@ -1344,12 +1344,12 @@
         "tax-deduction"
       ],
       "source_page": "/health/group-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "group-health-participation",
       "question": "What are group health insurance participation requirements?",
-      "answer": "Most carriers require at least 75% of eligible employees to participate in the group health plan. Employees who have coverage through a spouse's plan, Medicare, Medicaid, or military coverage (TRICARE) are typically waived from the participation requirement. If you cannot meet participation minimums, some carriers offer alternative programs. We help structure plans to meet these thresholds.",
+      "answer": "Most carriers require a minimum share of eligible employees to enroll in the group health plan. Employees who have coverage through a spouse's plan, Medicare, Medicaid, or military coverage (TRICARE) are typically waived from the participation requirement. If you cannot meet participation minimums, some carriers offer alternative programs. Questions about group health? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "group-health",
       "related_products": [],
@@ -1359,12 +1359,12 @@
         "enrollment-requirements"
       ],
       "source_page": "/health/group-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "individual-health-marketplace",
       "question": "How do I get health insurance through the marketplace?",
-      "answer": "Each state has a health insurance marketplace (either state-run or through healthcare.gov). Open enrollment typically runs November through mid-January. You can apply, compare plans, and check subsidy eligibility online. Subsidies are available for individuals earning up to 400% of the federal poverty level. Special enrollment periods are available after qualifying life events like losing employer coverage, marriage, or having a baby.",
+      "answer": "Each state has a health insurance marketplace, either state-run or through HealthCare.gov. In Kentucky, the marketplace is kynect. Open enrollment runs once a year, and the current dates are published by kynect and HealthCare.gov. You can apply, compare plans, and check subsidy eligibility online. Special enrollment periods are available after qualifying life events like losing employer coverage, marriage, or having a baby.",
       "category": "health",
       "product": "individual-health",
       "related_products": [
@@ -1376,12 +1376,12 @@
         "subsidies"
       ],
       "source_page": "/health/individual-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "individual-health-cost",
       "question": "How much does individual health insurance cost?",
-      "answer": "Before subsidies, individual health plans range from $300 to $700 per month depending on age, plan tier (Bronze, Silver, Gold, Platinum), and tobacco use. Many people qualify for premium tax credits that significantly reduce the monthly cost  -  some pay as little as $0-$50 per month. Income-based cost-sharing reductions on Silver plans can also lower deductibles and copays substantially.",
+      "answer": "Premiums depend on age, plan tier (Bronze, Silver, Gold, Platinum), and tobacco use. Many people qualify for income-based premium tax credits that lower the monthly cost. Income-based cost-sharing reductions on Silver plans can also lower deductibles and copays. Prices and savings change every year, and the current figures are published by kynect and HealthCare.gov.",
       "category": "health",
       "product": "individual-health",
       "related_products": [
@@ -1394,7 +1394,7 @@
         "plan-tiers"
       ],
       "source_page": "/health/individual-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "individual-health-outside-enrollment",
@@ -1414,7 +1414,7 @@
     {
       "id": "family-health-chip",
       "question": "What is CHIP and does my child qualify?",
-      "answer": "The Children's Health Insurance Program (CHIP) provides low-cost or free health coverage for children up to age 19 in families that earn too much for Medicaid but cannot afford private insurance. Income limits vary by state and family size  -  generally up to 200% or more of the federal poverty level. CHIP covers doctor visits, prescriptions, dental, vision, hospital care, and mental health services with minimal copays.",
+      "answer": "The Children's Health Insurance Program (CHIP) provides low-cost or no-cost health coverage for children up to age 19 in families that earn too much for Medicaid but cannot afford private insurance. Income limits vary by state and family size and change over time. In Kentucky, kynect has the current limits. CHIP covers doctor visits, prescriptions, dental, vision, hospital care, and mental health services.",
       "category": "health",
       "product": "family-health",
       "related_products": [
@@ -1427,12 +1427,12 @@
         "income-limits"
       ],
       "source_page": "/health/family-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "family-health-options",
       "question": "What are my options for covering my whole family with health insurance?",
-      "answer": "Families can get coverage through an employer plan (often the most cost-effective), the health insurance marketplace with potential subsidies, or directly from a carrier. Employer plans usually offer dependent coverage for spouse and children. On the marketplace, family subsidies are based on total household income. If parents qualify for different options, each family member can be on the best available plan for them.",
+      "answer": "Families can get coverage through an employer plan, the health insurance marketplace with potential subsidies, or directly from a carrier. Employer plans usually offer dependent coverage for spouse and children. On the marketplace, family subsidies are based on total household income. If parents qualify for different options, family members may be on different plans.",
       "category": "health",
       "product": "family-health",
       "related_products": [
@@ -1445,12 +1445,12 @@
         "options"
       ],
       "source_page": "/health/family-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "dental-vision-standalone",
       "question": "Do I need separate dental and vision insurance?",
-      "answer": "Most health insurance plans do not include adult dental or vision coverage, or include only minimal benefits. Standalone dental plans typically cost $25-$60 per month and cover two cleanings per year, X-rays, and a portion of major work like crowns and root canals. Vision plans cost $10-$25 per month and cover an annual exam plus an allowance for glasses or contacts. Both are worth it if you use the benefits regularly.",
+      "answer": "Most health insurance plans do not include adult dental or vision coverage, or include only minimal benefits. Standalone dental plans usually cover cleanings, X-rays, and part of the cost of major work like crowns and root canals. Vision plans usually cover an eye exam and part of the cost of glasses or contacts. Benefits and prices vary by plan.",
       "category": "health",
       "product": "dental-vision",
       "related_products": [
@@ -1464,12 +1464,12 @@
         "cost"
       ],
       "source_page": "/health/dental-vision.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "dental-vision-medicare",
       "question": "Does Medicare cover dental and vision?",
-      "answer": "Original Medicare (Parts A and B) does not cover routine dental care, eye exams, or glasses. Some Medicare Advantage plans include dental, vision, and hearing benefits as part of their package. If you are on Original Medicare with a Supplement plan, you need separate standalone dental and vision policies. We help Medicare clients find affordable dental and vision plans to fill this common gap.",
+      "answer": "Original Medicare (Parts A and B) does not cover routine dental care, eye exams, or glasses. Some Medicare Advantage plans include dental, vision, and hearing coverage, and what they cover varies by plan. Medicare Supplement plans do not add dental or vision, so people with Original Medicare and a Supplement plan would need a separate policy for that coverage. Questions about dental or vision coverage with Medicare? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "dental-vision",
       "related_products": [
@@ -1482,7 +1482,7 @@
         "gap"
       ],
       "source_page": "/health/dental-vision.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "term-vs-whole-life",
@@ -1759,7 +1759,7 @@
     {
       "id": "carrier-options",
       "question": "What insurance carriers does The Way Agency work with?",
-      "answer": "We represent dozens of insurance carriers across personal, commercial, and life and health lines. This includes both large national carriers and regional companies that specialize in Kentucky, Indiana, Ohio, and Tennessee. Because carrier appointments change and expand, contact us for the current list. The benefit of this approach is that we can move your coverage between carriers at renewal if a better option becomes available.",
+      "answer": "We represent dozens of insurance carriers across personal, commercial, and life lines. This includes both large national carriers and regional companies that specialize in Kentucky, Indiana, Ohio, and Tennessee. Because carrier appointments change and expand, contact us for the current list. The benefit of this approach is that we can move your coverage between carriers at renewal if a better option becomes available.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2196,7 +2196,7 @@
     {
       "id": "medicaid-expansion",
       "question": "What is Medicaid expansion?",
-      "answer": "Many states expanded Medicaid under the Affordable Care Act, covering adults with household incomes up to 138% of the federal poverty level. You can check your eligibility through your state's health insurance marketplace. Eligibility is based on income, household size, and residency — not assets. We can help you determine whether you qualify and connect you with the right resources.",
+      "answer": "Many states expanded Medicaid under the Affordable Care Act to cover more adults with lower household incomes. Eligibility is based mainly on income, household size, and residency, and the rules change over time. You can check your eligibility through your state's health insurance marketplace (kynect in Kentucky). Questions about Medicaid? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "medicaid",
       "tags": [
@@ -2205,7 +2205,7 @@
         "marketplace"
       ],
       "source_page": "/health/medicaid.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "supplemental-health-what",
@@ -2225,7 +2225,7 @@
     {
       "id": "supplemental-health-with-medicare",
       "question": "Can I get supplemental insurance with Medicare?",
-      "answer": "Yes. Medicare Supplement (Medigap) plans cover costs that Original Medicare does not, like copays, coinsurance, and deductibles. Medigap is different from Medicare Advantage — you can have Medigap with Original Medicare but not with a Medicare Advantage plan. We can help you compare Medigap plans to find the right balance of coverage and cost.",
+      "answer": "Yes. Medicare Supplement (Medigap) plans help pay costs that Original Medicare does not, like copays, coinsurance, and deductibles. Medigap is different from Medicare Advantage. You can have Medigap with Original Medicare but not with a Medicare Advantage plan. Questions about Medigap? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "supplemental-health",
       "tags": [
@@ -2234,12 +2234,12 @@
         "medigap"
       ],
       "source_page": "/health/supplemental-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "family-health-aca",
       "question": "Can I get health insurance for my family through the ACA marketplace?",
-      "answer": "Yes. Each state has a health insurance marketplace (either state-run or through healthcare.gov). During open enrollment (typically November 1 to January 15), you can compare plans and check if you qualify for premium subsidies based on household income. Special enrollment periods are available if you have a qualifying life event like marriage, birth of a child, or job loss.",
+      "answer": "Yes. Each state has a health insurance marketplace, either state-run or through HealthCare.gov. In Kentucky, the marketplace is kynect. During open enrollment, you can compare plans and check if you qualify for premium subsidies based on household income. The current open enrollment dates are published by kynect and HealthCare.gov. Special enrollment periods are available if you have a qualifying life event like marriage, birth of a child, or job loss.",
       "category": "health",
       "product": "family-health",
       "tags": [
@@ -2248,12 +2248,12 @@
         "marketplace"
       ],
       "source_page": "/health/family-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "family-health-cobra",
       "question": "What is COBRA and how long does it last?",
-      "answer": "COBRA lets you continue your employer's group health plan after leaving a job, but you pay the full premium plus a 2% administrative fee. COBRA lasts 18 months for most qualifying events (36 months for some). It is expensive but provides continuity while you find new coverage through the marketplace, a new employer, or an individual plan.",
+      "answer": "COBRA lets you continue your employer's group health plan after leaving a job. You pay the full premium, and the plan may add an administrative fee. COBRA lasts 18 months for most qualifying events (36 months for some). It keeps your coverage in place while you find new coverage through the marketplace, a new employer, or an individual plan.",
       "category": "health",
       "product": "family-health",
       "tags": [
@@ -2263,12 +2263,12 @@
         "continuation"
       ],
       "source_page": "/health/family-health.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "dental-vision-standalone",
       "question": "Do I need standalone dental and vision insurance?",
-      "answer": "If your employer does not offer dental and vision benefits, or if you are self-employed or retired, standalone dental and vision plans are available and affordable. Dental plans typically run $25-50/month per person and cover preventive care, basic procedures, and major work. Vision plans are usually $10-20/month and cover annual exams and eyewear.",
+      "answer": "If your employer does not offer dental and vision benefits, or if you are self-employed or retired, standalone dental and vision plans are available. Dental plans usually cover preventive care, basic procedures, and part of the cost of major work. Vision plans usually cover eye exams and eyewear. Benefits and prices vary by plan.",
       "category": "health",
       "product": "dental-vision",
       "tags": [
@@ -2278,12 +2278,12 @@
         "cost"
       ],
       "source_page": "/health/dental-vision.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "dental-vision-medicare",
       "question": "Does Medicare cover dental and vision?",
-      "answer": "Original Medicare (Parts A and B) does not cover routine dental or vision care. Some Medicare Advantage plans include dental and vision benefits, but coverage varies widely. If you have Original Medicare, you will need a separate dental and vision plan. We can help you compare options that work with your existing Medicare coverage.",
+      "answer": "Original Medicare (Parts A and B) does not cover routine dental or vision care. Some Medicare Advantage plans include dental and vision benefits, and coverage varies by plan. If you have Original Medicare, dental and vision coverage would come from a separate plan. Questions about dental or vision coverage with Medicare? Send us a request or call, and a licensed agent will follow up.",
       "category": "health",
       "product": "dental-vision",
       "tags": [
@@ -2292,7 +2292,7 @@
         "medicare"
       ],
       "source_page": "/health/dental-vision.html",
-      "last_reviewed": "2026-03"
+      "last_reviewed": "2026-12"
     },
     {
       "id": "annuities-types",
