@@ -37,7 +37,7 @@ The IRS considers insurance premiums a deductible business expense when the cove
 
 ## What about self-employed health insurance?
 
-If you are self-employed (sole proprietor, partner, LLC member, or more-than-2% S corporation shareholders), you may be able to deduct health insurance premiums for yourself, your spouse, and your dependents. This is the self-employed health insurance deduction, and it works differently from other business insurance deductions:
+If you are self-employed (sole proprietor, partner, LLC member, or S-corp shareholder owning more than 2 percent), you may be able to deduct health insurance premiums for yourself, your spouse, and your dependents. This is the self-employed health insurance deduction, and it works differently from other business insurance deductions:
 
 - It is taken as an adjustment to income on your personal tax return (Form 1040), not as a business expense on Schedule C.
 - It reduces your adjusted gross income, which can lower your overall tax burden.
