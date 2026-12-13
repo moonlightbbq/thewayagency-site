@@ -12,8 +12,7 @@
  *   mt-washington = Bullitt County, KY
  *   ky-other      = any other Kentucky page
  *   in, tn, oh    = Indiana, Tennessee, Ohio pages (the agency serves all four
- *                   states; SAGE's LEAD_MARKETS has no 'oh' yet, so SAGE files
- *                   an Ohio market as 'none' until it adds it)
+ *                   states; SAGE's LEAD_MARKETS keeps 'oh' (SAGE #2078))
  *   none          = everything else
  *
  * Pure and dependency-free apart from the site's own data files.
