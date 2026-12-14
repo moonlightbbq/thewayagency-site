@@ -84,6 +84,15 @@ describe('/contact: the confirmation shows after a successful send', () => {
     });
   }
 
+  test('the confirmation is masked from session recordings and its heading reads the thanks line', () => {
+    const dom = new JSDOM(read('src/pages/contact.html'));
+    const d = dom.window.document;
+    // It carries the visitor's first name and SAGE reference (TRUST-12, as /intake/ masks its own).
+    assert.equal(d.getElementById('contact-success').getAttribute('data-clarity-mask'), 'True');
+    assert.equal(d.getElementById('contact-success-heading').getAttribute('aria-describedby'), 'contact-success-msg');
+    dom.window.close();
+  });
+
   test('the error box stays inside the form, so a refused send still shows it next to the fields', () => {
     const dom = new JSDOM(read('src/pages/contact.html'));
     const d = dom.window.document;
