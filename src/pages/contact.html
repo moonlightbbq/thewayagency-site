@@ -238,16 +238,18 @@
               <!-- interaction-only: takes no space unless Cloudflare asks this visitor to click (UX-15). -->
               <div id="turnstile-container" style="display:flex;justify-content:center;"></div>
               <div id="contact-error" style="display:none;color:var(--error);font-size:var(--text-sm);font-weight:500;margin-bottom:12px" role="alert" aria-live="polite"></div>
-              <div id="contact-success" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
-                <div style="font-size:28px;margin-bottom:8px">&#10003;</div>
-                <h3 style="color:#166534;margin-bottom:4px">Message Sent!</h3>
-                <p style="color:#166534" id="contact-success-msg">We'll get back to you soon.</p>
-              </div>
               <button type="submit" id="contact-submit-btn" class="btn btn--primary btn--lg" style="width:100%;">Send Message</button>
               <p class="form-privacy">
                 Your information is safe with us. We never sell your data. <a href="/privacy">Privacy Policy</a>
               </p>
             </form>
+            <!-- Outside the form on purpose: a successful send hides the form, and
+                 the confirmation used to sit inside it, so visitors saw a blank area. -->
+            <div id="contact-success" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
+              <div style="font-size:28px;margin-bottom:8px" aria-hidden="true">&#10003;</div>
+              <h3 id="contact-success-heading" tabindex="-1" style="color:#166534;margin-bottom:4px">Message Sent!</h3>
+              <p style="color:#166534" id="contact-success-msg">We'll get back to you soon.</p>
+            </div>
             <noscript>
               <div style="padding:var(--space-lg);background:var(--linen);border-radius:var(--border-radius);margin-top:var(--space-lg);text-align:center;">
                 <p style="font-weight:600;margin-bottom:8px;">Contact us directly:</p>
@@ -473,12 +475,19 @@
           if (window.fbq) fbq('track', 'Contact', { content_name: 'contact_form' });
           if (window.TWA) TWA.pushEnhancedConversion({ email: email, phone: phone, firstName: fname, lastName: lname });
         } catch(e) {}
-        form.style.display = 'none';
-        successEl.style.display = 'block';
         var successMsg = subject === 'callback'
           ? 'Thanks, ' + fname + (cbTime === 'text' ? '! We\'ll text you back soon.' : '! We\'ll call you back soon.')
           : 'Thanks, ' + fname + '! We\'ll get back to you within one business day.';
         document.getElementById('contact-success-msg').textContent = successMsg + (d.reference ? ' Ref: #' + d.reference : '');
+        // #contact-success sits after the form, so hiding the form leaves it showing.
+        form.style.display = 'none';
+        successEl.style.display = 'block';
+        // Move focus to the confirmation (the focused button just vanished) and bring it into view.
+        try {
+          var successHeading = document.getElementById('contact-success-heading');
+          if (successHeading) successHeading.focus({ preventScroll: true });
+          if (successEl.scrollIntoView) successEl.scrollIntoView({ block: 'center' });
+        } catch (e) {}
       } else {
         showErr(d.error || 'Submission failed. Please try again.');
         pushSubmitError(subject, 'http_4xx');
