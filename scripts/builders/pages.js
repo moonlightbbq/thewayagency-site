@@ -16,7 +16,7 @@ const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, re
 const { renderHubTeam, renderHubCarriers, renderRatingLine, HUB_RATING_LINE_APPROVED } = require('./hub-proof');
 // Kentucky facts with their primary sources: the product pages' "If you live in
 // Kentucky" block (COPY-13, BEN-14) and the hubs' answer-first opening (AEO-08).
-const { renderProductBlock, renderHubAnswer, load: loadKyFacts, longDate } = require('../lib/ky-facts');
+const { renderProductBlock, renderHubAnswer, load: loadKyFacts } = require('../lib/ky-facts');
 // build.js passes data/ky-facts.json as ctx.kyFacts; a caller that builds one
 // page without it (tests, tools) gets the committed file.
 let _kyFactsDefault = null;
@@ -236,7 +236,7 @@ function balancedGridClass(n) {
 function renderHelpCard(office, lineKey) {
   return `          <div class="card card--help">
             <h3 class="card__title">Not sure which coverage you need?</h3>
-            <p class="card__text">${lineKey === 'health' ? 'Call or text us, and a licensed agent will follow up.' : 'Call or text us. We\'ll ask a few questions and point you to the right coverage.'}</p>
+            <p class="card__text">${lineKey === 'health' ? 'Call or text us, and someone from our agency will follow up.' : 'Call or text us. We\'ll ask a few questions and point you to the right coverage.'}</p>
             <div class="card__actions">${renderContactActions(office.phone)}</div>
           </div>`;
 }
@@ -512,9 +512,9 @@ const hubConfig = {
     title: 'Health Insurance | Medicare, Individual, Group & More | The Way Agency',
     description: 'Health insurance and supplemental coverage: Medicare, Medicaid, individual and group health, family health, dental, vision, and supplemental coverage.',
     canonical: '/health/',
-    hero: { eyebrow: 'Health Insurance', title: 'Coverage built<br>around your care', subtitle: 'Medicare, Medicaid, individual and group health, dental, vision, and supplemental coverage. Send us a request or call, and a licensed agent will follow up.' },
+    hero: { eyebrow: 'Health Insurance', title: 'Coverage built<br>around your care', subtitle: 'Medicare, Medicaid, individual and group health, dental, vision, and supplemental coverage. Send us a request or call, and someone from our agency will follow up.' },
     ctaTitle: 'Get a health insurance quote',
-    ctaText: 'Tell us what you need, and a licensed agent will follow up.',
+    ctaText: 'Tell us what you need, and someone from our agency will follow up.',
     crossSell: [
       { href: '/life/', title: 'Life Insurance', text: 'Term life, whole life, annuities, disability, and final expense coverage.', label: 'Explore Life' },
       { href: '/personal/', title: 'Personal Insurance', text: 'Home, auto, umbrella, and specialty coverage for you and your family.', label: 'Explore Personal' },
@@ -706,7 +706,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
 
   // Health pages have their own wording (licensed health review, 2026-12): no
   // plan comparison or "find the right" claims, no partner name, and the form
-  // heading, form subtext and closer say a licensed agent follows up. Headings
+  // heading, form subtext and closer say someone from our agency follows up. Headings
   // keep the product's own name, and health pages show the line's testimonials,
   // not product reviews. The hero and CTA buttons stay held (health-hold.js).
   const healthHold = lineKey === 'health';
@@ -775,20 +775,19 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
         </div>`).join('')}
       </section>` : '';
 
-  // Health pages: the official sources their facts were checked against
-  // (data/content-health.json sources, sources_checked_on; tests/site-review-copy.test.js
-  // keeps every source on an official host).
-  const healthSources = Array.isArray(rc.sources) ? rc.sources : [];
-  const sourcesSection = healthSources.length ? `
-      <section class="health-sources" aria-labelledby="health-sources-title">
-        <h2 id="health-sources-title">Sources</h2>
-        <ul class="health-sources__list">
-          ${healthSources.map((src, i) => `<li><a href="${safeUrl(src.url, `content-health.json ${product.id} sources[${i}]`)}">${esc(src.cite)}</a></li>`).join('\n          ')}
-        </ul>${/^\d{4}-\d{2}-\d{2}$/.test(String(rc.sources_checked_on || '')) ? `
-        <p class="health-sources__checked">Sources checked <time datetime="${esc(rc.sources_checked_on)}">${esc(longDate(rc.sources_checked_on))}</time>. Rules change, so check the source or ask a licensed agent before you act.</p>` : ''}
-      </section>` : '';
+  // Health pages are a request funnel, not a knowledge base (owner 2026-12-14:
+  // "we dont want to maintain a knowledgebase that might have errors"): a one-line
+  // description, how a request works, the form. No FAQs, coverage lists, costs or
+  // sources; health leads come to the agency, which follows up and hands off to a licensed health agent.
+  const healthHowItWorks = healthHold ? `
+      <h2>How it works</h2>
+      <ol class="health-steps">
+        <li>Send us a request or call, and tell us a little about what you need.</li>
+        <li>Someone from our agency follows up to learn about your situation.</li>
+        <li>A licensed health agent works with you from there.</li>
+      </ol>` : '';
 
-  const faqSchema = displayFaqs.length > 0 ? `
+  const faqSchema = !healthHold && displayFaqs.length > 0 ? `
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -863,7 +862,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey), label: product.id === 'medicare' ? 'Send My Request' : '' })
     .replace('%%FORM_HEADING%%', literal(healthHold ? `Questions about ${pname}?` : `Let's find the right ${esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
     .replace('%%FORM_SUBTEXT%%', healthHold
-      ? 'Tell us a little about yourself, and a licensed agent will follow up.'
+      ? 'Tell us a little about yourself, and someone from our agency will follow up.'
       : 'Tell us a little about yourself and we\'ll come back with options for your situation.');
 
   const breadcrumbs = renderBreadcrumbs([
@@ -903,19 +902,25 @@ ${renderHero({
 ${renderLineProofStrip(lineKey, ctx)}
 ${breadcrumbs.html}
   ${generateCarrierMarquee(carriers, lineKey)}
-    <article class="product-content">
+    <article class="product-content">${healthHold ? `
+      ${directAnswerSection}
+      ${healthHowItWorks}
+      <!-- Inline Quote Form -->
+${formHtml}
+
+      ${relatedSection}
+${renderLocalHelp()}` : `
       ${directAnswerSection}
       ${whoNeedsSection}${kySection}
       ${coversSection}
       ${doesntCoverSection}
       ${costSection}
       ${faqSection}
-      ${sourcesSection}
       <!-- Inline Quote Form -->
 ${formHtml}
 
       ${relatedSection}
-${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIndustries(product.id, ctx)}
+${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIndustries(product.id, ctx)}`}
     </article>
 
     ${crossSellSection}
@@ -927,7 +932,7 @@ ${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIn
 ${renderCTA({
       title: `Ready to talk about ${healthHold ? healthName : coverageName(product)}?`,
       text: healthHold
-        ? 'Send us a request or call, and a licensed agent will follow up.'
+        ? 'Send us a request or call, and someone from our agency will follow up.'
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: product.id === 'medicare' ? quoteCtaLabel('Medicare') : 'Get a Quote', className: 'btn btn--primary btn--lg' },

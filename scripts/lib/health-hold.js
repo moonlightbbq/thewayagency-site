@@ -2,7 +2,7 @@
 /**
  * Health and Medicare pages keep their own calls to action, apart from the
  * site's one CTA system. Their wording was rewritten for the licensed health
- * review (2026-12: a request, a licensed agent follows up, no "free" offer, no
+ * review (2026-12: a request, someone from our agency follows up, no "free" offer, no
  * plan comparison, no partner name); the structure below stays held.
  *
  * What is held (the site-review 'chrome' batch, VIS-15 / UX-01 / BEN-08):

@@ -171,39 +171,6 @@
       "status": "published"
     },
     {
-      "slug": "medicare-enrollment-guide-louisville-2026",
-      "title": "Medicare Enrollment in Kentucky",
-      "description": "Deadlines, enrollment periods, Parts A through D, late penalties, and how kynect can help.",
-      "publish_date": "2025-10-15",
-      "pillar": "seasonal",
-      "topic_type": "guide",
-      "search_intent": "informational",
-      "funnel_stage": "middle",
-      "primary_keyword": "medicare enrollment kentucky",
-      "secondary_keywords": [
-        "medicare open enrollment KY",
-        "kynect medicare",
-        "medicare parts explained"
-      ],
-      "target_product_page": "/health/medicare.html",
-      "target_location_pages": [],
-      "secondary_internal_links": [
-        "/health/individual-health.html"
-      ],
-      "related_cluster": "health-coverage",
-      "conversion_goal": "consultation",
-      "evergreen_or_seasonal": "seasonal",
-      "seasonality_window": "medicare-enrollment",
-      "refresh_cycle": "annual",
-      "page_role": "supporting",
-      "is_link_target": true,
-      "receives_future_links": true,
-      "source": "html",
-      "author": "Sheilia Royal",
-      "author_slug": "sheilia-royal",
-      "status": "published"
-    },
-    {
       "slug": "landlord-insurance",
       "title": "Landlord Insurance Made Simple",
       "description": "What landlord insurance covers, how it differs from homeowners insurance, and when you need it.",
@@ -592,24 +559,6 @@
       "publish_date": "2026-03-27",
       "status": "published",
       "source": "markdown",
-      "primary_keyword": null,
-      "secondary_keywords": [],
-      "target_product_page": null,
-      "target_location_pages": [],
-      "secondary_internal_links": [],
-      "related_cluster": null,
-      "seasonality_window": null,
-      "evergreen_or_seasonal": "evergreen",
-      "refresh_cycle": "annual",
-      "notes": "Backfilled 2026-08-05: published but absent from the calendar, so invisible to the queue scheduler's cannibalization and coverage scoring. Metadata read from the file; primary_keyword left null rather than guessed."
-    },
-    {
-      "slug": "medicare-enrollment-guide",
-      "title": "Medicare Enrollment in Kentucky: Deadlines, Periods & What to Know",
-      "description": "Learn when to enroll in Medicare in Kentucky, what Parts A, B, C, and D cover, how to avoid late enrollment penalties, and how kynect can help.",
-      "publish_date": "2025-10-01",
-      "status": "published",
-      "source": "html",
       "primary_keyword": null,
       "secondary_keywords": [],
       "target_product_page": null,
@@ -1804,42 +1753,6 @@
     },
     {
       "week": 17,
-      "publish_date": "2026-07-22",
-      "title": "Medicare Open Enrollment 2027: What's Changing in Kentucky",
-      "slug": "medicare-open-enrollment-2027",
-      "description": "Medicare open enrollment runs October 15 through December 7. Here's what's new for 2027 and how Kentucky Medicare beneficiaries should prepare.",
-      "pillar": "seasonal",
-      "topic_type": "update",
-      "search_intent": "informational",
-      "funnel_stage": "middle",
-      "primary_keyword": "medicare open enrollment 2027 kentucky",
-      "secondary_keywords": [
-        "medicare changes 2027",
-        "medicare enrollment dates",
-        "medicare advantage vs medigap 2027"
-      ],
-      "target_product_page": "/health/medicare.html",
-      "target_location_pages": [],
-      "secondary_internal_links": [
-        "/blog/medicare-enrollment-guide.html",
-        "/health/individual-health.html"
-      ],
-      "related_cluster": "health-coverage",
-      "related_future_posts": [],
-      "conversion_goal": "consultation",
-      "evergreen_or_seasonal": "seasonal",
-      "seasonality_window": "medicare-enrollment",
-      "refresh_cycle": "annual",
-      "page_role": "seasonal",
-      "canonical_priority": "secondary",
-      "is_link_target": false,
-      "receives_future_links": false,
-      "status": "published",
-      "source": "markdown",
-      "notes": "Timely annual piece. Refresh every September. Links to evergreen Medicare guide."
-    },
-    {
-      "week": 17,
       "publish_date": "2026-07-25",
       "title": "Commercial Property Insurance: Protecting Your Business Assets",
       "slug": "commercial-property-insurance-guide",
@@ -2494,41 +2407,6 @@
       "notes": "Written 2026-03-27 and previously dated 2027-01-06 by the restored 1x/week schedule. Evergreen, so the date carried no meaning while 2026-08-05 to 2026-11-03 sat empty. Draft is already on disk."
     },
     {
-      "publish_date": "2026-09-02",
-      "title": "Group Health Insurance for Small Businesses in Kentucky",
-      "slug": "group-health-insurance-small-business-kentucky",
-      "description": "Offering group health insurance helps attract and retain employees. Here's how small group plans work in Kentucky, what they cost, and how to set one up.",
-      "pillar": "product",
-      "topic_type": "deep-dive",
-      "search_intent": "informational",
-      "funnel_stage": "middle",
-      "primary_keyword": "group health insurance small business kentucky",
-      "secondary_keywords": [
-        "small group health insurance KY",
-        "employer health insurance cost",
-        "how to set up group health plan"
-      ],
-      "target_product_page": "/health/group-health.html",
-      "target_location_pages": [],
-      "secondary_internal_links": [
-        "/commercial/workers-compensation.html",
-        "/health/individual-health.html"
-      ],
-      "related_cluster": "commercial-workforce",
-      "conversion_goal": "consultation",
-      "evergreen_or_seasonal": "evergreen",
-      "seasonality_window": null,
-      "refresh_cycle": "annual",
-      "page_role": "supporting",
-      "is_link_target": false,
-      "receives_future_links": true,
-      "status": "published",
-      "source": "queue-lock",
-      "locked_at": "2026-08-19",
-      "notes": "Written 2026-03-27 and previously dated 2027-02-03 by the restored 1x/week schedule. Evergreen, so the date carried no meaning while 2026-08-05 to 2026-11-03 sat empty. Draft is already on disk.",
-      "research_brief": null
-    },
-    {
       "publish_date": "2026-09-05",
       "title": "Insurance Guide for Electrical Contractors in Kentucky",
       "slug": "insurance-guide-electrical-contractors",
@@ -2880,114 +2758,6 @@
       "approval_mac": "JjXCCE-4JGXA13LupaMZD8aHgDHvaWdlSMY0afJlAYk",
       "credited_sha256": "986481673a7baaabec531a505f65488db0585a44581888ee400b2e7cff87d0e1",
       "credit_mac": "TeaF-whxYNCqnycZtFcUKnUzdBivsI2DoObSpfRv0hU"
-    },
-    {
-      "publish_date": "2026-12-09",
-      "display_date": "2026-10-14",
-      "title": "Small Business Health Insurance in Kentucky: Options for Fewer Than 10 Employees",
-      "slug": "small-business-health-insurance-kentucky-under-10-employees",
-      "description": "A practical breakdown of every health coverage option available to Kentucky businesses with fewer than 10 employees, including SHOP marketplace access, QSEHRA, ICHRA, and the Small Business Health Care Tax Credit.",
-      "pillar": "product",
-      "topic_type": "guide",
-      "search_intent": "informational",
-      "funnel_stage": "middle",
-      "primary_keyword": "health insurance small business less than 10 employees kentucky",
-      "secondary_keywords": [
-        "small group health insurance kentucky",
-        "QSEHRA kentucky small business",
-        "ICHRA kentucky employer",
-        "kynect SHOP small business",
-        "small business health care tax credit kentucky"
-      ],
-      "target_product_page": "/health/group-health.html",
-      "target_location_pages": [
-        "/insurance/mt-washington-ky.html",
-        "/insurance/owensboro-ky.html"
-      ],
-      "secondary_internal_links": [
-        "/health/group-health.html",
-        "/commercial/workers-compensation.html",
-        "/blog/group-health-insurance-small-business-kentucky",
-        "/insurance/mt-washington-ky.html",
-        "/insurance/owensboro-ky.html"
-      ],
-      "related_cluster": "commercial-workforce",
-      "conversion_goal": "consultation",
-      "evergreen_or_seasonal": "evergreen",
-      "seasonality_window": null,
-      "refresh_cycle": "annual",
-      "page_role": "supporting",
-      "is_link_target": false,
-      "receives_future_links": true,
-      "status": "published",
-      "source": "queue-lock",
-      "locked_at": "2026-10-03",
-      "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Seasonality set to year-round (research tagged it medicare-enrollment, which does not fit a small-group health topic). Overlaps the live group-health-insurance-small-business-kentucky post in subject; keep this one focused on groups under 10 employees. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-14 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-09 after the normal licensed review and shows 2026-10-14 (display_date).",
-      "research_brief": {
-        "demand_evidence": "The query 'health insurance for small business with less than 10 employees' appears in the dossier's top performers section at position 1.0 with a 100% CTR, indicating the site has already served this intent. This is a strong signal to expand the cluster with a dedicated, long-form guide. The planned 'group-health-insurance-small-business-kentucky' post targets the general 'group health insurance small business kentucky' keyword but does not specifically address the sub-10-employee context, which has distinct product eligibility rules (QSEHRA maximum benefit caps, SHOP tax credit threshold at fewer than 25 FTE, and the full-credit threshold at fewer than 10 FTE). These are different enough to justify a separate post.",
-        "serp_landscape": "Page 1 is owned by PeopleKeep, forhealthinsurance.com, eHealthInsurance, Anthem, and Kentuckiana Insurance Group. National platforms dominate. The kynect SHOP marketplace angle and Kentucky-specific carrier availability (Anthem Blue Cross Blue Shield as the primary 2026 SHOP carrier per forhealthinsurance.com) are present in national guides but the nuanced under-10-employee tax credit rules (full credit at fewer than 10 FTE averaging under $27,000 per year) are either missing or buried. No local Kentucky agent page ranks on page 1 for this query family.",
-        "differentiation_angle": "A post that leads with the SPECIFIC answer that businesses with fewer than 10 employees and average wages under $27,000 per year may qualify for the FULL Small Business Health Care Tax Credit (worth up to 50% of premiums paid through kynect SHOP), then walks through the QSEHRA and ICHRA alternatives for businesses that do not meet SHOP minimums, with Kentucky carrier details (Anthem, WellCare), will be the only result that directly answers the sub-10-employee question with Kentucky-specific program names, thresholds, and local agent guidance.",
-        "direct_answer_target": "Kentucky businesses with fewer than 10 employees are not required to offer health insurance, but several affordable options exist. The kynect SHOP marketplace lets businesses with 1 to 50 employees access Anthem Blue Cross Blue Shield group plans, and businesses with fewer than 25 employees averaging under roughly $65,000 in wages may qualify for a federal tax credit worth up to 50 percent of premiums paid. Businesses too small for group coverage can use a QSEHRA or ICHRA to reimburse employees for individual plans tax-free.",
-        "questions_to_answer": [
-          "Does a small business with fewer than 10 employees have to offer health insurance in Kentucky?",
-          "What is the SHOP marketplace and how does my business qualify in Kentucky?",
-          "What is a QSEHRA and how is it different from a group health plan?",
-          "How much is the Small Business Health Care Tax Credit worth in Kentucky?",
-          "Can I reimburse employees for their own health insurance instead of buying a group plan?",
-          "Which health insurance carriers serve small businesses in Kentucky in 2026?",
-          "What is the average cost of group health insurance per employee in Kentucky?"
-        ],
-        "entities_to_cover": [
-          "kynect SHOP marketplace",
-          "Small Business Health Care Tax Credit (ACA)",
-          "QSEHRA (Qualified Small Employer Health Reimbursement Arrangement)",
-          "ICHRA (Individual Coverage Health Reimbursement Arrangement)",
-          "Anthem Blue Cross Blue Shield (primary 2026 SHOP carrier in KY)",
-          "WellCare (secondary carrier)",
-          "Kentucky employer mandate (none below 50 FTE)",
-          "ACA employer mandate (50+ FTE only)",
-          "minimum essential coverage (MEC)",
-          "Kentucky Department of Insurance"
-        ],
-        "local_angle": "Small businesses along the I-65 corridor in Bullitt County and in Owensboro compete with Louisville and Evansville employers for workers. Offering even a modest health benefit through a QSEHRA or SHOP plan is a competitive advantage in the Shepherdsville and Mt. Washington labor market, where new businesses are forming alongside the residential construction boom. The Way Agency can act as a licensed navigator for kynect SHOP and help owners compare group and HRA options without steering them to a single carrier.",
-        "recommended_schema": [
-          "FAQPage",
-          "Article"
-        ],
-        "internal_links": [
-          "/health/group-health.html",
-          "/commercial/workers-compensation.html",
-          "/blog/group-health-insurance-small-business-kentucky",
-          "/insurance/mt-washington-ky.html",
-          "/insurance/owensboro-ky.html"
-        ],
-        "sources": [
-          "https://www.forhealthinsurance.com/kentucky-small-business-health-insurance/",
-          "https://trustedquotes.org/small-business-health-insurance-kentucky.html",
-          "https://www.peoplekeep.com/resources/small-business-health-insurance-in-kentucky",
-          "https://www.ehealthinsurance.com/kentucky-employer-health-insurance",
-          "https://www.forhealthinsurance.com/small-business-health-insurance/"
-        ]
-      },
-      "reviewer": "Jill Boone",
-      "reviewer_email": "jill@thewayagency.com",
-      "reviewer_slug": "jill-boone",
-      "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-09:jill@thewayagency.com:e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933",
-      "reminder_sent": true,
-      "final_reminder_dates": [
-        "2026-12-06",
-        "2026-12-08"
-      ],
-      "approved_by": "Jill Boone",
-      "approved_by_email": "jill@thewayagency.com",
-      "approved_sha256": "e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933",
-      "approved_date": "2026-12-09",
-      "approved_publish_date": "2026-12-09",
-      "approved_via": "silence",
-      "approval_mac": "JLU79TVfG8ey6eRCAxzwovcH20X1W-cdQlFWxaSIPNk",
-      "credited_sha256": "0536c9c62336092a394edc46f236a692f6b425688d817aa4e4b22abd539efc7e",
-      "credit_mac": "T79GJYTgJagYjklI8SqrwSGqbYS7i1HZpAK5vzisdDY"
     },
     {
       "publish_date": "2026-12-12",

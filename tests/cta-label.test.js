@@ -188,7 +188,7 @@ describe('built pages', () => {
     assert.equal(count(bandsOf(read('build/index.html')).join(''), 'class="contact-pair"'), 1, 'the closing band has the pair');
   });
 
-  test('health line and the Medicare guide are held (PR #63): their own quote label, no new pair', () => {
+  test('health line is held (PR #63): their own quote label, no new pair', () => {
     assert.deepEqual([...HEALTH_HELD_LINES], ['health']);
     let n = 0;
     for (const f of files) {
@@ -206,9 +206,9 @@ describe('built pages', () => {
     assert.ok(n >= 8, `${n} health heroes`);
     assert.equal(buttonLabels(heroOf(read('build/health/medicare.html')))[0], 'Request a Medicare Plan Review');
     assert.equal(buttonLabels(heroOf(read('build/health/index.html')))[0], 'Get a Health Insurance Quote');
-    const band = bandsOf(read(`build/${MEDICARE_GUIDE}`)).join('');
-    assert.deepEqual(buttonLabels(band), ['Request a Medicare Plan Review', 'Ask a Question']);
-    assert.equal(count(band, 'contact-pair'), 0);
+    // The Medicare guide and the other health posts were retired 2026-12-14 (health is a
+    // request funnel, not a knowledge base); their URLs redirect to the health pages.
+    assert.ok(!fs.existsSync(path.join(ROOT, 'build', MEDICARE_GUIDE)), 'the Medicare guide is retired');
   });
 
   test('every health page keeps its pre-batch CTA band (PR #63): health line and health-topic posts', () => {
@@ -236,7 +236,7 @@ describe('built pages', () => {
     }
     assert.ok(seen.line.length >= 8, `${seen.line.length} health line bands`);
     for (const slug of ['medicare-open-enrollment-2027', 'medicare-enrollment-guide-louisville-2026', 'group-health-insurance-small-business-kentucky']) {
-      assert.ok(seen.blog.includes(`blog/${slug}.html`), `${slug} held`);
+      assert.ok(!seen.blog.includes(`blog/${slug}.html`), `${slug} retired (2026-12-14)`);
     }
   });
 
@@ -284,7 +284,8 @@ describe('built pages', () => {
       assert.match(m[1], /^<a href="\/intake\/[^"]*" class="btn btn--primary">Get a Quote<\/a>$/, `${r}: ${m[1]}`);
     }
     assert.ok(seen.system > 40, `${seen.system} posts on the system button`);
-    assert.ok(seen.held.length >= 3, `${seen.held.length} held health posts`);
+    // Health posts were retired 2026-12-14; any health-topic post left keeps the held box.
+    assert.ok(seen.held.length >= 0, `${seen.held.length} held health posts`);
   });
 
   test('card links: "Learn more" / "Read article" only as a cue inside a whole-card link, never a bare link', () => {

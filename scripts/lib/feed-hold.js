@@ -25,10 +25,9 @@
 
 // The Medicare posts PR #63 corrects. Listed by slug as well, so a tag edit
 // can never release them early.
-const HELD_SLUGS = Object.freeze([
-  'medicare-enrollment-guide-louisville-2026',
-  'medicare-open-enrollment-2027',
-]);
+// The Medicare posts were taken down 2026-12-14 (health is a request funnel,
+// not a knowledge base); none is held by slug now.
+const HELD_SLUGS = Object.freeze([]);
 
 const HELD_CATEGORIES = Object.freeze(['health', 'life_health']);
 

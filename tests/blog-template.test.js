@@ -107,7 +107,7 @@ describe('VIS-17: the mid-post CTA sits between sections', () => {
       const out = injectMidPostCTA(sections(4), cat, rel, { frontMatterCategory: fmCat });
       const label = { health: 'health insurance', life_health: 'life and health insurance', '': 'insurance' }[fmCat];
       assert.match(out, new RegExp(`Need help with ${label}\\?`), `${cat} ${rel}`);
-      assert.match(out, /Send us your question, and a licensed agent will follow up\./);
+      assert.match(out, /Send us your question, and someone from our agency will follow up\./);
       assert.match(out, />Send a Request</);
       assert.doesNotMatch(out, /tel:|sms:|Questions about|[Ff]ree|[Ww]e compare/);
     }

@@ -26,7 +26,7 @@
     },
     "/health/": {
       "title": "Health Insurance | Medicare, Individual, Group & More | The Way Agency",
-      "description": "Medicare, Medicaid, individual, family and group health, dental, vision and supplemental coverage: send us a request and a licensed agent will follow up.",
+      "description": "Medicare, Medicaid, individual, family and group health, dental, vision and supplemental coverage: send us a request and someone from our agency will follow up.",
       "schema_types": ["Service", "ItemList", "BreadcrumbList"],
       "last_reviewed": "2026-12"
     },

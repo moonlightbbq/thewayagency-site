@@ -88,37 +88,24 @@ describe('product pages name the coverage properly and close with their own line
       assert.equal((html.match(/class="testimonial-card"/g) || []).length, want, p.id);
     }
   });
-  test('health pages and Medicare posts cite official sources only, with a checked date (2026-12)', () => {
-    const OFFICIAL = /^(?:[a-z0-9-]+\.)*(?:gov|kipda\.org|gradd\.com|shiphelp\.org)$/;
-    const pages = ['health/medicare.html', 'health/medicaid.html', 'health/group-health.html', 'health/individual-health.html', 'blog/medicare-enrollment-guide.html', 'blog/medicare-open-enrollment-2027.html', 'blog/medicare-enrollment-guide-louisville-2026.html'];
-    for (const page of pages) {
+  test('health pages are a request funnel, not a knowledge base (owner 2026-12-14)', () => {
+    for (const page of ['health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html']) {
       const html = built(page);
-      const at = html.search(/<h2[^>]*>Sources<\/h2>/);
-      assert.ok(at > 0, `${page}: no Sources section`);
-      const block = html.slice(at, html.indexOf('</ul>', at));
-      assert.match(text(html.slice(at, at + 4000)), /Checked December 14, 2026|Sources checked December 14, 2026/, `${page}: no checked date`);
-      const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-      assert.ok(hrefs.length >= 1, `${page}: empty Sources list`);
-      for (const h of hrefs) assert.match(new URL(h.replace(/&amp;/g, '&')).hostname, OFFICIAL, `${page}: ${h} is not an official source`);
-    }
-    assert.match(text(built('health/medicaid.html')), /Starting January 1, 2027/);
-    assert.doesNotMatch(text(built('blog/medicare-enrollment-guide-louisville-2026.html')), /Louisville Metro Department of Public Health/);
-  });
-  test('health pages: licensed-reviewed wording, no plan comparison, no partner name, no stale figures (2026-12)', () => {
-    const t = text(built('health/medicare.html'));
-    assert.match(t, /Who needs Medicare\?/);
-    assert.match(t, /Questions about Medicare\?/);
-    assert.match(t, /a licensed agent will follow up/);
-    for (const page of ['health/index.html', 'health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html']) {
       // The related-coverage list carries the life line's own disability summary (not health copy).
-      const p = text(built(page)).replace(/Disability Insurance - Replaces a portion of your income \(typically 50–70%\)/g, '');
-      assert.doesNotMatch(p, /not just selling insurance|find the right carriers|compare all available plans|find the right (medicare|medicaid|plan)|plan comparison|KeyLife|Key Life|[Ff]ree quote/i, page);
-      assert.doesNotMatch(p, /\$\d|\d+(\.\d+)?%/, `${page}: a dollar or percentage figure`);
+      const t = text(html).replace(/Disability Insurance - Replaces a portion of your income \(typically 50–70%\)/g, '');
+      assert.match(t, /How it works/, page);
+      assert.match(t, /A licensed health agent works with you from there\./, page);
+      assert.doesNotMatch(html, /FAQPage|class="faq-section"|<h2[^>]*>Sources<\/h2>|coverage-list|exclusion-list/, `${page}: no FAQs, coverage lists or sources`);
+      assert.doesNotMatch(t, /Part [ABCD]\b|Open Enrollment|penalt|premium tax credit|COBRA|Medigap|\$\d|\d+(\.\d+)?%/, `${page}: no health rules or figures`);
+      assert.doesNotMatch(t, /KeyLife|Key Life|compare all available plans|find the right carriers|[Ff]ree quote/, page);
+    }
+    // The health posts are gone, redirected to their health page.
+    const redirects = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8');
+    for (const [slug, to] of [['medicare-enrollment-guide', '/health/medicare'], ['medicare-enrollment-guide-louisville-2026', '/health/medicare'], ['medicare-open-enrollment-2027', '/health/medicare'], ['group-health-insurance-small-business-kentucky', '/health/group-health'], ['small-business-health-insurance-kentucky-under-10-employees', '/health/group-health']]) {
+      assert.match(redirects, new RegExp(`^/blog/${slug} ${to} 301$`, 'm'), slug);
+      assert.ok(!fs.existsSync(path.join(BUILD, 'blog', `${slug}.html`)), `${slug} still built`);
     }
   });
-});
-
-describe('industry pages are written per industry (VIS-04)', () => {
   const industries = read('landing-pages.json').industries;
   const CONTRACTOR_ONLY = /\bjob ?site\b|\bspecialty trades?\b|\bsubcontractors?\b|\bon a job\b/i;
   const CONTRACTORS = new Set(['hvac-contractors', 'electrical-contractors', 'plumbing-contractors', 'roofing-contractors', 'general-contractors']);

@@ -1202,7 +1202,7 @@ function showIntakeBanner(color, msg) {
   if (product === 'medicare') {
     // Consultative, and "Plan" keeps it from reading as an official Medicare review (42 CFR 1003.600; 2026-12).
     headline.textContent = 'Request a Medicare Plan Review';
-    if (subtitle) subtitle.textContent = 'Tell us what you are looking for, and a licensed agent will follow up about Medicare Advantage, Medicare Supplement (Medigap) and Part D plans.';
+    if (subtitle) subtitle.textContent = 'Tell us what you are looking for, and someone from our agency will follow up.';
   } else if (product && PROD_NAMES[product]) {
     headline.textContent = PROD_NAMES[product] + ' Insurance Quote';
     if (subtitle) subtitle.textContent = 'Get a personalized ' + PROD_NAMES[product].toLowerCase() + ' quote from a licensed agent.';
@@ -1217,7 +1217,7 @@ function showIntakeBanner(color, msg) {
     if (subtitle) subtitle.textContent = 'Get personalized life and income-protection coverage options.';
   } else if (line === 'health') {
     headline.textContent = 'Health Insurance Quote';
-    if (subtitle) subtitle.textContent = 'Questions about Medicare, individual, group or supplemental health coverage? Send us a request, and a licensed agent will follow up.';
+    if (subtitle) subtitle.textContent = 'Questions about Medicare, individual, group or supplemental health coverage? Send us a request, and someone from our agency will follow up.';
   } else if (line === 'life-health') {
     // Legacy ?line=life-health from old links → default to Life headline; the
     // 301 redirects on /life-health/* URLs send most traffic to /life/ anyway.

@@ -31,7 +31,7 @@ The Way Agency is an independent insurance agency${founded}, headquartered in Ow
 
 - Personal insurance: home, auto, renters, umbrella, flood, motorcycle, boat, classic car, earthquake, pet
 - Commercial insurance: general liability, commercial property, commercial auto, workers compensation, cyber, bonds, builders risk, special event, professional liability
-- Health: Medicare, Medicaid, individual, family and group health, dental and vision, and supplemental coverage; a licensed agent follows up on each request\n- Life: term and whole life, disability, final expense
+- Health: Medicare, Medicaid, individual, family and group health, dental and vision, and supplemental coverage; someone from our agency follows up on each request\n- Life: term and whole life, disability, final expense
 - Farm insurance for Daviess County and Western Kentucky operations
 - Distillery and craft beverage commercial coverage
 

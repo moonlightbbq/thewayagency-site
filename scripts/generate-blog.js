@@ -473,9 +473,10 @@ const PHONE_DISPLAY = String(office.phone || '');
 const PHONE_HREF = `+1${PHONE_DISPLAY.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')}`;
 
 /**
- * The mid-post CTA. A health or Medicare post gets its own box: a request, a
- * licensed agent follows up, no "free" offer and no comparison claim (licensed
- * health review, 2026-12), and no call or text pair while health-hold.js holds. Every other post names its topic (the product
+ * The mid-post CTA. A health or Medicare post gets its own box: a request,
+ * someone from our agency follows up, no "free" offer and no comparison claim
+ * (2026-12), and no call or text pair while health-hold.js holds. Every other
+ * post names its topic (the product
  * page it supports) and, when it is written for a priority market, the place,
  * and pairs the quote link with Text and Call links to the office.
  *
@@ -504,7 +505,7 @@ function injectMidPostCTA(html, category, relatedPage, { place = '', frontMatter
     const label = oldLabels[fmCat] || 'insurance';
     inner = `
         <p class="blog-inline-cta__title">Need help with ${label}?</p>
-        <p class="blog-inline-cta__text">Send us your question, and a licensed agent will follow up.</p>
+        <p class="blog-inline-cta__text">Send us your question, and someone from our agency will follow up.</p>
         <p class="blog-inline-cta__actions"><a href="${href}" style="display:inline-block;padding:10px 24px;background:var(--cyan);color:var(--navy-dark);border-radius:var(--border-radius);font-size:var(--text-sm);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;">Send a Request</a></p>`;
   } else {
     const fallback = { personal: 'personal insurance', commercial: 'business insurance', life: 'life insurance' };

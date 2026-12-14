@@ -455,11 +455,6 @@ p.field-error{margin:4px 0 0;font-size:var(--text-sm);font-weight:500;line-heigh
 .ky-block__src a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .ky-block__src a:hover{color:var(--blue-dark)}
 .ky-block__checked{font-size:var(--text-sm);color:var(--slate);font-weight:400;margin:var(--space-sm) 0 0;line-height:1.6}
-.health-sources{margin:var(--space-2xl) 0;padding:var(--space-lg) var(--space-xl);border-top:1px solid var(--border)}
-.health-sources h2{font-size:var(--text-xl);margin:0 0 var(--space-sm)}
-.health-sources__list{margin:0;padding-left:1.2em;font-size:var(--text-sm);line-height:1.7}
-.health-sources__list a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
-.health-sources__checked{font-size:var(--text-sm);color:var(--slate);margin:var(--space-sm) 0 0;line-height:1.6}
 /* The note and the other-states line are copy, so 16px (--text-sm is for labels and meta, VIS-11). */
 .ky-block__note,.ky-block__other{font-size:var(--text-base);color:var(--slate);font-weight:400;margin:var(--space-sm) 0 0;line-height:1.6}
 .ky-block__note .ky-block__src{display:inline}
