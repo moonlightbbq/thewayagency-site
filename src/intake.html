@@ -1199,7 +1199,11 @@ function showIntakeBanner(color, msg) {
 
   const PROD_NAMES = { homeowners:'Homeowners', auto:'Auto', umbrella:'Umbrella', flood:'Flood', life:'Life', renters:'Renters', condo:'Condo', bop:'Business', cgl:'Liability', commercial_auto:'Commercial Auto', workers_comp:'Workers Comp', cyber:'Cyber', bonds:'Bonds', motorcycle:'Motorcycle', boat:'Boat', rv:'RV', medicare:'Medicare', medicaid:'Medicaid', individual_health:'Individual Health', family_health:'Family Health', group_health:'Group Health', supplemental_health:'Supplemental Health', dental_vision:'Dental & Vision', term_life:'Term Life', whole_life:'Whole Life', final_expense:'Final Expense', annuities:'Annuities', disability:'Disability' };
 
-  if (product && PROD_NAMES[product]) {
+  if (product === 'medicare') {
+    // Consultative, and "Plan" keeps it from reading as an official Medicare review (42 CFR 1003.600; 2026-12).
+    headline.textContent = 'Request a Medicare Plan Review';
+    if (subtitle) subtitle.textContent = 'Tell us what you are looking for, and a licensed agent will follow up about Medicare Advantage, Medicare Supplement (Medigap) and Part D plans.';
+  } else if (product && PROD_NAMES[product]) {
     headline.textContent = PROD_NAMES[product] + ' Insurance Quote';
     if (subtitle) subtitle.textContent = 'Get a personalized ' + PROD_NAMES[product].toLowerCase() + ' quote from a licensed agent.';
   } else if (city) {

@@ -100,7 +100,7 @@ describe('the call + text pair', () => {
   test('quoteCtaLabel (held health heroes): the right article (CONV-04)', () => {
     assert.equal(quoteCtaLabel('Health Insurance'), 'Get a Health Insurance Quote');
     assert.equal(quoteCtaLabel('Individual Health'), 'Get an Individual Health Quote');
-    assert.equal(quoteCtaLabel('Medicare'), 'Get a Medicare Quote');
+    assert.equal(quoteCtaLabel('Medicare'), 'Request a Medicare Plan Review', 'Medicare: consultative, not an official review (42 CFR 1003.600)');
     assert.equal(quoteCtaLabel('Auto Insurance'), 'Get an Auto Insurance Quote');
     assert.equal(quoteCtaLabel('Universal Life'), 'Get a Universal Life Quote');
     assert.equal(quoteCtaLabel('Usage-Based Auto'), 'Get a Usage-Based Auto Quote');
@@ -201,13 +201,13 @@ describe('built pages', () => {
       assert.doesNotMatch(hero, /href="(tel|sms):/, r);
       const labels = buttonLabels(hero);
       assert.equal(labels.length, 1, r);
-      assert.match(labels[0], /^Get an? .+ Quote$/, r);
+      assert.match(labels[0], r === 'health/medicare.html' ? /^Request a Medicare Plan Review$/ : /^Get an? .+ Quote$/, r);
     }
     assert.ok(n >= 8, `${n} health heroes`);
-    assert.equal(buttonLabels(heroOf(read('build/health/medicare.html')))[0], 'Get a Medicare Quote');
+    assert.equal(buttonLabels(heroOf(read('build/health/medicare.html')))[0], 'Request a Medicare Plan Review');
     assert.equal(buttonLabels(heroOf(read('build/health/index.html')))[0], 'Get a Health Insurance Quote');
     const band = bandsOf(read(`build/${MEDICARE_GUIDE}`)).join('');
-    assert.deepEqual(buttonLabels(band), ['Get a Quote', 'Ask a Question']);
+    assert.deepEqual(buttonLabels(band), ['Request a Medicare Plan Review', 'Ask a Question']);
     assert.equal(count(band, 'contact-pair'), 0);
   });
 
@@ -223,9 +223,10 @@ describe('built pages', () => {
         const labels = buttonLabels(band);
         if (r.startsWith('health/')) {
           seen.line.push(r);
-          assert.deepEqual(labels, ['Get a Quote', r === 'health/index.html' ? 'Request a Coverage Review' : 'Request a Review'], r);
+          // Medicare (2026-12): consultative labels, not a quote (42 CFR 1003.600; owner: "we consult").
+          assert.deepEqual(labels, r === 'health/medicare.html' ? ['Request a Medicare Plan Review', 'Ask a Question'] : ['Get a Quote', r === 'health/index.html' ? 'Request a Coverage Review' : 'Request a Review'], r);
           assert.deepEqual(hrefs(/<div class="contact-methods">[\s\S]*?<\/div>/.exec(band)[0]), ['tel:+15024135335', 'sms:+15024135335', 'mailto:hello@thewayagency.com'], r);
-          if (html.includes('class="inline-quote-form"')) assert.match(html, /<button type="submit">Get Quote<\/button>/, `${r}: held form label`);
+          if (html.includes('class="inline-quote-form"')) assert.match(html, r === 'health/medicare.html' ? /<button type="submit">Send My Request<\/button>/ : /<button type="submit">Get Quote<\/button>/, `${r}: held form label`);
         } else {
           seen.blog.push(r);
           assert.deepEqual(labels, ['Get a Quote', 'Contact Us'], r);

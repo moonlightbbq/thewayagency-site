@@ -5,7 +5,7 @@ description: Medicare open enrollment runs October 15 through December 7. Here's
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-07-22
-modified: 2026-12-13
+modified: 2026-12-14
 reading_time: 6 min read
 related_page: /health/medicare.html
 tags: medicare, open enrollment, kentucky, medicare advantage, 2027
@@ -53,7 +53,7 @@ Neither option is universally better. It depends on your health needs, your doct
 
 **Prescription drug costs.** If you take multiple prescriptions, compare Part D plans carefully. The Medicare Plan Finder tool at medicare.gov lets you enter your specific medications and see how each plan covers them.
 
-**SHIP counseling.** Kentucky's State Health Insurance Assistance Program (SHIP) counselors can help you compare plans, understand your options, and enroll. This service is free and unbiased.
+**SHIP counseling.** Kentucky's [State Health Insurance Assistance Program (SHIP)](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx) offers free one-on-one Medicare counseling and can help you compare plans and understand your options. SHIP does not sell insurance. Call the statewide SHIP Hotline at 1-877-293-7447, or your local Area Agency on Aging and Independent Living: [GRADD](https://gradd.com/individuals/social-services/aging-disability-services/state-health-insurance-assistance-program-ship/) at (800) 928-9094 in the Owensboro area, or [KIPDA](https://www.kipda.org/overview/state-health-insurance-assistance-program/) at (502) 266-5571 in the Louisville area, including Bullitt County.
 
 **Income-based assistance.** If you have limited income, you may qualify for Medicare Savings Programs, which Kentucky's Department for Medicaid Services administers, or Extra Help with Part D costs, which Social Security administers. Do not assume you do not qualify. [Medicare.gov](https://www.medicare.gov) and [Social Security](https://www.ssa.gov) publish the current income limits.
 
@@ -103,8 +103,20 @@ It depends on your situation. If you are finding that your Medicare Advantage pl
 
 ### FAQ: How do I check if my medications are covered under a new plan?
 
-Use the Medicare Plan Finder at medicare.gov/plan-compare. Enter your specific medications and the tool will show you which Part D plans cover them and at what cost tier. You can also call the plan directly or call 1-800-MEDICARE.
+Use the Medicare Plan Finder at medicare.gov/plan-compare. Enter your specific medications and the tool will show you which Part D plans cover them and at what cost tier. You can also call the plan directly or call 1-800-MEDICARE (1-800-633-4227), 24 hours a day, 7 days a week (except some federal holidays). TTY users can call 1-877-486-2048.
 
 ### FAQ: Is there free help available for Medicare enrollment in Kentucky?
 
-Yes. Kentucky's State Health Insurance Assistance Program (SHIP) provides free, unbiased counseling to Medicare beneficiaries. Medicare also answers questions at 1-800-MEDICARE.
+Yes. Kentucky's [State Health Insurance Assistance Program (SHIP)](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx) provides free counseling to people with Medicare. Call the statewide SHIP Hotline at 1-877-293-7447. Medicare also answers questions at 1-800-MEDICARE (1-800-633-4227), 24 hours a day, 7 days a week (except some federal holidays). TTY users can call 1-877-486-2048.
+
+## Sources
+
+Checked December 14, 2026. Rules change, so check the source or ask a licensed agent before you act.
+
+- [Medicare & You 2027 (Medicare.gov)](https://www.medicare.gov/publications/10050-medicare-and-you.pdf)
+- [Understanding Medicare Advantage and drug plan enrollment periods (CMS)](https://www.medicare.gov/publications/11219-Understanding-Medicare-Advantage-Medicare-Drug-Plan-Enrollment-Periods.pdf)
+- [Medicare Plan Finder (Medicare.gov)](https://www.medicare.gov/plan-compare)
+- [Talk to someone: 1-800-MEDICARE and SHIP (Medicare.gov)](https://www.medicare.gov/talk-to-someone)
+- [Kentucky SHIP (Cabinet for Health and Family Services)](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx)
+- [GRADD: State Health Insurance Assistance Program](https://gradd.com/individuals/social-services/aging-disability-services/state-health-insurance-assistance-program-ship/)
+- [KIPDA: State Health Insurance Assistance Program](https://www.kipda.org/overview/state-health-insurance-assistance-program/)

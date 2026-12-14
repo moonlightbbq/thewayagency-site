@@ -1,7 +1,7 @@
 {
   "medicare": {
     "direct_answer": "Medicare is the federal health insurance program for Americans 65 and older, as well as certain younger people with disabilities or end-stage renal disease. It consists of Part A (hospital insurance, premium-free for most people), Part B (medical insurance, with a monthly premium), Part C (Medicare Advantage plans offered by private insurers), and Part D (prescription drug coverage). Original Medicare leaves some costs to you, such as deductibles and coinsurance. Medicare.gov publishes the current premiums and deductibles each year.",
-    "who_needs_it": "If you are approaching 65 or already enrolled, Medicare is the federal health insurance program for people 65 and older and some younger people with disabilities. The Initial Enrollment Period starts three months before your 65th birthday month and ends three months after. Many retirees move from employer coverage or marketplace plans to Medicare and choose between Original Medicare, with or without a Medigap policy, and a Medicare Advantage plan. The Annual Enrollment Period runs October 15 through December 7 each year, and some life events open a Special Enrollment Period.",
+    "who_needs_it": "If you are approaching 65 or already enrolled, Medicare is the federal health insurance program for people 65 and older and some younger people with disabilities. The Initial Enrollment Period starts three months before your 65th birthday month and ends three months after. Many retirees move from employer coverage or marketplace plans to Medicare and choose between Original Medicare, with or without a Medigap policy, and a Medicare Advantage plan. Medicare Open Enrollment runs October 15 through December 7 each year, and some life events open a Special Enrollment Period.",
     "what_it_covers": [
       "Part A: Inpatient hospital stays, skilled nursing facility care (up to 100 days), hospice care, some home health services",
       "Part B: Doctor visits, outpatient surgery, preventive screenings, durable medical equipment, mental health services",
@@ -17,11 +17,11 @@
       "Concierge or private-duty nursing",
       "Most prescription drugs under Original Medicare alone (requires Part D or Advantage plan)"
     ],
-    "cost_narrative": "Medicare Part A is premium-free for most people who paid Medicare taxes for at least 10 years. Part B has a monthly premium, and higher earners pay more through Income-Related Monthly Adjustment Amounts (IRMAA). Original Medicare also has a Part A deductible for each benefit period and a yearly Part B deductible. After the deductible, you generally pay coinsurance on approved costs, and Original Medicare has no out-of-pocket maximum. Some people add a Medigap policy or choose a Medicare Advantage plan to help with these costs. Premiums, deductibles and IRMAA amounts change every year; Medicare.gov, 1-800-MEDICARE and Social Security publish the current figures.",
+    "cost_narrative": "Medicare Part A is premium-free for most people who paid Medicare taxes for at least 10 years. Part B has a monthly premium, and higher earners pay more through Income-Related Monthly Adjustment Amounts (IRMAA). Original Medicare also has a Part A deductible for each benefit period and a yearly Part B deductible. After the deductible, you generally pay coinsurance on approved costs, and Original Medicare has no out-of-pocket maximum. Some people add a Medigap policy or choose a Medicare Advantage plan to help with these costs. Premiums, deductibles and IRMAA amounts change every year; Medicare.gov, 1-800-MEDICARE (1-800-633-4227, 24 hours a day, 7 days a week (except some federal holidays); TTY 1-877-486-2048) and Social Security publish the current figures.",
     "faqs": [
       {
         "question": "When should I enroll in Medicare?",
-        "answer": "Your Initial Enrollment Period is a 7-month window around your 65th birthday: 3 months before, your birthday month, and 3 months after. If you miss it and do not have creditable employer coverage, you may pay a late enrollment penalty added to your Part B premium. Medicare.gov explains how the penalty is figured. Enroll on time even if you are still working, unless your employer has 20 or more employees and provides creditable group coverage."
+        "answer": "Your Initial Enrollment Period is a 7-month window around your 65th birthday: 3 months before, your birthday month, and 3 months after. If you miss it and don't qualify for a Special Enrollment Period, you may pay a late enrollment penalty added to your Part B premium for as long as you have Part B. Medicare.gov explains how the penalty is figured. If you or your spouse are still working and covered by a group health plan from that job, you can usually wait without a penalty and sign up within 8 months after the job or the coverage ends. If the employer has fewer than 20 employees, Medicare generally pays first, so check with the employer before you wait."
       },
       {
         "question": "What is the difference between Medicare Supplement (Medigap) and Medicare Advantage?",
@@ -29,7 +29,7 @@
       },
       {
         "question": "Can I change my Medicare plan after I enroll?",
-        "answer": "Yes. During the Annual Enrollment Period (October 15 through December 7 each year), you can switch between Original Medicare and Medicare Advantage, change Advantage plans, or add or drop Part D coverage. There is also an Open Enrollment Period from January 1 through March 31 for Medicare Advantage enrollees to switch plans or return to Original Medicare. However, Medigap plan changes outside your 6-month Medigap open enrollment period, which starts the first month you are 65 or older and have Part B, or outside guaranteed-issue rights may require medical underwriting."
+        "answer": "Yes. During Medicare Open Enrollment (October 15 through December 7 each year), you can switch between Original Medicare and Medicare Advantage, change Medicare Advantage plans, or join, switch or drop a Medicare drug plan. If you're already in a Medicare Advantage plan, the Medicare Advantage Open Enrollment Period (January 1 through March 31) lets you make one change: switch to another Medicare Advantage plan, or return to Original Medicare and, if you want, join a drug plan. Your 6-month Medigap Open Enrollment Period starts the first month you are 65 or older and have Part B. Outside that period, and without a guaranteed-issue right, you may not be able to buy a Medigap policy or it may cost more, and insurers can ask health questions. Kentucky adds two protections. If you get Medicare before 65 (for example, because of a disability), you get your own 6-month Medigap open enrollment starting the first month you're enrolled in Part B, with no pre-existing-condition waiting period and a price no higher than the insurer's average rate for people 65 and older. And if you already have a Medigap policy, each year during the 60 days starting on your birthday you can buy the same Medigap plan from a different insurance company, and that company can't turn you down or charge you more because of your health."
       },
       {
         "question": "Does Medicare cover prescription drugs?",
@@ -37,13 +37,68 @@
       },
       {
         "question": "I am still working at 65. Do I need to sign up for Medicare?",
-        "answer": "If your employer has 20 or more employees and you have group health coverage from current employment (yours or your spouse's), you can delay Medicare Parts B and D without penalty. You can still enroll in Part A, which is premium-free for most people. If you or your employer put money into a health savings account (HSA), enrolling in Part A ends new HSA contributions, so ask before you enroll. When you leave your job or lose employer coverage, you get an 8-month Special Enrollment Period to sign up for Part B. If your employer has fewer than 20 employees, Medicare becomes primary and you should enroll at 65."
+        "answer": "If you or your spouse are still working and you have group health coverage through that job, you can usually wait to sign up for Part B without a penalty. You can also wait on Part D without a penalty if the job-based plan's drug coverage is creditable; the plan must tell you each year whether it is. If you qualify for premium-free Part A (most people do), you can sign up for it any time after you're first eligible. If you or your employer put money into a health savings account (HSA), contributions must stop once Medicare starts. Premium-free Part A usually starts up to 6 months before the month you sign up (but not before the first month you were eligible for Medicare), so make your last HSA contribution the month before your Part A coverage begins. You can sign up for Part B any time while you still have the job-based coverage, or within 8 months after the job or the coverage ends, whichever comes first. COBRA and retiree coverage don't count as coverage from current employment and don't extend that window. If your employer has fewer than 20 employees, Medicare generally pays first (unless the employer is part of a multi-employer plan with 20 or more employees in total), and the job-based plan might not pay for your care if you don't have both Part A and Part B, so check with the employer about signing up when you're first eligible."
       }
-    ]
+    ],
+    "sources": [
+      {
+        "cite": "Medicare & You 2027 (Medicare.gov)",
+        "url": "https://www.medicare.gov/publications/10050-medicare-and-you.pdf"
+      },
+      {
+        "cite": "When can I sign up for Medicare? (Medicare.gov)",
+        "url": "https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-can-i-sign-up-for-medicare"
+      },
+      {
+        "cite": "Working past 65 (Medicare.gov)",
+        "url": "https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/working-past-65"
+      },
+      {
+        "cite": "42 CFR 407.20: special enrollment periods (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-42/section-407.20"
+      },
+      {
+        "cite": "IRS Publication 969: health savings accounts",
+        "url": "https://www.irs.gov/publications/p969"
+      },
+      {
+        "cite": "Understanding Medicare Advantage and drug plan enrollment periods (CMS)",
+        "url": "https://www.medicare.gov/publications/11219-Understanding-Medicare-Advantage-Medicare-Drug-Plan-Enrollment-Periods.pdf"
+      },
+      {
+        "cite": "Avoid late enrollment penalties (Medicare.gov)",
+        "url": "https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties"
+      },
+      {
+        "cite": "When can I buy Medigap? (Medicare.gov)",
+        "url": "https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy/when"
+      },
+      {
+        "cite": "KRS 304.14-525: Kentucky Medigap rights",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54225"
+      },
+      {
+        "cite": "806 KAR 17:570: Kentucky Medicare supplement rules",
+        "url": "https://apps.legislature.ky.gov/law/kar/titles/806/017/570/"
+      },
+      {
+        "cite": "Kentucky Department of Insurance: Medicare supplement guide",
+        "url": "https://insurance.ky.gov/ppc/Documents/MSGuide.5.2026.pdf"
+      },
+      {
+        "cite": "Talk to someone: 1-800-MEDICARE and SHIP (Medicare.gov)",
+        "url": "https://www.medicare.gov/talk-to-someone"
+      },
+      {
+        "cite": "Kentucky SHIP (Cabinet for Health and Family Services)",
+        "url": "https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx"
+      }
+    ],
+    "sources_checked_on": "2026-12-14"
   },
   "medicaid": {
     "direct_answer": "Medicaid is a joint federal and state health insurance program that provides free or low-cost coverage to low-income individuals and families. Many states have expanded Medicaid under the Affordable Care Act to cover adults with lower household incomes, measured against the federal poverty level. Enrollment and applications are handled through your state's health insurance marketplace (kynect in Kentucky) or Medicaid office, which publish the current income limits.",
-    "who_needs_it": "If you are an adult under 65 with income under your state's limit, you may qualify in states that have expanded Medicaid. Families with children may qualify at higher income levels, and pregnant women are often covered at higher income limits depending on your state. The program is particularly significant in areas where lower median incomes and higher rates of uninsurance historically left many residents without access to preventive care. You apply through your state's health insurance marketplace (kynect in Kentucky), and unlike marketplace plans, Medicaid enrollment is open year-round with no limited enrollment period.",
+    "who_needs_it": "If you are an adult under 65 with income under your state's limit, you may qualify in states that have expanded Medicaid. Families with children may qualify at higher income levels, and pregnant women are often covered at higher income limits depending on your state. The program is particularly significant in areas where lower median incomes and higher rates of uninsurance historically left many residents without access to preventive care. You apply through your state's health insurance marketplace (kynect in Kentucky), and unlike marketplace plans, Medicaid enrollment is open year-round with no limited enrollment period. Starting January 1, 2027, federal and Kentucky law require adults ages 19 to 64 who qualify for Medicaid based only on income (Medicaid expansion) to show work, job training, volunteering, or school (generally at least 80 hours a month) when they apply or renew, unless they are exempt, for example because they are pregnant, care for a child 13 or younger, or are medically frail. Kentucky Medicaid says that for applications submitted and renewals started through June 30, 2027, it will not deny or end coverage only because someone did not meet this requirement, though the requirement itself still starts January 1. Most of these adults will also renew their Medicaid every six months instead of once a year, and kynect and Kentucky Medicaid list the full rules and exemptions.",
     "what_it_covers": [
       "Doctor visits and specialist care",
       "Hospital inpatient and outpatient services",
@@ -64,11 +119,11 @@
       "Long-term care abroad or out-of-state non-emergency care (without prior approval)",
       "Certain over-the-counter medications"
     ],
-    "cost_narrative": "For most enrollees, Medicaid has no premiums and minimal copays set by the state. There are no deductibles. Children, pregnant women, and those in certain categories pay nothing out of pocket. The coverage is comprehensive once approved. However, the application process requires income verification, and some applicants may be found eligible for marketplace plans with subsidies rather than Medicaid.",
+    "cost_narrative": "Kentucky Medicaid currently charges members no copays or other cost sharing. Under a 2026 Kentucky law, starting October 1, 2028, some adults who qualify for Medicaid based on income alone and earn above the federal poverty line will owe small copays on some services, with primary care, mental health and substance use care exempt. Check kynect for the current rules. The coverage is comprehensive once approved. However, the application process requires income verification, and some applicants may be found eligible for marketplace plans with subsidies rather than Medicaid.",
     "faqs": [
       {
         "question": "How do I apply for Medicaid?",
-        "answer": "Apply online through your state's health insurance marketplace (kynect in Kentucky) or Medicaid website, by phone, or in person at your local social services office. The application takes about 30 to 45 minutes and requires proof of income, identity, and residency. Most applications are processed within 45 days. Unlike marketplace health insurance, Medicaid enrollment is available year-round."
+        "answer": "Apply online through your state's health insurance marketplace (kynect in Kentucky) or Medicaid website, by phone, or in person at your local social services office. Federal rules require the state to decide within 45 days for most applicants, or 90 days if you apply based on a disability. Unlike marketplace health insurance, Medicaid enrollment is available year-round."
       },
       {
         "question": "What is the income limit for Medicaid?",
@@ -80,13 +135,56 @@
       },
       {
         "question": "What happens if my income increases above the Medicaid limit?",
-        "answer": "If your income rises above your state's Medicaid limit, you will transition off Medicaid, but you may qualify for subsidized marketplace plans through your state's exchange (kynect in Kentucky). Most states provide a transition period, and you will receive notice before coverage ends. Losing Medicaid eligibility opens a Special Enrollment Period for marketplace coverage."
+        "answer": "If your income rises above your state's Medicaid limit, you will transition off Medicaid, but you may qualify for subsidized marketplace plans through your state's exchange (kynect in Kentucky). Losing Medicaid eligibility opens a Special Enrollment Period for marketplace coverage."
       },
       {
         "question": "Does Medicaid cover mental health and addiction treatment?",
         "answer": "Yes. Medicaid covers behavioral health services including outpatient therapy, inpatient psychiatric care, medication-assisted treatment for substance use disorders, and residential treatment. Many states have expanded Medicaid behavioral health benefits significantly in response to the opioid crisis. There is no separate deductible or copay for most mental health services."
       }
-    ]
+    ],
+    "sources": [
+      {
+        "cite": "Public Law 119-21, sections 71107 and 71119 (Congress.gov)",
+        "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+      },
+      {
+        "cite": "CMS interim final rule: Medicaid community engagement requirement (Federal Register)",
+        "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals"
+      },
+      {
+        "cite": "CMS letter SMD #26-001: six-month renewals",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/smd26001.pdf"
+      },
+      {
+        "cite": "CMS letter SMD #26-006: hold harmless period",
+        "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+      },
+      {
+        "cite": "KRS 205.5371: Kentucky Medicaid community engagement",
+        "url": "https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=57021"
+      },
+      {
+        "cite": "2026 Ky. Acts ch. 179 (HB 2)",
+        "url": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0179.pdf"
+      },
+      {
+        "cite": "Medicaid work and community engagement (Kentucky Health Benefit Exchange)",
+        "url": "https://khbe.ky.gov/Enrollment/Pages/MedicaidWorkCE.aspx"
+      },
+      {
+        "cite": "907 KAR 1:604: Kentucky Medicaid cost sharing",
+        "url": "https://apps.legislature.ky.gov/law/kar/titles/907/001/604/"
+      },
+      {
+        "cite": "42 CFR 435.912: timely eligibility decisions (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.912"
+      },
+      {
+        "cite": "Special Enrollment Periods (HealthCare.gov)",
+        "url": "https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/"
+      }
+    ],
+    "sources_checked_on": "2026-12-14"
   },
   "supplemental-health": {
     "direct_answer": "Supplemental health insurance pays cash benefits directly to you when a covered health event occurs, such as an accident, critical illness diagnosis, or hospital stay. It does not replace your primary health insurance but fills the financial gaps by providing money you can use for deductibles, copays, lost wages, childcare, or any other expense. These policies pay regardless of what your primary insurance covers.",
@@ -128,7 +226,7 @@
     ]
   },
   "group-health": {
-    "direct_answer": "Group health insurance is employer-sponsored health coverage that a business provides to its employees and typically their dependents. The employer usually pays part of the premium, and employees pay the remainder through payroll deductions. Under the ACA, small group plans (2-50 employees) are community-rated, meaning premiums are based on age, tobacco use, and location rather than individual health history.",
+    "direct_answer": "Group health insurance is employer-sponsored health coverage that a business provides to its employees and typically their dependents. The employer usually pays part of the premium, and employees pay the remainder through payroll deductions. Under the ACA, small group plans (up to 50 employees) can't base premiums on health history. Rates can vary only by individual or family coverage, location, age and tobacco use, and the tobacco surcharge is capped.",
     "who_needs_it": "Any business with two or more employees can look at group health insurance. Many employers offer it to attract and keep employees in a competitive labor market, where businesses across manufacturing, healthcare, and service industries vie for the same workforce. Under the ACA, businesses with 50 or more full-time equivalent employees are required to offer health coverage or face penalties. Smaller businesses can offer group coverage too. The small group market is accessible through major carriers, and plans must cover the ten ACA-mandated essential health benefits.",
     "what_it_covers": [
       "All ACA-mandated essential health benefits: hospitalization, outpatient care, prescriptions, maternity, mental health, preventive care",
@@ -163,13 +261,36 @@
       },
       {
         "question": "What happens to an employee's coverage if they leave the company?",
-        "answer": "Under federal COBRA law (for employers with 20+ employees) or state mini-COBRA (for smaller employers in many states), departing employees can continue their group coverage for up to 18 months by paying the full premium plus an administrative fee. Alternatively, they can enroll in an individual plan through the marketplace during a Special Enrollment Period triggered by loss of employer coverage."
+        "answer": "Under federal COBRA (for employers with 20 or more employees), departing employees can usually keep their group coverage for up to 18 months, usually paying the full cost of the coverage plus a small administrative fee. In Kentucky, insured group plans must also offer state continuation coverage for up to 18 months to members who were covered for at least 3 months and pay the group rate, unless they have or could get Medicare or other group coverage. Alternatively, they can enroll in an individual plan through the marketplace during a Special Enrollment Period triggered by loss of employer coverage."
       },
       {
         "question": "Is an HSA-compatible high-deductible plan a good option for my small business?",
         "answer": "High-deductible health plans (HDHPs) paired with Health Savings Accounts (HSAs) usually have lower premiums than traditional plans, in exchange for a higher deductible. The IRS sets the minimum HDHP deductible and the HSA contribution limits each year. This approach may suit younger, healthier workforces and may not suit businesses with older employees or those managing chronic conditions."
       }
-    ]
+    ],
+    "sources": [
+      {
+        "cite": "COBRA continuation coverage fact sheet (CMS)",
+        "url": "https://www.cms.gov/cciio/programs-and-initiatives/other-insurance-protections/cobra_fact_sheet"
+      },
+      {
+        "cite": "KRS 304.18-110: Kentucky group continuation coverage",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29444"
+      },
+      {
+        "cite": "45 CFR 147.102: fair health insurance premiums (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-45/section-147.102"
+      },
+      {
+        "cite": "45 CFR 144.103: small employer definition (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-45/section-144.103"
+      },
+      {
+        "cite": "IRS Publication 969: health savings accounts",
+        "url": "https://www.irs.gov/publications/p969"
+      }
+    ],
+    "sources_checked_on": "2026-12-14"
   },
   "individual-health": {
     "direct_answer": "Individual health insurance is a policy you purchase on your own rather than receiving through an employer. You can buy individual plans through your state's health insurance marketplace (kynect in Kentucky, HealthCare.gov in many other states) or directly from insurance carriers. Marketplace plans may qualify for premium tax credits and cost-sharing reductions based on your household income, which can lower the cost of coverage for people who do not have employer-sponsored insurance.",
@@ -212,9 +333,28 @@
       },
       {
         "question": "What happens if I miss open enrollment and do not have a qualifying event?",
-        "answer": "You would be uninsured until the next open enrollment period or until you experience a qualifying life event. In many states, short-term health plans are available as temporary gap coverage but do not cover pre-existing conditions and are not ACA-compliant. Going without coverage carries financial risk but there is currently no federal penalty for being uninsured."
+        "answer": "You would be uninsured until the next open enrollment period or until you experience a qualifying life event. Short-term health plans may be available as temporary gap coverage, but they don't have to follow ACA rules and can exclude pre-existing conditions. Going without coverage carries financial risk but there is currently no federal penalty for being uninsured."
       }
-    ]
+    ],
+    "sources": [
+      {
+        "cite": "Lower costs on Marketplace coverage (HealthCare.gov)",
+        "url": "https://www.healthcare.gov/lower-costs/"
+      },
+      {
+        "cite": "Extra savings: cost-sharing reductions (HealthCare.gov)",
+        "url": "https://www.healthcare.gov/lower-costs/save-on-out-of-pocket-costs/"
+      },
+      {
+        "cite": "Short-term, limited-duration insurance final rule, 2024 (Federal Register)",
+        "url": "https://www.federalregister.gov/documents/2024/04/03/2024-06551/short-term-limited-duration-insurance-and-independent-noncoordinated-excepted-benefits-coverage"
+      },
+      {
+        "cite": "Special Enrollment Periods (HealthCare.gov)",
+        "url": "https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/"
+      }
+    ],
+    "sources_checked_on": "2026-12-14"
   },
   "family-health": {
     "direct_answer": "Family health insurance covers you, your spouse, and your dependent children under a single policy. Family plans are available through employer group coverage, the health insurance marketplace, or directly from carriers. Marketplace family plans may qualify for premium tax credits based on household income, and children may qualify for your state's Children's Health Insurance Program (CHIP) if household income is too high for Medicaid but purchasing private coverage is a hardship.",

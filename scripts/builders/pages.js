@@ -16,7 +16,7 @@ const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, re
 const { renderHubTeam, renderHubCarriers, renderRatingLine, HUB_RATING_LINE_APPROVED } = require('./hub-proof');
 // Kentucky facts with their primary sources: the product pages' "If you live in
 // Kentucky" block (COPY-13, BEN-14) and the hubs' answer-first opening (AEO-08).
-const { renderProductBlock, renderHubAnswer, load: loadKyFacts } = require('../lib/ky-facts');
+const { renderProductBlock, renderHubAnswer, load: loadKyFacts, longDate } = require('../lib/ky-facts');
 // build.js passes data/ky-facts.json as ctx.kyFacts; a caller that builds one
 // page without it (tests, tools) gets the committed file.
 let _kyFactsDefault = null;
@@ -49,6 +49,7 @@ const { HEALTH_HELD_LINES } = require('../lib/health-hold');
  */
 function quoteCtaLabel(name) {
   const n = String(name);
+  if (n === 'Medicare') return 'Request a Medicare Plan Review';
   return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
 }
 
@@ -425,7 +426,7 @@ ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.cla
 // - data-ab-arm is inert until the CONV-06 A/B test exists.
 // - held: a health line page keeps the pre-batch "Get Quote" label until PR #63
 //   (scripts/lib/health-hold.js); every other form says "Get a Quote" (VIS-15).
-function renderInlineForm(formId, hiddenFields, { held = false } = {}) {
+function renderInlineForm(formId, hiddenFields, { held = false, label = '' } = {}) {
   const hiddenHtml = Object.entries(hiddenFields).map(([k, v]) =>
     `          <input type="hidden" name="${esc(k)}" value="${esc(v)}">`
   ).join('\n');
@@ -448,7 +449,7 @@ ${hiddenHtml}
                  intake.html / contact.html / apply.html / forrest-frank-2026.html. -->
             <input type="text" name="_hp_company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"
                    data-1p-ignore data-lpignore="true" data-form-type="other">
-            <button type="submit">${held ? 'Get Quote' : 'Get a Quote'}</button>
+            <button type="submit">${esc(label || (held ? 'Get Quote' : 'Get a Quote'))}</button>
           </form>
           <p class="inline-quote-note">We never sell your data. <a href="/privacy">Privacy Policy</a></p>
         </div>`;
@@ -774,6 +775,19 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
         </div>`).join('')}
       </section>` : '';
 
+  // Health pages: the official sources their facts were checked against
+  // (data/content-health.json sources, sources_checked_on; tests/site-review-copy.test.js
+  // keeps every source on an official host).
+  const healthSources = Array.isArray(rc.sources) ? rc.sources : [];
+  const sourcesSection = healthSources.length ? `
+      <section class="health-sources" aria-labelledby="health-sources-title">
+        <h2 id="health-sources-title">Sources</h2>
+        <ul class="health-sources__list">
+          ${healthSources.map((src, i) => `<li><a href="${safeUrl(src.url, `content-health.json ${product.id} sources[${i}]`)}">${esc(src.cite)}</a></li>`).join('\n          ')}
+        </ul>${/^\d{4}-\d{2}-\d{2}$/.test(String(rc.sources_checked_on || '')) ? `
+        <p class="health-sources__checked">Sources checked <time datetime="${esc(rc.sources_checked_on)}">${esc(longDate(rc.sources_checked_on))}</time>. Rules change, so check the source or ask a licensed agent before you act.</p>` : ''}
+      </section>` : '';
+
   const faqSchema = displayFaqs.length > 0 ? `
   <script type="application/ld+json">
   {
@@ -846,7 +860,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   }, 2)}
   </script>${faqSchema}`;
 
-  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey) })
+  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey), label: product.id === 'medicare' ? 'Send My Request' : '' })
     .replace('%%FORM_HEADING%%', literal(healthHold ? `Questions about ${pname}?` : `Let's find the right ${esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
     .replace('%%FORM_SUBTEXT%%', healthHold
       ? 'Tell us a little about yourself, and a licensed agent will follow up.'
@@ -896,6 +910,7 @@ ${breadcrumbs.html}
       ${doesntCoverSection}
       ${costSection}
       ${faqSection}
+      ${sourcesSection}
       <!-- Inline Quote Form -->
 ${formHtml}
 
@@ -915,8 +930,8 @@ ${renderCTA({
         ? 'Send us a request or call, and a licensed agent will follow up.'
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
-        { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
+        { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: product.id === 'medicare' ? quoteCtaLabel('Medicare') : 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: '/contact', text: product.id === 'medicare' ? 'Ask a Question' : (HEALTH_HELD_LINES.has(lineKey) ? 'Request a Review' : 'Review my coverage'), className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
       held: HEALTH_HELD_LINES.has(lineKey),

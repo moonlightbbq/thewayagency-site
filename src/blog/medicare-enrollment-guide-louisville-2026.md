@@ -6,7 +6,7 @@ author: Jill Boone
 author_slug: jill-boone
 author_title: Licensed Agent
 date: 2026-03-27
-modified: 2026-12-13
+modified: 2026-12-14
 category: health
 tags: [medicare, louisville, kentucky, seniors, health-insurance, enrollment]
 status: published
@@ -36,7 +36,7 @@ Timing matters with Medicare. Miss a window and you could face penalties or gaps
 
 **Initial Enrollment Period (IEP).** This is the seven-month window around your 65th birthday: it starts three months before your birthday month, includes your birthday month, and extends three months after. Enrolling during this window helps you avoid late enrollment penalties. If you are still working and covered by an employer plan, you may be able to delay, but talk to someone before you assume that.
 
-**General Enrollment Period.** If you missed your IEP and are not covered by an employer plan, you can sign up between January 1 and March 31 each year. Late enrollment penalties may apply, so this is not the ideal route.
+**General Enrollment Period.** If you missed your IEP and don't qualify for a Special Enrollment Period, you can sign up for Part B between January 1 and March 31 each year, and coverage starts the month after you sign up. Late enrollment penalties may apply, so this is not the ideal route.
 
 **Medicare Advantage and Part D Open Enrollment (October 15 - December 7).** This is the annual window to switch Medicare Advantage plans, move between Advantage and Original Medicare, or change your Part D plan. Changes take effect January 1 of the following year.
 
@@ -50,7 +50,7 @@ There is no one-size-fits-all answer.
 
 **Original Medicare + Medigap (Medicare Supplement)** gives you broad flexibility. You can see any doctor or hospital in the country that accepts Medicare, with no network and no referrals. A Medigap plan fills in the gaps that Original Medicare leaves behind, like deductibles and coinsurance. You will also need a separate Part D plan for prescriptions. Premiums vary by plan, and your out-of-pocket costs at the point of care are predictable. Learn more on our [Medicare page](/health/medicare.html).
 
-**Medicare Advantage** bundles everything into one plan. Premiums and coverage for dental and vision vary by plan. You are working within a network. In the Louisville metro area, most major health systems (Norton Healthcare, Baptist Health, UofL Health) participate in Advantage plan networks, but not all plans include all systems. If you have specific doctors you want to keep, check the plan directory carefully.
+**Medicare Advantage** bundles everything into one plan. Premiums and coverage for dental and vision vary by plan. You are working within a network. Networks differ from plan to plan, so check each plan's provider directory in [Medicare Plan Finder](https://www.medicare.gov/plan-compare) for your hospital and doctors. If you have specific doctors you want to keep, check the plan directory carefully.
 
 Your situation shapes the choice. If you travel frequently, spend part of the year in another state, or want to see any provider that accepts Medicare, note that Original Medicare has no network. If you are comfortable staying in-network in the [Louisville area](/insurance/louisville-ky.html), check each Medicare Advantage plan's network against your doctors.
 
@@ -70,7 +70,7 @@ The Inflation Reduction Act added a cap on insulin costs and a limit on yearly o
 
 **Not reviewing coverage each year.** Plans change annually. A plan that was a great fit last year may have dropped your doctor from its network or moved your medication to a higher cost tier. Review your Annual Notice of Change every fall.
 
-**Confusing Medigap with Medicare Advantage.** These are two different things. You cannot have both at the same time. Medigap supplements Original Medicare. Medicare Advantage is a private plan you can choose instead of Original Medicare. Make sure you understand which path you are on.
+**Confusing Medigap with Medicare Advantage.** These are two different things. Medigap can't pay Medicare Advantage costs, and it's illegal for anyone to sell you a Medigap policy while you're in a Medicare Advantage plan unless you're switching back to Original Medicare. Medigap supplements Original Medicare. Medicare Advantage is a private plan you can choose instead of Original Medicare. Make sure you understand which path you are on.
 
 **Ignoring Extra Help programs.** If your income and resources are limited, you may qualify for Extra Help (also called the Low-Income Subsidy) to reduce your Part D costs. Many people who qualify never apply.
 
@@ -78,9 +78,9 @@ The Inflation Reduction Act added a cap on insulin costs and a limit on yearly o
 
 You have solid local resources available. Take advantage of them.
 
-**Kentucky State Health Insurance Assistance Program (SHIP).** SHIP counselors provide free, unbiased Medicare counseling. They can help you understand your options, compare plans, and enroll. In the Louisville area, you can reach SHIP through the Louisville Metro Department of Public Health and Wellness or by calling 1-877-293-7447.
+**Kentucky State Health Insurance Assistance Program (SHIP).** [SHIP](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx) is run by the Kentucky Department for Aging and Independent Living. Its counselors give one-on-one Medicare help, by phone or in person, at no charge, and SHIP does not sell insurance. They can help you understand your options and choose a plan. In Louisville and the rest of Jefferson County, and in Bullitt County, local SHIP counseling is through [KIPDA](https://www.kipda.org/overview/state-health-insurance-assistance-program/), the Area Agency on Aging and Independent Living: call (502) 266-5571 and ask for a SHIP counselor. You can also call the statewide SHIP Hotline at 1-877-293-7447.
 
-**Social Security offices.** The Louisville Social Security office on West Broadway handles Medicare enrollment and questions about eligibility. You can schedule an appointment at ssa.gov or call 1-800-772-1213. There is also an office in Elizabethtown if that is more convenient for you.
+**Social Security.** Social Security handles Medicare enrollment and questions about eligibility. You can sign up or find your local office at ssa.gov, or call 1-800-772-1213.
 
 **Medicare.gov Plan Finder.** Use the official tool at medicare.gov/plan-compare to enter your medications, preferred pharmacy, and doctors. It gives you a side-by-side comparison of available plans in your ZIP code.
 
@@ -91,3 +91,17 @@ You have solid local resources available. Take advantage of them.
 Medicare has a lot of moving parts, and questions come up at every stage.
 
 If you are approaching 65 or new to the Louisville area, [send us a Medicare request](/intake/?product=medicare) or call, and a licensed agent will follow up.
+
+## Sources
+
+Checked December 14, 2026. Rules change, so check the source or ask a licensed agent before you act.
+
+- [Medicare & You 2027 (Medicare.gov)](https://www.medicare.gov/publications/10050-medicare-and-you.pdf)
+- [When can I sign up for Medicare? (Medicare.gov)](https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-can-i-sign-up-for-medicare)
+- [Understanding Medicare Advantage and drug plan enrollment periods (CMS)](https://www.medicare.gov/publications/11219-Understanding-Medicare-Advantage-Medicare-Drug-Plan-Enrollment-Periods.pdf)
+- [Avoid late enrollment penalties (Medicare.gov)](https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties)
+- [When can I buy Medigap? (Medicare.gov)](https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy/when)
+- [Medicare Plan Finder (Medicare.gov)](https://www.medicare.gov/plan-compare)
+- [Talk to someone: 1-800-MEDICARE and SHIP (Medicare.gov)](https://www.medicare.gov/talk-to-someone)
+- [Kentucky SHIP (Cabinet for Health and Family Services)](https://www.chfs.ky.gov/agencies/dail/dql/Pages/ship.aspx)
+- [KIPDA: State Health Insurance Assistance Program](https://www.kipda.org/overview/state-health-insurance-assistance-program/)

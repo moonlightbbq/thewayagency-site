@@ -88,6 +88,22 @@ describe('product pages name the coverage properly and close with their own line
       assert.equal((html.match(/class="testimonial-card"/g) || []).length, want, p.id);
     }
   });
+  test('health pages and Medicare posts cite official sources only, with a checked date (2026-12)', () => {
+    const OFFICIAL = /^(?:[a-z0-9-]+\.)*(?:gov|kipda\.org|gradd\.com|shiphelp\.org)$/;
+    const pages = ['health/medicare.html', 'health/medicaid.html', 'health/group-health.html', 'health/individual-health.html', 'blog/medicare-enrollment-guide.html', 'blog/medicare-open-enrollment-2027.html', 'blog/medicare-enrollment-guide-louisville-2026.html'];
+    for (const page of pages) {
+      const html = built(page);
+      const at = html.search(/<h2[^>]*>Sources<\/h2>/);
+      assert.ok(at > 0, `${page}: no Sources section`);
+      const block = html.slice(at, html.indexOf('</ul>', at));
+      assert.match(text(html.slice(at, at + 4000)), /Checked December 14, 2026|Sources checked December 14, 2026/, `${page}: no checked date`);
+      const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(hrefs.length >= 1, `${page}: empty Sources list`);
+      for (const h of hrefs) assert.match(new URL(h.replace(/&amp;/g, '&')).hostname, OFFICIAL, `${page}: ${h} is not an official source`);
+    }
+    assert.match(text(built('health/medicaid.html')), /Starting January 1, 2027/);
+    assert.doesNotMatch(text(built('blog/medicare-enrollment-guide-louisville-2026.html')), /Louisville Metro Department of Public Health/);
+  });
   test('health pages: licensed-reviewed wording, no plan comparison, no partner name, no stale figures (2026-12)', () => {
     const t = text(built('health/medicare.html'));
     assert.match(t, /Who needs Medicare\?/);
