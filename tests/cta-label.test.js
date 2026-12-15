@@ -97,13 +97,11 @@ describe('the call + text pair', () => {
     assert.ok(!isHealthHeldPost({ slug: 'winter-storm', title: 'Winter storms', category: 'personal' }, '/personal/home'));
   });
 
-  test('quoteCtaLabel (held health heroes): the right article (CONV-04)', () => {
-    assert.equal(quoteCtaLabel('Health Insurance'), 'Get a Health Insurance Quote');
-    assert.equal(quoteCtaLabel('Individual Health'), 'Get an Individual Health Quote');
+  test('quoteCtaLabel (held health heroes): a request, never a quote (owner 2026-12-14)', () => {
+    assert.equal(quoteCtaLabel('Health Insurance'), 'Send a Request');
+    assert.equal(quoteCtaLabel('Individual Health'), 'Send a Request');
+    assert.equal(quoteCtaLabel('Medicaid'), 'Send a Request');
     assert.equal(quoteCtaLabel('Medicare'), 'Request a Medicare Plan Review', 'Medicare: consultative, not an official review (42 CFR 1003.600)');
-    assert.equal(quoteCtaLabel('Auto Insurance'), 'Get an Auto Insurance Quote');
-    assert.equal(quoteCtaLabel('Universal Life'), 'Get a Universal Life Quote');
-    assert.equal(quoteCtaLabel('Usage-Based Auto'), 'Get a Usage-Based Auto Quote');
   });
 
   test('the inline form button says "Get a Quote"', () => {
@@ -201,11 +199,11 @@ describe('built pages', () => {
       assert.doesNotMatch(hero, /href="(tel|sms):/, r);
       const labels = buttonLabels(hero);
       assert.equal(labels.length, 1, r);
-      assert.match(labels[0], r === 'health/medicare.html' ? /^Request a Medicare Plan Review$/ : /^Get an? .+ Quote$/, r);
+      assert.match(labels[0], r === 'health/medicare.html' ? /^Request a Medicare Plan Review$/ : /^Send a Request$/, r);
     }
     assert.ok(n >= 8, `${n} health heroes`);
     assert.equal(buttonLabels(heroOf(read('build/health/medicare.html')))[0], 'Request a Medicare Plan Review');
-    assert.equal(buttonLabels(heroOf(read('build/health/index.html')))[0], 'Get a Health Insurance Quote');
+    assert.equal(buttonLabels(heroOf(read('build/health/index.html')))[0], 'Send a Request');
     // The Medicare guide and the other health posts were retired 2026-12-14 (health is a
     // request funnel, not a knowledge base); their URLs redirect to the health pages.
     assert.ok(!fs.existsSync(path.join(ROOT, 'build', MEDICARE_GUIDE)), 'the Medicare guide is retired');
@@ -224,9 +222,10 @@ describe('built pages', () => {
         if (r.startsWith('health/')) {
           seen.line.push(r);
           // Medicare (2026-12): consultative labels, not a quote (42 CFR 1003.600; owner: "we consult").
-          assert.deepEqual(labels, r === 'health/medicare.html' ? ['Request a Medicare Plan Review', 'Ask a Question'] : ['Get a Quote', r === 'health/index.html' ? 'Request a Coverage Review' : 'Request a Review'], r);
+          // Health is a request funnel (owner 2026-12-14): a request, never a quote.
+          assert.deepEqual(labels, r === 'health/index.html' ? ['Send a Request', 'Request a Coverage Review'] : [r === 'health/medicare.html' ? 'Request a Medicare Plan Review' : 'Send a Request', 'Ask a Question'], r);
           assert.deepEqual(hrefs(/<div class="contact-methods">[\s\S]*?<\/div>/.exec(band)[0]), ['tel:+15024135335', 'sms:+15024135335', 'mailto:hello@thewayagency.com'], r);
-          if (html.includes('class="inline-quote-form"')) assert.match(html, r === 'health/medicare.html' ? /<button type="submit">Send My Request<\/button>/ : /<button type="submit">Get Quote<\/button>/, `${r}: held form label`);
+          if (html.includes('class="inline-quote-form"')) assert.match(html, /<button type="submit">Send My Request<\/button>/, `${r}: held form label`);
         } else {
           seen.blog.push(r);
           assert.deepEqual(labels, ['Get a Quote', 'Contact Us'], r);
@@ -284,8 +283,9 @@ describe('built pages', () => {
       assert.match(m[1], /^<a href="\/intake\/[^"]*" class="btn btn--primary">Get a Quote<\/a>$/, `${r}: ${m[1]}`);
     }
     assert.ok(seen.system > 40, `${seen.system} posts on the system button`);
-    // Health posts were retired 2026-12-14; any health-topic post left keeps the held box.
-    assert.ok(seen.held.length >= 0, `${seen.held.length} held health posts`);
+    // Health posts were retired 2026-12-14 (health is a request funnel): no built post is
+    // a health post. A new one has to change this line on purpose.
+    assert.deepEqual(seen.held, []);
   });
 
   test('card links: "Learn more" / "Read article" only as a cue inside a whole-card link, never a bare link', () => {

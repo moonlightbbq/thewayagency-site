@@ -440,6 +440,7 @@ p.field-error{margin:4px 0 0;font-size:var(--text-sm);font-weight:500;line-heigh
 .grid--spaced{margin:var(--space-xl) 0 var(--space-2xl)}
 .product-content ul{list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-md)}
 .product-content li{margin-bottom:var(--space-sm);line-height:1.7;color:var(--text);font-weight:400}
+.product-content .health-steps{list-style:decimal;padding-left:1.5em;margin-bottom:var(--space-md)}
 .product-meta{display:flex;align-items:center;gap:var(--space-lg);padding:var(--space-lg) 0;margin-top:var(--space-2xl);border-top:1px solid var(--border);font-size:var(--text-sm);color:var(--text-muted);font-weight:400}
 .related-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);margin-top:var(--space-lg)}
 @media(max-width:600px){.related-posts{grid-template-columns:minmax(0,1fr)}}

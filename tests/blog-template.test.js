@@ -166,7 +166,7 @@ describe('DES-11: the post template', () => {
     assert.match(html, /<section class="post-related">\s*<h2 class="post-related__heading">Related coverage<\/h2>\s*<div class="related-posts">[\s\S]*?<\/div>\s*<\/section>/);
     assert.doesNotMatch(html, /<h2 style="[^"]*">Related/);
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       const page = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       assert.match(page, /<section class="post-related">\s*<h2 class="post-related__heading">(Related coverage|Related articles|Keep reading)<\/h2>/, file);
       assert.doesNotMatch(page, /<h2 style="[^"]*">(Related|Keep reading)/, file);
@@ -179,7 +179,7 @@ describe('DES-11: the post template', () => {
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
       const html = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       assert.equal(legacyPageProblem(file, html), null, `${file}: its hash is the frozen one`);
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       assert.doesNotMatch(html, /Ready to get covered\?/, file);
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
       assert.doesNotMatch(article, /class="btn btn--primary/, `${file}: the banner below is the one quote button`);
@@ -202,7 +202,7 @@ describe('DES-11: the post template', () => {
   test('the hand-made pages: sentence-case headings and the editorial byline, as on a generated post', () => {
     const team = new Map(readJson('data/team.json').team.map((m) => [m.name, m]));
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       const html = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       const article = doc(html.slice(html.indexOf('<article'), html.indexOf('</article>') + '</article>'.length));
       for (const h of article.querySelectorAll('h2:not([class]), h3:not([class])')) {

@@ -16,15 +16,13 @@ But group benefits have limits. They cover some things well and leave other area
 
 ## What the state plan covers well
 
-Give credit where it is due. The KEHP offers several plan options with competitive premiums, particularly for single coverage. State employees get:
+Give credit where it is due. The KEHP offers several plan options. State employees get:
 
-- Health insurance with multiple plan tiers (LivingWell plans that reward healthy habits with lower premiums)
+- Health insurance
 - Basic life insurance, typically at one times your annual salary
 - Optional dental and vision coverage
 - Short-term and long-term disability options
 - Kentucky Employees' Retirement System (KERS) or other retirement plan participation
-
-For day-to-day health care needs, these plans do a reasonable job. The LivingWell incentives can reduce your premium significantly if you complete the wellness requirements.
 
 ## Where the gaps are
 
@@ -79,13 +77,13 @@ If you are reading this outside of open enrollment season, make a note for when 
 
 Here is something state employees do not think about until it matters: what happens to your coverage if you leave state employment?
 
-Group health coverage ends when your employment ends (or continues through COBRA, where you pay the full premium yourself). Group life coverage typically ends immediately. If you have developed a health condition during your employment, getting individual life or disability coverage afterward could be more expensive or more limited.
+Group life coverage typically ends when your employment ends. If you have developed a health condition during your employment, getting individual life or disability coverage afterward could be more expensive or more limited.
 
 Owning personal policies alongside your state benefits means you have a safety net that does not depend on your employer. A term life policy, an individual disability policy, and an umbrella policy are all yours regardless of where you work.
 
 ## Getting a second opinion on your coverage
 
-We are not suggesting you drop your state benefits. The KEHP is a good program, and the premiums, especially with LivingWell discounts, are competitive. But treating your state benefits as your complete insurance plan leaves gaps that could be expensive to fill after something goes wrong.
+We are not suggesting you drop your state benefits. The KEHP is a good program. But treating your state benefits as your complete insurance plan leaves gaps that could be expensive to fill after something goes wrong.
 
 A coverage review takes about 20 minutes. We look at what your state plan covers, identify the gaps, and show you what it would cost to fill them. There is no pressure and no obligation.
 
@@ -96,7 +94,3 @@ In most cases, yes. State group life insurance typically provides one times your
 ### FAQ: Do Frankfort homeowners need flood insurance?
 
 If you live near the Kentucky River or in a FEMA-designated flood zone, yes. Standard homeowners insurance does not cover flood damage. Even if you are not in a high-risk zone, Frankfort's geography and river proximity mean flood insurance is worth considering.
-
-### FAQ: Can I keep my state health insurance if I leave my job?
-
-You can continue coverage through COBRA for up to 18 months, but you will pay the full premium plus an administrative fee. COBRA is a temporary bridge, not a long-term solution. Having individual policies in place before you leave gives you more options and avoids a gap in coverage.

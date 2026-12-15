@@ -23,9 +23,7 @@
  * without npm ci.
  */
 
-// The Medicare posts PR #63 corrects. Listed by slug as well, so a tag edit
-// can never release them early.
-// The Medicare posts were taken down 2026-12-14 (health is a request funnel,
+// The posts were taken down 2026-12-14 (health is a request funnel,
 // not a knowledge base); none is held by slug now.
 const HELD_SLUGS = Object.freeze([]);
 

@@ -42,15 +42,17 @@ const { marketFor } = require('../lib/page-context');
 const { HEALTH_HELD_LINES } = require('../lib/health-hold');
 
 /**
- * Hero CTA label for a product or line name: "a" or "an" by the sound of the
- * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
- * takes "an" except before a "yoo" sound (Universal, Usage-based, Utility).
- * Used only by the held health heroes (HEALTH_HELD_LINES); every other hero reads "Get a Quote".
+ * The health line's request label (HEALTH_HELD_LINES heroes and closing bands):
+ * health is a request funnel, never a quote (owner 2026-12-14). Medicare reads
+ * "Request a Medicare Plan Review" ("Plan" keeps it from sounding like an official
+ * Medicare review, 42 CFR 1003.600); every other health name reads "Send a Request".
+ * Every non-health hero reads "Get a Quote".
  */
 function quoteCtaLabel(name) {
   const n = String(name);
   if (n === 'Medicare') return 'Request a Medicare Plan Review';
-  return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
+  // Health is a request funnel, never a quote (owner 2026-12-14).
+  return 'Send a Request';
 }
 
 // ─── HTML Escape Helper ────────────────────────
@@ -513,7 +515,7 @@ const hubConfig = {
     description: 'Health insurance and supplemental coverage: Medicare, Medicaid, individual and group health, family health, dental, vision, and supplemental coverage.',
     canonical: '/health/',
     hero: { eyebrow: 'Health Insurance', title: 'Coverage built<br>around your care', subtitle: 'Medicare, Medicaid, individual and group health, dental, vision, and supplemental coverage. Send us a request or call, and someone from our agency will follow up.' },
-    ctaTitle: 'Get a health insurance quote',
+    ctaTitle: 'Questions about health insurance?',
     ctaText: 'Tell us what you need, and someone from our agency will follow up.',
     crossSell: [
       { href: '/life/', title: 'Life Insurance', text: 'Term life, whole life, annuities, disability, and final expense coverage.', label: 'Explore Life' },
@@ -672,7 +674,7 @@ ${renderCTA({
     title: config.ctaTitle,
     text: config.ctaText,
     buttons: [
-      { href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+      { href: `/intake/?line=${lineSlug}`, text: HEALTH_HELD_LINES.has(lineKey) ? 'Send a Request' : 'Get a Quote', className: 'btn btn--primary btn--lg' },
       { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Coverage Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
     ],
     held: HEALTH_HELD_LINES.has(lineKey),
@@ -809,7 +811,9 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const relatedLinks = (product.related_products || []).map(rId => {
     const rp = allProducts.find(p => p.id === rId);
     if (!rp) return '';
-    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>${healthHold ? '  -  ' : ': '}${rp.summary ? esc(healthHold ? String(rp.summary).split('.')[0] + '.' : summaryLead(rp.summary, 1)) : ''}</li>`;
+    // Health pages list related coverage by name only: no other line's summary (and its figures) on a health page.
+    if (healthHold) return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a></li>`;
+    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>: ${rp.summary ? esc(summaryLead(rp.summary, 1)) : ''}</li>`;
   }).filter(Boolean).join('\n        ');
 
   const allLines = {
@@ -859,7 +863,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   }, 2)}
   </script>${faqSchema}`;
 
-  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey), label: product.id === 'medicare' ? 'Send My Request' : '' })
+  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey), label: healthHold ? 'Send My Request' : '' })
     .replace('%%FORM_HEADING%%', literal(healthHold ? `Questions about ${pname}?` : `Let's find the right ${esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
     .replace('%%FORM_SUBTEXT%%', healthHold
       ? 'Tell us a little about yourself, and someone from our agency will follow up.'
@@ -935,8 +939,8 @@ ${renderCTA({
         ? 'Send us a request or call, and someone from our agency will follow up.'
         : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
-        { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: product.id === 'medicare' ? quoteCtaLabel('Medicare') : 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: product.id === 'medicare' ? 'Ask a Question' : (HEALTH_HELD_LINES.has(lineKey) ? 'Request a Review' : 'Review my coverage'), className: 'btn btn--outline-white btn--lg' },
+        { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: healthHold ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: '/contact', text: healthHold ? 'Ask a Question' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
       held: HEALTH_HELD_LINES.has(lineKey),

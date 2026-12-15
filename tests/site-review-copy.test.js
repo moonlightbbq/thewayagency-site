@@ -89,14 +89,20 @@ describe('product pages name the coverage properly and close with their own line
     }
   });
   test('health pages are a request funnel, not a knowledge base (owner 2026-12-14)', () => {
-    for (const page of ['health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html']) {
+    const LINE = ['health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html'];
+    for (const page of [...LINE, 'health/index.html']) {
       const html = built(page);
-      // The related-coverage list carries the life line's own disability summary (not health copy).
-      const t = text(html).replace(/Disability Insurance - Replaces a portion of your income \(typically 50–70%\)/g, '');
-      assert.match(t, /How it works/, page);
-      assert.match(t, /A licensed health agent works with you from there\./, page);
+      const t = text(html);
+      if (page !== 'health/index.html') {
+        assert.match(t, /How it works/, page);
+        assert.match(t, /A licensed health agent works with you from there\./, page);
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        assert.doesNotMatch(main, />[^<]*\bQuote\b[^<]*</, `${page}: a health page asks for a request, never a quote`);
+      }
+      assert.match(t, /someone from our agency will follow up/i, page);
+      assert.doesNotMatch(t, /licensed agent will follow up/i, page);
       assert.doesNotMatch(html, /FAQPage|class="faq-section"|<h2[^>]*>Sources<\/h2>|coverage-list|exclusion-list/, `${page}: no FAQs, coverage lists or sources`);
-      assert.doesNotMatch(t, /Part [ABCD]\b|Open Enrollment|penalt|premium tax credit|COBRA|Medigap|\$\d|\d+(\.\d+)?%/, `${page}: no health rules or figures`);
+      assert.doesNotMatch(t, /Part [ABCD]\b|open enrollment|penalt|premium tax credit|COBRA|Medigap|kynect|\$\d|\d+(\.\d+)?%/i, `${page}: no health rules or figures`);
       assert.doesNotMatch(t, /KeyLife|Key Life|compare all available plans|find the right carriers|[Ff]ree quote/, page);
     }
     // The health posts are gone, redirected to their health page.
@@ -106,6 +112,9 @@ describe('product pages name the coverage properly and close with their own line
       assert.ok(!fs.existsSync(path.join(BUILD, 'blog', `${slug}.html`)), `${slug} still built`);
     }
   });
+});
+
+describe('industry pages are written per industry (VIS-04)', () => {
   const industries = read('landing-pages.json').industries;
   const CONTRACTOR_ONLY = /\bjob ?site\b|\bspecialty trades?\b|\bsubcontractors?\b|\bon a job\b/i;
   const CONTRACTORS = new Set(['hvac-contractors', 'electrical-contractors', 'plumbing-contractors', 'roofing-contractors', 'general-contractors']);
