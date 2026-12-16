@@ -479,6 +479,11 @@ if (products && kb) {
   for (const [line, prods] of Object.entries(products)) {
     for (const p of prods) {
       const count = faqCounts[p.id] || 0;
+      // Health is a request funnel, not a knowledge base (owner 2026-12-14): no health FAQs.
+      if (line === 'health') {
+        if (count > 0) error(`knowledge-base.json: ${count} entr${count === 1 ? 'y' : 'ies'} for health product "${p.id}"; health pages carry no FAQs (a request funnel, owner 2026-12-14)`);
+        continue;
+      }
       if (count < 3) { warn(`Product "${p.id}" has only ${count} FAQs (recommend 3+)`); lowFaqProducts++; }
     }
   }

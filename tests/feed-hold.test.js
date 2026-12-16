@@ -18,10 +18,10 @@ const { feedProblems } = require('../scripts/lib/url-hygiene');
 const REPO = path.join(__dirname, '..');
 const O = 'https://www.thewayagency.com';
 
-test('the rule holds the two Medicare posts and health-tagged posts, and nothing else', () => {
+test('the rule holds health-tagged posts, and nothing else (the Medicare posts were retired 2026-12-14)', () => {
+  assert.deepEqual([...HELD_SLUGS], []);
   for (const slug of ['medicare-enrollment-guide-louisville-2026', 'medicare-open-enrollment-2027']) {
-    assert.ok(HELD_SLUGS.includes(slug));
-    assert.ok(isHeldFromFeed({ slug }), slug);
+    assert.ok(isHeldFromFeed({ slug, title: 'Medicare' }), slug);
   }
   assert.ok(isHeldFromFeed({ slug: 'x', category: 'health' }));
   assert.ok(isHeldFromFeed({ slug: 'x', category: 'life_health' }));

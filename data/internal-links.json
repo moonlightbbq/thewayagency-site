@@ -28,9 +28,6 @@
       { "slug": "term-life-vs-whole-life", "anchor": "Term life or whole life" },
       { "slug": "final-expense-insurance-guide", "anchor": "A practical guide to final expense insurance" }
     ],
-    "/health/": [
-      { "slug": "group-health-insurance-small-business-kentucky", "anchor": "Group health insurance for small businesses in Kentucky" }
-    ],
     "/personal/auto": [
       { "slug": "liability-limits-how-much-enough", "anchor": "How much liability coverage you need" },
       { "slug": "understanding-auto-insurance-coverage-options", "anchor": "Understanding your auto insurance coverage options" }
@@ -88,9 +85,6 @@
     "/life/final-expense": [
       { "slug": "final-expense-insurance-guide", "anchor": "A practical guide to final expense insurance" }
     ],
-    "/health/group-health": [
-      { "slug": "group-health-insurance-small-business-kentucky", "anchor": "Group health insurance for small businesses in Kentucky" }
-    ],
     "/industries/roofing-contractors": [
       { "slug": "insurance-guide-roofing-contractors", "anchor": "Insurance guide for roofing contractors in Kentucky" }
     ]
@@ -132,9 +126,6 @@
     "flood-insurance-ohio-river-valley-2026": "BLOG-05: retired into owensboro-flood-risk-neighborhood-fema-zones-2026",
     "bowling-green-tornado-lessons-coverage": "BLOG-05: retired into tornado-season",
     "how-independent-agents-use-data-better-rates": "BLOG-05: retired into how-independent-agents-save-money",
-    "what-is-ivans-insurance-data": "BLOG-05: noindexed agency-operations post",
-    "medicare-open-enrollment-2027": "D16: no Medicare links until the TRUST-01 TPMO statement is live",
-    "medicare-enrollment-guide": "D16: no Medicare links until the TRUST-01 TPMO statement is live",
-    "medicare-enrollment-guide-louisville-2026": "D16 and BLOG-05: Medicare; retires into medicare-enrollment-guide after AEP"
+    "what-is-ivans-insurance-data": "BLOG-05: noindexed agency-operations post"
   }
 }

@@ -157,3 +157,14 @@
 /blog/index.html /blog/ 301
 /carrier /carriers/ 301
 /carriers/index.html /carriers/ 301
+# Health is a request funnel, not a knowledge base (2026-12-14): health posts retired to their health page
+/blog/medicare-enrollment-guide /health/medicare 301
+/blog/medicare-enrollment-guide.html /health/medicare 301
+/blog/medicare-enrollment-guide-louisville-2026 /health/medicare 301
+/blog/medicare-enrollment-guide-louisville-2026.html /health/medicare 301
+/blog/medicare-open-enrollment-2027 /health/medicare 301
+/blog/medicare-open-enrollment-2027.html /health/medicare 301
+/blog/group-health-insurance-small-business-kentucky /health/group-health 301
+/blog/group-health-insurance-small-business-kentucky.html /health/group-health 301
+/blog/small-business-health-insurance-kentucky-under-10-employees /health/group-health 301
+/blog/small-business-health-insurance-kentucky-under-10-employees.html /health/group-health 301

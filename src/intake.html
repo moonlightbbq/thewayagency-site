@@ -1199,7 +1199,18 @@ function showIntakeBanner(color, msg) {
 
   const PROD_NAMES = { homeowners:'Homeowners', auto:'Auto', umbrella:'Umbrella', flood:'Flood', life:'Life', renters:'Renters', condo:'Condo', bop:'Business', cgl:'Liability', commercial_auto:'Commercial Auto', workers_comp:'Workers Comp', cyber:'Cyber', bonds:'Bonds', motorcycle:'Motorcycle', boat:'Boat', rv:'RV', medicare:'Medicare', medicaid:'Medicaid', individual_health:'Individual Health', family_health:'Family Health', group_health:'Group Health', supplemental_health:'Supplemental Health', dental_vision:'Dental & Vision', term_life:'Term Life', whole_life:'Whole Life', final_expense:'Final Expense', annuities:'Annuities', disability:'Disability' };
 
-  if (product && PROD_NAMES[product]) {
+  // Health product pages link with hyphenated ids (individual-health); the tiles use underscores.
+  const healthProduct = product ? String(product).replace(/-/g, '_') : '';
+  const HEALTH_PRODUCT_NAMES = { medicare: 'Medicare', medicaid: 'Medicaid', individual_health: 'individual health insurance', family_health: 'family health insurance', group_health: 'group health insurance', supplemental_health: 'supplemental health insurance', dental_vision: 'dental, vision or hearing coverage' };
+  if (healthProduct === 'medicare') {
+    // Consultative, and "Plan" keeps it from reading as an official Medicare review (42 CFR 1003.600; 2026-12).
+    headline.textContent = 'Request a Medicare Plan Review';
+    if (subtitle) subtitle.textContent = 'Tell us what you are looking for, and someone from our agency will follow up.';
+  } else if (HEALTH_PRODUCT_NAMES[healthProduct]) {
+    // Health is a request, not a quote (owner 2026-12-14: a lead funnel; someone from our agency follows up).
+    headline.textContent = 'Questions about ' + HEALTH_PRODUCT_NAMES[healthProduct] + '?';
+    if (subtitle) subtitle.textContent = 'Tell us what you are looking for, and someone from our agency will follow up.';
+  } else if (product && PROD_NAMES[product]) {
     headline.textContent = PROD_NAMES[product] + ' Insurance Quote';
     if (subtitle) subtitle.textContent = 'Get a personalized ' + PROD_NAMES[product].toLowerCase() + ' quote from a licensed agent.';
   } else if (city) {
@@ -1213,7 +1224,7 @@ function showIntakeBanner(color, msg) {
     if (subtitle) subtitle.textContent = 'Get personalized life and income-protection coverage options.';
   } else if (line === 'health') {
     headline.textContent = 'Health Insurance Quote';
-    if (subtitle) subtitle.textContent = 'Get personalized Medicare, individual, group, and supplemental health coverage options.';
+    if (subtitle) subtitle.textContent = 'Questions about Medicare, individual, group or supplemental health coverage? Send us a request, and someone from our agency will follow up.';
   } else if (line === 'life-health') {
     // Legacy ?line=life-health from old links → default to Life headline; the
     // 301 redirects on /life-health/* URLs send most traffic to /life/ anyway.
@@ -1837,6 +1848,13 @@ function intakeIcon(name) {
 // ── Product catalog (drives the dynamic grid) ───────────────────────────────
 // Each tile's icon is the product's icon in data/products.json (tests/intake-a11y.test.js
 // checks it), and no two products share a glyph.
+// A cart of health products only (Medicare, Medicaid, individual, family, group,
+// supplemental, dental and vision): its receipt names no licensed agent or quote.
+function healthOnlyCart() {
+  return Array.isArray(selectedProducts) && selectedProducts.length > 0
+    && selectedProducts.every((p) => { const t = PRODUCTS.find((x) => x.id === p); return !!t && t.line === 'health'; });
+}
+
 const PRODUCTS = [
   // Personal (ordered by frequency: most common first)
   { id: 'homeowners',           icon: 'home',           label: 'Homeowners',              line: 'personal' },
@@ -4450,7 +4468,9 @@ async function sendQuickLead() {
       if (_timeEl) _timeEl.style.display = 'none';
       // Quick lead confirmation message
       const msg = document.getElementById('confirm-message');
-      if (window._assignedAgent) {
+      if (healthOnlyCart()) {
+        msg.textContent = 'Thank you! Someone from our agency will reach out shortly.';
+      } else if (window._assignedAgent) {
         const a = window._assignedAgent;
         msg.textContent = 'Thank you! ' + a.name.split(' ')[0] + ' will reach out to discuss your ' + selectedProducts.map(p => PRODUCT_NAMES[p] || p).join(', ') + ' coverage shortly.';
       } else {
@@ -4726,8 +4746,11 @@ async function sendIntake() {
       document.getElementById('progress-wrap').classList.add('hidden');
       var _timeEl = document.getElementById('time-estimate');
       if (_timeEl) _timeEl.style.display = 'none';
-      // Personalize confirmation if agent is assigned
-      if (window._assignedAgent) {
+      // Personalize confirmation if agent is assigned (health-only: a neutral receipt)
+      if (healthOnlyCart()) {
+        const msg = document.getElementById('confirm-message');
+        if (msg) msg.textContent = 'Thank you for choosing The Way Agency. Someone from our agency will reach out within one business day.';
+      } else if (window._assignedAgent) {
         const a = window._assignedAgent;
         const msg = document.getElementById('confirm-message');
         if (msg) msg.textContent = 'Thank you for choosing The Way Agency. ' + a.name.split(' ')[0] + ' will review your information and reach out with your personalized quote within one business day.';

@@ -107,7 +107,6 @@ const ALLOW = Object.freeze([
   { file: 'insurance/evansville-in.html', codes: 'IN,KY', reason: 'geography: the Tri-State hub (commuters and businesses across the Indiana and Kentucky line)' },
   { file: 'insurance/henderson-ky.html', codes: 'IN,KY', reason: 'geography: the Tri-State hub (businesses working in both Kentucky and Indiana)' },
   { file: 'insurance/memphis-tn.html', codes: 'AR,MS,TN', reason: 'geography: Memphis sits where Tennessee, Arkansas and Mississippi meet' },
-  { file: 'insurance/fort-wayne-in.html', codes: 'MI,OH', reason: 'geography: specialist practices serving parts of Ohio and Michigan (a provider network fact, not a licensing claim)' },
   { file: 'life/disability.html', codes: 'CA,HI,NJ,NY,RI', reason: 'law: the states with their own short-term disability programs' },
   { file: 'life/disability.html', codes: 'CA,NJ,NY', reason: 'law: the states with their own short-term disability programs' },
 ]);

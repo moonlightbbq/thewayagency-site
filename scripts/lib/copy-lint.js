@@ -18,8 +18,8 @@
  * Out of scope, by decision rather than by accident:
  *   - blog/ posts (generated from src/blog/*.md and the frozen hand-made posts;
  *     the blog has its own review lane);
- *   - health/ pages and the health copy they share, which wait for the
- *     licensed health signer (PR #63);
+ *   - health/ pages and the health copy they share (licensed health review,
+ *     2026-12; their headings keep the held template);
  *   - the six compliance pages (their <main> copy changes only with a Version
  *     bump; scripts/check-legal-pages.js already guards their dashes).
  *
@@ -32,13 +32,7 @@ const SKIP_FILES = new Set([
 ]);
 
 // Held strings: each names the page, the exact text and why it stays.
-const HELD = [
-  {
-    page: 'life/disability.html',
-    text: 'when a covered health event occurs - accident',
-    reason: 'the Supplemental Health summary (data/products.json health) in the related-coverage list; health copy waits for the licensed health signer (PR #63)',
-  },
-];
+const HELD = [];
 
 const RULES = [
   { id: 'double-period', re: /[A-Za-z0-9)"'’]\.\.(?!\.)/g },
