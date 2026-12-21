@@ -43,6 +43,17 @@
 # longer max-age, includeSubDomains or preload is a separate security decision,
 # made in the zone setting (it covers sage. and every other subdomain).
 
+# The production pages.dev host is a full public copy of the site (TECH-03). On
+# 2026-12-21 an AI answer engine cited that copy, not www, in 3 of 8 test answers
+# and repeated text the site retracted months ago. This rule asks crawlers not to
+# index the copy. It is scoped to that one host by its absolute URL, so www and
+# the apex never get the header (tests/pagesdev-noindex.test.js). Branch and
+# preview aliases already get the same header from Cloudflare. A 301 from this
+# host to www is still the full fix; it is a Cloudflare Bulk Redirect (account
+# side), and this rule stays harmless once that exists.
+https://thewayagency-site.pages.dev/*
+  X-Robots-Tag: noindex
+
 # Cache. HTML has no rule here on purpose: Pages serves it with
 # "public, max-age=0, must-revalidate" (and an ETag), so a browser revalidates
 # every visit and a deploy reaches everyone at once. (The old 1-day rule on /
