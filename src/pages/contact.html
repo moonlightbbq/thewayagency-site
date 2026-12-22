@@ -414,7 +414,10 @@
           pushSubmitError(subject, turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
           return;
         }
-        errEl.style.display = 'none';
+        // The wait can last a minute: read and check the fields again, so an edit
+        // made meanwhile is what we send. The token is here, so this runs once.
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        return;
       }
 
       btn.disabled = true; btn.textContent = 'Sending...';

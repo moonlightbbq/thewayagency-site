@@ -44,6 +44,7 @@ function fetchStub(w, answer, posts, extra = {}) {
     const u = String(url);
     if (opts.method === 'POST' && /\/api\/intake(\/lead)?$/.test(u)) {
       posts.push(u);
+      (posts.bodies = posts.bodies || []).push(JSON.parse(opts.body));
       if (answer === 'reject') return Promise.reject(new TypeError('Failed to fetch'));
       return Promise.resolve({ ok: answer.status >= 200 && answer.status < 300, status: answer.status, json: () => Promise.resolve(answer.body || {}) });
     }
@@ -170,9 +171,11 @@ describe('/contact failure states', () => {
       assert.match(el.textContent, /tick the security box/);
       assert.equal(ctx.d.getElementById('contact-submit-btn').disabled, true);
       await submitContact(ctx, 100);
+      ctx.d.getElementById('message').value = 'edited while waiting';
       await submitContact(ctx, 11000);
       assert.equal(ctx.w.turnstile.resets, 0, 'the running check was thrown away');
       assert.equal(ctx.posts.length, 1);
+      assert.equal(ctx.posts.bodies[0].message, 'edited while waiting');
       assert.equal(ctx.w.dataLayer.filter((e) => e && e.event === 'lead_submit_error').length, 0);
     } finally { ctx.w.close(); }
   });
@@ -301,6 +304,7 @@ for (const [label, run, errId, formType, query, button, netCode] of [
       try {
         const done = run(ctx.w);
         await sleep(1000);
+        run(ctx.w); // a second press while it waits
         assert.match(ctx.d.getElementById(errId).textContent, /tick the security box/);
         await sleep(9000); // still before the tick; a used token may be reset afterwards
         assert.equal(ctx.w.turnstile.resets, 0, 'the running check was thrown away');
