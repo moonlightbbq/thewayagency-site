@@ -102,7 +102,7 @@ test('apply form: a failed submit shows the reason and asks for a fresh security
 });
 
 test('apply form: the resume limit it states is the one it enforces', () => {
-  assert.match(apply, /MAX_FILE_SIZE = 3 \* 1024 \* 1024/);
+  assert.match(apply, /MAX_FILE_SIZE = 3000000;/);
   assert.match(apply, /3MB max/);
   assert.doesNotMatch(apply, /5 ?MB/);
 });

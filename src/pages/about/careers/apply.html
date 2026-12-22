@@ -274,7 +274,7 @@
         <div id="apply-success" class="apply-success" style="display:none;">
           <svg class="apply-success__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
           <h2>Application Received</h2>
-          <p>Thank you for your interest in The Way Agency. We will review your application and be in touch soon.</p>
+          <p>Thank you for your interest in The Way Agency. We will review your application and reach out within one business day.</p>
           <a href="/about/careers" class="btn btn--outline">Back to Careers</a>
         </div>
 
@@ -373,7 +373,7 @@
     var API_URL = 'https://sage.thewayagency.com/api/careers/apply';
     var VALIDATE_URL = 'https://sage.thewayagency.com/api/intake/validate';
     var TURNSTILE_KEY = '0x4AAAAAACuOvP2DfWPQJz9W';
-    var MAX_FILE_SIZE = 3 * 1024 * 1024; // SAGE refuses a larger resume (routes/careers.js)
+    var MAX_FILE_SIZE = 3000000; // SAGE refuses a larger resume (routes/careers.js MAX_RESUME_SIZE)
 
     var form = document.getElementById('applyForm');
     var errorEl = document.getElementById('apply-error');
