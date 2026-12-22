@@ -302,6 +302,20 @@
     var turnstileToken = null;
     var turnstileWidgetId = null;
     var turnstileErrorFamily = null;
+    var turnstileStale = false;       // the last check expired or failed: only then is a reset right
+    var turnstileInteractive = false; // Cloudflare showed a box to tick; true until the token or a reset, since the result comes a moment after the tick
+    var turnstileWaiting = false;     // a submit is already waiting for the token
+    var TICK_BOX = 'Please tick the security box to finish sending.';
+    // Wait for the token: 10 seconds for a check that runs by itself, 60 once
+    // Cloudflare shows a box to tick. A check still running is never reset: that
+    // threw away the visitor's progress on every press of Send (2026-12).
+    async function waitForToken() {
+      if (turnstileWidgetId == null) initTurnstile();
+      else if (turnstileStale) { turnstileStale = false; turnstileInteractive = false; turnstile.reset(turnstileWidgetId); }
+      if (turnstileInteractive) showErr(TICK_BOX);
+      for (var i = 0; i < (turnstileInteractive ? 300 : 50) && !turnstileToken; i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
+      return !!turnstileToken;
+    }
     function initTurnstile() {
       if (turnstileWidgetId != null || !window.turnstile) return;
       try {
@@ -311,13 +325,15 @@
           // above Send Message (UX-15). The box gets its spacing only once it shows.
           appearance: 'interaction-only',
           'before-interactive-callback': function() {
+            turnstileInteractive = true;
+            if (turnstileWaiting) showErr(TICK_BOX);
             var box = document.getElementById('turnstile-container');
             if (box) box.classList.add('is-interactive');
           },
-          callback: function(token) { turnstileToken = token; },
-          'expired-callback': function() { turnstileToken = null; },
+          callback: function(token) { turnstileToken = token; turnstileStale = false; turnstileInteractive = false; },
+          'expired-callback': function() { turnstileToken = null; turnstileStale = true; },
           'error-callback': function(code) {
-            turnstileToken = null;
+            turnstileToken = null; turnstileStale = true;
             // Keep the error family (first 3 digits) for lead_submit_error; never the full code.
             var fam = String(code || '').replace(/\D/g, '').slice(0, 3);
             if (fam) turnstileErrorFamily = fam;
@@ -335,6 +351,7 @@
 
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
+      if (turnstileWaiting) return; // one submit at a time while the check runs
       errEl.style.display = 'none';
 
       var fname = document.getElementById('c_fname').value.trim();
@@ -372,25 +389,35 @@
         if (stamps.length >= 3) { showFallback('You\'ve sent multiple messages recently. Please wait a bit, or reach us directly:'); return; }
       } catch(e) {}
 
-      // Ensure a Turnstile token (render/reset if it isn't ready yet), polling up to ~5s.
+      // Ensure a Turnstile token (render/reset if it isn't ready yet), waiting for one still running (waitForToken).
       // The lead API refuses a submission without one, so with no Turnstile at all
       // (blocked script, old browser) say so at once and offer call and text.
       if (!turnstileToken) {
         // A submit before the form's first use loaded Turnstile asks for it now.
-        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
+        turnstileWaiting = true;
+        btn.disabled = true; btn.textContent = 'Checking...';
+        var gotToken = false;
+        try {
+          if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
+          if (window.turnstile) gotToken = await waitForToken();
+        } finally {
+          turnstileWaiting = false;
+          btn.disabled = false; btn.textContent = 'Send Message';
+        }
         if (!window.turnstile) {
           showFallback('We couldn\'t run the security check in this browser, so your message wasn\'t sent.');
           pushSubmitError(subject, 'turnstile_unavailable');
           return;
         }
-        if (turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
-        else initTurnstile();
-        for (var _i = 0; _i < 25 && !turnstileToken; _i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
-        if (!turnstileToken) {
+        if (!gotToken) {
           showFallback('The security check didn\'t finish, so your message wasn\'t sent. Please try again in a moment, or reach us directly:');
           pushSubmitError(subject, turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
           return;
         }
+        // The wait can last a minute: read and check the fields again, so an edit
+        // made meanwhile is what we send. The token is here, so this runs once.
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        return;
       }
 
       btn.disabled = true; btn.textContent = 'Sending...';
