@@ -1824,7 +1824,7 @@
         },
         {
           "name": "Tools and equipment",
-          "text": "Covers meters, benders, wire pullers and other tools in the truck or at the job. A commercial auto policy covers the truck, not the tools inside it."
+          "text": "Can cover meters, benders, wire pullers and other tools in the truck or at the job, subject to the policy's limits, deductible and conditions. A commercial auto policy covers the truck, not the tools inside it."
         },
         {
           "name": "Umbrella liability",
@@ -1940,7 +1940,7 @@
         },
         {
           "name": "Tools and equipment",
-          "text": "Covers nail guns, compressors, ladders and lifts in the truck or at the job."
+          "text": "Can cover nail guns, compressors and ladders in the truck or at the job, subject to the policy's limits, deductible and conditions. Ask about rented equipment and lifts."
         },
         {
           "name": "Umbrella liability",
@@ -1948,10 +1948,10 @@
         },
         {
           "name": "Surety bonds for larger projects",
-          "text": "Guarantee the project owner that you'll finish the job and pay your bills. If the surety pays a claim, you're expected to pay it back."
+          "text": "Performance and payment bonds guarantee that you'll finish the job and pay your bills. If the surety pays a claim, you're expected to pay it back."
         }
       ],
-      "ky_intro": "Kentucky sets workers' comp rules for employers, including who counts as covered when the owner works on the roof. We keep the rules in one place, with a link to each law:",
+      "ky_intro": "Kentucky has workers' comp rules for employers. We keep them in one place, with a link to each law:",
       "ky_links": [
         {
           "text": "Kentucky's workers' comp rules, with the statutes",
@@ -1971,7 +1971,7 @@
         },
         {
           "question": "Is a surety bond the same as insurance?",
-          "answer": "No. Insurance protects your company. A bond protects the project owner, and you agree to repay the surety if it pays a claim."
+          "answer": "No. Insurance protects your company. A bond protects the party that requires it or the people you owe, and you agree to repay the surety if it pays a claim."
         }
       ]
     },
