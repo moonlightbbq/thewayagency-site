@@ -58,7 +58,7 @@ function renderLocalHelp() {
   return `
       <section class="link-block local-help" data-links="local-help" aria-labelledby="local-help-h">
         <h2 id="local-help-h">Local help</h2>
-        <p>We work with clients in <a href="/insurance/owensboro-ky">Owensboro and Daviess County</a>, <a href="/insurance/mt-washington-ky">Mt Washington and Bullitt County</a> and <a href="/about/locations">the other areas we serve</a>.</p>
+        <p>We work with clients in <a href="/insurance/owensboro-ky">Owensboro and Daviess County</a>, <a href="/insurance/mt-washington-ky">Mt. Washington and Bullitt County</a> and <a href="/about/locations">the other areas we serve</a>.</p>
       </section>`;
 }
 
@@ -98,7 +98,7 @@ function renderIndustriesSection(ctx) {
   if (!inds.length) return '';
   return `
     <section class="section">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         <section class="link-block" data-links="industries" aria-labelledby="industries-we-insure-h">
           <h2 id="industries-we-insure-h">Industries we insure</h2>
           <ul class="link-list">${inds.map((i) => `<li><a href="/industries/${esc(i.slug)}">${esc(i.name)}</a></li>`).join('')}</ul>

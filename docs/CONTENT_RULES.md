@@ -40,7 +40,7 @@ Every new entry in `data/landing-pages.json` `cities[]` must include:
 - [ ] At least four `context_sections` covering home, auto, commercial, and life/health, each with named local landmarks (roads, corridors, neighborhoods, employers) specific to the city.
 - [ ] A `context_closing` paragraph that ties the city back to either Owensboro HQ or a named team specialty.
 - [ ] An `faqs[]` array of the questions customers actually ask (calls, texts, emails, chats, People Also Ask), each with an accurate, definition-first answer. No fixed count.
-- [ ] Schema: the hub's JSON-LD is generated (never hand-add nodes) and names the city or county only in `Service.areaServed`. `node scripts/build.js` passes (its entity schema guard) and validator.schema.org shows no errors. A Rich Results Test pass is not a gate: FAQ rich results were retired on 2026-05-07, Service has no rich result, and a "Review snippets" pass on the agency's own rating is a violation, not compliance. Once visible breadcrumbs ship (TECH-01), the Rich Results Test must show no Breadcrumbs errors.
+- [ ] Schema: the hub's JSON-LD is generated (never hand-add nodes) and names the city or county only in `Service.areaServed`. The build passes in the sandbox (`~/scripts/site-sandbox-run.sh <worktree> node scripts/build.js`; its entity schema guard) and validator.schema.org shows no errors. A Rich Results Test pass is not a gate: FAQ rich results were retired on 2026-05-07, Service has no rich result, and a "Review snippets" pass on the agency's own rating is a violation, not compliance. Once visible breadcrumbs ship (TECH-01), the Rich Results Test must show no Breadcrumbs errors.
 
 ## Carrier mentions
 
@@ -50,11 +50,11 @@ For Owensboro and Mt Washington hubs, the "we represent top-rated carriers inclu
 
 ## Schema validation
 
-Before any commit that touches a city hub, product page, blog post, team page, or `data/entity.json`, run:
+Before any commit that touches a city hub, product page, blog post, team page, or `data/entity.json`, run the build and tests from a worktree, in the sandbox (site code never runs on the host; see `CLAUDE.md`):
 
 ```
-node scripts/build.js
-npm test
+~/scripts/site-sandbox-run.sh <worktree> node scripts/build.js
+~/scripts/site-sandbox-run.sh <worktree> npm test
 ```
 
 The build runs the entity schema guard (`scripts/lib/entity-schema-guard.js`): it fails on a per-city `LocalBusiness`, a street address, geo, hours, `priceRange`, a rating or review, an owner placeholder, or a second description of the agency. Then check `/`, `/insurance/owensboro-ky` and `/insurance/mt-washington-ky` at https://validator.schema.org/ (no errors) and at https://search.google.com/test/rich-results. Organization markup is checked on the homepage, JobPosting on the careers pages. Rich Results Test warnings about a missing street address, `geo`, opening hours or `priceRange` are expected for a service-area business: do not "fix" them. No rich result is promised, so a missing one is not a failure.

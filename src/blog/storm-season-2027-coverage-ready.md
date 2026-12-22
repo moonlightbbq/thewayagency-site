@@ -23,7 +23,7 @@ You cannot control the weather. But you can control whether your insurance is re
 
 This is the single most important number on your homeowners policy. Your dwelling coverage (Coverage A) should reflect what it would cost to rebuild your home today, not what you paid for it and not what it would sell for.
 
-Construction costs have continued to climb, and if your dwelling coverage has not kept pace, you are underinsured. A home that cost $200,000 to build five years ago might cost $260,000 or more to rebuild today. Check your [declarations page](/blog/understanding-your-insurance-declarations-page.html) and compare your Coverage A limit to current local rebuild estimates.
+Construction costs have continued to climb, and if your dwelling coverage has not kept pace, you are underinsured. A home built five years ago can cost noticeably more to rebuild today than it did then. Check your [declarations page](/blog/understanding-your-insurance-declarations-page.html) and compare your Coverage A limit to current local rebuild estimates.
 
 Many carriers offer an inflation guard endorsement that automatically increases your dwelling coverage each year. If you do not have one, ask about it. If you do have one, verify that the automatic increase has kept pace with actual construction costs in your area.
 
@@ -52,7 +52,7 @@ More importantly, check whether your personal property is covered at replacement
 
 ### 5. Confirm you have adequate liability coverage
 
-Storm season is not just about property damage. Fallen trees, damaged fences, and debris from your property can injure neighbors or damage their property. Your liability coverage protects you if someone makes a claim against you for damage originating from your property.
+Storm season can bring liability claims, too. Fallen trees, damaged fences, and debris from your property can injure neighbors or damage their property. Your liability coverage protects you if someone makes a claim against you for damage originating from your property.
 
 Standard homeowners policies include at least $100,000 in liability, but higher limits are available and recommended. If you have significant assets to protect, consider an umbrella policy for additional liability coverage.
 

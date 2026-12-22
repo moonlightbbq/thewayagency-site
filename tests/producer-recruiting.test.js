@@ -20,7 +20,7 @@ test('no pay figure anywhere on the page: no percentages, no dollar amounts', ()
   assert.doesNotMatch(visible, /\d\s?%|\$\s?\d|percent/i);
   const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
   assert.ok(ld);
-  assert.doesNotMatch(ld[1], /baseSalary|\d\s?%|\$\s?\d/);
+  assert.doesNotMatch(ld[1].replace('100% remote', ''), /baseSalary|\d\s?%|\$\s?\d/);
 });
 
 test('the JobPosting says what the role is: 1099, remote, the four states', () => {
@@ -29,7 +29,7 @@ test('the JobPosting says what the role is: 1099, remote, the four states', () =
   assert.strictEqual(ld.title, 'P&C Insurance Producer');
   assert.strictEqual(ld.employmentType, 'CONTRACTOR');
   assert.strictEqual(ld.jobLocationType, 'TELECOMMUTE');
-  assert.deepStrictEqual(ld.applicantLocationRequirements.map((s) => s.name), ['Kentucky', 'Indiana', 'Ohio', 'Tennessee']);
+  assert.deepStrictEqual(ld.applicantLocationRequirements.map((s) => s.name), ['Kentucky, USA', 'Indiana, USA', 'Ohio, USA', 'Tennessee, USA']);
   assert.match(visible, /Independent \(1099\)/);
   assert.doesNotMatch(visible, /Full-Time|full-time employee|W-2/i);
 });
@@ -87,4 +87,30 @@ test('values first: SAGE is one supporting line, never the headline', () => {
 
 test('the promise card shows the agency logo at its declared size', () => {
   assert.match(html, /<aside class="rc-promise" aria-label="Our promise to every client">\s*<img src="\/src\/assets\/images\/logo-horizontal-2x\.png" alt="The Way Agency" width="203" height="40">/);
+});
+
+// The form in front of the page (12/22): a refused application used to show a
+// fixed "Something went wrong" and keep its used security token, so the second
+// try was refused too; and it promised 5MB when SAGE took far less.
+test('apply form: a failed submit shows the reason and asks for a fresh security token', () => {
+  const fn = /function submitFailed\(msg\) \{([\s\S]*?)\n    \}/.exec(apply);
+  assert.ok(fn);
+  assert.match(fn[1], /turnstile\.reset\(turnstileWidgetId\)/);
+  assert.match(fn[1], /turnstileToken = null/);
+  assert.match(apply, /catch\(err\) \{\s*submitFailed\(\(err && err\.shown\)/);
+  assert.strictEqual((apply.match(/submitBtn\.disabled = false/g) || []).length, 1, 'every failure goes through submitFailed');
+});
+
+test('apply form: the resume limit it states is the one it enforces', () => {
+  assert.match(apply, /MAX_FILE_SIZE = 3 \* 1024 \* 1024/);
+  assert.match(apply, /3MB max/);
+  assert.doesNotMatch(apply, /5 ?MB/);
+});
+
+test('apply form: licence and state are optional, and asked of producers only', () => {
+  assert.match(apply, /id="apply-producer-fields" hidden>/);
+  assert.match(apply, /if \(isProducerRole\(\)\) \{\s*payload\.licenseStatus/);
+  assert.deepStrictEqual([...apply.matchAll(/<option value="(licensed|studying|not_yet|KY|IN|OH|TN|other)">/g)].map((m) => m[1]),
+    ['licensed', 'studying', 'not_yet', 'KY', 'IN', 'OH', 'TN', 'other']);
+  assert.doesNotMatch(apply, /<select id="apply-(?:license|state)"[^>]*required/);
 });

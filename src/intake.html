@@ -44,17 +44,14 @@
 <meta property="og:image" content="https://www.thewayagency.com/src/assets/images/logo-social.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/css/base.css">
 <link rel="stylesheet" href="/src/css/components.css">
 <link rel="stylesheet" href="/src/css/leadgen.css">
-<!-- Shared attribution module (window.TWA). NO defer: this page's giant inline
-     script executes at parse time and needs TWA to already exist. app.js is
-     deliberately NOT loaded here (it would inject the mobile call FAB and a
-     dead after-hours chat binding on the money page); attribution.js is the
-     standalone copy the build ships alongside the app.js bundle. -->
-<script src="/src/js/attribution.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<!-- attribution.js and the Turnstile loader sit at the end of the page body, just
+     above this page's main script (UX-11/SEO-03): a script here held the first
+     paint of step 1. Turnstile's api.js is not loaded at page entry at all: it
+     loads on the visitor's first use of the form (SEO-04). -->
 <style>
   :root {
     --mint: #6ec6a0;
@@ -74,18 +71,20 @@
     gap: 4px;
     margin-bottom: 8px;
   }
+  /* A11Y-04/UX-16: 12 px, and every state legible on white: upcoming
+     --gray (4.8:1), current --navy, done --green-dark (6.2:1). */
   .progress-label {
     flex: 1;
     text-align: center;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--border);
+    color: var(--gray);
     text-transform: uppercase;
     letter-spacing: .5px;
     transition: color .3s;
   }
-  .progress-label.active { color: var(--blue) }
-  .progress-label.done { color: var(--mint) }
+  .progress-label.active { color: var(--navy) }
+  .progress-label.done { color: var(--green-dark) }
   .progress-track {
     display: flex;
     gap: 4px;
@@ -107,8 +106,12 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
     padding: 28px 24px;
     margin-bottom: 16px;
-    animation: slideUp .35s ease-out;
   }
+  /* Step 1 paints at once: no entrance fade on the first screen (UX-11/SEO-03;
+     a fade from opacity 0 held the largest paint). showStep() gives a step it
+     moves to its own entrance (.step-entering); the confirmation and agent
+     screens keep this one. */
+  #step-confirm, #step-takeover { animation: slideUp .35s ease-out }
   @keyframes slideUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
   .card h2 {
     font-size: 18px;
@@ -142,7 +145,6 @@
     font-size: 16px;
     color: var(--charcoal);
     background: var(--white);
-    outline: none;
     transition: border-color .2s, box-shadow .2s;
     -webkit-appearance: none;
     -webkit-text-size-adjust: 100%;
@@ -161,16 +163,30 @@
   .addr-verify-msg { font-size: 13px; color: #b91c1c; margin: 4px 0 0 }
 
   /* ─── Products ─── */
+  /* Coverage tiles are toggle buttons (A11Y-02): Tab reaches each one, Space
+     or Enter picks it, aria-pressed says whether it is picked, and a picked
+     tile shows a check as well as its border. Icons are the site's line icons
+     (stroke 2, DES-08), never emoji. */
+  .product-fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+  .product-fieldset > legend { padding: 0; margin: 0; width: 100%; float: left }
+  .product-fieldset > legend + * { clear: both }
   .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
   .product-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     padding: 16px 12px;
     border: 2px solid var(--border);
     border-radius: var(--radius);
     cursor: pointer;
     text-align: center;
-    transition: all .2s;
+    transition: border-color .2s, background-color .2s, color .2s;
+    font: inherit;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.3;
     color: var(--charcoal);
     background: var(--white);
     user-select: none;
@@ -179,13 +195,26 @@
     position: relative;
     overflow: hidden;
   }
-  .product-opt:hover { border-color: var(--cyan); background: #f0faff }
+  .product-opt:hover { border-color: var(--blue); background: #f0faff }
+  .product-opt:focus-visible, .toggle-btn:focus-visible, .add-vehicle-btn:focus-visible,
+  .bundle-pill:focus-visible, .remove-vehicle:focus-visible, .qcard-head:focus-visible,
+  .draft-toast .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px }
   .product-opt.selected {
     border-color: var(--blue);
-    background: linear-gradient(135deg, rgba(26,111,181,.06), rgba(41,182,246,.08));
-    color: var(--blue);
+    background: #eef6fc;
+    color: var(--navy);
   }
-  .product-opt .icon { font-size: 28px; margin-bottom: 6px; display: block }
+  .product-opt .icon { display: block; width: 28px; height: 28px; margin-bottom: 6px; color: var(--blue) }
+  .product-opt .icon svg, .qcard-icon svg, .intake-icon { display: block; width: 100%; height: 100% }
+  .product-opt.selected .icon { color: var(--navy) }
+  .product-check {
+    position: absolute; top: 6px; right: 6px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--navy); color: var(--white);
+    display: none; align-items: center; justify-content: center;
+  }
+  .product-check svg { width: 12px; height: 12px }
+  .product-opt.selected .product-check { display: flex }
 
   /* ─── Cross-sell tile enhancements ─── */
   .product-opt .xsell-badge {
@@ -193,8 +222,8 @@
     width: fit-content;        /* pill hugs its text instead of spanning full width */
     max-width: 100%;
     margin: 6px auto 0;        /* 6px gap above, centered horizontally */
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 1.3;
     padding: 3px 8px;
     border-radius: 10px;
@@ -205,7 +234,7 @@
   @keyframes xsellFadeIn {
     to { opacity: 1; transform: translateY(0); }
   }
-  .product-opt.xsell-discount .xsell-badge { color: #16a34a; background: #dcfce7; border: 1px solid #86efac; }
+  .product-opt.xsell-discount .xsell-badge { color: #166534; background: #dcfce7; border: 1px solid #86efac; }
   .product-opt.xsell-required .xsell-badge { color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; }
   .product-opt.xsell-risk     .xsell-badge { color: #1e40af; background: #dbeafe; border: 1px solid #93c5fd; }
   .product-opt.xsell-upsell   .xsell-badge { color: #0e7490; background: #cffafe; border: 1px solid #67e8f9; }
@@ -218,7 +247,7 @@
   .product-opt.selected.xsell-upsell,
   .product-opt.selected.xsell-info {
     border-color: var(--blue);
-    background: linear-gradient(135deg, rgba(26,111,181,.06), rgba(41,182,246,.08));
+    background: #eef6fc;
   }
 
   .product-opt[data-xsell-fresh] { animation: xsellPulse .6s ease-out; }
@@ -229,31 +258,13 @@
   }
 
   /* ─── Buttons ─── */
-  .btn {
-    padding: 14px 28px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .2s;
-    letter-spacing: .2px;
-    min-height: 48px;
-    -webkit-tap-highlight-color: transparent;
+  /* The site's own .btn / .btn--primary / .btn--outline (components.css,
+     DES-08); this page only adds the 48 px touch height and a disabled state. */
+  .btn-row .btn { min-height: 48px; -webkit-tap-highlight-color: transparent }
+  .btn--primary:disabled, .btn--primary:disabled:hover {
+    opacity: .6; cursor: not-allowed; transform: none; box-shadow: none;
+    background: var(--cyan); border-color: var(--cyan); color: var(--navy-dark);
   }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    color: var(--white);
-    box-shadow: 0 2px 8px rgba(26,111,181,.25);
-  }
-  .btn-primary:hover { box-shadow: 0 4px 14px rgba(26,111,181,.35); transform: translateY(-1px) }
-  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none }
-  .btn-outline {
-    background: var(--white);
-    color: var(--slate);
-    border: 1.5px solid var(--border);
-  }
-  .btn-outline:hover { background: var(--light-bg); color: var(--charcoal) }
   .btn-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px }
 
   /* ─── Summary ─── */
@@ -314,7 +325,6 @@
     padding-bottom: 8px;
     border-bottom: 2px solid rgba(41,182,246,.15);
   }
-  .section-header .section-icon { font-size: 20px }
 
   /* ─── Verification inline step ─── */
   /* ─── Other products expand ─── */
@@ -322,24 +332,27 @@
   .other-products.show { display: block }
   .other-product-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px }
   .other-product-grid .product-opt { padding: 10px 8px; font-size: 12px }
-  .other-product-grid .product-opt .icon { font-size: 20px; margin-bottom: 4px }
+  .other-product-grid .product-opt .icon { width: 22px; height: 22px; margin-bottom: 4px }
 
   /* ─── Add vehicle button ─── */
   .add-vehicle-btn {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-    padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--blue);
+    padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--navy);
     background: rgba(26,111,181,.06); border: 1.5px dashed rgba(26,111,181,.3);
     border-radius: 8px; cursor: pointer; transition: all .2s;
   }
   .add-vehicle-btn:hover { background: rgba(26,111,181,.1); border-color: var(--blue) }
-  .vehicle-block { position: relative; padding: 12px 0; border-top: 1px solid var(--border); margin-top: 12px }
+  /* Each vehicle is a fieldset; its legend names it (A11Y-03). */
+  .vehicle-block { position: relative; padding: 12px 0; border: 0; border-top: 1px solid var(--border); margin: 12px 0 0; min-width: 0 }
   .vehicle-block:first-child { border-top: none; margin-top: 0; padding-top: 0 }
   .remove-vehicle {
-    position: absolute; top: 12px; right: 0; font-size: 18px; color: var(--slate);
-    cursor: pointer; background: none; border: none; padding: 2px 6px; line-height: 1;
+    position: absolute; top: 4px; right: 0; font-size: 18px; color: var(--slate);
+    cursor: pointer; background: none; border: none; padding: 0; line-height: 1;
+    min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;
   }
   .remove-vehicle:hover { color: #ef4444 }
-  .vehicle-label { font-size: 12px; font-weight: 600; color: var(--blue); margin-bottom: 8px }
+  .vehicle-label { float: left; width: 100%; padding: 0; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px }
+  .vehicle-label ~ * { clear: both }
 
   /* ─── Same address toggle ─── */
   .toggle-row {
@@ -348,17 +361,17 @@
   }
   .toggle-row .toggle-label { font-weight: 600 }
   .toggle-btn {
-    padding: 6px 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    padding: 8px 16px; min-height: 36px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; border: 1.5px solid var(--border); background: var(--white); color: var(--slate);
     transition: all .2s;
   }
-  .toggle-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue) }
+  .toggle-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy) }
 
   /* ─── Step 3 product-detail cards (collapsible) ─── */
   .qcard { border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); margin-bottom: 12px; overflow: hidden }
   .qcard-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; min-height: 44px }
   .qcard-head:hover { background: #f8fafc }
-  .qcard-icon { font-size: 20px; line-height: 1 }
+  .qcard-icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--blue) }
   .qcard-title { flex: 1; font-weight: 600; color: var(--navy); font-size: 15px }
   .qcard-chev { color: var(--slate); font-size: 22px; line-height: 1; transition: transform .2s }
   .qcard.open .qcard-chev { transform: rotate(90deg) }
@@ -391,13 +404,11 @@
     .container { padding: 16px 12px 32px }
     .card { padding: 20px 16px; margin-bottom: 12px }
     .card h2 { font-size: 17px }
-    .card .card-desc { font-size: 12px; margin-bottom: 16px }
+    .card .card-desc { margin-bottom: 16px }
     .other-product-grid { grid-template-columns: 1fr 1fr }
-    .btn { padding: 12px 20px; font-size: 14px }
+    .btn-row .btn { padding: .8rem 1.1rem }
     .btn-row { margin-top: 20px }
-    .form-group label { font-size: 11px }
     .form-group input, .form-group select, .form-group textarea { padding: 10px 12px; font-size: 16px }
-    .progress-label { font-size: 10px }
     .summary-row { font-size: 13px }
     .summary-row .value { max-width: 55% }
   }
@@ -406,7 +417,7 @@
   @media (max-width: 360px) {
     .form-row-3 { grid-template-columns: 1fr; gap: 8px }
     .product-opt { padding: 12px 8px; font-size: 12px }
-    .product-opt .icon { font-size: 22px; margin-bottom: 4px }
+    .product-opt .icon { width: 24px; height: 24px; margin-bottom: 4px }
     .container { padding: 12px 10px 28px }
   }
 
@@ -445,7 +456,7 @@
     border: 1.5px solid var(--blue);
     border-radius: 20px;
     background: transparent;
-    color: var(--blue);
+    color: var(--navy);
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -453,14 +464,16 @@
     transition: all .2s;
   }
   .bundle-pill:hover { background: #dbeafe }
+  /* Picked = navy, like .toggle-btn.active: white on --blue is 3.2:1 (A11Y-04). */
   .bundle-pill.added {
-    background: var(--blue);
+    background: var(--navy);
     color: #fff;
-    border-color: var(--blue);
+    border-color: var(--navy);
   }
-  .bundle-pill.added:hover { background: #1565a0 }
+  .bundle-pill.added:hover { background: var(--navy-dark); border-color: var(--navy-dark) }
   [data-action]:active { transform: scale(0.97); }
-  #quick-lead-link:hover { opacity: 1 !important; text-decoration: underline !important; }
+  #quick-lead-link { font-size: 13px; color: var(--blue); text-decoration: none }
+  #quick-lead-link:hover, #quick-lead-link:focus-visible { text-decoration: underline }
   /* The short quote form (body.twa-intake-short, every visitor): submit from
      step 2. Steps 3 and 4 stay in the DOM (showStep() loops 1..4, the
      offline-replay and draft code read their fields); the short form just never
@@ -475,7 +488,7 @@
   body.twa-intake-short .progress-seg[data-step="4"] { display: none; }
   .bundle-done {
     font-size: 13px;
-    color: var(--mint);
+    color: var(--green-dark);
     font-weight: 600;
   }
 
@@ -491,6 +504,7 @@
     padding: 10px 16px;
     background: var(--navy);
     color: #fff;
+    --focus-ring: #fff; /* white focus ring on the navy pill (A11Y-05) */
     font-size: 13px;
     font-weight: 600;
     border-radius: 24px;
@@ -518,14 +532,15 @@
   .intake-trust-bar {
     display: flex;
     justify-content: center;
-    gap: 16px;
-    font-size: 11px;
+    gap: 6px 20px;
+    font-size: 13px;
     color: var(--slate);
     margin-bottom: 20px;
     flex-wrap: wrap;
   }
-  .intake-trust-bar span { white-space: nowrap; }
-  @media (max-width: 480px) { .intake-trust-bar { gap: 8px; font-size: 10px; } }
+  .intake-trust-bar span { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .intake-trust-bar svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--blue) }
+  @media (max-width: 480px) { .intake-trust-bar { gap: 6px 14px; font-size: 12px; } }
 
   /* ─── Time estimate ─── */
   .time-estimate {
@@ -545,45 +560,42 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* Hidden = off screen AND visibility:hidden (UX-16): no sliver of card along
+     the bottom edge, and its buttons leave the tab order. visibility flips
+     after the slide-out and before the slide-in. */
   .draft-toast {
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(120px);
+    transform: translateX(-50%) translateY(calc(100% + 32px));
+    visibility: hidden;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: 0 4px 20px rgba(0,0,0,.12);
     padding: 16px 20px;
     display: flex;
-    align-items: center;
-    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     z-index: 1000;
     max-width: 420px;
     width: calc(100% - 32px);
-    transition: transform .35s ease-out;
+    transition: transform .35s ease-out, visibility 0s linear .35s;
   }
-  .draft-toast.visible { transform: translateX(-50%) translateY(0); }
-  .draft-toast-text { flex: 1; font-size: 13px; color: var(--navy); line-height: 1.5; }
+  .draft-toast.visible { transform: translateX(-50%) translateY(0); visibility: visible; transition: transform .35s ease-out, visibility 0s; }
+  .draft-toast-text { font-size: 13px; color: var(--navy); line-height: 1.5; }
   .draft-toast-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
-  .draft-toast-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .draft-toast-actions button {
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-  }
-  .draft-toast-resume { background: var(--blue); color: #fff; }
-  .draft-toast-resume:hover { background: var(--navy); }
-  .draft-toast-clear { background: var(--light); color: var(--slate); }
-  .draft-toast-clear:hover { background: var(--border); }
+  /* Text on top, the two site buttons share the row below at every width: beside
+     the text, the uppercase buttons squeezed the title onto two lines. */
+  .draft-toast-actions { display: flex; gap: 8px; width: 100% }
+  .draft-toast-actions .btn { flex: 1; padding: .7rem 1rem; min-height: 44px; font-size: 12px }
+  @media (max-width: 480px) { .draft-toast { padding: 14px 16px } }
   .draft-saved-indicator {
     position: fixed;
     bottom: 16px;
     right: 16px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--slate);
     background: var(--white);
     border: 1px solid var(--border);
@@ -615,9 +627,9 @@
     width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(135deg, #173358, #1e4a7a); color: #fff; font-size: 22px; font-weight: 600;
   }
-  .agent-card__label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin-bottom: 4px }
+  .agent-card__label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin-bottom: 4px }
   .agent-card__name { font-size: 15px; font-weight: 600; color: #173358; line-height: 1.3 }
-  .agent-card__title { font-size: 12px; color: #64748b; margin-top: 1px; font-weight: 300 }
+  .agent-card__title { font-size: 12px; color: #64748b; margin-top: 1px; font-weight: 400 }
   .agent-card__divider { width: 32px; height: 2px; margin: 14px auto; background: linear-gradient(90deg, #2563eb, #22d3ee); border-radius: 1px }
   .agent-card__contact { list-style: none; padding: 0; margin: 0 }
   .agent-card__contact li { font-size: 12px; padding: 5px 0; border-bottom: 1px solid #f1f5f9 }
@@ -637,6 +649,21 @@
     .agent-card__contact { display: flex; gap: 12px; margin-top: 4px }
     .agent-card__contact li { padding: 0; border: none }
   }
+  /* Microtype floor (A11Y-04): nothing on this page under 12 px. */
+  .intake-privacy-note { background: #f0fdf8; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 14px; margin: 16px 0 0; font-size: 12px; color: #166534; line-height: 1.5; text-align: center }
+  .intake-privacy-note a { color: #166534; text-decoration: underline }
+  .ref-note { margin-top: 16px; font-size: 12px; color: var(--gray) }
+  .intake-footer { text-align: center; padding: 24px 16px; font-size: 12px; color: var(--slate) }
+  .intake-footer a { color: var(--slate) }
+  /* The step-2 Turnstile widget mounts into reserved space, so nothing below
+     it jumps when it appears (SEO-04 loads it on demand). */
+  #turnstile-step2 { min-height: 65px }
+  .agent-card__contact svg { width: 14px; height: 14px; flex-shrink: 0 }
+  @media (prefers-reduced-motion: reduce) {
+    #step-confirm, #step-takeover, .step-entering, .product-opt[data-xsell-fresh] { animation: none }
+    .product-opt .xsell-badge { animation: none; opacity: 1; transform: none }
+    .draft-toast, .draft-toast.visible { transition: none }
+  }
 /* L7a-06: hover state for the review link, formerly inline onmouseenter/onmouseleave. */
 .review-cta:hover{background:#fffbeb !important;transform:translateY(-2px)}
 </style>
@@ -650,8 +677,8 @@
     <span id="draft-toast-detail">You have a saved draft.</span>
   </div>
   <div class="draft-toast-actions">
-    <button class="draft-toast-clear" id="draft-clear-btn">Start Over</button>
-    <button class="draft-toast-resume" id="draft-resume-btn">Resume</button>
+    <button type="button" class="btn btn--outline draft-toast-clear" id="draft-clear-btn">Start Over</button>
+    <button type="button" class="btn btn--primary draft-toast-resume" id="draft-resume-btn">Resume</button>
   </div>
 </div>
 <div class="draft-saved-indicator" id="draft-saved-indicator">Draft saved</div>
@@ -705,7 +732,7 @@
 
   <div class="progress-wrap" id="progress-wrap">
     <div class="progress-labels">
-      <span class="progress-label active" data-step="1">Contact</span>
+      <span class="progress-label active" data-step="1" aria-current="step">Contact</span>
       <span class="progress-label" data-step="2">Coverage</span>
       <span class="progress-label" data-step="3">Details</span>
       <span class="progress-label" data-step="4">Review</span>
@@ -718,8 +745,8 @@
     </div>
   </div>
   <div class="intake-trust-bar">
-    <span>&#128274; Secure &amp; Encrypted</span>
-    <span>&#9201;&#65039; Response in 1 business day</span>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure &amp; Encrypted</span>
+    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Response in 1 business day</span>
   </div>
   <div class="time-estimate" id="time-estimate">About 3 minutes left</div>
 
@@ -789,20 +816,23 @@
       <label for="i_biz_name_1">Business Name <span style="color:#ef4444">*</span></label>
       <input type="text" id="i_biz_name_1" placeholder="Your business name" autocomplete="organization">
     </div>
-    <div style="background:#f0fdf8;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:11px;color:#166534;line-height:1.5;text-align:center;">
-      Your information is safe — we never sell your data. By continuing, you agree to our <a href="/privacy" style="color:#166534;text-decoration:underline">Privacy Policy</a> and consent to be contacted about your request.
+    <div class="intake-privacy-note">
+      Your information is safe — we never sell your data. By continuing, you agree to our <a href="/privacy">Privacy Policy</a> and consent to be contacted about your request.
     </div>
     <div id="step1-error" class="error hidden" role="alert" aria-live="polite"></div>
     <div class="btn-row">
       <span></span>
-      <button class="btn btn-primary" id="step1-btn" data-action="next-step" data-step="1">Continue</button>
+      <button type="button" class="btn btn--primary" id="step1-btn" data-action="next-step" data-step="1">Continue</button>
     </div>
   </div>
 
   <!-- Step 2: Products -->
   <div id="step-2" class="card hidden">
-    <h2>What coverage do you need?</h2>
-    <p class="card-desc">Select all that apply — we'll tailor your quote accordingly.</p>
+    <!-- One group for the coverage tiles (A11Y-02): the heading is its legend,
+         and each tile is a toggle button (renderProductGrid). -->
+    <fieldset class="product-fieldset" aria-describedby="step2-desc">
+    <legend><h2 id="step2-title">What coverage do you need?</h2></legend>
+    <p class="card-desc" id="step2-desc">Select all that apply — we'll tailor your quote accordingly.</p>
     <div id="bundle-banner" class="bundle-banner hidden">
       <div class="bundle-title" id="bundle-title"></div>
       <div class="bundle-msg" id="bundle-msg"></div>
@@ -810,22 +840,23 @@
     </div>
     <div class="product-grid" id="product-grid"></div>
     <div style="margin-top:12px">
-      <button type="button" class="add-vehicle-btn" id="show-other-btn" data-action="toggle-other-products" style="width:100%;justify-content:center">
-        <span>+</span> Need something else? See all products
+      <button type="button" class="add-vehicle-btn" id="show-other-btn" data-action="toggle-other-products" aria-expanded="false" aria-controls="other-products" style="width:100%;justify-content:center">
+        <span aria-hidden="true">+</span> Need something else? See all products
       </button>
       <div class="other-products" id="other-products">
         <p style="font-size:12px;color:var(--slate);margin:8px 0 4px">Additional coverage options:</p>
         <div class="other-product-grid" id="other-product-grid"></div>
       </div>
     </div>
+    </fieldset>
     <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--slate);">Not sure what you need? <a href="tel:+15024135335" style="color:var(--blue);text-decoration:underline;">Call</a> or <a href="sms:+15024135335" style="color:var(--blue);text-decoration:underline;">text</a> us at (502) 413-5335</p>
     <div id="step2-error" class="error hidden" role="alert" aria-live="polite"></div>
     <div class="btn-row">
-      <button class="btn btn-outline" data-action="prev-step" data-step="2">Back</button>
-      <button class="btn btn-primary" data-action="next-step" data-step="2">Continue to Quote Details</button>
+      <button type="button" class="btn btn--outline" data-action="prev-step" data-step="2">Back</button>
+      <button type="button" class="btn btn--primary" data-action="next-step" data-step="2">Continue to Quote Details</button>
     </div>
     <div style="text-align:center;margin-top:12px;">
-      <a href="#" id="quick-lead-link" data-action="quick-lead" style="font-size:13px;color:var(--blue);text-decoration:none;opacity:0.85;transition:opacity .15s;">or we reach out for next steps &rarr;</a>
+      <a href="#" id="quick-lead-link" data-action="quick-lead">or we reach out for next steps &rarr;</a>
     </div>
     <div id="turnstile-quick" style="position:absolute;left:-9999px;"></div>
     <!-- Short form only (CSS above): the submit. The business-name field moves in
@@ -835,8 +866,8 @@
     <div id="short-submit">
       <div id="turnstile-step2" style="margin:12px auto 0;display:flex;justify-content:center;"></div>
       <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-outline" data-action="prev-step" data-step="2">Back</button>
-        <button class="btn btn-primary" id="submit-btn-short" data-action="submit-short">Get My Quote</button>
+        <button type="button" class="btn btn--outline" data-action="prev-step" data-step="2">Back</button>
+        <button type="button" class="btn btn--primary" id="submit-btn-short" data-action="submit-short">Get My Quote</button>
       </div>
     </div>
   </div>
@@ -880,7 +911,7 @@
     <!-- Current-policy details — collapsed by default; opt-in for clients who already have coverage -->
     <div class="qcard" data-qcard="current-policy">
       <div class="qcard-head" data-action="toggle-qcard" role="button" tabindex="0" aria-expanded="false">
-        <span class="qcard-icon" aria-hidden="true">📄</span>
+        <span class="qcard-icon" aria-hidden="true"><svg class="intake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
         <span class="qcard-title">If you have a current policy, tell us more about it</span>
         <span class="qcard-chev" aria-hidden="true">&#8250;</span>
       </div>
@@ -907,8 +938,8 @@
     </div>
     <div id="step3-error" class="error hidden" role="alert" aria-live="polite"></div>
     <div class="btn-row">
-      <button class="btn btn-outline" data-action="prev-step" data-step="3">Back</button>
-      <button class="btn btn-primary" data-action="next-step" data-step="3">Review</button>
+      <button type="button" class="btn btn--outline" data-action="prev-step" data-step="3">Back</button>
+      <button type="button" class="btn btn--primary" data-action="next-step" data-step="3">Review</button>
     </div>
   </div>
 
@@ -930,8 +961,8 @@
     <!--render:review-badge:inline--><!--/render:review-badge:inline-->
     <div id="step4-error" class="error hidden" role="alert" aria-live="polite"></div>
     <div class="btn-row">
-      <button class="btn btn-outline" data-action="prev-step" data-step="4">Back</button>
-      <button class="btn btn-primary" id="submit-btn" data-action="submit-intake">Submit Quote Request</button>
+      <button type="button" class="btn btn--outline" data-action="prev-step" data-step="4">Back</button>
+      <button type="button" class="btn btn--primary" id="submit-btn" data-action="submit-intake">Submit Quote Request</button>
     </div>
   </div>
 
@@ -947,13 +978,13 @@
       <h2>Quote Request Received!</h2>
       <p id="confirm-message">Thank you for choosing The Way Agency. A licensed agent will review your information and reach out with your personalized quote shortly.</p>
       <div class="ref-badge" id="ref-number"></div>
-      <p style="margin-top:16px;font-size:12px;color:#94a3b8">Save this reference number for your records.</p>
+      <p class="ref-note">Save this reference number for your records.</p>
       <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);text-align:center;">
         <p style="font-size:14px;color:var(--navy);font-weight:600;margin-bottom:4px;">How was your experience?</p>
         <p style="font-size:12px;color:var(--slate);margin-bottom:14px;">A quick review helps other families find the right coverage.</p>
         <a href="https://g.page/r/CSHCy85xJ8VOEBM/review" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--white);border:2px solid #FBBC05;border-radius:10px;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;transition:background .15s,transform .15s;" class="review-cta">
           <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-          <span style="color:#FBBC05;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span style="color:#B7791F;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           Leave a Review
         </a>
       </div>
@@ -977,17 +1008,30 @@
 </div>
 </main>
 
-<!-- Sticky help element -->
-<div id="intake-help-float" class="intake-help-float">
+<!-- Sticky help element: its own "Quick contact" landmark, as the floating
+     controls on every other page (A11Y-08). -->
+<aside id="intake-help-float" class="intake-help-float" aria-label="Quick contact">
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
   <span>Need help? <a id="intake-help-call" href="tel:+15024135335">Call</a> or <a id="intake-help-text" href="sms:+15024135335">text</a> (502) 413-5335</span>
-</div>
+</aside>
 
-<div style="text-align:center;padding:24px 16px;font-size:11px;color:var(--slate);">
+<div class="intake-footer">
   <span id="intake-version" style="display:none"></span>
-  &copy; 2026 The Way Agency &middot; <a href="/privacy" style="color:var(--slate);">Privacy</a> &middot; <a href="/terms" style="color:var(--slate);">Terms</a>
+  &copy; 2026 The Way Agency &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a>
 </div>
 
+<!-- Shared attribution module (window.TWA). NO defer: the main script below
+     runs at parse time and needs TWA to already exist (without it the A/B
+     assignment falls back to its stub). It sits here, after the markup, so it
+     no longer holds the first paint (UX-11/SEO-03). app.js is deliberately NOT
+     loaded here (it would inject the mobile call FAB and a dead after-hours
+     chat binding on the money page); attribution.js is the standalone copy the
+     build ships alongside the app.js bundle. -->
+<script src="/src/js/attribution.js"></script>
+<!-- Turnstile on demand (SEO-04): window.TWA_TURNSTILE loads Cloudflare's
+     api.js on the first use of the form, not at page entry. Deferred: the
+     main script wires it at DOMContentLoaded. -->
+<script src="/src/js/turnstile-on-demand.js" defer></script>
 <script>
 const SAGE_API = 'https://sage.thewayagency.com';
 
@@ -1004,6 +1048,11 @@ const SAGE_API = 'https://sage.thewayagency.com';
 // pushed at parse time: gtag replays the queued dataLayer once GA4 loads.
 window.dataLayer = window.dataLayer || [];
 if (!window.gtag) { window.gtag = function () { dataLayer.push(arguments); }; }
+// trackIntake() no longer calls gtag: a gtag() event pushes an `arguments`
+// object, and GTM's Google tag never forwarded those to the live stream
+// (lead-measurement CONV-02). It pushes plain {event: ...} objects to the
+// dataLayer, which GTM's Custom Event triggers can read. The shim stays only
+// for any other caller.
 
 // ── Offline Queue Processing ────────────────────────────────────────────────
 // Replay lives in flushIntakeQueue() in the main script: the queued Turnstile
@@ -1111,9 +1160,9 @@ function showIntakeBanner(color, msg) {
         if (agent.phone) {
           var digits = agent.phone.replace(/\D/g, '');
           var display = digits.length === 10 ? '(' + digits.slice(0,3) + ') ' + digits.slice(3,6) + '-' + digits.slice(6) : agent.phone;
-          contactHtml += '<li><a href="tel:+1' + esc(digits) + '"><span style="font-size:13px;opacity:.6">&#128222;</span> ' + esc(display) + '</a></li>';
+          contactHtml += '<li><a href="tel:+1' + esc(digits) + '">' + intakeIcon('phone') + ' ' + esc(display) + '</a></li>';
         }
-        if (agent.email) contactHtml += '<li><a href="mailto:' + esc(agent.email) + '"><span style="font-size:13px;opacity:.6">&#9993;</span> ' + esc(agent.email) + '</a></li>';
+        if (agent.email) contactHtml += '<li><a href="mailto:' + esc(agent.email) + '">' + intakeIcon('mail') + ' ' + esc(agent.email) + '</a></li>';
         document.getElementById('agent-contact').innerHTML = contactHtml;
         card.classList.remove('hidden');
 
@@ -1174,7 +1223,7 @@ function showIntakeBanner(color, msg) {
 
   // Track entry source
   if (window.dataLayer) {
-    dataLayer.push({ event: 'intake_entry', source: src || 'direct', product: product || '', city: city || '', line: line || '' });
+    dataLayer.push({ event: 'intake_entry', source: eventToken(src) || 'direct', product: eventToken(product), city: eventToken(city), line: eventToken(line) });
   }
 })();
 
@@ -1194,28 +1243,46 @@ function showIntakeBanner(color, msg) {
 // All events include intake_source and intake_agent for attribution.
 // ═══════════════════════════════════════════════════════════════════════════════
 
+// A URL value (?src=, ?product=, ?city=, ?line=, ?agent=) as an event field: the
+// machine-token rule and 30-character cap of TWA.pushLeadEvent's form_type
+// (cleanToken in src/js/attribution.js), copied because this page must work
+// without that script. Events only: SAGE gets the values as they came.
+function eventToken(v) {
+  return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_,-]/g, '').slice(0, 30);
+}
+
 const STEP_NAMES = { 1: 'contact', 2: 'products', 3: 'details', 4: 'review' };
 const _stepTimestamps = {};
 const _funnelData = {
   entryTime: Date.now(),
-  source: new URLSearchParams(window.location.search).get('src') || 'direct',
-  agent: new URLSearchParams(window.location.search).get('agent') || '',
+  source: eventToken(new URLSearchParams(window.location.search).get('src')) || 'direct',
+  agent: eventToken(new URLSearchParams(window.location.search).get('agent')),
 };
 let _submitted = false;
 let _abandonSent = false;   // intake_abandoned goes out at most once per page load
 
 // ─── Core intake event dispatcher ───────────────────────────────────────────
 function trackIntake(eventName, params) {
-  if (!window.gtag) return;
-  gtag('event', eventName, {
-    event_category: 'intake',
-    intake_source: _funnelData.source,
-    intake_agent: _funnelData.agent,
-    // Verified home address: 'verified' | 'fallback' (Places down / no pick,
-    // sent as address_verified=false) | 'pending' (not answered yet).
-    address_verified: addressVerifiedState(),
-    ...params,
-  });
+  try {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      event_category: 'intake',
+      intake_source: _funnelData.source,
+      intake_agent: _funnelData.agent,
+      // Verified home address: 'verified' | 'fallback' (Places down / no pick,
+      // sent as address_verified=false) | 'pending' (not answered yet).
+      address_verified: addressVerifiedState(),
+      // A fixed key set: GTM keeps the last value of every key, so each event
+      // names these (undefined clears) and a later one never inherits an
+      // earlier step's number, name or error.
+      step_number: params.step_number,
+      step_name: params.step_name,
+      error_message: params.error_message,
+      ...params,
+    });
+  } catch (e) { /* analytics never stops the wizard */ }
   if (window.CONFIG?.debug || new URLSearchParams(window.location.search).has('twa_debug')) {
     console.log(`%c[Intake] ${eventName}`, 'color:#0891b2;font-weight:bold', params || '');
   }
@@ -1229,13 +1296,8 @@ function trackStepEnter(step) {
     step_name: STEP_NAMES[step],
     time_on_form_sec: Math.round((Date.now() - _funnelData.entryTime) / 1000),
   });
-  // Virtual pageview for GA4 funnel reports (Phase 1: structural fix)
-  if (window.gtag) {
-    gtag('event', 'page_view', {
-      page_path: '/intake/step-' + step + '-' + STEP_NAMES[step],
-      page_title: 'Intake — ' + STEP_NAMES[step].charAt(0).toUpperCase() + STEP_NAMES[step].slice(1),
-    });
-  }
+  // No virtual page_view per step: intake_step_view above is the step event, and a
+  // synthetic page_view only inflated page counts (lead-measurement 3.3.9).
 }
 
 function trackStepComplete(step) {
@@ -1269,6 +1331,8 @@ function trackAbandonment() {
   if (_submitted || _abandonSent) return;
   _abandonSent = true;
   trackIntake('intake_abandoned', {
+    step_number: currentStep,
+    step_name: STEP_NAMES[currentStep],
     abandoned_at_step: currentStep,
     abandoned_at_name: STEP_NAMES[currentStep],
     time_on_form_sec: Math.round((Date.now() - _funnelData.entryTime) / 1000),
@@ -1307,12 +1371,14 @@ function sendMetaLead() {
 // Leave-site prompt, no abandonment event, no exit flush, no draft re-created.
 // Both success paths (quick lead and full submit) call it. The quick lead never
 // reached trackSubmitSuccess(), so a visitor who had just been told "we'll reach
-// out" was then asked whether to leave without saving.
-function markSubmitted() {
+// out" was then asked whether to leave without saving. posted: postedRequest() of
+// the body SAGE just accepted.
+function markSubmitted(posted) {
   _submitted = true;
   _fieldsDirtySinceTrack = false;
   window.removeEventListener('beforeunload', onBeforeUnload);
   clearDraft();
+  settleIntakeQueue(posted);
 }
 
 // ─── Form field focus tracking (Phase 2: friction detection) ────────────────
@@ -1334,8 +1400,10 @@ window.addEventListener('pagehide', trackAbandonment);
 
 // Track initial intake start
 trackIntake('intake_start', {
-  referrer: document.referrer || 'direct',
-  landing_url: window.location.href,
+  // The referrer's host only, and no landing URL: after an inline-form hand-off
+  // a full URL could carry what a visitor typed, and GA4 redaction covers only
+  // page_location and page_referrer, not custom parameters (TRUST-08).
+  referrer_host: (function () { try { return document.referrer ? new URL(document.referrer).hostname : 'direct'; } catch (e) { return 'direct'; } })(),
   device: window.innerWidth < 768 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop',
 });
 
@@ -1360,13 +1428,68 @@ window.TWA = window.TWA || {
   getVisitorId: function () {
     try { return localStorage.getItem('twa_vid') || ''; } catch (e) { return ''; }
   },
+  // Only the resilience fallback for a page where attribution.js did not load:
+  // no GA ids, so SAGE sends no session. The real TWA.getTrackingIds reads them.
   getTrackingIds: function () { return {}; },
   assignVariant: function (name, variants) { return variants[0]; },
   pushExposure: function () {},
+  // The lead events are measurement only: with no module, none is sent, and the
+  // lead still goes to SAGE.
+  pushLeadEvent: function () {},
+  pushLeadError: function () {},
 };
+// The phone rule too: the wizard's phone mask and step-1 check call
+// TWA.formatPhone / TWA.isValidPhone, so they must exist when attribution.js
+// did not load (the stub above) or a cached copy from before the rule shipped
+// did. A copy of the block in src/js/attribution.js; tests/phone-format.test.js
+// keeps the copies identical.
+(function () {
+  if (typeof TWA.formatPhone === 'function' && typeof TWA.isValidPhone === 'function') return;
+  /* phone-rule:start */
+  function nanpDigits(value) {
+    var d = String(value == null ? '' : value).replace(/\D/g, '');
+    return d.length === 11 && d.charAt(0) === '1' ? d.slice(1) : d;
+  }
+  function formatPhone(value) {
+    var d = nanpDigits(value);
+    if (d.length > 10) return d;
+    var cc = '';
+    if (d.length > 1 && d.charAt(0) === '1') { cc = '1 '; d = d.slice(1); }
+    if (d.length <= 3) return cc + d;
+    if (d.length <= 6) return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    return cc + '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+  function isValidPhone(value) {
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(nanpDigits(value));
+  }
+  /* phone-rule:end */
+  TWA.nanpDigits = nanpDigits;
+  TWA.formatPhone = formatPhone;
+  TWA.isValidPhone = isValidPhone;
+})();
 TWA.captureAttribution();
 function getVisitorId() { return TWA.getVisitorId(); }
-function getTrackingIds() { return TWA.getTrackingIds(); }
+// Never throws: a failure here must not stop a lead reaching SAGE.
+function getTrackingIds() { try { return TWA.getTrackingIds() || {}; } catch (e) { return {}; } }
+// A preview build's every post to SAGE carries test_mode (CONV-11): SAGE stores
+// a flagged test row and sends nothing onward. Production sends no such key.
+function testModeField() { return window.TWA_ENV === 'preview' ? { test_mode: true } : {}; }
+// The lead event the browser pushes once SAGE answered ok:true (lead-measurement
+// 1.3): the line and personal/commercial product ids from SAGE's own map, so
+// life and health ids never ride (D6). Ids and enums only.
+function leadLineAndProducts(ids) {
+  const line = (id) => (RULES && RULES.productLines && RULES.productLines[id]) || 'other';
+  const list = Array.isArray(ids) ? ids : [];
+  const lines = [...new Set(list.map(line))];
+  return {
+    line_of_business: !lines.length ? 'unknown' : lines.length === 1 ? lines[0] : 'mixed',
+    products: list.filter((id) => ['personal', 'commercial'].includes(line(id))).join(',').slice(0, 100),
+  };
+}
+// market: only for a replayed lead; otherwise pushLeadEvent uses the session's.
+function pushLeadSuccess(formType, leadId, ids, market) {
+  try { TWA.pushLeadEvent('lead_submit_success', Object.assign({ lead_id: leadId || '', form_type: formType, market: market }, leadLineAndProducts(ids))); } catch (e) { /* measurement only */ }
+}
 
 // ── Intake-page A/B tests ───────────────────────────────────────────────────
 // Moved from app.js, which never loads on /intake/ — both tests were
@@ -1659,51 +1782,105 @@ function intakeLeadSource() {
 }
 const _agentParam = routingAgent();
 
+// ── Line icons (DES-08) ─────────────────────────────────────────────────────
+// The site's icon style (24 px grid, stroke 2, round caps and joins, drawn in
+// currentColor), never emoji: emoji render differently on every platform.
+// Inner markup only; intakeIcon() wraps it. Most are Feather/Lucide shapes (MIT/ISC).
+const INTAKE_ICONS = {
+  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  bike: '<circle cx="5" cy="16" r="3"/><circle cx="19" cy="16" r="3"/><path d="M5 16l4-5h6l4 5"/><path d="M15 11l-1.5-4H17"/>',
+  anchor: '<circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
+  caravan: '<rect x="2" y="5" width="15" height="10" rx="2"/><path d="M17 8h2.6l2.4 3.5V15h-5"/><rect x="5" y="8" width="5" height="3"/><circle cx="6.5" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
+  activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+  'plus-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/>',
+  truck: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  'hard-hat': '<path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'file-check': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/>',
+  sprout: '<path d="M12 22V12"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 14.5c0-4 3-6.5 7.5-6.5 0 4-3 6.5-7.5 6.5z"/>',
+  warehouse: '<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35z"/><path d="M6 18h12M6 14h12"/><rect x="6" y="10" width="12" height="12"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+  infinity: '<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/>',
+  flower: '<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15M8 8l1.88 1.88M14.12 9.88L16 8M8 16l1.88-1.88M14.12 14.12L16 16"/>',
+  'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  droplets: '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+  'heart-pulse': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  'heart-handshake': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M12 5L9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="M18 15l-2-2M15 18l-2-2"/>',
+  'users-round': '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
+  'shield-alert': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>',
+  'shield-check': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  construction: '<rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7M7 14v7M17 3v3M7 3v3M10 14L2.3 6.3M14 6l7.7 7.7M8 6l8 8"/>',
+  house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'building-2': '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
+};
+function intakeIcon(name) {
+  const inner = INTAKE_ICONS[name];
+  if (!inner) return '';
+  return '<svg class="intake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+
 // ── Product catalog (drives the dynamic grid) ───────────────────────────────
+// Each tile's icon is the product's icon in data/products.json (tests/intake-a11y.test.js
+// checks it), and no two products share a glyph.
 const PRODUCTS = [
   // Personal (ordered by frequency: most common first)
-  { id: 'homeowners',      icon: '\u{1F3E0}', label: 'Homeowners',           line: 'personal' },
-  { id: 'auto',            icon: '\u{1F697}', label: 'Auto',                 line: 'personal' },
-  { id: 'umbrella',        icon: '\u2614\uFE0F', label: 'Umbrella',          line: 'personal' },
-  { id: 'renters',         icon: '\u{1F3E2}', label: 'Renters',              line: 'personal' },
-  { id: 'condo',           icon: '\u{1F3D8}\uFE0F', label: 'Condo',          line: 'personal' },
+  { id: 'homeowners',           icon: 'home',           label: 'Homeowners',              line: 'personal' },
+  { id: 'auto',                 icon: 'car',            label: 'Auto',                    line: 'personal' },
+  { id: 'umbrella',             icon: 'shield',         label: 'Umbrella',                line: 'personal' },
+  { id: 'renters',              icon: 'key',            label: 'Renters',                 line: 'personal' },
+  { id: 'condo',                icon: 'building',       label: 'Condo',                   line: 'personal' },
   // Life (shown first when ?line=life; granular products mirror data/products.json)
-  { id: 'term_life',       icon: '\u2764\uFE0F', label: 'Term Life',          line: 'life' },
-  { id: 'whole_life',      icon: '\u{1F496}', label: 'Whole Life',            line: 'life' },
-  { id: 'final_expense',   icon: '\u{1F54A}\uFE0F', label: 'Final Expense',   line: 'life' },
-  { id: 'annuities',       icon: '\u{1F4B0}', label: 'Annuities',             line: 'life' },
-  { id: 'flood',           icon: '\u{1F30A}', label: 'Flood',                line: 'personal' },
-  { id: 'motorcycle',      icon: '\u{1F3CD}\uFE0F', label: 'Motorcycle',     line: 'personal' },
-  { id: 'boat',            icon: '\u26F5\uFE0F', label: 'Boat',              line: 'personal' },
-  { id: 'rv',              icon: '\u{1F68C}', label: 'RV',                   line: 'personal' },
-  { id: 'earthquake',      icon: '\u{1F30D}', label: 'Earthquake',           line: 'personal' },
-  { id: 'pet',             icon: '\u{1F43E}', label: 'Pet',                  line: 'personal' },
+  { id: 'term_life',            icon: 'clock',          label: 'Term Life',               line: 'life' },
+  { id: 'whole_life',           icon: 'infinity',       label: 'Whole Life',              line: 'life' },
+  { id: 'final_expense',        icon: 'flower',         label: 'Final Expense',           line: 'life' },
+  { id: 'annuities',            icon: 'trending-up',    label: 'Annuities',               line: 'life' },
+  { id: 'flood',                icon: 'droplets',       label: 'Flood',                   line: 'personal' },
+  { id: 'motorcycle',           icon: 'bike',           label: 'Motorcycle',              line: 'personal' },
+  { id: 'boat',                 icon: 'anchor',         label: 'Boat',                    line: 'personal' },
+  { id: 'rv',                   icon: 'caravan',        label: 'RV',                      line: 'personal' },
+  { id: 'earthquake',           icon: 'activity',       label: 'Earthquake',              line: 'personal' },
+  { id: 'pet',                  icon: 'heart',          label: 'Pet',                     line: 'personal' },
   // Health (shown first when ?line=health; granular products mirror data/products.json)
-  { id: 'medicare',            icon: '\u{1F3E5}', label: 'Medicare',              line: 'health' },
-  { id: 'medicaid',            icon: '⚕️', label: 'Medicaid',          line: 'health' },
-  { id: 'individual_health',   icon: '\u{1FA7A}', label: 'Individual Health',     line: 'health' },
-  { id: 'family_health',       icon: '\u{1F46A}', label: 'Family Health',         line: 'health' },
-  { id: 'group_health',        icon: '\u{1F465}', label: 'Group Health',          line: 'health' },
-  { id: 'supplemental_health', icon: '\u{1F6E1}️', label: 'Supplemental Health', line: 'health' },
-  { id: 'dental_vision',       icon: '\u{1F9B7}', label: 'Dental & Vision',       line: 'health' },
+  { id: 'medicare',             icon: 'heart-pulse',    label: 'Medicare',                line: 'health' },
+  { id: 'medicaid',             icon: 'heart-handshake', label: 'Medicaid',                line: 'health' },
+  { id: 'individual_health',    icon: 'user',           label: 'Individual Health',       line: 'health' },
+  { id: 'family_health',        icon: 'users-round',    label: 'Family Health',           line: 'health' },
+  { id: 'group_health',         icon: 'users',          label: 'Group Health',            line: 'health' },
+  { id: 'supplemental_health',  icon: 'plus-circle',    label: 'Supplemental Health',     line: 'health' },
+  { id: 'dental_vision',        icon: 'eye',            label: 'Dental & Vision',         line: 'health' },
   // Disability is life-licensed (matches data/products.json + server LIFE_PRODUCTS)
-  { id: 'disability',      icon: '♿',    label: 'Disability',           line: 'life' },
+  { id: 'disability',           icon: 'shield-alert',   label: 'Disability',              line: 'life' },
   // Commercial (top 8 shown in main grid when ?line=commercial)
-  { id: 'bop',             icon: '\u{1F3EA}', label: 'Business Owners Policy', line: 'commercial' },
-  { id: 'cgl',             icon: '\u{1F4BC}', label: 'General Liability',    line: 'commercial' },
-  { id: 'commercial_auto', icon: '\u{1F69A}', label: 'Commercial Auto',      line: 'commercial' },
-  { id: 'workers_comp',    icon: '\u{1F9BA}', label: 'Workers Comp',         line: 'commercial' },
-  { id: 'cyber',           icon: '\u{1F4BB}', label: 'Cyber',                line: 'commercial' },
-  { id: 'eo',              icon: '\u{1F4DC}', label: 'Professional Liability', line: 'commercial' },
-  { id: 'bonds',           icon: '\u{1F4C4}', label: 'Bonds',                line: 'commercial' },
-  { id: 'builders_risk',   icon: '\u{1F6A7}', label: 'Builders Risk',        line: 'commercial' },
+  { id: 'bop',                  icon: 'store',          label: 'Business Owners Policy',  line: 'commercial' },
+  { id: 'cgl',                  icon: 'shield-check',   label: 'General Liability',       line: 'commercial' },
+  { id: 'commercial_auto',      icon: 'truck',          label: 'Commercial Auto',         line: 'commercial' },
+  { id: 'workers_comp',         icon: 'hard-hat',       label: 'Workers Comp',            line: 'commercial' },
+  { id: 'cyber',                icon: 'lock',           label: 'Cyber',                   line: 'commercial' },
+  { id: 'eo',                   icon: 'briefcase',      label: 'Professional Liability',  line: 'commercial' },
+  { id: 'bonds',                icon: 'file-check',     label: 'Bonds',                   line: 'commercial' },
+  { id: 'builders_risk',        icon: 'construction',   label: 'Builders Risk',           line: 'commercial' },
   // Less common commercial (shown in "other" dropdown)
-  { id: 'farm_ranch',      icon: '\u{1F33E}', label: 'Farm / Ranch',         line: 'commercial' },
-  { id: 'dwelling_fire',   icon: '\u{1F525}', label: 'Dwelling Fire',        line: 'commercial' },
-  { id: 'commercial_property', icon: '\u{1F3EC}', label: 'Commercial Property', line: 'commercial' },
-  { id: 'special_event',   icon: '\u{1F389}', label: 'Special Event',        line: 'commercial' },
+  { id: 'farm_ranch',           icon: 'sprout',         label: 'Farm / Ranch',            line: 'commercial' },
+  { id: 'dwelling_fire',        icon: 'house',          label: 'Dwelling Fire',           line: 'commercial' },
+  { id: 'commercial_property',  icon: 'warehouse',      label: 'Commercial Property',     line: 'commercial' },
+  { id: 'special_event',        icon: 'calendar',       label: 'Special Event',           line: 'commercial' },
   // Catch-all
-  { id: 'other',           icon: '\u{1F4DD}', label: 'Other',                line: 'other' },
+  { id: 'other',                icon: 'pencil',         label: 'Other',                   line: 'other' },
 ];
 
 const MAIN_GRID_SIZE = 8;
@@ -1796,14 +1973,27 @@ function renderProductGrid(priorityLine) {
   const mainGrid = document.getElementById('product-grid');
   const otherGrid = document.getElementById('other-product-grid');
 
+  // A toggle button per tile (A11Y-02): keyboard-operable, and aria-pressed
+  // carries the picked state (syncProductPressed keeps it in step).
   const renderOpt = (p) => {
-    const selected = selectedProducts.includes(p.id) ? ' selected' : '';
-    return `<div class="product-opt${selected}" data-pid="${p.id}" data-action="toggle-prod"><span class="icon">${p.icon}</span>${p.label}</div>`;
+    const on = selectedProducts.includes(p.id);
+    return `<button type="button" class="product-opt${on ? ' selected' : ''}" data-pid="${p.id}" data-action="toggle-prod" aria-pressed="${on ? 'true' : 'false'}">`
+      + `<span class="icon" aria-hidden="true">${intakeIcon(p.icon)}</span>${esc(p.label)}`
+      + `<span class="product-check" aria-hidden="true">${intakeIcon('check')}</span></button>`;
   };
 
   mainGrid.innerHTML = mainList.map(renderOpt).join('');
   otherGrid.innerHTML = otherList.map(renderOpt).join('');
   if (typeof applyEnhancers === 'function') applyEnhancers();
+}
+
+// aria-pressed follows the .selected class on every tile. Called wherever tiles
+// are selected other than through renderProductGrid (toggle, URL preselect,
+// draft restore).
+function syncProductPressed() {
+  document.querySelectorAll('.product-opt').forEach((t) => {
+    t.setAttribute('aria-pressed', t.classList.contains('selected') ? 'true' : 'false');
+  });
 }
 
 // Resolve the line a visitor arrived from: explicit ?line=, else the line of a
@@ -2237,7 +2427,7 @@ function renderBundleBanner(pid) {
   msg.textContent = bundleMessage(pid, bundle);
 
   pills.innerHTML = bundle.products.map(p =>
-    `<button type="button" class="bundle-pill" data-bpid="${p}" data-action="toggle-bundle-pill" data-pid="${p}">+ ${PRODUCT_NAMES[p] || p}</button>`
+    `<button type="button" class="bundle-pill" data-bpid="${p}" data-action="toggle-bundle-pill" data-pid="${p}" aria-pressed="false">+ ${PRODUCT_NAMES[p] || p}</button>`
   ).join('');
 
   banner.classList.remove('hidden');
@@ -2265,6 +2455,7 @@ function syncBundlePills() {
     const pid = pill.dataset.bpid;
     const isSelected = selectedProducts.includes(pid);
     pill.classList.toggle('added', isSelected);
+    pill.setAttribute('aria-pressed', String(isSelected));
     pill.textContent = isSelected ? '\u2713 ' + (PRODUCT_NAMES[pid] || pid) : '+ ' + (PRODUCT_NAMES[pid] || pid);
     if (!isSelected) allAdded = false;
   });
@@ -2298,6 +2489,7 @@ function syncBundlePills() {
   const el = document.querySelector(`.product-opt[data-pid="${pid}"]`);
   if (el) {
     el.classList.add('selected');
+    syncProductPressed();
     // If the preselected tile landed in the collapsed panel, reveal it + sync the button.
     revealOtherPanelIfSelected();
   }
@@ -2355,7 +2547,7 @@ function sanitizePhone(val) {
       setVal('i_lname', parts.slice(1).join(' '));
     }
     setVal('i_email', sanitizeEmail(pre.email));
-    setVal('i_phone', sanitizePhone(pre.phone));
+    setVal('i_phone', TWA.formatPhone(sanitizePhone(pre.phone)));
   }
 
   // Geo context (from city/industry pages)
@@ -2379,9 +2571,36 @@ function sanitizePhone(val) {
 })();
 
 // ── Cloudflare Turnstile (bot protection) ───────────────────────────────────
-// Turnstile is initialized when step 4 (Review) becomes visible, not on page
+// The submit widget is initialized when its step becomes visible, not on page
 // load, because rendering into a hidden container fails on mobile browsers.
+// api.js itself, and the ~1.8 MB challenge every widget downloads, load on the
+// visitor's first use of the form (SEO-04): window.TWA_TURNSTILE, from
+// src/js/turnstile-on-demand.js. Every path that needs Turnstile (the /track
+// token, the step-2 widget, the submits, the offline replay) asks for it through
+// loadTurnstileScript(), so none of them depends on that first use having
+// happened, and no submit goes out without a token.
 let _turnstileSiteKey = null;
+// Resolves true once window.turnstile exists. Without the loader (it failed, or a
+// test harness that does not load scripts) it reports what is already there.
+function loadTurnstileScript() {
+  if (window.turnstile) return Promise.resolve(true);
+  return window.TWA_TURNSTILE ? window.TWA_TURNSTILE.load() : Promise.resolve(false);
+}
+// First use of the form: load api.js, then mint the /track token as soon as the
+// config has given us the site key.
+function startTurnstile() {
+  loadTurnstileScript().then((ok) => {
+    if (!ok) return;
+    intakeConfig().then(noteTurnstileConfig, () => {}).then(initTrackTurnstile);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.TWA_TURNSTILE) return;
+  // A visitor who arrived with name, email and phone already filled in (the
+  // inline-form hand-off) is already using the form: start now.
+  if (window._prefilledThisLoad) { startTurnstile(); return; }
+  window.TWA_TURNSTILE.loadOnFirstUse([document.getElementById('main'), document.getElementById('draft-toast')], startTurnstile);
+});
 
 // One /api/config request per page, shared by Turnstile (now) and Google Maps
 // (when the visitor reaches step 2). A failed request is retried on the next call.
@@ -2402,20 +2621,23 @@ function noteTurnstileConfig(cfg) {
 }
 (async function loadTurnstileConfig() {
   try { noteTurnstileConfig(await intakeConfig()); } catch (e) { /* unknown; turnstileGate() retries once at submit */ }
-  // The /track token is minted from page load, so it is ready by step 1's Continue.
-  for (let i = 0; i < 40 && _turnstileSiteKey && !window.turnstile; i++) await new Promise(r => setTimeout(r, 250));
-  initTrackTurnstile();
+  // The /track token is minted once the visitor starts using the form
+  // (startTurnstile), so it is usually ready by step 1's Continue. If api.js is
+  // already here (an earlier first use), mint it now.
+  if (window.turnstile) initTrackTurnstile();
 })();
 
 // At submit, with no token yet: 'ready' (key and script present), 'off' (SAGE
 // has Turnstile switched off: post without a token), 'no-config' (the config
-// could not be read, even on one retry) or 'no-script' (a key but no Turnstile).
+// could not be read, even on one retry) or 'no-script' (a key but no Turnstile,
+// even after asking the on-demand loader for it).
 async function turnstileGate() {
   if (_turnstileSiteKey === null) {
     try { noteTurnstileConfig(await intakeConfig()); } catch (e) { /* still unknown */ }
   }
   if (_turnstileSiteKey === '') return 'off';
   if (_turnstileSiteKey === null) return 'no-config';
+  if (!window.turnstile) await loadTurnstileScript();
   return window.turnstile ? 'ready' : 'no-script';
 }
 const TURNSTILE_GATE_COPY = {
@@ -2445,6 +2667,7 @@ function initTurnstileOnReview() {
 let _turnstileStep2Tries = 0;
 function initTurnstileOnStep2() {
   if (turnstileWidgetId != null) return;
+  if (!window.turnstile && _turnstileStep2Tries === 0) loadTurnstileScript(); // on demand (SEO-04)
   if (!_turnstileSiteKey || !window.turnstile) {
     if (_turnstileStep2Tries++ < 15) setTimeout(initTurnstileOnStep2, 400);
     return;
@@ -2487,8 +2710,17 @@ function initTrackTurnstile() {
 async function takeTrackToken(maxMs) {
   if (_trackVerified) return '';
   initTrackTurnstile();
+  let waited = 0;
+  if (_trackWidgetId == null && maxMs > 0 && _turnstileSiteKey !== '' && !window.turnstile) {
+    // api.js loads on first use (SEO-04): a visitor who reached this save without
+    // that (a Continue as the very first tap) waits for it within the same budget.
+    let loaded = false;
+    loadTurnstileScript().then(() => { loaded = true; });
+    for (; !loaded && waited < maxMs; waited += 100) await new Promise(r => setTimeout(r, 100));
+    initTrackTurnstile();
+  }
   if (_trackWidgetId == null) return ''; // no widget (Turnstile off or not loaded): never wait
-  for (let waited = 0; !_trackToken && !_trackVerified && waited < maxMs; waited += 100) await new Promise(r => setTimeout(r, 100));
+  for (; !_trackToken && !_trackVerified && waited < maxMs; waited += 100) await new Promise(r => setTimeout(r, 100));
   if (_trackVerified) return '';
   const t = _trackToken || '';
   _trackToken = null;
@@ -2528,26 +2760,196 @@ async function _freshReplayToken() {
     } catch (e) { finish(''); }
   });
 }
-async function flushIntakeQueue() {
-  let queued;
-  try { queued = JSON.parse(localStorage.getItem('twa_intake_queue') || 'null'); } catch (e) { return; }
-  if (!queued || !queued.payload) return;
-  // Wait for the config fetch that carries the sitekey (usually <1s).
+// The queue holds the quotes visitors were told were saved, in the order they are
+// tried: oldest first, and a quote SAGE refused goes to the back. One is removed
+// only when SAGE has that same quote, or at the limits below. In doubt it stays:
+// SAGE answers a re-sent submit (same session, email and phone) as a replay.
+const INTAKE_QUEUE_KEY = 'twa_intake_queue';
+const DAY_MS = 24 * 60 * 60 * 1000;
+const INTAKE_QUEUE_OVERDUE_MS = 7 * DAY_MS;        // older: gone as soon as SAGE refuses its content
+const INTAKE_QUEUE_MAX_AGE_MS = 30 * DAY_MS;       // older: deleted unsent
+const INTAKE_QUEUE_EPOCH = Date.UTC(2026, 0, 1);   // a save time before this is a device clock that was reset
+// The stored quotes, each { payload, ref, ts }. Before this was a list, the key
+// held one such object: that is read as a list of one.
+function storedQuotes() {
+  try { return [].concat(JSON.parse(localStorage.getItem(INTAKE_QUEUE_KEY))).filter(q => q && q.payload); } catch (e) { return []; }
+}
+// Throws when storage is blocked or full; what was stored before is then untouched.
+function storeQuotes(list) {
+  if (list.length) localStorage.setItem(INTAKE_QUEUE_KEY, JSON.stringify(list));
+  else localStorage.removeItem(INTAKE_QUEUE_KEY);
+}
+// Removes exactly the quote given (its JSON), whatever was queued since it was read.
+function removeQueued(raw) {
+  const list = storedQuotes(), kept = list.filter(q => JSON.stringify(q) !== raw);
+  try { if (kept.length < list.length) storeQuotes(kept); } catch (e) { /* it stays, and is sent again */ }
+}
+// Moves exactly the quote given (its JSON) to the back of the queue, so a quote SAGE
+// keeps refusing never holds a place ahead of the others. Gone already: nothing to do.
+function requeueLast(raw) {
+  const list = storedQuotes(), i = list.findIndex(q => JSON.stringify(q) === raw);
+  try { if (i >= 0 && i < list.length - 1) storeQuotes(list.slice(0, i).concat(list.slice(i + 1), list[i])); } catch (e) { /* it stays where it was */ }
+}
+// The quotes to replay, as { raw, ref, payload, overdue }. overdue: over 7 days
+// old, or no usable save time. A save time up to a day ahead is a clock that ran fast.
+function readIntakeQueue() {
+  const now = Date.now(), quotes = [];
+  for (const q of storedQuotes()) {
+    const raw = JSON.stringify(q);
+    const savedAt = [q.ts, q.payload.queued_at].map(Number).find(t => t >= INTAKE_QUEUE_EPOCH && t <= now + DAY_MS);
+    if (savedAt && now - savedAt > INTAKE_QUEUE_MAX_AGE_MS) removeQueued(raw);
+    else quotes.push({ raw, ref: q.ref, payload: q.payload, overdue: !savedAt || now - savedAt > INTAKE_QUEUE_OVERDUE_MS });
+  }
+  return quotes;
+}
+// Who and what a request body was for, copied when it is sent: the form can
+// change while SAGE answers.
+function postedRequest(body) {
+  return {
+    sessionId: body.sessionId || null,
+    email: String(body.email || '').trim().toLowerCase(),
+    phone: String(body.phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''),
+    products: Array.isArray(body.products) ? body.products.slice() : [],
+    // A quick lead carries contact and products only; a full quote carries the answers too.
+    quick: String((body.formData || {}).quick_lead) === 'true',
+  };
+}
+function samePerson(a, b) {
+  return !!(a.email || a.phone) && a.email === b.email && a.phone === b.phone;
+}
+// True when `next` is the same request as `old`: same email and phone, and every
+// product `old` asked for.
+function coversRequest(next, old) {
+  return samePerson(old, next) && old.products.length > 0 && old.products.every(p => next.products.includes(p));
+}
+const _queuedHere = new Set();   // refs of the quotes queued since this page loaded
+const normName = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+// True when the queued quote `old` was saved from the same form session as `item`
+// (a resubmit with the email or phone corrected): the same visitor, the same session
+// id (with none, saved on this page), the same first and last name, the email or the
+// phone unchanged, and every product `old` asked for. Another person on the same
+// device is never a resubmit: SAGE files them as a lead of their own. A resubmit that
+// changes the name or both contacts, or drops a product, keeps both quotes (two
+// leads rather than a lost one).
+function sameFormRequest(item, old) {
+  const p = item.payload, o = old.payload, next = postedRequest(p), prev = postedRequest(o);
+  if (!p.twa_vid || p.twa_vid !== o.twa_vid) return false;
+  const sameSession = o.sessionId ? o.sessionId === p.sessionId : !p.sessionId && _queuedHere.has(old.ref);
+  const sameName = !!normName(o.firstName) && normName(o.firstName) === normName(p.firstName) && normName(o.lastName) === normName(p.lastName);
+  const sameContact = (!!prev.email && prev.email === next.email) || (!!prev.phone && prev.phone === next.phone);
+  return sameSession && sameName && sameContact && prev.products.length > 0 && prev.products.every(x => next.products.includes(x));
+}
+// Saves a quote that could not be sent. It replaces an earlier try of the same
+// request and nothing else. Throws when storage is blocked or full.
+function queueQuote(item) {
+  const next = postedRequest(item.payload);
+  storeQuotes(storedQuotes().filter(q => !coversRequest(next, postedRequest(q.payload)) && !sameFormRequest(item, q)).concat(item));
+  _queuedHere.add(item.ref);
+}
+// SAGE just accepted `posted`: every queued quote for the same request goes, unless
+// it carries more than was sent (a full quote stays after a quick lead).
+function settleIntakeQueue(posted) {
+  let changed = false;
+  const kept = storedQuotes().filter(q => {
+    const old = postedRequest(q.payload);
+    if (coversRequest(posted, old) && (!posted.quick || old.quick)) { changed = true; return false; }
+    // The same person's other quote. Under the session SAGE just finished it would
+    // be answered as a replay and its products dropped, so it goes as its own request.
+    if (samePerson(old, posted) && old.sessionId && old.sessionId === posted.sessionId) { q.payload.sessionId = null; changed = true; }
+    return true;
+  });
+  try { if (changed) storeQuotes(kept); } catch (e) { /* storage blocked: the queue stays as it was */ }
+}
+// The session id for a live submit. Once a replay was sent under this page's session,
+// a cart with other products needs a request of its own for the same reason.
+let _replayedRequest = null;
+function submitSessionId() {
+  const r = _replayedRequest;
+  return r && r.sessionId === sessionId && !selectedProducts.every(p => r.products.includes(p)) ? null : sessionId;
+}
+// Runs a live submit. No replay is sent while one is in flight; the replay check
+// runs when it has finished, however it finished.
+let _liveSubmits = 0;
+async function asLiveSubmit(submit) {
+  _liveSubmits++;
+  try { return await submit(); } finally { _liveSubmits--; flushIntakeQueue(); }
+}
+// One replay check at a time, so two triggers never send the same quote twice.
+let _replayChecks = Promise.resolve();
+function flushIntakeQueue() {
+  _replayChecks = _replayChecks.then(replayIntakeQueue).catch(() => {});
+  return _replayChecks;
+}
+// SAGE takes 5 submits an hour from one address. One check sends at most this many
+// quotes, and a rate-limit answer ends the check. Checks run at page load, on each
+// 'online' event and after each live submit, so this slows a backlog down; it is
+// not an hourly budget.
+const INTAKE_REPLAYS_PER_CHECK = 2;
+// Sends queued quotes in queue order, each once and with its own security token.
+async function replayIntakeQueue() {
+  const tried = new Set();
+  const next = () => (_liveSubmits || tried.size >= INTAKE_REPLAYS_PER_CHECK ? undefined : readIntakeQueue().find(q => !tried.has(q.raw)));
+  if (!next()) return;
+  // Wait for the config fetch that carries the sitekey (usually <1s), and load
+  // api.js for the fresh token (it is not loaded at page entry, SEO-04).
   for (let i = 0; i < 20 && _turnstileSiteKey === null; i++) await new Promise(r => setTimeout(r, 250));
+  if (_turnstileSiteKey) await loadTurnstileScript();
+  while (next()) {
+    const cfToken = await _freshReplayToken();
+    // Look again after the wait: a live submit may have started (its end runs this
+    // check again), or finished and settled the queue.
+    const queued = next();
+    if (!queued) return;
+    tried.add(queued.raw);
+    if (!(await replayQuote(queued, cfToken))) return;
+  }
+}
+// Sends one queued quote. False when the rest must wait for the next check: no
+// answer (offline), SAGE's hourly limit, or a refusal for want of a token.
+async function replayQuote(queued, cfToken) {
   const payload = queued.payload;
-  payload.cfToken = await _freshReplayToken();
+  payload.cfToken = cfToken;
   payload.twa_vid = payload.twa_vid || getVisitorId();
   payload._tracking = payload._tracking || getTrackingIds();
+  const posted = postedRequest(payload);
+  // Noted when it is sent: SAGE may finish the session before its answer gets here.
+  const before = _replayedRequest;
+  if (posted.sessionId && posted.sessionId === sessionId) _replayedRequest = posted;
+  let res;
   try {
-    const d = await fetch(SAGE_API + '/api/intake', {
+    res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-    }).then(r => r.json());
-    if (d.ok) {
-      localStorage.removeItem('twa_intake_queue');
-      try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
-    }
-  } catch (e) { /* still offline — the 'online' listener retries */ }
+    });
+  } catch (e) { return false; /* no answer: kept for the next 'online' event or visit */ }
+  const d = await res.json().catch(() => null);
+  if (!d || !d.ok) {
+    // SAGE's hourly limit, whatever the status: this quote and the rest wait.
+    const limited = res.status === 429 || !!d && (d.code === 'RATE_LIMITED' || /^too many (submissions|requests)\b/i.test(String(d.error || '')));
+    // Only a 400 is about the quote itself. A 403 (security check), a 429 or a 5xx
+    // can pass next time, so the quote stays.
+    if (d && res.status < 500) _replayedRequest = before;   // refused: the session is not finished
+    if (limited || (res.status === 403 && !cfToken)) return false;
+    // Any other refusal: a last try refused for its content (400) goes; otherwise the
+    // quote goes to the back, so it never holds a slot ahead of a newer quote.
+    if (d && res.status === 400 && queued.overdue) removeQueued(queued.raw);
+    else requeueLast(queued.raw);
+    return true;
+  }
+  removeQueued(queued.raw);
+  settleIntakeQueue(posted);
+  // A quote queued on this page with no session id, or after the page's session was
+  // finished, now has SAGE's id: the same cart submitted again is answered as a replay.
+  const sessionDone = !sessionId || (_replayedRequest && _replayedRequest.sessionId === sessionId);
+  if (!posted.sessionId && d.sessionId && sessionDone && _queuedHere.has(queued.ref)) {
+    sessionId = d.sessionId;
+    _replayedRequest = Object.assign(posted, { sessionId });
+  }
+  try { localStorage.setItem('twa_intake_submitted', String(Date.now())); } catch (e) {}
+  // A replayed offline lead is a lead the moment SAGE stores it; the id guard keeps it once.
+  // Its market is the one saved with it, which SAGE just received, not this session's.
+  pushLeadSuccess('quote_full', d.sessionId || payload.sessionId, payload.products, (payload.attribution || {}).session_market || 'none');
+  return true;
 }
 window.flushIntakeQueue = flushIntakeQueue;
 flushIntakeQueue();
@@ -2635,6 +3037,9 @@ async function trackPartial(notify, tokenWaitMs) {
   // must not become a notification anyway. SAGE refuses it as well; this simply
   // avoids the pointless round trip.
   if (mustDecline()) return;
+  // "Continue" ends the step, so the address line is final even if it still
+  // has focus (Enter, or a browser that fires no blur).
+  if (notify) commitTrackAddress();
   const trackToken = tokenWaitMs == null ? '' : await takeTrackToken(tokenWaitMs);
 
   try {
@@ -2647,6 +3052,7 @@ async function trackPartial(notify, tokenWaitMs) {
     // visitor who navigated here from a UTM-tagged landing page autosaved with
     // no campaign data at all. gclid/fbclid now ride the autosave too.
     const _cookieAttr = TWA.getAttribution();
+    const _addr = trackAddress();
     const _attr = {
       lead_page: window.location.pathname + window.location.search,
       lead_referrer: document.referrer || 'direct',
@@ -2662,7 +3068,7 @@ async function trackPartial(notify, tokenWaitMs) {
       body: JSON.stringify({
         sessionId,
         firstName, lastName, email, phone,
-        address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
+        address: _addr.address, city: _addr.city, state: v('i_state'), zip: _addr.zip,
         products: selectedProducts,
         // Step 1 requires it for business products. SAGE can't open a
         // cl-sales card without one, so an abandoned commercial form had no
@@ -2671,6 +3077,7 @@ async function trackPartial(notify, tokenWaitMs) {
         step: currentStep,
         agent: _agentParam,
         notify: !!notify,
+        ...testModeField(),
         _hp_company: document.getElementById('_hp_company')?.value || '',
         // SAGE CR-100: the /track token (never the step-4 widget's token).
         trackToken: trackToken || undefined,
@@ -2733,13 +3140,54 @@ function scheduleTrack() {
 }
 
 // Attach to contact fields — fires on blur so we capture as they tab through
-['i_fname', 'i_lname', 'i_email', 'i_phone', 'i_address'].forEach(id => {
+['i_fname', 'i_lname', 'i_email', 'i_phone'].forEach(id => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener('blur', scheduleTrack);
     el.addEventListener('input', scheduleTrack);
   }
 });
+
+// The home address autosaves on blur or a Places pick, never mid-typing (leads
+// W1, 2026-12-11). SAGE keeps the first address it is sent, and a save that
+// fired while the visitor was still typing (their own keystroke, or the timer a
+// phone or name field set 1.5 s earlier) froze a 3-6 character fragment on the
+// contact. While the line is being edited, every autosave (trackPartial and the
+// exit flush) sends the address as it stood at the last blur or pick.
+// var, not let: an autosave can run before this line does.
+var _addrEditing = false;
+var _addrCommitted = { address: '', city: '', zip: '' };
+function _liveTrackAddress() {
+  return { address: v('i_address_street') || v('i_address'), city: v('i_city'), zip: v('i_zip') };
+}
+function trackAddress() {
+  return _addrEditing ? _addrCommitted : _liveTrackAddress();
+}
+function commitTrackAddress() {
+  _addrEditing = false;
+  _addrCommitted = _liveTrackAddress();
+}
+(function bindAddressAutosave() {
+  const el = document.getElementById('i_address');
+  if (!el) return;
+  // Before any keystroke of this visit to the field: what was last committed
+  // (a restored draft or an earlier pick included).
+  el.addEventListener('focus', () => { if (!_addrEditing) _addrCommitted = _liveTrackAddress(); });
+  el.addEventListener('input', () => {
+    // A value set while the field is not focused (browser autofill) is whole.
+    if (document.activeElement === el) _addrEditing = true;
+    else { commitTrackAddress(); scheduleTrack(); }
+  });
+  el.addEventListener('blur', () => {
+    // A tab or app switch blurs the focused field too, but the field stays the
+    // document's active element (it gets focus back on return), while a real
+    // blur (tab, click elsewhere) has already moved focus off it. The line is
+    // still half-typed then: keep the last committed value; the real blur, a
+    // pick or Continue commits it later.
+    if (document.activeElement === el) return;
+    commitTrackAddress(); scheduleTrack();
+  });
+})();
 
 // ── Exit flush ──────────────────────────────────────────────────────────────
 // Any field typed since the last successful /track (step-3 risk answers
@@ -2753,10 +3201,16 @@ function _flushTrackOnExit() {
   const firstName = v('i_fname'), lastName = v('i_lname');
   const email = v('i_email'), phone = v('i_phone');
   if (!firstName || !lastName || (!email && !phone) || mustDecline()) return;
+  // The same gates as trackPartial: a half-typed or refused phone ("1 (270)
+  // 555-014", "(127) 055-5014") or email never rides the exit save either, or
+  // SAGE fills an empty contact phone with it (leads W2, review r2).
+  if (email && !isValidEmail(email)) return;
+  if (phone && !isValidPhone(phone)) return;
   _fieldsDirtySinceTrack = false;
   // A ready /track token rides the exit save (SAGE CR-100), taken synchronously.
   const exitToken = _trackVerified ? '' : (_trackToken || '');
   _trackToken = null;
+  const _addr = trackAddress();
   try {
     fetch(SAGE_API + '/api/intake/track', {
       method: 'POST',
@@ -2764,7 +3218,7 @@ function _flushTrackOnExit() {
       keepalive: true,
       body: JSON.stringify({
         sessionId, firstName, lastName, email, phone,
-        address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
+        address: _addr.address, city: _addr.city, state: v('i_state'), zip: _addr.zip,
         products: selectedProducts, step: currentStep, agent: _agentParam, notify: false,
         businessName: businessNameToSend() || undefined,
         _hp_company: document.getElementById('_hp_company')?.value || '',
@@ -2774,6 +3228,7 @@ function _flushTrackOnExit() {
         lead_page: window.location.pathname + window.location.search,
         lead_referrer: document.referrer || 'direct',
         trackToken: exitToken || undefined,
+        ...testModeField(),
       }),
     }).catch(() => {});
   } catch (e) { /* dying page — nothing to do */ }
@@ -2878,6 +3333,7 @@ function toggleProd(el) {
     });
   }
   selectedProducts = [...document.querySelectorAll('.product-opt.selected')].map(e => e.dataset.pid);
+  syncProductPressed();
   trackProductToggle(el.dataset.pid, wasSelected);
   // Whether we can write this person depends on the line of business — commercial
   // is nationwide, everything else is the licensed states — so the same state flips from fine
@@ -2909,7 +3365,8 @@ function toggleOtherProducts() {
   const panel = document.getElementById('other-products');
   const btn = document.getElementById('show-other-btn');
   const showing = panel.classList.toggle('show');
-  btn.innerHTML = showing ? '<span>&minus;</span> Hide additional products' : '<span>+</span> Need something else? See all products';
+  btn.innerHTML = showing ? '<span aria-hidden="true">&minus;</span> Hide additional products' : '<span aria-hidden="true">+</span> Need something else? See all products';
+  btn.setAttribute('aria-expanded', showing ? 'true' : 'false');
 }
 
 // If any programmatically-selected product (URL preselect, bundle quick-add, draft
@@ -2922,18 +3379,18 @@ function revealOtherPanelIfSelected() {
   const panel = document.getElementById('other-products');
   const btn = document.getElementById('show-other-btn');
   if (panel) panel.classList.add('show');
-  if (btn) btn.innerHTML = '<span>&minus;</span> Hide additional products';
+  if (btn) { btn.innerHTML = '<span aria-hidden="true">&minus;</span> Hide additional products'; btn.setAttribute('aria-expanded', 'true'); }
 }
 
 // ── Validation helpers ──────────────────────────────────────────────────────
 function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-// Mirrors normalizePhone() in sage (src/lib/phone.js): 10 digits, or 11 with a
-// leading 1. Sage's intake endpoints key on exactly this rule, so the two must
-// not drift — looser here loses leads to an unseen 400, tighter here turns away
-// someone who typed their own country code.
+// The site's one phone rule (TWA.isValidPhone, src/js/attribution.js): 10
+// digits, or 11 with a leading 1, and the area code and exchange may not start
+// with 0 or 1. That is sage's normalizePhone() (src/lib/phone.js) plus the
+// NANP area-code/exchange check; no real US number fails it, so it turns no one
+// away, and a "(1xx)" number cut from a longer entry no longer passes.
 function isValidPhone(p) {
-  const d = p.replace(/\D/g, '');
-  return d.length === 10 || (d.length === 11 && d.charAt(0) === '1');
+  return TWA.isValidPhone(p);
 }
 
 // ── Silent contact validation (Twilio Lookup + MX check) ────────────────────
@@ -2993,6 +3450,7 @@ function showStep(n) {
     const step = parseInt(s.dataset.step);
     s.classList.toggle('active', step === n);
     s.classList.toggle('done', step < n);
+    if (step === n) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
   });
   // Time estimate
   const timeEl = document.getElementById('time-estimate');
@@ -3018,7 +3476,8 @@ function showStep(n) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   // Track step enter (includes virtual pageview for GA4 funnel reports)
   trackStepEnter(n);
-  // Auto-save step progress
+  // Auto-save step progress. Leaving a step ends any address edit on it.
+  commitTrackAddress();
   scheduleTrack();
 }
 
@@ -3151,8 +3610,10 @@ document.getElementById('i_email').addEventListener('input', function() {
 });
 document.getElementById('i_phone').addEventListener('input', function() {
   if (contactValidated) contactValidated = false;
-  const digits = this.value.replace(/\D/g, '');
-  if (digits.length > 0 && digits.length !== 10) {
+  // The one phone rule (it reads "+1 270 555 0142" before the mask below
+  // reformats it), so a correct +1 number is never painted as an error and
+  // "1 (270) 555-014" is.
+  if (this.value.trim() && !isValidPhone(this.value)) {
     this.style.borderColor = '#ef4444';
     this.style.background = '#fef2f2';
   } else {
@@ -3227,7 +3688,7 @@ const LIFE_COVERAGE = ['life','term_life','whole_life','final_expense'];
 function qcard(key, label, icon, bodyHtml, expanded) {
   return `<div class="qcard${expanded ? ' open' : ''}" data-qcard="${key}">
     <div class="qcard-head" data-action="toggle-qcard" role="button" tabindex="0" aria-expanded="${expanded ? 'true' : 'false'}">
-      <span class="qcard-icon" aria-hidden="true">${icon || ''}</span>
+      <span class="qcard-icon" aria-hidden="true">${intakeIcon(icon)}</span>
       <span class="qcard-title">${esc(label)}</span>
       <span class="qcard-chev" aria-hidden="true">&#8250;</span>
     </div>
@@ -3277,7 +3738,8 @@ function renderField(f) {
       + (f.max != null ? ` max="${f.max}"` : '')
       + ` placeholder="${f.placeholder || ''}">`;
   }
-  return `<div class="form-group"><label>${f.label}</label>${inner}</div>`;
+  // The visible label names its field (A11Y-03): for= the field's id.
+  return `<div class="form-group"><label for="${f.id}">${f.label}</label>${inner}</div>`;
 }
 // A schema entry is a field object (one row) or an array of field objects (a
 // grid row: 2 fields → .form-row, 3 fields → .form-row-3).
@@ -3295,52 +3757,52 @@ function renderFields(schema) {
 // their bespoke submit/validation/restore wiring is unchanged).
 function renderHomeownersBody(isCondo) {
   const addr = v('i_address');
-  return `<div class="toggle-row">
-        <span class="toggle-label">Property is at the same address as mailing?</span>
-        <button type="button" class="toggle-btn active" id="ho-same-y" data-action="set-ho-addr" data-same="true">Yes</button>
-        <button type="button" class="toggle-btn" id="ho-same-n" data-action="set-ho-addr" data-same="false">No</button>
+  return `<div class="toggle-row" role="group" aria-labelledby="ho-same-label">
+        <span class="toggle-label" id="ho-same-label">Property is at the same address as mailing?</span>
+        <button type="button" class="toggle-btn active" id="ho-same-y" data-action="set-ho-addr" data-same="true" aria-pressed="true">Yes</button>
+        <button type="button" class="toggle-btn" id="ho-same-n" data-action="set-ho-addr" data-same="false" aria-pressed="false">No</button>
       </div>
       ${addr ? `<div id="ho-addr-display" style="font-size:13px;color:var(--slate);margin-bottom:12px;padding:8px 12px;background:var(--light);border-radius:8px">${esc(addr)}</div>` : ''}
       <div id="ho-diff-addr" class="hidden" style="margin-bottom:12px">
-        <div class="form-group"><label>Property Address</label><input type="text" id="i_ho_address" placeholder="123 Main St, Louisville, KY 40202" autocomplete="off"></div>
+        <div class="form-group"><label for="i_ho_address">Property Address</label><input type="text" id="i_ho_address" placeholder="123 Main St, Louisville, KY 40202" autocomplete="off"></div>
         <input type="hidden" id="i_ho_address_street">
         <input type="hidden" id="i_ho_city">
         <input type="hidden" id="i_ho_state">
         <input type="hidden" id="i_ho_zip">
       </div>
       <div class="form-row">
-        <div class="form-group"><label>${isCondo ? 'Estimated Unit Value' : 'Estimated Home Value'}</label><select id="i_ho_value">
+        <div class="form-group"><label for="i_ho_value">${isCondo ? 'Estimated Unit Value' : 'Estimated Home Value'}</label><select id="i_ho_value">
           <option value="">Select</option><option value="under150k">Under $150K</option><option value="150k-250k">$150K - $250K</option><option value="250k-400k">$250K - $400K</option><option value="400k-600k">$400K - $600K</option><option value="600k-1m">$600K - $1M</option><option value="over1m">$1M+</option>
         </select></div>
-        <div class="form-group"><label>Year Built</label><input type="text" id="i_ho_yearbuilt" maxlength="4" placeholder="e.g. 1990"></div>
+        <div class="form-group"><label for="i_ho_yearbuilt">Year Built</label><input type="text" id="i_ho_yearbuilt" maxlength="4" placeholder="e.g. 1990"></div>
       </div>`;
 }
 function renderLifeBody() {
   return `<div class="form-row">
-        <div class="form-group"><label>Coverage Amount</label><select id="i_li_amount">
+        <div class="form-group"><label for="i_li_amount">Coverage Amount</label><select id="i_li_amount">
           <option value="">Select amount</option>
           <option value="25000">$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option>
           <option value="250000">$250,000</option><option value="500000">$500,000</option>
           <option value="1000000">$1,000,000</option><option value="2000000">$2,000,000+</option>
         </select></div>
-        <div class="form-group"><label>Type of Coverage</label><select id="i_li_type">
+        <div class="form-group"><label for="i_li_type">Type of Coverage</label><select id="i_li_type">
           <option value="">Select</option><option value="term">Term (10/20/30 year)</option><option value="whole">Whole Life</option><option value="universal">Universal Life</option><option value="unsure">Not sure — need guidance</option>
         </select></div>
       </div>
-      <div class="form-group"><label>Tobacco Use</label><select id="i_li_tobacco">
+      <div class="form-group"><label for="i_li_tobacco">Tobacco Use</label><select id="i_li_tobacco">
         <option value="">Select</option><option value="never">Never</option><option value="former">Former (quit 12+ months ago)</option><option value="current">Current user</option>
       </select></div>`;
 }
 function renderFloodBody(showPropFields) {
-  const claims = `<div class="form-group"><label>Previous flood claims?</label><select id="i_fl_claims">
+  const claims = `<div class="form-group"><label for="i_fl_claims">Previous flood claims?</label><select id="i_fl_claims">
         <option value="">Select</option><option value="none">No prior claims</option><option value="1">1 claim</option><option value="2plus">2 or more claims</option>
       </select></div>`;
-  const zone = `<div class="form-group"><label>Property in a known flood zone?</label><select id="i_fl_zone">
+  const zone = `<div class="form-group"><label for="i_fl_zone">Property in a known flood zone?</label><select id="i_fl_zone">
         <option value="">Select</option><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Not sure</option>
       </select></div>`;
   if (showPropFields) {
     return `<div class="form-row">
-        <div class="form-group"><label>Foundation Type</label><select id="i_fl_foundation">
+        <div class="form-group"><label for="i_fl_foundation">Foundation Type</label><select id="i_fl_foundation">
           <option value="">Select</option><option value="slab">Slab</option><option value="crawl">Crawlspace</option><option value="basement">Basement</option><option value="elevated">Elevated / Stilts</option>
         </select></div>
         ${claims}
@@ -3351,16 +3813,16 @@ function renderFloodBody(showPropFields) {
 }
 function renderBusinessInfoBody() {
   return `<div class="form-row">
-        <div class="form-group"><label>Business Name</label><input type="text" id="i_biz_name" placeholder="Your business name"></div>
-        <div class="form-group"><label>Type of Business / Operations</label><input type="text" id="i_biz_type" placeholder="e.g. Plumbing, Restaurant, Consulting"></div>
+        <div class="form-group"><label for="i_biz_name">Business Name</label><input type="text" id="i_biz_name" placeholder="Your business name"></div>
+        <div class="form-group"><label for="i_biz_type">Type of Business / Operations</label><input type="text" id="i_biz_type" placeholder="e.g. Plumbing, Restaurant, Consulting"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Number of Employees</label><input type="number" id="i_biz_employees" min="0" max="9999" placeholder="e.g. 5"></div>
-        <div class="form-group"><label>Years in Business</label><select id="i_biz_years">
+        <div class="form-group"><label for="i_biz_employees">Number of Employees</label><input type="number" id="i_biz_employees" min="0" max="9999" placeholder="e.g. 5"></div>
+        <div class="form-group"><label for="i_biz_years">Years in Business</label><select id="i_biz_years">
           <option value="">Select</option><option value="new">Less than 1 year</option><option value="1-3">1–3 years</option><option value="3-5">3–5 years</option><option value="5-10">5–10 years</option><option value="10plus">10+ years</option>
         </select></div>
       </div>
-      <div class="form-group"><label>Annual Revenue</label><select id="i_biz_revenue">
+      <div class="form-group"><label for="i_biz_revenue">Annual Revenue</label><select id="i_biz_revenue">
         <option value="">Select</option><option value="under100k">Under $100K</option><option value="100k-250k">$100K - $250K</option><option value="250k-500k">$250K - $500K</option><option value="500k-1m">$500K - $1M</option><option value="over1m">$1M+</option>
       </select></div>`;
 }
@@ -3560,7 +4022,7 @@ function renderProductQuestions() {
     let body = null, label = PROD_LABELS[pid] || pid, icon = iconOf(pid);
     if (LIFE_COVERAGE.includes(pid)) {
       if (lifeDone) return;            // life-coverage tiles share one card
-      lifeDone = true; label = 'Life Insurance'; icon = '❤️';
+      lifeDone = true; label = 'Life Insurance'; icon = 'heart';
       body = renderLifeBody();
     } else if (HOME_PRODUCTS.includes(pid)) {
       if (homeDone) return;            // home and condo share one property card
@@ -3571,12 +4033,12 @@ function renderProductQuestions() {
     } else if (pid === 'auto') {
       label = 'Auto Details';
       body = `<div id="vehicles-container"></div>
-      <button type="button" class="add-vehicle-btn" data-action="add-vehicle"><span>+</span> Add Another Vehicle</button>`;
+      <button type="button" class="add-vehicle-btn" data-action="add-vehicle"><span aria-hidden="true">+</span> Add Another Vehicle</button>`;
     } else if (pid === 'flood') {
       body = renderFloodBody(hasProperty.length <= 1);
     } else if (pid === 'other') {
       label = 'Other Coverage';
-      body = `<div class="form-group"><label>Please describe what coverage you need</label>
+      body = `<div class="form-group"><label for="i_other_desc">Please describe what coverage you need</label>
         <textarea id="i_other_desc" rows="3" placeholder="Describe the coverage you're looking for..."></textarea></div>`;
     } else if (PRODUCT_QUESTION_SCHEMA[pid]) {
       body = renderFields(PRODUCT_QUESTION_SCHEMA[pid]);
@@ -3589,7 +4051,7 @@ function renderProductQuestions() {
 
   // Business Information card (only if commercial selected)
   if (hasCommercial) {
-    html += qcard('business', 'Business Information', '\u{1F3E2}', renderBusinessInfoBody(), cardIdx === 0);
+    html += qcard('business', 'Business Information', 'building-2', renderBusinessInfoBody(), cardIdx === 0);
     cardIdx++;
   }
 
@@ -3660,8 +4122,9 @@ function renderProductQuestions() {
 let hoSameAddr = true;
 function setHomeSameAddr(same) {
   hoSameAddr = same;
-  document.getElementById('ho-same-y').classList.toggle('active', same);
-  document.getElementById('ho-same-n').classList.toggle('active', !same);
+  const yes = document.getElementById('ho-same-y'), no = document.getElementById('ho-same-n');
+  yes.classList.toggle('active', same); yes.setAttribute('aria-pressed', same ? 'true' : 'false');
+  no.classList.toggle('active', !same); no.setAttribute('aria-pressed', same ? 'false' : 'true');
   const diffAddr = document.getElementById('ho-diff-addr');
   const addrDisplay = document.getElementById('ho-addr-display');
   if (diffAddr) diffAddr.classList.toggle('hidden', same);
@@ -3672,16 +4135,18 @@ function addVehicle() {
   vehicleCount++;
   const n = vehicleCount;
   const container = document.getElementById('vehicles-container');
-  const block = document.createElement('div');
+  // One fieldset per vehicle, its legend "Vehicle n", and every input named by
+  // its own label (A11Y-03). n is never reused on a page, so the ids are unique.
+  const block = document.createElement('fieldset');
   block.className = 'vehicle-block';
   block.id = `vehicle-${n}`;
   block.innerHTML = `
-    ${n > 1 ? `<button type="button" class="remove-vehicle" data-action="remove-vehicle" data-vehicle="${n}" title="Remove vehicle">&times;</button>` : ''}
-    <div class="vehicle-label">Vehicle ${n}</div>
+    <legend class="vehicle-label">Vehicle ${n}</legend>
+    ${n > 1 ? `<button type="button" class="remove-vehicle" data-action="remove-vehicle" data-vehicle="${n}" title="Remove vehicle" aria-label="Remove vehicle">&times;</button>` : ''}
     <div class="form-row-3">
-      <div class="form-group"><label>Year</label><input type="text" class="vh-year" maxlength="4" placeholder="e.g. 2022"></div>
-      <div class="form-group"><label>Make</label><input type="text" class="vh-make" placeholder="e.g. Toyota"></div>
-      <div class="form-group"><label>Model</label><input type="text" class="vh-model" placeholder="e.g. Camry"></div>
+      <div class="form-group"><label for="vh-year-${n}">Year</label><input type="text" class="vh-year" id="vh-year-${n}" maxlength="4" placeholder="e.g. 2022"></div>
+      <div class="form-group"><label for="vh-make-${n}">Make</label><input type="text" class="vh-make" id="vh-make-${n}" placeholder="e.g. Toyota"></div>
+      <div class="form-group"><label for="vh-model-${n}">Model</label><input type="text" class="vh-model" id="vh-model-${n}" placeholder="e.g. Camry"></div>
     </div>`;
   container.appendChild(block);
   renumberVehicles();
@@ -3697,6 +4162,8 @@ function renumberVehicles() {
   document.querySelectorAll('#vehicles-container .vehicle-block').forEach((b, i) => {
     const label = b.querySelector('.vehicle-label');
     if (label) label.textContent = `Vehicle ${i + 1}`;
+    const rm = b.querySelector('.remove-vehicle');
+    if (rm) rm.setAttribute('aria-label', `Remove vehicle ${i + 1}`);
   });
 }
 
@@ -3843,8 +4310,24 @@ function renderReview() {
 }
 
 // ── Quick Lead (skip details, submit from step 2) ───────────────────────────
-async function submitQuickLead() {
+// A non-empty phone the rule refuses (e.g. from a draft saved before it) never
+// reaches a submit: back to step 1 with the step-1 message.
+function phoneRefused() {
+  const p = v('i_phone');
+  return !!p && !isValidPhone(p);
+}
+function showPhoneRefused() {
+  if (currentStep !== 1) showStep(1);
+  const err = document.getElementById('step1-error');
+  err.textContent = 'Please enter a valid 10-digit phone number.';
+  err.classList.remove('hidden');
+  trackValidationError(1, 'invalid_phone');
+}
+
+function submitQuickLead() { return asLiveSubmit(sendQuickLead); }
+async function sendQuickLead() {
   const err = document.getElementById('step2-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
   if (!selectedProducts.length) {
     err.textContent = 'Please select at least one type of coverage.';
     err.classList.remove('hidden');
@@ -3865,7 +4348,7 @@ async function submitQuickLead() {
   const gate = turnstileToken ? 'ready' : await turnstileGate();
   if (gate === 'no-config' || gate === 'no-script') {
     showContactFallback(err, TURNSTILE_GATE_COPY[gate]);
-    pushSubmitError('intake_quick', 'turnstile_unavailable');
+    pushSubmitError('quote_quick', 'turnstile_unavailable');
     restoreLink();
     return;
   }
@@ -3886,7 +4369,7 @@ async function submitQuickLead() {
     }
     if (!turnstileToken) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
-      pushSubmitError('intake_quick', turnstileErrorCode());
+      pushSubmitError('quote_quick', turnstileErrorCode());
       restoreLink();
       return;
     }
@@ -3917,35 +4400,38 @@ async function submitQuickLead() {
   if (window._intakeCounty) formData.geo_county = window._intakeCounty;
 
   try {
+    const body = {
+      sessionId: submitSessionId(),
+      firstName: v('i_fname'),
+      lastName: v('i_lname'),
+      email: v('i_email'),
+      phone: v('i_phone'),
+      // The quick lead fires from step 2, and the State field now sits on step 1
+      // — so by here we always have it. It was never sent, which left the server
+      // gating a personal-lines quick lead with no state to judge.
+      state: v('i_state'),
+      products: selectedProducts,
+      formData,
+      notes: '',
+      agent: agentParam || '',
+      _hp_company: document.getElementById('_hp_company')?.value || '',
+      cfToken: turnstileToken || '',
+      twa_vid: sessionId || getVisitorId(),
+      _tracking: getTrackingIds(),
+      attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
+      ...testModeField(),
+    };
+    const posted = postedRequest(body);
     const res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId,
-        firstName: v('i_fname'),
-        lastName: v('i_lname'),
-        email: v('i_email'),
-        phone: v('i_phone'),
-        // The quick lead fires from step 2, and the State field now sits on step 1
-        // — so by here we always have it. It was never sent, which left the server
-        // gating a personal-lines quick lead with no state to judge.
-        state: v('i_state'),
-        products: selectedProducts,
-        formData,
-        notes: '',
-        agent: agentParam || '',
-        _hp_company: document.getElementById('_hp_company')?.value || '',
-        cfToken: turnstileToken || '',
-        twa_vid: sessionId || getVisitorId(),
-        _tracking: getTrackingIds(),
-        attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
-      })
+      body: JSON.stringify(body),
     });
     if (!res.ok) {
       // Do NOT throw: the catch below reports a network error, and a decline is not
       // a network error. Render the server's own words.
       const d = await res.json().catch(() => ({}));
-      renderSubmitError(err, res.status, d, 'intake_quick');
+      renderSubmitError(err, res.status, d, 'quote_quick');
       link.textContent = origText;
       link.style.pointerEvents = '';
       return;
@@ -3970,19 +4456,19 @@ async function submitQuickLead() {
       } else {
         msg.textContent = 'Thank you! A licensed agent will reach out to discuss your coverage options shortly.';
       }
-      markSubmitted();
-      // Tracking
-      if (window.gtag) gtag('event', 'intake_quick_lead', { products: selectedProducts.join(','), product_count: selectedProducts.length });
+      markSubmitted(posted);
+      // Tracking: the browser's success event, only now that SAGE said ok:true, once per lead.
+      pushLeadSuccess('quote_quick', data.sessionId || sessionId, selectedProducts);
       if (window.dataLayer) {
-        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: srcParam || 'intake' });
+        dataLayer.push({ event: 'conversion', conversion_type: 'quick_lead', conversion_products: selectedProducts.join(','), conversion_reference: data.reference, conversion_source: eventToken(srcParam) || 'intake' });
       }
       if (window.fbq && sendMetaLead()) fbq('track', 'Lead', { content_category: 'quick_lead', currency: 'USD' }, { eventID: data.reference });
     } else {
-      renderSubmitError(err, res.status, data, 'intake_quick');
+      renderSubmitError(err, res.status, data, 'quote_quick');
     }
   } catch (e) {
     showContactFallback(err, 'Network error. Please check your connection and try again, or reach us directly:', { email: true });
-    pushSubmitError('intake_quick', 'network');
+    pushSubmitError('quote_quick', 'network');
   }
 
   link.textContent = origText;
@@ -4000,7 +4486,12 @@ async function submitQuickLead() {
 // their wifi. Render what the server actually said, where the decline already
 // lives, and never dress it up as a broken connection.
 function renderSubmitError(errEl, status, data, formType) {
-  if (data && data.code === 'OUT_OF_AREA' && data.error) {
+  const outOfArea = !!(data && data.code === 'OUT_OF_AREA');
+  // One event per refusal, whatever the visitor is shown. The last case is a 400,
+  // or a 200 whose body says ok:false.
+  pushSubmitError(formType, outOfArea ? 'out_of_area' : status === 403 ? 'http_403' : status === 429 ? 'http_429'
+    : status >= 500 ? 'http_5xx' : 'http_4xx');
+  if (outOfArea && data.error) {
     if (errEl) errEl.classList.add('hidden');   // the decline speaks for itself
     showOutOfArea(null, data.error);
     return;
@@ -4008,14 +4499,12 @@ function renderSubmitError(errEl, status, data, formType) {
   if (!errEl) return;
   // A refusal the visitor cannot fix by editing the form gets an accurate message
   // and a working way to reach us (CONV-10). 400 field messages stay as they are.
-  const refusal = status === 403 ? ['http_403', 'We couldn\'t verify this submission, so it wasn\'t sent.']
-    : status === 429 ? ['http_429', 'We\'ve had several requests from this connection recently. Please try again later.']
-    : status >= 500 ? ['http_5xx', 'Our system didn\'t accept the request just now, so it wasn\'t sent.']
-    : (status > 400 && status < 500) ? ['http_4xx', 'Our system didn\'t accept the request just now, so it wasn\'t sent.']
+  const refusal = status === 403 ? 'We couldn\'t verify this submission, so it wasn\'t sent.'
+    : status === 429 ? 'We\'ve had several requests from this connection recently. Please try again later.'
+    : status > 400 ? 'Our system didn\'t accept the request just now, so it wasn\'t sent.'
     : null;
   if (refusal) {
-    showContactFallback(errEl, refusal[1]);
-    if (formType) pushSubmitError(formType, refusal[0]);
+    showContactFallback(errEl, refusal);
     return;
   }
   errEl.textContent = (data && data.error) || ('Submission failed (HTTP ' + status + '). Please try again.');
@@ -4034,7 +4523,8 @@ function showContactFallback(el, lead, opts) {
   el.append('.');
   el.classList.remove('hidden');
 }
-// One lead_submit_error per failure: form and code only, no text and no PII.
+// One lead_submit_error per failed attempt: form and code only, no text and no PII.
+// form_type is lead_submit_success's own value (quote_quick, quote_full).
 function pushSubmitError(formType, code) {
   try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: formType, error_code: code }); } catch (e) {}
 }
@@ -4081,7 +4571,8 @@ async function submitShort() {
   await submitIntake();
 }
 
-async function submitIntake() {
+function submitIntake() { return asLiveSubmit(sendIntake); }
+async function sendIntake() {
   // The short form submits from step 2 (submitShort): its own button, its own
   // error box (an error written to the hidden #step4-error is a silent dead end).
   const SHORT = isShortForm();
@@ -4089,6 +4580,7 @@ async function submitIntake() {
   const SUBMIT_LABEL = SHORT ? 'Get My Quote' : 'Submit Quote Request';
   const btn = document.getElementById(SHORT ? 'submit-btn-short' : 'submit-btn');
   const err = document.getElementById('step' + SUBMIT_STEP + '-error');
+  if (phoneRefused()) { showPhoneRefused(); return; }
 
   // Require Business Name when a commercial product is selected (captured on
   // Step 1 for commercial-line arrivals, else in the Step 3 Business Info section;
@@ -4110,7 +4602,7 @@ async function submitIntake() {
   const gate = turnstileToken ? 'ready' : await turnstileGate();
   if (gate === 'no-config' || gate === 'no-script') {
     showContactFallback(err, TURNSTILE_GATE_COPY[gate]);
-    pushSubmitError('intake_final', 'turnstile_unavailable');
+    pushSubmitError('quote_full', 'turnstile_unavailable');
     btn.textContent = SUBMIT_LABEL;
     btn.disabled = false;
     return;
@@ -4128,7 +4620,7 @@ async function submitIntake() {
     }
     if (!turnstileToken) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
-      pushSubmitError('intake_final', turnstileErrorCode());
+      pushSubmitError('quote_full', turnstileErrorCode());
       btn.textContent = SUBMIT_LABEL;
       btn.disabled = false;
       return;
@@ -4183,38 +4675,41 @@ async function submitIntake() {
   }
 
   try {
+    const body = {
+      sessionId: submitSessionId(),
+      firstName: v('i_fname'),
+      lastName: v('i_lname'),
+      email: v('i_email'),
+      phone: v('i_phone'),
+      address: v('i_address_street') || v('i_address'),
+      city: v('i_city'),
+      state: v('i_state'),
+      zip: v('i_zip'),
+      businessName: businessNameToSend() || undefined,
+      products: selectedProducts,
+      formData,
+      notes: v('i_notes'),
+      agent: agentParam || '',
+      _hp_company: document.getElementById('_hp_company')?.value || '',
+      cfToken: turnstileToken || '',
+      twa_vid: getVisitorId(),
+      _tracking: getTrackingIds(),
+      attribution: _fsAttr,
+      ...referrerFields(),
+      ...testModeField(),
+    };
+    const posted = postedRequest(body);
     const res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId,
-        firstName: v('i_fname'),
-        lastName: v('i_lname'),
-        email: v('i_email'),
-        phone: v('i_phone'),
-        address: v('i_address_street') || v('i_address'),
-        city: v('i_city'),
-        state: v('i_state'),
-        zip: v('i_zip'),
-        businessName: businessNameToSend() || undefined,
-        products: selectedProducts,
-        formData,
-        notes: v('i_notes'),
-        agent: agentParam || '',
-        _hp_company: document.getElementById('_hp_company')?.value || '',
-        cfToken: turnstileToken || '',
-        twa_vid: getVisitorId(),
-        _tracking: getTrackingIds(),
-        attribution: _fsAttr,
-        ...referrerFields(),
-      })
+      body: JSON.stringify(body),
     });
     if (!res.ok) {
       // 400 OUT_OF_AREA is the decline, and the applicant has to read the words —
       // not "Submission failed (HTTP 400)", which is what validate() flattening
       // the message into a VALIDATION_ERROR envelope used to leave them with.
       const d = await res.json().catch(() => ({}));
-      renderSubmitError(err, res.status, d, 'intake_final');
+      renderSubmitError(err, res.status, d, 'quote_full');
       btn.textContent = SUBMIT_LABEL;
       btn.disabled = false;
       if (window.turnstile && turnstileWidgetId != null) { turnstile.reset(turnstileWidgetId); turnstileToken = null; }
@@ -4237,9 +4732,10 @@ async function submitIntake() {
         const msg = document.getElementById('confirm-message');
         if (msg) msg.textContent = 'Thank you for choosing The Way Agency. ' + a.name.split(' ')[0] + ' will review your information and reach out with your personalized quote within one business day.';
       }
-      markSubmitted();
+      markSubmitted(posted);
       trackStepComplete(SUBMIT_STEP);
       trackSubmitSuccess(data.reference, selectedProducts.length);
+      pushLeadSuccess('quote_full', data.sessionId || sessionId, selectedProducts);
       // Google Ads conversion (configured in GTM)
       if (window.dataLayer) {
         dataLayer.push({
@@ -4247,18 +4743,18 @@ async function submitIntake() {
           conversion_type: 'quote_request',
           conversion_products: selectedProducts.join(','),
           conversion_reference: data.reference,
-          conversion_source: srcParam || 'intake',
+          conversion_source: eventToken(srcParam) || 'intake',
         });
       }
     } else {
-      renderSubmitError(err, res.status, data, 'intake_final');
+      renderSubmitError(err, res.status, data, 'quote_full');
       trackValidationError(SUBMIT_STEP, 'submit_failed_server');
     }
   } catch (e) {
     // Queue for offline retry
     const queueRef = 'Q' + Date.now().toString(36).toUpperCase();
     const payload = {
-      sessionId, firstName: v('i_fname'), lastName: v('i_lname'), email: v('i_email'), phone: v('i_phone'),
+      sessionId: submitSessionId(), firstName: v('i_fname'), lastName: v('i_lname'), email: v('i_email'), phone: v('i_phone'),
       address: v('i_address_street') || v('i_address'), city: v('i_city'), state: v('i_state'), zip: v('i_zip'),
       businessName: (SHORT ? businessNameToSend() : v('i_biz_name')) || undefined,
       products: selectedProducts, formData, notes: v('i_notes'), agent: agentParam || '',
@@ -4267,15 +4763,20 @@ async function submitIntake() {
       // flushIntakeQueue() acquires a FRESH one (the server gate is not
       // weakened for replays); identity/attribution snapshot ride along.
       twa_vid: getVisitorId(), _tracking: getTrackingIds(), attribution: TWA.getAttribution(),
+      ...testModeField(),
       offline_replay: true, queued_at: Date.now(),
       // No referrerFields() here: this payload is saved to localStorage
-      // (twa_intake_queue, no age limit), and a third party's details never
+      // (twa_intake_queue, up to 30 days), and a third party's details never
       // go to storage. A referrer lost on an offline replay is acceptable.
     };
-    try { localStorage.setItem('twa_intake_queue', JSON.stringify({ payload, ref: queueRef, ts: Date.now() })); } catch(qe) {}
+    let queuedForReplay = false;
+    try {
+      queueQuote({ payload, ref: queueRef, ts: Date.now() });
+      queuedForReplay = true;
+    } catch(qe) {}
     showContactFallback(err, 'Saved! We\'ll submit when you\'re back online. Ref: ' + queueRef + '. If it\'s urgent:', { email: true });
     err.style.color = '#d97706';
-    pushSubmitError('intake_final', 'network');
+    pushSubmitError('quote_full', queuedForReplay ? 'offline_queued' : 'network');
     trackValidationError(SUBMIT_STEP, 'submit_queued_offline');
   } finally {
     btn.textContent = SUBMIT_LABEL;
@@ -4289,11 +4790,10 @@ async function submitIntake() {
 }
 
 // ── Phone auto-format ───────────────────────────────────────────────────────
+// TWA.formatPhone (src/js/attribution.js): a leading country-code 1 is dropped
+// and a longer entry is never cut, so isValidPhone refuses it instead.
 document.getElementById('i_phone').addEventListener('input', function() {
-  const digits = this.value.replace(/\D/g, '');
-  if (digits.length <= 3) this.value = digits;
-  else if (digits.length <= 6) this.value = `(${digits.slice(0,3)}) ${digits.slice(3)}`;
-  else this.value = `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6,10)}`;
+  this.value = TWA.formatPhone(this.value);
 });
 
 // ── Mark filled fields ──────────────────────────────────────────────────────
@@ -4372,7 +4872,14 @@ function _bindPlacesAutocomplete(inputId, streetId, cityId, stateId, zipId) {
     ac.addListener('place_changed', () => {
       const place = ac.getPlace();
       // The home address is verified only by a full-street-address pick.
-      if (inputId === 'i_address') { onHomeAddressPlace(place, input); if (!mustDecline()) scheduleTrack(); return; }
+      // Only a verified pick commits and saves: Enter on an unsuggested entry fires
+      // place_changed with a { name } stub, and a street-only pick is refused by step 1,
+      // so either would save the typed fragment. The blur still commits the line.
+      if (inputId === 'i_address') {
+        onHomeAddressPlace(place, input);
+        if (addrVerify.place) { commitTrackAddress(); if (!mustDecline()) scheduleTrack(); }
+        return;
+      }
       if (!place.address_components) return;
       const p = _parsePlaceAddress(place);
       input.value = p.full;
@@ -4481,7 +4988,9 @@ document.addEventListener('change', (e) => {
 });
 
 // Keyboard activation for qcard headers (role=button): the delegated click handler
-// above is click-only, so add Enter/Space. Covers product cards + the current-policy card.
+// above is click-only, so add Enter/Space. Covers the step-3 product-detail cards
+// and the current-policy card. (Coverage tiles are real <button>s: Enter and
+// Space reach the click handler natively.)
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
   const head = e.target.closest('[data-action="toggle-qcard"]');
@@ -4612,6 +5121,7 @@ function restoreDraft(draft) {
       const btn = document.querySelector(`.product-opt[data-pid="${pid}"]`);
       if (btn) btn.classList.add('selected');
     }
+    syncProductPressed();
     // If any restored product landed in the collapsed panel, reveal it + sync the button.
     revealOtherPanelIfSelected();
     if (typeof syncBundlePills === 'function') syncBundlePills();
@@ -4627,7 +5137,11 @@ function restoreDraft(draft) {
   // Store vehicles to restore when step 4 renders
   if (draft.vehicles?.length) window._draftVehicles = draft.vehicles;
   // Navigate to the step the user was on (but cap at step 2 — step 3/4 have dynamic content)
-  const targetStep = Math.min(draft.step || 1, 2);
+  let targetStep = Math.min(draft.step || 1, 2);
+  // A draft saved before the phone rule (the old mask kept "(127) 055-5014"
+  // from "1 270 555 0142") resumes on step 1 with the message, never on step 2,
+  // whose submits would post it.
+  if (phoneRefused()) { targetStep = 1; showPhoneRefused(); }
   if (targetStep > 1) showStep(targetStep);
   // Short form resumed on step 2 with a commercial cart: the draft does not keep
   // the business name, so show the field there now rather than at the first

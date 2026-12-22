@@ -4,13 +4,17 @@ slug: home-insurance-shepherdsville-ky-bullitt-county
 description: "Home insurance in Shepherdsville, KY: what drives Bullitt County rates in 2026, why Salt River flood risk needs its own policy, and how an independent agent shops carriers."
 author: The Way Agency
 author_title: Independent Insurance Agency
-date: 2026-12-12
+date: 2026-10-17
 modified: 2026-12-12
 reading_time: 7 min read
 related_page: /personal/home
 category: personal
 tags: home insurance shepherdsville ky, shepherdsville ky homeowners insurance, bullitt county home insurance rates, home insurance shepherdsville kentucky 2026, insurance agents shepherdsville ky
 status: published
+reviewer: Sheilia Royal
+reviewer_slug: sheilia-royal
+reviewer_title: Agency Principal / Licensed Agent
+reviewed_date: 2026-12-12
 ---
 
 Home insurance in Shepherdsville, KY is priced by your own house, your roof, your coverage choices and one local fact that surprises many homeowners: a large share of the city sits in a floodplain. Kentucky's statewide average is high, so it pays to look closely at what you are buying before your next renewal.

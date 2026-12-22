@@ -4,12 +4,16 @@ slug: small-business-health-insurance-kentucky-under-10-employees
 description: "How Kentucky businesses with fewer than 10 employees can offer health benefits: small group plans, QSEHRA, ICHRA and the small business tax credit."
 author: The Way Agency
 author_title: Independent Insurance Agency
-date: 2026-12-09
+date: 2026-10-14
 modified: 2026-12-09
 reading_time: 8 min read
 related_page: /health/group-health
 category: health
 tags: health insurance small business less than 10 employees kentucky, small group health insurance kentucky, QSEHRA kentucky small business, ICHRA kentucky employer, kynect SHOP small business, small business health care tax credit kentucky
+reviewer: Jill Boone
+reviewer_slug: jill-boone
+reviewer_title: Licensed Agent
+reviewed_date: 2026-12-09
 ---
 
 Health insurance for a small business with less than 10 employees in Kentucky is a choice, not a requirement: the federal employer mandate applies only to employers with an average of at least 50 full-time employees, counting full-time equivalents ([IRS](https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions)). If you want to offer a benefit anyway, you have three main routes: a small group plan, a QSEHRA, or an ICHRA. One thing has changed recently: the kynect SHOP marketplace no longer enrolls new employers, so a licensed agent is now the practical way to find group coverage.

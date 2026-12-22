@@ -4,7 +4,7 @@ slug: professional-liability-who-needs-eo
 description: If your work involves advice, design, or professional judgment, a mistake could lead to a lawsuit. Professional liability (E&O) insurance covers the gap that general liability doesn't.
 author: The Way Agency
 date: 2026-08-19
-modified: 2026-08-19
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /commercial/professional-liability.html
 tags: professional liability, E&O, errors and omissions, business insurance, commercial
@@ -92,13 +92,7 @@ This is important because professional liability claims can surface months or ev
 
 ## How much does professional liability insurance cost?
 
-Costs vary significantly by profession, revenue, claims history, and coverage limits. Here are rough ranges:
-
-- **Consultants and professional services:** $500 to $3,000 per year
-- **Technology companies:** $1,000 to $5,000 per year
-- **Accountants:** $800 to $3,000 per year
-- **Architects and engineers:** $2,000 to $10,000+ per year
-- **Real estate agents:** $300 to $1,500 per year
+Costs vary significantly by profession, revenue, claims history, and coverage limits. We can talk through the limits that fit your work.
 
 Most small businesses start with $1 million per occurrence and $1 million aggregate limits. Higher limits are available and may be required by clients or contracts.
 

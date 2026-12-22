@@ -96,7 +96,7 @@ describe('renderReviewBadge', () => {
     assert.equal(renderReviewBadge('inline', null), '');
   });
   test('stars follow the rating', () => {
-    const stars = (rating) => (renderReviewBadge('footer', googleRating({ ...FRESH, google_rating: rating }, NOW)).match(/aria-hidden="true" style="color:#FBBC05;">([^<]*)</) || [])[1];
+    const stars = (rating) => (renderReviewBadge('footer', googleRating({ ...FRESH, google_rating: rating }, NOW)).match(/aria-hidden="true" style="color:#B7791F;">([^<]*)</) || [])[1];
     assert.equal(stars('5.0'), '&#9733;'.repeat(5));
     assert.equal(stars('4.4'), '&#9733;'.repeat(4) + '&#9734;');
     assert.equal(stars('3.6'), '&#9733;'.repeat(4) + '&#9734;');

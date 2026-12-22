@@ -5,7 +5,7 @@ description: From first phone call to final payment, here's exactly what happens
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-06
-modified: 2026-06-06
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: insurance claims, claims process, home insurance, auto insurance, how-to
@@ -32,7 +32,7 @@ When you report, you will provide:
 
 Report the claim as soon as possible. Most policies require "prompt" reporting, and waiting too long can complicate things or even give the carrier grounds to deny the claim.
 
-If you are working with an independent agent, call them too. Your agent can help you file, explain what to expect, and advocate for you throughout the process. That is one of the advantages of having an agent who works for you, not the insurance company.
+If you are working with an independent agent, call them too. Your agent can help you file, explain what to expect, and follow up with the carrier while the claim is open.
 
 ## Step 2: The carrier assigns an adjuster
 
@@ -44,7 +44,7 @@ There are two types of adjusters you might encounter:
 
 **Independent adjusters** are hired by the insurance company on a contract basis, often during busy periods or after large-scale events like storms. They work for the carrier, not for you, despite the name.
 
-You may also hear about **public adjusters**, who work for you, the policyholder, for a percentage of your settlement (usually 10 to 15 percent). You generally do not need a public adjuster for straightforward claims, but they can be helpful for large or complex losses where you feel the carrier's offer is too low.
+You may also hear about **public adjusters**, who work for you, the policyholder, for a percentage of your settlement. You generally do not need a public adjuster for straightforward claims, but they can be helpful for large or complex losses where you feel the carrier's offer is too low.
 
 ## Step 3: The adjuster inspects the damage
 
@@ -85,7 +85,7 @@ Before issuing payment, the carrier reviews the claim to confirm it is covered u
 
 If coverage is confirmed, the claim moves to payment. If there is a coverage question, the carrier will issue a reservation of rights letter or a denial letter explaining why.
 
-A denial is not always the final word. If you believe the denial is wrong, your agent can review the policy language and help you appeal. In some cases, claims that are initially denied are later paid after additional information is provided.
+A denial is not always the final word. If you believe the denial is wrong, call us with the denial letter: we go over the policy language with you and explain your options. In some cases, claims that are initially denied are later paid after additional information is provided.
 
 ## Step 6: You receive payment
 
@@ -115,15 +115,14 @@ Payment timelines vary by state and carrier. In Kentucky, carriers are required 
 
 ## How your agent helps during a claim
 
-An independent insurance agent is your advocate during the claims process. We do not work for the insurance company. We work for you.
+An independent insurance agent helps you report the claim and follows up with the carrier while it is open.
 
 Here is what that looks like in practice:
 
-- We help you file the claim and make sure nothing is missed
+- We help you file the claim and gather what the carrier asks for
 - We explain your coverage and what to expect
-- We follow up with the adjuster and the carrier on your behalf
-- We push back if the estimate seems low or the process stalls
-- We help you understand the settlement and whether it is fair
+- We follow up with the adjuster if the process stalls
+- We explain the settlement offer and your options if you disagree with it
 
 You are not alone in this process. If you have questions about how a claim would work on your policy, or if you want to review your coverage for [storm damage](/blog/filing-home-insurance-claim-storm-damage.html) or any other scenario, reach out. That is what we are here for.
 

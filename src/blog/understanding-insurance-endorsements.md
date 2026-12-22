@@ -5,7 +5,7 @@ description: Endorsements modify your policy to add, remove, or change coverage.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-09-26
-modified: 2026-09-26
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: null
 tags: insurance endorsement explained, what is an insurance rider, insurance endorsement vs rider, common insurance endorsements
@@ -41,7 +41,7 @@ A scheduled personal property endorsement lets you list specific high-value item
 
 Standard homeowners policies do not cover water damage caused by backed-up drains, sewers, or failed sump pumps. This is one of the most common claims homeowners face, especially in older homes and areas with aging sewer infrastructure.
 
-This endorsement adds coverage for this specific type of water damage. It is inexpensive, usually $30 to $75 per year, and can save you thousands when your basement floods because a sump pump failed during a heavy rain.
+This endorsement adds coverage for this specific type of water damage. It is inexpensive, and it can pay for the damage when your basement floods because a sump pump failed during a heavy rain.
 
 ### Home business endorsement
 
@@ -59,7 +59,7 @@ The premium increase is modest, and the payout difference at claim time can be s
 
 Identity theft coverage pays for expenses related to restoring your identity after fraud, including legal fees, lost wages, and administrative costs. It does not reimburse stolen money (that is your bank's job), but it covers the often substantial cost of cleaning up the mess.
 
-Many carriers offer this endorsement for $25 to $50 per year. It is worth considering given how common identity theft has become.
+Many carriers offer this endorsement. It is worth considering given how common identity theft has become.
 
 ## Common auto insurance endorsements
 
@@ -67,7 +67,7 @@ Many carriers offer this endorsement for $25 to $50 per year. It is worth consid
 
 If your car is in the shop after a covered claim, rental car reimbursement pays for a rental vehicle while yours is being repaired. Without this endorsement, you are covering your own transportation costs during repair time.
 
-The cost is typically $20 to $50 per year, and the reimbursement limit is usually $30 to $50 per day up to a maximum number of days.
+The reimbursement limit is usually $30 to $50 per day up to a maximum number of days, and the price depends on the limit you choose.
 
 ### Gap insurance endorsement
 
@@ -83,7 +83,7 @@ If you drive for Uber, Lyft, or another rideshare platform, your personal [auto 
 
 ### Additional insured endorsement
 
-This endorsement adds a third party, usually a client, landlord, or general contractor, as an insured on your policy. It gives them coverage rights under your policy for liability arising from your work. This is one of the most requested endorsements in commercial insurance, and most contracts require it.
+This endorsement adds a third party, usually a client, landlord, or general contractor, as an insured on your policy. It gives them coverage rights under your policy for liability arising from your work. Leases and construction contracts often ask for it, so check yours.
 
 ### Waiver of subrogation
 
@@ -111,7 +111,7 @@ Some endorsements increase your premium, some decrease it, and some have no cost
 
 Endorsements that add coverage (scheduled jewelry, water backup, replacement cost on contents) add a modest premium. Endorsements that restrict coverage (ACV on roof, animal exclusion) may reduce your premium or simply be a condition of the carrier writing the policy.
 
-In most cases, the cost of a beneficial endorsement is small relative to the coverage it provides. A $50 per year water backup endorsement that pays a $10,000 claim is an obvious value.
+In most cases, the cost of a beneficial endorsement is small relative to the coverage it provides. A water backup endorsement that pays for a flooded basement is an obvious value.
 
 ## How to know which endorsements you have
 
@@ -129,7 +129,7 @@ Yes, for practical purposes. "Endorsement" is the more common term in property a
 
 ### FAQ: How much do insurance endorsements cost?
 
-Costs vary widely. Some endorsements are free, some cost $25 to $100 per year, and some cost more depending on the coverage they add. Endorsements that restrict coverage may actually reduce your premium. Your agent can quote specific endorsements based on your policy and situation.
+Costs vary widely. Some endorsements are free, and others add premium depending on the coverage they bring. Endorsements that restrict coverage may actually reduce your premium. Your agent can quote specific endorsements based on your policy and situation.
 
 ### FAQ: Can I remove an endorsement from my policy?
 

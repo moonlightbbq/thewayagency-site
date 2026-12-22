@@ -12,7 +12,7 @@ category: commercial
 tags: plumbing contractor insurance kentucky, kentucky plumber insurance requirements, insurance for plumbers kentucky, kentucky plumbing license insurance, plumber general liability kentucky
 ---
 
-Plumbing contractor insurance in Kentucky starts with a state minimum: a plumber must carry at least $250,000 of general liability insurance and show proof of workers' compensation and unemployment insurance compliance, under [KRS 318.030](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=31186). The master plumber license is not valid without that proof on file. That is the floor, not the finish line, and most plumbing claims are bigger than the floor.
+Plumbing contractor insurance in Kentucky starts with a state minimum: a plumber must carry at least $250,000 of general liability insurance and show proof of workers' compensation and unemployment insurance compliance, under [KRS 318.030](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=31186). The master plumber license is not valid without that proof on file. That is the floor, not the finish line, and a serious plumbing claim can be bigger than the floor.
 
 This guide covers what the law requires, what it leaves out, and the coverages a working plumbing business should look at beyond the minimum.
 
@@ -38,7 +38,7 @@ That does not mean you will never need a bond. A bond is a three-party promise t
 
 ## How much general liability does a plumber really need?
 
-The state minimum is $250,000, and the statute says "not less than," so higher limits are allowed and common. Whether $250,000 is enough depends on the work. A burst supply line in a finished basement can run through that limit on drywall, flooring and cabinetry alone, before you count anyone's medical bills or a lawsuit.
+The state minimum is $250,000, and the statute says "not less than," so higher limits are allowed and common. Whether $250,000 is enough depends on the work. A burst supply line in a finished basement can mean new drywall, flooring and cabinetry, and that adds up before you count anyone's medical bills or a lawsuit.
 
 Contracts usually decide the real number. General contractors, builders and commercial customers often write required limits and certificates of insurance into the agreement, and those limits can sit well above the state floor. Read the insurance clause before you bid, not after you win the job. Our [general liability](/commercial/general-liability.html) page shows what the policy covers.
 

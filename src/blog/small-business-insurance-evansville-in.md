@@ -5,7 +5,7 @@ description: Evansville sits just across the Ohio River from Owensboro, Kentucky
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-17
-modified: 2026-06-17
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /commercial/general-liability.html
 tags: business insurance, evansville, indiana, commercial insurance, small business
@@ -46,7 +46,7 @@ Some Indiana professions require proof of insurance to maintain a license. Contr
 - Personal and advertising injury, including libel, slander, and copyright infringement
 - Legal defense costs, even if the lawsuit is frivolous
 
-Almost every commercial lease in Evansville requires tenants to carry general liability insurance. Many clients and general contractors also require it before they will work with you. Typical limits are $1,000,000 per occurrence and $2,000,000 aggregate.
+Commercial leases in Evansville often require tenants to carry general liability insurance, and clients and general contractors often ask for it before they will work with you. Common limits are $1,000,000 per occurrence and $2,000,000 aggregate; the lease or contract states what it needs.
 
 ### Commercial property insurance
 
@@ -88,9 +88,9 @@ Evansville's food and hospitality scene has grown significantly. Restaurants nee
 
 ## Why work with an independent agent across the river?
 
-You might wonder why an agency based in Owensboro serves businesses in Indiana. The answer is simple: we are licensed in Indiana, we are 30 minutes from downtown Evansville, and we represent top-rated carriers that write business in both states.
+You might wonder why an agency based in Owensboro serves businesses in Indiana. The answer is simple: we are licensed in Indiana, Owensboro is under an hour's drive from downtown Evansville, and we work with carriers that write business in both states.
 
-Being independent means we are not locked into a single insurance company. We shop your coverage across multiple carriers to find the best combination of coverage and price. If one carrier has a great rate for your general liability but another is more competitive on workers comp, we can mix and match.
+Being independent means we are not locked into a single insurance company. We shop your coverage across multiple carriers and compare coverage and price. If one carrier has a great rate for your general liability but another is more competitive on workers comp, we can mix and match.
 
 We also understand the Tri-State market. Many businesses operate across state lines, with locations or employees in both Kentucky and Indiana. We handle the complexity of multi-state coverage so you do not have to.
 
@@ -113,7 +113,7 @@ Yes. Your homeowners or renters insurance does not cover business activities, eq
 
 ### FAQ: How much does small business insurance cost in Evansville, Indiana?
 
-Costs vary widely by industry, revenue, number of employees, and coverage needs. A service-based business with no employees might pay $500 to $1,500 per year for a basic BOP. A construction company with employees could pay $5,000 to $15,000 or more for a full package including general liability, workers comp, and commercial auto. The best way to get an accurate estimate is to request a quote based on your specific situation.
+Costs vary widely by industry, revenue, number of employees, and coverage needs. A service-based business with no employees will usually pay far less for a basic BOP than a construction company with employees pays for a full package including general liability, workers comp, and commercial auto. The best way to get an accurate estimate is to request a quote based on your specific situation.
 
 ### FAQ: Can I get business insurance in Indiana from a Kentucky-based agent?
 

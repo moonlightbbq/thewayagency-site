@@ -114,7 +114,7 @@ Here is the practical reality: comparing insurance quotes properly takes time an
 
 That is where an [independent agent](/blog/how-independent-agents-save-money.html) adds value. We represent many carriers instead of one. We can pull quotes from multiple companies, compare them side by side, and explain the differences in plain language. We know which carriers handle claims well in our area, which ones offer the best value for different risk profiles, and which endorsements are worth adding.
 
-You do not pay extra for this service: independent agents are compensated by the carriers, not by you.
+We add no fee for our help. The carrier sets the premium.
 
 If you want to compare your current coverage or see what options are available, [read your declarations page](/blog/understanding-your-insurance-declarations-page.html) to understand what you have now, then reach out for a side-by-side comparison.
 

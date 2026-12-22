@@ -13,9 +13,18 @@ const { flyerRedirectScript } = require('../lib/flyer-redirects');
 // Navigation blocks rendered from data/internal-links.json (LOCAL-01, BLOG-03, TECH-01, MKT-04).
 const { renderGuides, renderLocalHelp, renderNearby, renderRelatedIndustries, renderIndustriesSection } = require('./internal-links');
 // Local proof modules; each renders nothing until verified data exists (LOCAL-05).
-const { renderHubTeam, renderHubCarriers, renderRatingLine } = require('./hub-proof');
+const { renderHubTeam, renderHubCarriers, renderRatingLine, HUB_RATING_LINE_APPROVED } = require('./hub-proof');
+// Kentucky facts with their primary sources: the product pages' "If you live in
+// Kentucky" block (COPY-13, BEN-14) and the hubs' answer-first opening (AEO-08).
+const { renderProductBlock, renderHubAnswer, load: loadKyFacts } = require('../lib/ky-facts');
+// build.js passes data/ky-facts.json as ctx.kyFacts; a caller that builds one
+// page without it (tests, tools) gets the committed file.
+let _kyFactsDefault = null;
+const kyFactsOf = (ctx) => (ctx && ctx.kyFacts) || (_kyFactsDefault = _kyFactsDefault || loadKyFacts());
 // The Google rating badge: "<rating> on Google" linking to the listing, or nothing (TRUST-14).
 const { renderReviewBadge } = require('../lib/review-badge');
+// The proof strip under a hero and the review cards (BEN-04, DES-13).
+const { renderProofStrip, renderReviewGrid } = require('../lib/proof');
 // Output encoding (security lap 2026-11, L7b-02 / L5c-02). Every value from
 // data/*.json is text: esc() in an element or a quoted attribute, jsonLd() in
 // a JSON-LD <script>. Only the MARKUP_FIELDS of scripts/lib/html-safety.js
@@ -23,17 +32,57 @@ const { renderReviewBadge } = require('../lib/review-badge');
 // through the allowlist sanitiser, safeInlineHtml(). Markup the templates
 // write themselves (<br>, the hero accent <span>) is never from data.
 const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety');
+// The call + text pair every CTA group ends with (VIS-15, UX-01).
+const { renderContactPair, renderContactActions } = require('../shared-templates');
+const { marketFor } = require('../lib/page-context');
+// Answer-first sections for the industry and carrier pages that have them in data.
+const { renderAnswer, renderCoverageNotes, renderKyLinks, renderContracts, renderFaqs, renderCarrierProfile } = require('./answer-first');
 
-// ─── HTML Escape Helper ────────────────────────
+// Health line pages (/health/ and /health/*, Medicare included) keep their
+// pre-batch hero AND closing CTA band until the licensed health signer acts on
+// the health copy (sage-server PR #63): see scripts/lib/health-hold.js.
+const { HEALTH_HELD_LINES } = require('../lib/health-hold');
 
 /**
  * Hero CTA label for a product or line name: "a" or "an" by the sound of the
  * first word (CONV-04 grammar defect: five heroes read "Get a Auto ..."). "U"
  * takes "an" except before a "yoo" sound (Universal, Usage-based, Utility).
+ * Used only by the held health heroes (HEALTH_HELD_LINES); every other hero reads "Get a Quote".
  */
 function quoteCtaLabel(name) {
   const n = String(name);
   return `Get ${/^(?:[aeio]|u(?!ni|s[aeu]|ti))/i.test(n) ? 'an' : 'a'} ${n} Quote`;
+}
+
+// ─── HTML Escape Helper ────────────────────────
+
+// A display name in running text: lower case, except words written in capitals
+// (acronyms such as HVAC, RV, E&O) and proper names listed here (COPY-11).
+const PROPER_WORDS = new Set(['Medicare', 'Medicaid', 'Kentucky', 'Indiana', 'Ohio', 'Tennessee']);
+function runningName(name) {
+  return String(name).split(/(\s+)/).map(w => (/^[A-Z0-9&]{2,}s?$/.test(w) || PROPER_WORDS.has(w) ? w : w.toLowerCase())).join('');
+}
+
+/**
+ * The first n sentences of a summary, ending in one full stop (VIS-14: cutting
+ * at every '.' and appending '.' printed "covered event.." on one-sentence
+ * summaries). A sentence ends at . ! or ? followed by a space and a capital.
+ */
+function summaryLead(text, n = 2) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  const lead = t.split(/(?<=[.!?])\s+(?=[A-Z(])/).slice(0, n).join(' ').trim();
+  return /[.!?]$/.test(lead) ? lead : `${lead}.`;
+}
+
+// Products named in the plural, and their singular for "the right ... for you".
+const PLURAL_PRODUCTS = new Set(['annuities', 'bonds']);
+const PRODUCT_SINGULAR = Object.freeze({ annuities: 'annuity', bonds: 'surety bond' });
+/** A product's name in running text: "general liability insurance", "RV insurance", "surety bonds". */
+function coverageName(product) {
+  const n = runningName(product.name);
+  if (/\binsurance$/i.test(n) || PLURAL_PRODUCTS.has(product.id)) return n;
+  return `${n} insurance`;
 }
 
 // Text for HTML: scripts/lib/html-safety.js escHtml (keeps a character
@@ -65,14 +114,38 @@ const LICENSED_NAMES = stateNamesText(LICENSED); // every licensed state, by nam
 // Friday, 9:00 AM to 5:00 PM Eastern; shown as ET so it stays right in daylight time).
 const HUB_HOURS_TEXT = 'Call or text Mon–Fri, 9–5 ET';
 
-function renderHubTrustBar(stateFull) {
-  return `    <div class="trust-bar"><div class="trust-bar__inner">
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Licensed in ${esc(stateFull)}</div>
-      <div class="trust-bar__divider"></div>
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Independent agency</div>
-      <div class="trust-bar__divider"></div>
-      <div class="trust-bar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${HUB_HOURS_TEXT}</div>
-    </div></div>`;
+// The hub strip: the same proof strip as the home and product pages, led by the
+// hub's licence state and with its hours as the call/text title. The Google
+// rating joins it only once the owner approves the hub rating line
+// (priority-hubs D5, hub-proof.js HUB_RATING_LINE_APPROVED). The hub hero right
+// above carries the call + text buttons, so the strip states the hours as text
+// and does not repeat the links (integration round, 2026-12-10).
+function renderHubTrustBar(stateFull, ctx) {
+  return `    ${renderProofStrip({
+    reviews: ctx && ctx.reviews,
+    phone: ctx && ctx.office && ctx.office.phone,
+    rating: HUB_RATING_LINE_APPROVED,
+    licensedIn: stateFull,
+    talkTitle: HUB_HOURS_TEXT,
+    talk: 'hours',
+    talkOnPhones: true,
+  })}`;
+}
+
+// The product pages that carry the proof strip under the hero. The strip says
+// nothing about a product (the Google rating, "Independent agency", call/text),
+// so life pages carry it too. Health pages do not: every page in the health
+// line, Medicare included, waits for the licensed health signer (PR #63).
+const PROOF_STRIP_LINES = new Set(['personal', 'commercial', 'life']);
+
+// The strip on a product page or a line index (/personal/, /commercial/, /life/):
+// inside <main>, right under the hero. That hero already carries the call + text
+// pair, so the strip leaves its call/text item out (integration round, 2026-12-10).
+function renderLineProofStrip(lineKey, ctx) {
+  if (!PROOF_STRIP_LINES.has(lineKey)) return '';
+  return `
+  ${renderProofStrip({ reviews: ctx.reviews, phone: ctx.office.phone, talk: false })}
+`;
 }
 
 // ─── Breadcrumb Helper ──────────────────────────
@@ -84,9 +157,11 @@ function renderBreadcrumbs(items) {
       return `<a href="${link(item.url, 'breadcrumb')}">${esc(item.name)}</a>`;
     }
     return `<span>${esc(item.name)}</span>`;
-  }).join(' <span style="color:var(--gray);margin:0 4px;">›</span> ');
+  }).join(' <span class="breadcrumb__sep" aria-hidden="true">›</span> ');
 
-  const html = `    <nav aria-label="Breadcrumb" style="max-width:var(--max-width);margin:0 auto;padding:var(--space-md) var(--space-xl);font-size:var(--text-sm);color:var(--slate);">
+  // Styled by .breadcrumb (components.css): the page container's left edge, so
+  // it lines up with the logo, the hero copy and the reading column (VIS-10).
+  const html = `    <nav aria-label="Breadcrumb" class="breadcrumb">
       ${htmlItems}
     </nav>`;
 
@@ -119,22 +194,52 @@ function getCarriersForLine(carriers, lineKey) {
   return rows.filter(c => c.type !== 'intermediary');
 }
 
-function generateCarrierMarquee(carriers, lineKey) {
-  const lineCarriers = getCarriersForLine(carriers, lineKey);
-  if (!lineCarriers.length) return '';
-  const carrierItems = lineCarriers.map(c =>
-    `<span class="carriers__logo">${esc(c.name)}</span>`
-  ).join('\n          ');
+// The carrier strip (A11Y-06, VIS-13). One list that names each carrier once;
+// the second copy only makes the scroll loop seamless, so it is aria-hidden and
+// hidden by CSS until app.js (initCarrierStrip) starts the motion. app.js shows
+// the Pause button before anything moves, and never animates under reduced
+// motion, so without JS the strip is a static, wrapped list. src/pages/index.html
+// carries the same markup by hand (tests/visual-system.test.js keeps them in step).
+function renderCarrierStrip(names) {
+  if (!names.length) return '';
+  const setA = names.map(n => `<li class="carriers__logo">${esc(n)}</li>`).join('\n          ');
+  const setB = names.map(n => `<li class="carriers__logo" aria-hidden="true">${esc(n)}</li>`).join('\n          ');
   return `
-    <section class="carriers">
-      <p class="carriers__label">Insurance companies we're appointed with</p>
-      <div style="overflow:hidden;">
-        <div class="carriers__track">
-          ${carrierItems}
-          ${carrierItems}
-        </div>
+    <section class="carriers" aria-labelledby="carriers-label">
+      <div class="carriers__head">
+        <p class="carriers__label" id="carriers-label">Insurance companies we're appointed with</p>
+        <button type="button" class="carriers__toggle" hidden>Pause<span class="sr-only"> the carrier list</span></button>
+      </div>
+      <div class="carriers__viewport">
+        <ul class="carriers__track" role="list">
+          ${setA}
+          ${setB}
+        </ul>
       </div>
     </section>`;
+}
+
+function generateCarrierMarquee(carriers, lineKey) {
+  return renderCarrierStrip(getCarriersForLine(carriers, lineKey).map(c => c.name));
+}
+
+// Column count that leaves the fewest empty slots in the last row (VIS-09):
+// 4 and 8 cards fill four columns, 3, 6 and 9 fill three. What is left over is
+// centred by the grid CSS (base.css), never left as a lone card on the left.
+function balancedGridClass(n) {
+  if (n <= 2) return 'grid--2';
+  const empty = (c) => (c - (n % c)) % c;
+  return empty(4) < empty(3) ? 'grid--4' : 'grid--3';
+}
+
+// A closing card for a product grid: not sure what you need? Call or text.
+// Every call link is paired with a text link (agency rule).
+function renderHelpCard(office) {
+  return `          <div class="card card--help">
+            <h3 class="card__title">Not sure which coverage you need?</h3>
+            <p class="card__text">Call or text us. We'll ask a few questions and point you to the right coverage.</p>
+            <div class="card__actions">${renderContactActions(office.phone)}</div>
+          </div>`;
 }
 
 function getTestimonialsForLine(testimonials, lineKey, blocked = []) {
@@ -155,10 +260,8 @@ function getTestimonialsForLine(testimonials, lineKey, blocked = []) {
   return filtered.slice(0, 3);
 }
 
-const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
-
-function generateTestimonials(testimonials, reviews, lineKey, blocked = []) {
-  const revs = getTestimonialsForLine(testimonials, lineKey, blocked);
+function generateTestimonials(testimonials, reviews, lineKey, blocked = [], chosen = null) {
+  const revs = chosen || getTestimonialsForLine(testimonials, lineKey, blocked);
   if (!revs.length) return '';
   return `
     <section class="section section--light">
@@ -168,22 +271,30 @@ function generateTestimonials(testimonials, reviews, lineKey, blocked = []) {
           <h2>Real reviews from real clients</h2>
           ${renderReviewBadge('section', reviews)}
         </div>
-        <div class="grid grid--3">
-          ${revs.map(r => `
-          <div class="testimonial-card">
-            <span class="testimonial-card__quote-mark">&ldquo;</span>
-            <div class="testimonial-card__stars">${starSvg.repeat(Math.max(0, Math.min(5, Math.floor(Number(r.rating) || 0))))}</div>
-            <p class="testimonial-card__text">${esc(r.text)}</p>
-            <p class="testimonial-card__author">${esc(r.name)}</p>
-            <p class="testimonial-card__source">${r.source === 'google' ? 'Google Review' : esc(r.source)}</p>
-          </div>`).join('')}
-        </div>
+        ${renderReviewGrid(revs)}
       </div>
     </section>`;
 }
 
+// Reviews on a product page (VIS-03): only reviews tagged with this product
+// (testimonials.json products[]), never the same line-level review on every
+// page. With none, no section at all: a reviews heading over a lone badge
+// promises reviews it does not show, and the footer badge already carries the
+// Google rating on every page.
+function generateProductReviews(testimonials, reviews, productId, blocked = []) {
+  const blockedIds = new Set(blocked || []);
+  const revs = (testimonials.testimonials || []).filter(t => !blockedIds.has(t.id)
+    && Array.isArray(t.products) && t.products.includes(productId)).slice(0, 3);
+  if (!revs.length) return '';
+  return generateTestimonials({ testimonials: revs }, reviews, '__product__', [], revs);
+}
+
 // ─── Template Functions ─────────────────────────
 
+// The Google Fonts links, the icon links and the square og:image below are
+// rewritten for every built page by scripts/lib/head-assets.js (run from
+// injectVersion): self-hosted Montserrat, the mark icon set and the page
+// family's 1200x630 share card (SEO-11, DES-09, SEO-05).
 function renderHead({ title, description, canonical, ogTitle, ogDescription, ogUrl, schema, robots, pagePath }) {
   // Ordinary render-blocking links (same-origin, versioned, immutable-cached). No
   // inlined critical subset and no media="print" swap: that swap restyled sections
@@ -232,7 +343,7 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">${cssBlock}${schema ? (schema.includes('<script') ? `
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">${cssBlock}${schema ? (schema.includes('<script') ? `
   ${schema}` : `
   <script type="application/ld+json">
   ${schema}
@@ -243,7 +354,10 @@ function renderHead({ title, description, canonical, ogTitle, ogDescription, ogU
 // `title` is markup the caller builds (it may carry the template's <br> or the
 // accent <span>): callers escape any data in it. eyebrow, subtitle and the
 // buttons are text and are encoded here.
-function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant }) {
+// One CTA system (VIS-15, UX-01): the primary "Get a Quote" button, then the
+// call + text pair under it, so call and text are in the first viewport of
+// every generated page; never a separate Call button plus an "Or Text" button.
+function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, variant, contact = true }) {
   const height = minHeight || '40vh';
   const variantClass = variant ? ` hero--${variant}` : '';
   const eyebrowHtml = eyebrow ? `\n      <p class="hero__eyebrow">${esc(eyebrow)}</p>` : '';
@@ -254,23 +368,17 @@ function renderHero({ eyebrow, title, subtitle, buttons, minHeight, bgStyle, var
     <div class="hero__bg"${bgStyleAttr}></div>
     <div class="hero__texture"></div>
     <div class="hero__content">${eyebrowHtml}
-      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}
+      <h1 class="hero__title">${title}</h1>${subtitleHtml}${buttonsHtml}${contact ? `\n      ${renderContactPair()}` : ''}
     </div>
     <div class="hero__accent"></div>
   </section>`;
 }
 
-// title, text and the buttons are text (they carry data: product, city and
-// carrier names), encoded here.
-function renderCTA({ title, text, buttons, contactMethods }, office) {
-  const showContact = contactMethods !== false;
-  return `    <section class="cta-banner">
-      <div class="container">
-        <h2 class="cta-banner__title">${esc(title)}</h2>
-        <p class="cta-banner__text">${esc(text)}</p>
-        <div class="cta-banner__actions">
-${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
-        </div>${showContact ? `
+// The CTA band's contact row as it was before the one CTA system (VIS-15), kept
+// only for the held health line pages (scripts/lib/health-hold.js). Do not use
+// it anywhere else; delete it with the hold.
+function renderHeldContactMethods(office) {
+  return `
         <div class="contact-methods">
           <a href="tel:+15024135335">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -284,7 +392,26 @@ ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.cla
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             Email
           </a>
-        </div>` : ''}
+        </div>`;
+}
+
+// title, text and the buttons are text (they carry data: product, city and
+// carrier names), encoded here. The buttons are the primary "Get a Quote" and at
+// most one secondary ("Review my coverage"); call and text come from the pair
+// below them, the number shown once (VIS-15), then a quiet email line.
+// held: a health line page (HEALTH_HELD_LINES) keeps the pre-batch phone / text /
+// email row, byte for byte, until PR #63 (scripts/lib/health-hold.js).
+function renderCTA({ title, text, buttons, contactMethods, held = false }, office) {
+  const showContact = contactMethods !== false;
+  return `    <section class="cta-banner">
+      <div class="container">
+        <h2 class="cta-banner__title">${esc(title)}</h2>
+        <p class="cta-banner__text">${esc(text)}</p>
+        <div class="cta-banner__actions">
+${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.className || 'btn btn--primary btn--lg')}">${esc(b.text)}</a>`).join('\n')}
+        </div>${showContact ? (held ? renderHeldContactMethods(office) : `
+        ${renderContactPair()}
+        <p class="cta-banner__email">Or email <a href="mailto:${esc(office.email)}">${esc(office.email)}</a></p>`) : ''}
       </div>
     </section>`;
 }
@@ -298,7 +425,9 @@ ${buttons.map(b => `          <a href="${buttonHref(b.href)}" class="${esc(b.cla
 //   handler (app.js is deferred) to /intake/ with page context only, instead
 //   of a GET to this page's own URL carrying the typed values.
 // - data-ab-arm is inert until the CONV-06 A/B test exists.
-function renderInlineForm(formId, hiddenFields) {
+// - held: a health line page keeps the pre-batch "Get Quote" label until PR #63
+//   (scripts/lib/health-hold.js); every other form says "Get a Quote" (VIS-15).
+function renderInlineForm(formId, hiddenFields, { held = false } = {}) {
   const hiddenHtml = Object.entries(hiddenFields).map(([k, v]) =>
     `          <input type="hidden" name="${esc(k)}" value="${esc(v)}">`
   ).join('\n');
@@ -321,9 +450,9 @@ ${hiddenHtml}
                  intake.html / contact.html / apply.html / forrest-frank-2026.html. -->
             <input type="text" name="_hp_company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"
                    data-1p-ignore data-lpignore="true" data-form-type="other">
-            <button type="submit">Get Quote</button>
+            <button type="submit">${held ? 'Get Quote' : 'Get a Quote'}</button>
           </form>
-          <p style="font-size:11px;color:var(--slate,#64748b);margin-top:8px;text-align:center;">We never sell your data. <a href="/privacy" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
+          <p class="inline-quote-note">We never sell your data. <a href="/privacy">Privacy Policy</a></p>
         </div>`;
 }
 
@@ -410,9 +539,9 @@ function generateHubPage(lineKey, ctx) {
   const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
   function productCard(p) {
-    return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
+    return `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card">
             <h3 class="card__title">${esc(p.name)}</h3>
-            <p class="card__text">${esc(String(p.summary || '').split('.').slice(0, 2).join('.') + '.')}</p>
+            <p class="card__text">${esc(summaryLead(p.summary, 2))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`;
   }
@@ -435,6 +564,9 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
     </section>`;
     }).join('\n');
   } else {
+    // A lone last card (13 personal products in rows of three) is closed out
+    // with the call-or-text help card, so the last row reads as designed (VIS-09).
+    const helpCard = lineProducts.length % 3 === 1 ? `\n${renderHelpCard(office)}` : '';
     productSections = `
     <section class="section">
       <div class="container">
@@ -444,13 +576,13 @@ ${groupProducts.map(p => productCard(p)).join('\n')}
           <p>${config.sectionDesc}</p>
         </div>
         <div class="grid grid--3">
-${lineProducts.map(p => productCard(p)).join('\n')}
+${lineProducts.map(p => productCard(p)).join('\n')}${helpCard}
         </div>
       </div>
     </section>`;
   }
 
-  const crossSellCards = config.crossSell.map(cs => `          <a href="${cs.href}" class="card" style="text-decoration:none;text-align:center;">
+  const crossSellCards = config.crossSell.map(cs => `          <a href="${cs.href}" class="card">
             <h3 class="card__title">${cs.title}</h3>
             <p class="card__text">${cs.text}</p>
             <span class="card__link">${cs.label} ${arrowSvg}</span>
@@ -504,22 +636,23 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: config.hero.eyebrow,
     title: config.hero.title,
     subtitle: config.hero.subtitle,
-    buttons: [{ href: `/intake/?line=${lineSlug}`, text: quoteCtaLabel(config.hero.eyebrow), className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?line=${lineSlug}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(config.hero.eyebrow) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
+    contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
-
+${renderLineProofStrip(lineKey, ctx)}
 ${hubBreadcrumbs.html}
-  <main id="main">
 ${productSections}
 ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
     <section class="section">
-      <div class="container container--narrow">${renderGuides(config.canonical, ctx, 'Guides')}${renderLocalHelp()}
+      <div class="container container--reading">${renderGuides(config.canonical, ctx, 'Guides')}${renderLocalHelp()}
       </div>
     </section>
 
@@ -530,7 +663,7 @@ ${lineKey === 'commercial' ? renderIndustriesSection(ctx) : ''}
           <p class="section-header__eyebrow">Also Available</p>
           <h2>Need other coverage?</h2>
         </div>
-        <div class="grid grid--2" style="max-width:800px;margin:0 auto;">
+        <div class="grid ${balancedGridClass(config.crossSell.length)}">
 ${crossSellCards}
         </div>
       </div>
@@ -541,8 +674,9 @@ ${renderCTA({
     text: config.ctaText,
     buttons: [
       { href: `/intake/?line=${lineSlug}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: '/contact', text: 'Request a Coverage Review', className: 'btn btn--outline-white btn--lg' },
+      { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Coverage Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
     ],
+    held: HEALTH_HELD_LINES.has(lineKey),
   }, office)}
   </main>
 
@@ -555,7 +689,7 @@ ${renderScripts()}
 // ─── Product Page Template ──────────────────────
 
 function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
-  const { products, office, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews, richContent, seoData, renderNav, renderFooter, renderScripts } = ctx;
+  const { products, office, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews, richContent, seoData, renderNav, renderFooter, renderScripts, kyFacts, team } = ctx;
   const rc = richContent[product.id] || {};
   const faqs = rc.faqs || [];
   const kbFaqs = getFAQsForProduct(knowledgeBase, product.id);
@@ -568,43 +702,60 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const displayFaqs = allFaqs.slice(0, 5);
 
   const directAnswerSection = rc.direct_answer ? `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(rc.direct_answer)}</p>` : `
-      <p class="text-lg" style="font-size:var(--text-lg);line-height:1.8;margin-bottom:var(--space-xl);">${esc(product.summary)}</p>`;
+      <p class="lead">${esc(rc.direct_answer)}</p>` : `
+      <p class="lead">${esc(product.summary)}</p>`;
 
-  // The product's name in running text, lower case and encoded.
-  const pname = esc(String(product.name).toLowerCase());
+  // Health pages keep their copy as it is: health and Medicare copy waits for
+  // the licensed health signer (PR #63). Everything below that changes wording
+  // (headings, the pull-line, the form subtext, the closer, reviews) skips them.
+  const healthHold = lineKey === 'health';
+  // The product's name in running text (COPY-11): a display name with its
+  // capitals kept ("RV insurance", not "rv insurance"), "insurance" added where
+  // the product name leaves it off ("general liability insurance"), plural
+  // where the product is plural ("surety bonds", "annuities").
+  const plural = !healthHold && PLURAL_PRODUCTS.has(product.id);
+  const pname = healthHold ? esc(String(product.name).toLowerCase()) : esc(coverageName(product));
+  const doesWord = plural ? 'do' : 'does';
 
   const whoNeedsSection = rc.who_needs_it ? `
       <h2>Who needs ${pname}?</h2>
       <p>${esc(rc.who_needs_it)}</p>` : (product.requirement ? `
-      <h2>Is ${pname} required?</h2>
+      <h2>${plural ? 'Are' : 'Is'} ${pname} required?</h2>
       <p>${esc(product.requirement)}</p>` : '');
 
   const coversSection = rc.what_it_covers && rc.what_it_covers.length > 0 ? `
-      <h2>What does ${pname} cover?</h2>
+      <h2>What ${doesWord} ${pname} cover?</h2>
       <ul class="coverage-list">
         ${rc.what_it_covers.map(c => `<li>${esc(c)}</li>`).join('\n        ')}
       </ul>` : '';
 
+  const notCoverHeading = healthHold ? `What ${pname} does NOT cover` : `What ${pname} ${doesWord} not cover`;
   const doesntCoverSection = (rc.what_it_doesnt_cover && rc.what_it_doesnt_cover.length > 0) ? `
-      <h2>What ${pname} does NOT cover</h2>
+      <h2>${notCoverHeading}</h2>
       <ul class="exclusion-list">
         ${rc.what_it_doesnt_cover.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : (product.common_exclusions && product.common_exclusions.length > 0 ? `
-      <h2>What ${pname} does NOT cover</h2>
+      <h2>${notCoverHeading}</h2>
       <ul class="exclusion-list">
         ${product.common_exclusions.map(e => `<li>${esc(e)}</li>`).join('\n        ')}
       </ul>` : '');
 
+  // What drives the price, never an unsourced price figure (BEN-14): the old
+  // fallback printed products.json typical_cost_range ("In our experience:
+  // $X-$Y/year") with no source, date or state. tests/ky-facts.test.js keeps
+  // premium figures out of the cost copy.
   const costSection = rc.cost_narrative ? `
-      <h2>What does ${pname} cost?</h2>
-      <p>${esc(rc.cost_narrative)}</p>` : (product.typical_cost_range ? `
-      <h2>What does ${pname} cost?</h2>
+      <h2>What ${doesWord} ${pname} cost?</h2>
+      <p>${esc(rc.cost_narrative)}</p>` : (product.cost_factors && product.cost_factors.length ? `
+      <h2>What ${doesWord} ${pname} cost?</h2>
       <p>
-        In our experience: <strong>${esc(product.typical_cost_range)}</strong>.
-        ${product.cost_factors ? 'Key factors that affect your premium include: ' + esc(product.cost_factors.join(', ')) + '.' : ''}
+        Key factors that affect your premium include: ${esc(product.cost_factors.join(', '))}.
         As an independent agency, we compare the insurance companies we're appointed with and match you with the right one for your situation.
       </p>` : '');
+
+  // "If you live in Kentucky": the page's Kentucky rules, each with its source
+  // (data/ky-facts.json; '' for a page with none).
+  const kySection = renderProductBlock(kyFacts || kyFactsOf(ctx), product.url, { team });
 
   const faqSection = displayFaqs.length > 0 ? `
       <section class="faq-section" style="margin-top:var(--space-2xl);">
@@ -643,7 +794,7 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   const relatedLinks = (product.related_products || []).map(rId => {
     const rp = allProducts.find(p => p.id === rId);
     if (!rp) return '';
-    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>  -  ${rp.summary ? esc(String(rp.summary).split('.')[0] + '.') : ''}</li>`;
+    return `<li><a href="${link(rp.url, `products.json ${rp.id} url`)}"><strong>${esc(rp.name)}</strong></a>${healthHold ? '  -  ' : ': '}${rp.summary ? esc(healthHold ? String(rp.summary).split('.')[0] + '.' : summaryLead(rp.summary, 1)) : ''}</li>`;
   }).filter(Boolean).join('\n        ');
 
   const allLines = {
@@ -662,14 +813,14 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
       <p><a href="/${lineSlug}/">Browse all ${lineName} options</a></p>` : '';
 
   const crossSellSection = `
-      <section class="section section--light" style="margin-top:var(--space-2xl);">
+      <section class="section section--light">
         <div class="container">
           <div class="section-header">
             <p class="section-header__eyebrow">Also Available</p>
             <h2>Need other coverage?</h2>
           </div>
-          <div class="grid grid--2" style="max-width:800px;margin:0 auto;">
-            ${otherLines.map(line => `<a href="${line.link}" class="card" style="text-decoration:none;text-align:center;">
+          <div class="grid ${balancedGridClass(otherLines.length)}">
+            ${otherLines.map(line => `<a href="${line.link}" class="card">
               <h3 class="card__title">${line.name}</h3>
               <p class="card__text">${line.text}</p>
               <span class="card__link">${line.label} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -693,9 +844,11 @@ function generateProductPage(product, lineName, lineSlug, lineKey, ctx) {
   }, 2)}
   </script>${faqSchema}`;
 
-  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug })
-    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${pname} for you`))
-    .replace('%%FORM_SUBTEXT%%', 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.');
+  const formHtml = renderInlineForm(product.id, { product: product.id, line: lineSlug }, { held: HEALTH_HELD_LINES.has(lineKey) })
+    .replace('%%FORM_HEADING%%', literal(`Let's find the right ${healthHold ? pname : esc(PRODUCT_SINGULAR[product.id] || coverageName(product))} for you`))
+    .replace('%%FORM_SUBTEXT%%', healthHold
+      ? 'Tell us a little about yourself and we\'ll come back with the best options for your situation. No pressure, no jargon, just clear answers.'
+      : 'Tell us a little about yourself and we\'ll come back with options for your situation.');
 
   const breadcrumbs = renderBreadcrumbs([
     { name: 'Home', url: '/' },
@@ -721,23 +874,23 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: lineName,
     title: esc(product.h1 || product.name),
-    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: quoteCtaLabel(product.name), className: 'btn btn--primary btn--lg' }],
+    buttons: [{ href: `/intake/?product=${encodeURIComponent(product.id)}`, text: HEALTH_HELD_LINES.has(lineKey) ? quoteCtaLabel(product.name) : 'Get a Quote', className: 'btn btn--primary btn--lg' }],
     minHeight: '38vh',
     variant: 'compact',
+    contact: !HEALTH_HELD_LINES.has(lineKey),
   })}
-
-  ${generateCarrierMarquee(carriers, lineKey)}
-
+${renderLineProofStrip(lineKey, ctx)}
 ${breadcrumbs.html}
-  <main id="main">
+  ${generateCarrierMarquee(carriers, lineKey)}
     <article class="product-content">
-      ${directAnswerSection}
-      <p style="color:var(--slate);font-weight:300;font-style:italic;margin-bottom:var(--space-2xl);">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>
-      ${whoNeedsSection}
+      ${directAnswerSection}${healthHold ? `
+      <p class="product-note">We're not just selling insurance. We're here to make sure you understand your options, feel confident in your coverage, and have someone in your corner when it matters most.</p>` : ''}
+      ${whoNeedsSection}${kySection}
       ${coversSection}
       ${doesntCoverSection}
       ${costSection}
@@ -751,16 +904,21 @@ ${renderGuides(product.url, ctx, 'Guides')}${renderLocalHelp()}${renderRelatedIn
 
     ${crossSellSection}
 
-    ${generateTestimonials(testimonials, reviews, lineKey, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])}
+    ${healthHold
+      ? generateTestimonials(testimonials, reviews, lineKey, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])
+      : generateProductReviews(testimonials, reviews, product.id, (testimonialsBlocklist && testimonialsBlocklist.blocked) || [])}
 
 ${renderCTA({
-      title: `Ready to talk about ${product.name.toLowerCase()}?`,
-      text: "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure.",
+      title: `Ready to talk about ${healthHold ? product.name.toLowerCase() : coverageName(product)}?`,
+      text: healthHold
+        ? "We'll listen, find the right carriers for your situation, and come back with clear options. No pressure."
+        : (rc.closer || "Tell us what you need and we'll come back with clear options."),
       buttons: [
         { href: `/intake/?product=${encodeURIComponent(product.id)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Request a Review', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: HEALTH_HELD_LINES.has(lineKey) ? 'Request a Review' : 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
+      held: HEALTH_HELD_LINES.has(lineKey),
     }, office)}
   </main>
 
@@ -834,7 +992,7 @@ ${faqs.map(f => `      {
   }
   </script>` : '';
 
-  const cityFormHtml = renderInlineForm(city.slug, { city: city.city, state: city.state })
+  const cityFormHtml = renderInlineForm(city.slug, { city: city.city, state: city.state, market: marketFor(city.state, city.county) })
     .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(city.city)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 
@@ -864,6 +1022,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${STATE_NAMES[city.state] || city.state}`,
@@ -871,30 +1030,29 @@ ${renderHero({
     subtitle: `Personal, commercial, and life insurance for ${city.city} families and businesses.`,
     buttons: [
       { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
   })}
 
 ${crumbs.html}
-  <main id="main">
-${renderHubTrustBar(STATE_NAMES[city.state] || city.state)}
+${renderHubTrustBar(STATE_NAMES[city.state] || city.state, ctx)}
 
     <section class="section">
-      <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
+      <div class="container container--reading">${renderHubAnswer(city, city.city, kyFactsOf(ctx), { team: ctx.team })}${renderRatingLine(ctx)}${renderHubTeam(city, ctx)}
         <h2>Why ${esc(city.city)} families and businesses choose The Way Agency</h2>
 ${renderContext(city)}${renderHubCarriers(city, ctx)}
 
         <h2>Insurance options in ${esc(city.city)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-          return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
-          <a href="/personal/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/commercial/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/life/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/health/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          // A direct child of the reading column, so it breaks out to the full
+          // container width instead of crushing four cards into 736px (DES-07, VIS-08).
+          return `<div class="grid grid--4 grid--spaced">
+          <a href="/personal/" class="card"><h3 class="card__title">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/commercial/" class="card"><h3 class="card__title">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/life/" class="card"><h3 class="card__title">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/health/" class="card"><h3 class="card__title">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
         </div>`;
         })()}
 
@@ -904,8 +1062,8 @@ ${faqAccordion}${renderGuides(`/insurance/${city.slug}`, ctx, 'Local guides')}${
         <h2>How it works</h2>
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(city.city)}.</p>
-        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
+        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
+        <p class="text-sm text-muted">We aim to respond same-day during business hours (Mon\u2013Fri, 9:00 AM \u2013 5:00 PM).</p>
       </div>
     </section>
 
@@ -914,7 +1072,6 @@ ${renderCTA({
       text: "Request a quote or call us directly. We're here to help.",
       buttons: [
         { href: `/intake/?city=${encodeURIComponent(city.city)}&state=${encodeURIComponent(city.state)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -980,7 +1137,7 @@ ${faqs.map(f => `      {
   const defaultTitle = `Insurance in ${countyName}, ${stateAbbr} | The Way Agency`;
   const defaultDescription = `Insurance agency serving ${countyName}, ${stateAbbr}. Home, auto, commercial, farm, and life insurance.`;
 
-  const countyFormHtml = renderInlineForm(county.slug, { county: countyName, state: stateAbbr })
+  const countyFormHtml = renderInlineForm(county.slug, { county: countyName, state: stateAbbr, market: marketFor(stateAbbr, countyName) })
     .replace('%%FORM_HEADING%%', literal(`Get an insurance quote in ${esc(countyName)}`))
     .replace('%%FORM_SUBTEXT%%', 'Tell us your name and email and a licensed agent will follow up with options.');
 
@@ -999,6 +1156,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: `Independent agency · Licensed in ${stateFull}`,
@@ -1006,30 +1164,29 @@ ${renderHero({
     subtitle: `Personal, commercial, farm, and life insurance for ${countyName} families and businesses.`,
     buttons: [
       { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
   })}
 
 ${crumbs.html}
-  <main id="main">
-${renderHubTrustBar(stateFull)}
+${renderHubTrustBar(stateFull, ctx)}
 
     <section class="section">
-      <div class="container container--narrow">${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
+      <div class="container container--reading">${renderHubAnswer(county, countyName, kyFactsOf(ctx), { team: ctx.team })}${renderRatingLine(ctx)}${renderHubTeam(county, ctx)}
         <h2>Why ${esc(countyName)} families and businesses choose The Way Agency</h2>
 ${renderContext(county)}${renderHubCarriers(county, ctx)}
 
         <h2>Insurance options in ${esc(countyName)}</h2>
         ${(() => {
           const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-          return `<div class="grid grid--4" style="margin:var(--space-xl) 0;">
-          <a href="/personal/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/commercial/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/life/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
-          <a href="/health/" class="card" style="text-decoration:none;"><h3 class="card__title" style="font-size:var(--text-xl);">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          // A direct child of the reading column, so it breaks out to the full
+          // container width instead of crushing four cards into 736px (DES-07, VIS-08).
+          return `<div class="grid grid--4 grid--spaced">
+          <a href="/personal/" class="card"><h3 class="card__title">Personal Insurance</h3><p class="card__text">Home, auto, umbrella, renters, flood, and specialty coverage.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/commercial/" class="card"><h3 class="card__title">Commercial Insurance</h3><p class="card__text">Liability, property, auto, workers comp, cyber, bonds.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/life/" class="card"><h3 class="card__title">Life Insurance</h3><p class="card__text">Term life, whole life, annuities, disability, final expense.</p><span class="card__link">View options ${arrowSvg}</span></a>
+          <a href="/health/" class="card"><h3 class="card__title">Health Insurance</h3><p class="card__text">Medicare, individual and group health, dental, vision, supplemental.</p><span class="card__link">View options ${arrowSvg}</span></a>
         </div>`;
         })()}
 
@@ -1039,8 +1196,8 @@ ${faqAccordion}${renderGuides(`/insurance/${county.slug}`, ctx, 'Local guides')}
         <h2>How it works</h2>
         <p><strong>1. Tell us what you need.</strong> Request a quote online or call ${esc(office.phone)}. We just need basic info to get started.</p>
         <p><strong>2. We find the right carriers.</strong> We compare options across the insurance companies we represent to find the best coverage and price for your situation in ${esc(countyName)}.</p>
-        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying. No pressure, no jargon.</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
+        <p><strong>3. You choose with confidence.</strong> We present clear recommendations and help you understand exactly what you're buying.</p>
+        <p class="text-sm text-muted">We aim to respond same-day during business hours (Mon–Fri, 9:00 AM – 5:00 PM).</p>
       </div>
     </section>
 
@@ -1049,7 +1206,6 @@ ${renderCTA({
       text: "Request a quote or call us directly. We're here to help.",
       buttons: [
         { href: `/intake/?county=${encodeURIComponent(countyName)}&state=${encodeURIComponent(stateAbbr)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1067,13 +1223,37 @@ function generateIndustryPage(ind, ctx) {
   const { office, renderNav, renderFooter, renderScripts } = ctx;
 
   const coverageList = (ind.typical_coverage || []).map(c => `<li>${esc(c)}</li>`).join('\n            ');
-  // The industry's name in running text: as written and lower case, encoded.
+  // The industry's name in running text: lower case except acronyms ("HVAC
+  // contractors", not "hvac contractors"), encoded. Its business in the
+  // singular comes from data (landing-pages.json business_noun: "restaurant",
+  // "firm"), never from chopping an "s" off the name (COPY-11, VIS-04).
   const iname = esc(ind.name);
-  const inameLc = esc(String(ind.name).toLowerCase());
+  const inameLc = esc(runningName(ind.name));
+  const business = esc(ind.business_noun || 'business');
+
+  // Every sentence a reader sees here is the industry's own, from data
+  // (VIS-04, COPY-11): the coverage intro, the "why us" points and the closing
+  // line. No shared block, so a restaurant never reads about job sites or
+  // specialty trades, and no line repeats word for word on eight pages. Claims
+  // help is one of the why_us points, with that trade's own typical claim.
+  const whyUs = Array.isArray(ind.why_us) && ind.why_us.length ? `
+        <h2>What we do for ${inameLc}</h2>
+${ind.why_us.map(w => `        <p><strong>${esc(w.title)}.</strong> ${esc(w.text)}</p>`).join('\n')}` : '';
+  const coverageIntro = ind.coverage_intro ? `
+        <p>${esc(ind.coverage_intro)}</p>` : '';
+
+  // An industry with coverage_notes says what each policy does; one with
+  // ky_links points to the signed Kentucky sections instead of restating a rule
+  // (AI-answer plan A5). The others keep the plain list and ky_notes.
+  const coverageBlock = ind.coverage_notes ? renderCoverageNotes(ind.coverage_notes) : `        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
+            ${coverageList}
+        </ul>`;
+  const kyBlock = ind.ky_links ? renderKyLinks(ind) : `        <h2>Kentucky-specific requirements</h2>
+        <p>${esc(ind.ky_notes)}</p>`;
 
   const indFormHtml = renderInlineForm(ind.slug, { industry: ind.slug, line: 'commercial' })
-    .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${esc(String(ind.name).toLowerCase().replace(/s$/, ''))} business`))
-    .replace('%%FORM_SUBTEXT%%', 'Tell us about your business and we\'ll come back with coverage options from carriers that specialize in your industry.');
+    .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${business}`))
+    .replace('%%FORM_SUBTEXT%%', literal(`Tell us about your ${business} and we'll come back with options from the commercial carriers we represent.`));
 
   // One breadcrumb trail, printed and in JSON-LD (TECH-01).
   const crumbs = renderBreadcrumbs([
@@ -1087,10 +1267,10 @@ function generateIndustryPage(ind, ctx) {
 <html lang="en">
 ${renderHead({
     title: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
-    description: `Insurance for ${String(ind.name).toLowerCase()} in ${LICENSED_NAMES}. ${String(ind.description || '').split('.')[0]}. Get a quote.`,
+    description: `Insurance for ${runningName(ind.name)} in ${LICENSED_NAMES}. ${String(ind.description || '').split('.')[0]}. Get a quote.`,
     canonical: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     ogTitle: `Insurance for ${ind.name} in Kentucky | The Way Agency`,
-    ogDescription: `Insurance for ${ind.name.toLowerCase()} in ${LICENSED_NAMES}. Get a quote.`,
+    ogDescription: `Insurance for ${runningName(ind.name)} in ${LICENSED_NAMES}. Get a quote.`,
     ogUrl: `https://www.thewayagency.com/industries/${encodeURIComponent(ind.slug)}`,
     // The page's Service JSON-LD comes from schema-generator.js _buildIndustryService.
     schema: `<script type="application/ld+json">${crumbs.schema}</script>`,
@@ -1098,6 +1278,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Industry Specialty',
@@ -1105,46 +1286,33 @@ ${renderHero({
     subtitle: ind.description,
     buttons: [
       { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-      { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
-      { href: 'sms:+15024135335', text: 'Or Text', className: 'btn btn--outline-white btn--lg' },
     ],
     minHeight: '38vh',
-    bgStyle: 'background:linear-gradient(135deg, #0F2240 0%, #173358 40%, #2680B5 100%);',
     variant: 'compact',
   })}
 
 ${crumbs.html}
-  <main id="main">
     <section class="section">
-      <div class="container container--narrow">
-        <h2>What ${inameLc} typically need</h2>
-        <p>Based on our experience working with ${inameLc} across ${LICENSED_NAMES}, here are the coverage types you should have in place:</p>
-        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
-            ${coverageList}
-        </ul>
+      <div class="container container--reading">
+${renderAnswer(ind.answer)}        <h2>${ind.coverage_notes ? 'What each policy does' : `What ${inameLc} typically need`}</h2>${coverageIntro}
+${coverageBlock}
 
-        <h2>Kentucky-specific requirements</h2>
-        <p>${esc(ind.ky_notes)}</p>
-        <p>We represent carriers including specialty markets for ${inameLc}, which means we can often find coverage that generalist agencies cannot. We also handle certificates of insurance, additional insured endorsements, and audit support.</p>
+${kyBlock}
 
 ${indFormHtml}
+${renderContracts(ind)}${renderFaqs(ind.faqs, `Questions from ${inameLc}`)}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
         <p><a href="/industries/">All industries we insure</a></p>
 
-        <h2>Why choose The Way Agency for ${inameLc} insurance?</h2>
-        <p><strong>Industry experience.</strong> We understand the specific risks, contract requirements, and coverage gaps that ${inameLc} face. We don't sell generic policies  -  we build programs that match real-world operations.</p>
-        <p><strong>Carrier access.</strong> As an independent agency, we access markets that captive agents and direct-to-carrier sites cannot. For specialty trades, this access is the difference between getting covered and getting declined.</p>
-        <p><strong>Certificate management.</strong> We handle COIs, additional insured requests, and evidence of coverage quickly. When you need a certificate for a job site by tomorrow morning, we make it happen.</p>
-        <p><strong>Claims advocacy.</strong> When something goes wrong on a job, we help you navigate the claims process and push back on the carrier when needed. We work for you, not the insurance company.</p>
+${whyUs}
       </div>
     </section>
 
 ${renderCTA({
-      title: `Get coverage for your ${String(ind.name).toLowerCase().replace(/s$/, '')} business`,
-      text: "We'll build a program that matches your operations, contracts, and budget.",
+      title: `Get coverage for your ${business}`,
+      text: ind.cta_text || '',
       buttons: [
         { href: `/intake/?line=commercial&industry=${encodeURIComponent(ind.slug)}`, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: 'tel:+15024135335', text: `Call ${office.phone}`, className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1171,8 +1339,8 @@ function generateIndustriesIndex(industries, ctx) {
     { name: 'Commercial Insurance', url: '/commercial/' },
     { name: 'Industries' },
   ]);
-  const cards = (industries || []).map((ind) => `          <a href="${safeUrl(`/industries/${ind.slug}`, 'industry slug')}" class="card" style="text-decoration:none;">
-            <h2 class="card__title" style="font-size:var(--text-xl);">${esc(ind.name)}</h2>
+  const cards = (industries || []).map((ind) => `          <a href="${safeUrl(`/industries/${ind.slug}`, 'industry slug')}" class="card">
+            <h2 class="card__title">${esc(ind.name)}</h2>
             <p class="card__text">${esc(firstSentence(ind.description))}</p>
             <span class="card__link">${esc(ind.name)} insurance ${arrowSvg}</span>
           </a>`).join('\n');
@@ -1202,6 +1370,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Commercial Insurance',
@@ -1213,13 +1382,12 @@ ${renderHero({
   })}
 
 ${crumbs.html}
-  <main id="main">
     <section class="section">
       <div class="container">
-        <div class="grid grid--3">
+        <div class="grid ${balancedGridClass((industries || []).length)}">
 ${cards}
         </div>
-        <p style="text-align:center;margin-top:var(--space-xl);"><a href="/commercial/">All commercial insurance coverages</a></p>
+        <p class="section-link"><a href="/commercial/">All commercial insurance coverages</a></p>
       </div>
     </section>
 
@@ -1254,12 +1422,14 @@ function generateCarrierPage(carrier, line, ctx) {
 
   // The carrier's name, encoded once for the page body.
   const cname = esc(carrier.name);
+  const quoteHref = carrier.profile && carrier.profile.product ? `/intake/?product=${encodeURIComponent(carrier.profile.product)}` : '/intake/';
 
-  const productCards = linkedProducts.length > 0 ? `
+  // A sourced profile already links its product page.
+  const productCards = linkedProducts.length > 0 && !carrier.profile ? `
         <h2>Coverage lines we place with ${cname}</h2>
-        <div class="grid grid--3" style="margin:var(--space-lg) 0 var(--space-2xl);">
-${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-lg);">${esc(p.name)}</h3>
+        <div class="grid ${balancedGridClass(linkedProducts.length)} grid--spaced">
+${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card card--compact">
+            <h3 class="card__title">${esc(p.name)}</h3>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n')}
         </div>` : '';
@@ -1296,28 +1466,29 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Our Carriers',
     title: cname,
     subtitle: carrier.description || `We represent ${carrier.name} for ${lineName.toLowerCase()}.`,
     buttons: [
-      { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+      { href: quoteHref, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
   })}
 
 ${breadcrumbs.html}
-  <main id="main">
     <section class="section">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         ${ratingBadge}
+${renderCarrierProfile(carrier)}
         ${productCards}
         ${strengthsList}
         <h2>How it works</h2>
-        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from multiple companies — including ${cname} — to find the best combination of coverage, service, and price for your specific situation.</p>
-        <p>You get the strength and backing of ${cname} with the personal service and advocacy of a local, independent agent.</p>
+        <p>As an independent agency, we represent ${cname} alongside other insurance companies. When you request a quote, we compare options from several of the companies we represent, ${cname} among them, and help you weigh coverage, service and price for your situation.</p>
+        <p>As your agent, we help you choose coverage with ${cname} and help you file and follow up on claims.</p>
       </div>
     </section>
 
@@ -1325,8 +1496,8 @@ ${renderCTA({
       title: `Ready to see what ${carrier.name} can offer?`,
       text: "Request a quote and we'll compare options from multiple carriers, including " + carrier.name + ".",
       buttons: [
-        { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Contact Us', className: 'btn btn--outline-white btn--lg' },
+        { href: quoteHref, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1370,14 +1541,14 @@ function generateCarriersIndex(carriers, ctx) {
 
   // Ratings are not printed (see generateCarrierPage); the card text is the
   // description's first sentence without cutting "U.S." short.
-  const featuredCards = featured.map(c => `          <a href="${safeUrl(`/carriers/${c.slug}`, 'carrier slug')}" class="card" style="text-decoration:none;">
-            <h3 class="card__title" style="font-size:var(--text-xl);">${esc(c.name)}</h3>
+  const featuredCards = featured.map(c => `          <a href="${safeUrl(`/carriers/${c.slug}`, 'carrier slug')}" class="card">
+            <h3 class="card__title">${esc(c.name)}</h3>
             <p class="card__text">${esc(firstSentence(c.description))}</p>
             <span class="card__link">Learn more ${arrowSvg}</span>
           </a>`).join('\n');
 
   const standardList = standard.map(c => {
-    return `<li style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border);">${esc(c.name)}</li>`;
+    return `<li>${esc(c.name)}</li>`;
   }).join('\n            ');
 
   return `<!DOCTYPE html>
@@ -1401,6 +1572,7 @@ ${renderHead({
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 ${renderNav()}
+  <main id="main">
 
 ${renderHero({
     eyebrow: 'Our Carriers',
@@ -1413,24 +1585,23 @@ ${renderHero({
     variant: 'compact',
   })}
 
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-header__eyebrow">Featured Carriers</p>
           <h2>Companies we work with most</h2>
         </div>
-        <div class="grid grid--3">
+        <div class="grid ${balancedGridClass(featured.length)}">
 ${featuredCards}
         </div>
       </div>
     </section>
 
     <section class="section section--light">
-      <div class="container container--narrow">
+      <div class="container container--reading">
         <h2>All carriers we represent</h2>
-        <p style="color:var(--slate);margin-bottom:var(--space-xl);">In addition to our featured partners, we have access to these carriers for specialty and standard risks:</p>
-        <ul style="list-style:none;padding:0;">
+        <p>In addition to our featured partners, we have access to these carriers for specialty and standard risks:</p>
+        <ul class="name-list">
             ${standardList}
         </ul>
       </div>
@@ -1441,7 +1612,7 @@ ${renderCTA({
       text: 'Tell us what you need and we\'ll compare options from our full carrier lineup.',
       buttons: [
         { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
-        { href: '/contact', text: 'Contact Us', className: 'btn btn--outline-white btn--lg' },
+        { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
     }, office)}
@@ -1454,7 +1625,7 @@ ${renderScripts()}
 }
 
 module.exports = {
-  quoteCtaLabel,
+  summaryLead, runningName, coverageName,
   getTestimonialsForLine,
   hubConfig,
   generateHubPage,
@@ -1465,8 +1636,12 @@ module.exports = {
   generateCarrierPage,
   generateCarriersIndex,
   generateIndustriesIndex,
+  renderCarrierStrip,
+  balancedGridClass,
   renderHead,
   renderHero,
   renderCTA,
   renderInlineForm,
+  quoteCtaLabel,
+  HEALTH_HELD_LINES,
 };

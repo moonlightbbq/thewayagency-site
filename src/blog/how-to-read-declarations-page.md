@@ -6,7 +6,7 @@ author: Sheilia Royal
 author_title: Agency Principal / Licensed Agent
 author_slug: sheilia-royal
 date: 2026-04-15
-modified: 2026-04-15
+modified: 2026-12-13
 reading_time: 8 min
 related_page: /personal/home.html
 category: personal
@@ -142,8 +142,6 @@ Don't guess about coverage details. If anything on your dec page is confusing, y
 Your agent can help you understand how adjusting deductibles or coverage limits affects your premium and protection.
 
 > **Tip:** Keep your declarations page easily accessible. Store a copy in your home, car, and with important documents. You'll need it for claims, when getting quotes from other companies, or when lenders request proof of insurance.
-
-!!!stat 60% | Percentage of homeowners who don't understand their coverage limits
 
 ## Special Considerations for Kentucky Residents
 

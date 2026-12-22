@@ -4,7 +4,7 @@ slug: understanding-auto-insurance-coverage-options
 description: Liability, collision, comprehensive, PIP, uninsured motorist: auto insurance has a lot of parts. Here's what each one does and how to choose the right combination.
 author: The Way Agency
 date: 2026-08-01
-modified: 2026-08-01
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, coverage types, liability, collision, comprehensive, PIP, uninsured motorist
@@ -24,7 +24,7 @@ There are two parts:
 
 **Property damage liability** pays for damage you cause to someone else's vehicle, fence, building, or other property. A common limit is $100,000.
 
-Kentucky requires minimum limits of 25/50/25. Indiana requires 25/50/25. Tennessee requires 25/50/15. These are the legal minimums, but they are often not enough. A serious accident can easily exceed those limits, and when it does, you are personally responsible for the difference.
+Kentucky requires minimum limits of 25/50/25. Indiana requires 25/50/25. Tennessee requires 25/50/25 ([Tennessee Public Chapter 860 of 2022](https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB0504&GA=112)). These are the legal minimums, but they are often not enough. A serious accident can easily exceed those limits, and when it does, you are personally responsible for the difference.
 
 Most agents recommend at least 100/300/100 if you can afford it. The premium difference between minimum and higher limits is usually much smaller than people expect.
 
@@ -55,12 +55,12 @@ Your lender will require comprehensive coverage if you are financing or leasing 
 
 ## Personal Injury Protection (PIP)
 
-PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky is a choice no-fault state, which means PIP is included by default but you can opt out.
+PIP is no-fault medical coverage that pays your medical bills and lost wages after an accident, regardless of who caused it. Kentucky requires PIP on every vehicle except a motorcycle ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032), [KRS 304.39-110(3)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758)). Kentucky is a choice no-fault state, but the choice is about your right to sue, not about PIP: you can reject the tort limitation by filing the Department of Insurance form before an accident, and you then generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
 Kentucky requires a minimum of $10,000 in PIP. This covers:
 
 - Medical expenses
-- Lost wages (up to a percentage of your income)
+- Lost wages (at most $500 a week on a policy issued or renewed on or after July 15, 2026, and $200 a week on a policy last issued or renewed before then, under [KRS 304.39-130](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855) and [2026 Ky. Acts ch. 149](https://apps.legislature.ky.gov/law/acts/26RS/documents/0149.pdf))
 - Funeral expenses
 - Substitute services (like paying someone to do household tasks you cannot do while injured)
 
@@ -70,7 +70,7 @@ Indiana and Tennessee are tort (at-fault) states and do not have PIP in the same
 
 ## Uninsured motorist coverage (UM)
 
-Uninsured motorist coverage protects you when the driver who hits you has no insurance at all. In Kentucky, approximately 12 percent of drivers are uninsured. In Tennessee, the rate is similar.
+Uninsured motorist coverage protects you when the driver who hits you has no insurance at all. Not every driver on the road is insured, in Kentucky or in the other states we serve.
 
 If an uninsured driver causes an accident and you are injured, your UM coverage pays your medical bills and lost wages. UM property damage coverage pays to fix your car.
 
@@ -94,13 +94,13 @@ MedPay limits are typically $1,000 to $10,000. It is inexpensive to add and fill
 
 ## Rental reimbursement
 
-If your car is in the shop after a covered claim, rental reimbursement pays for a rental car while yours is being repaired. Without it, you are paying for a rental out of pocket, which can run $30 to $50 per day.
+If your car is in the shop after a covered claim, rental reimbursement pays for a rental car while yours is being repaired. Without it, you are paying for a rental out of pocket, and that adds up quickly.
 
-Rental reimbursement is an optional add-on and usually costs just a few dollars per month. It is one of the most practical coverages you can add to your policy.
+Rental reimbursement is an optional add-on. It is one of the most practical coverages you can add to your policy.
 
 ## Roadside assistance
 
-Most carriers offer a roadside assistance add-on that covers towing, flat tires, lockouts, jump starts, and fuel delivery. It is typically $2 to $5 per month and can save you $100 or more per tow.
+Most carriers offer a roadside assistance add-on that covers towing, flat tires, lockouts, jump starts, and fuel delivery. It can pay for a tow that would otherwise come out of your pocket.
 
 If you already have roadside assistance through AAA or your vehicle manufacturer, you may not need to add it to your insurance policy. But check the limits: insurance-based roadside assistance sometimes covers longer towing distances.
 
@@ -114,7 +114,7 @@ Gap coverage pays that difference. It is particularly important for new cars tha
 
 An umbrella policy is not auto insurance specifically, but it extends your auto (and home) liability limits by $1 million or more. If you cause a serious accident and the damages exceed your auto liability limits, your umbrella policy picks up the excess.
 
-Umbrella policies typically cost $200 to $400 per year for $1 million in coverage. They are worth considering for anyone who has assets to protect.
+The price of an umbrella depends on your household and the policies it sits over. Umbrella policies are worth considering for anyone who has assets to protect.
 
 ## How to choose the right combination
 
@@ -135,12 +135,12 @@ Collision covers damage to your car from accidents with other vehicles or object
 
 ### FAQ: Should I reject PIP coverage in Kentucky?
 
-PIP (Personal Injury Protection) pays your medical bills and lost wages quickly after an accident without waiting for fault to be determined. If you have strong health insurance, rejecting PIP lowers your premium. But PIP covers things health insurance may not, like lost wages and funeral expenses. Talk to your agent before making that decision.
+You can't reject PIP on its own: Kentucky requires it on every vehicle except a motorcycle (KRS 304.39-080, KRS 304.39-110). What you can reject is the tort limitation, Kentucky's limits on your right to sue, by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (KRS 304.39-060). PIP pays your medical bills and lost wages quickly, without waiting for fault to be determined, so talk to your agent before making that decision.
 
 ### FAQ: What does uninsured motorist coverage actually do?
 
-Uninsured motorist coverage pays your medical bills, lost wages, and vehicle damage when the driver who hit you has no insurance. With about 12 percent of Kentucky drivers uninsured, this coverage is one of the most important and most affordable protections you can carry.
+Uninsured motorist coverage pays your medical bills, lost wages, and vehicle damage when the driver who hit you has no insurance. Because not every Kentucky driver is insured, this is one of the most important protections you can carry.
 
 ### FAQ: Is an umbrella policy worth it?
 
-If you have assets to protect (a home, savings, retirement accounts), an [umbrella policy](/personal/umbrella.html) is worth considering. It extends your liability coverage by $1 million or more for typically $200 to $400 per year. Without it, a serious at-fault accident could put your personal assets at risk.
+If you have assets to protect (a home, savings, retirement accounts), an [umbrella policy](/personal/umbrella.html) is worth considering. It extends your liability coverage by $1 million or more. Without it, a serious at-fault accident could put your personal assets at risk.

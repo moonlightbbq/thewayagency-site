@@ -8,7 +8,7 @@
     {
       "slug": "bundling-home-auto-insurance-savings",
       "title": "Should You Bundle Home and Auto Insurance in Kentucky?",
-      "description": "Bundling home and auto insurance can save 5-25% in Kentucky. Learn when bundling makes sense, when it doesn't, and how independent agents can mix carriers for the best deal.",
+      "description": "Many carriers offer a discount when you bundle home and auto, and the size varies by carrier. Learn how multi-policy discounts work, when bundling makes sense, and when it doesn't.",
       "publish_date": "2026-03-15",
       "pillar": "education",
       "topic_type": "comparison",
@@ -477,7 +477,7 @@
     {
       "slug": "bundling-home-auto",
       "title": "Should You Bundle Home and Auto Insurance in Kentucky?",
-      "description": "Bundling home and auto insurance can save 5-25% in Kentucky. Learn when bundling makes sense, when it doesn't, and how independent agents can mix carriers for the best deal.",
+      "description": "Bundling home and auto insurance often earns a multi-policy discount in Kentucky. Learn when bundling makes sense, when it doesn't, and when splitting your policies works better.",
       "publish_date": "2026-03-01",
       "status": "published",
       "source": "html",
@@ -1076,9 +1076,9 @@
     {
       "week": 7,
       "publish_date": "2026-05-16",
-      "title": "Umbrella Insurance: When $1 Million in Coverage Costs Less Than Your Phone Bill",
+      "title": "Umbrella Insurance: Is $1 Million of Extra Liability Coverage Worth It?",
       "slug": "umbrella-insurance-worth-it",
-      "description": "Umbrella insurance adds $1M+ in liability protection for $200-500 per year. Learn who needs it, what it covers, and why it's one of the best values in insurance.",
+      "description": "Umbrella insurance adds $1M+ in liability protection above your auto and home policies. Learn who needs it, what it covers, and why it's one of the best values in insurance.",
       "pillar": "product",
       "topic_type": "deep-dive",
       "search_intent": "informational",
@@ -2102,7 +2102,7 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "approved",
+      "status": "error",
       "source": "markdown",
       "notes": "",
       "reviewer": "Kelly McCallister",
@@ -2115,7 +2115,9 @@
       "approved_sha256": "af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9",
       "approved_date": "2026-12-02",
       "approved_publish_date": "2026-12-16",
-      "approval_mac": "27gF4J37Vx4MyNefzf4qqomqO6AvJs3PouRXW5zL3Ro"
+      "approval_mac": "27gF4J37Vx4MyNefzf4qqomqO6AvJs3PouRXW5zL3Ro",
+      "error_reason": "approved_bytes_changed",
+      "error_at": "2026-12-16T19:44:47.586Z"
     },
     {
       "week": 40,
@@ -2150,9 +2152,14 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": false,
-      "status": "planned",
+      "status": "in-review",
       "source": "markdown",
-      "notes": "Light seasonal piece for a holiday week."
+      "notes": "Light seasonal piece for a holiday week.",
+      "reviewer": "Kelly McCallister",
+      "reviewer_email": "kelly@thewayagency.com",
+      "reviewer_slug": "kelly-mccallister",
+      "review_sent_date": "2026-12-13",
+      "consent_notice": "2026-12-30:kelly@thewayagency.com:19742945c46f6ded1fcfd774eee9593552d920dc653b3062b2812fdfac82e33c"
     },
     {
       "week": 44,
@@ -2383,7 +2390,7 @@
       "publish_date": "2026-08-12",
       "title": "Final Expense Insurance: A Practical Guide for Kentucky Families",
       "slug": "final-expense-insurance-guide",
-      "description": "Final expense insurance covers funeral costs so your family isn't burdened with a $7,000-$12,000 bill. Here's how it works, what it costs, and who should consider it.",
+      "description": "Final expense insurance covers funeral costs so your family isn't burdened with the bill. Here's how it works, what drives the price, and who should consider it.",
       "pillar": "product",
       "topic_type": "deep-dive",
       "search_intent": "informational",
@@ -2779,7 +2786,7 @@
       "publish_date": "2026-10-10",
       "title": "Why Kentucky Home Insurance Rates Are Rising and What to Do Now",
       "slug": "kentucky-home-insurance-rates-rising-2026",
-      "description": "One 2026 rate study found Kentucky home insurance up 10.6 percent from 2025 to 2026. Why rates are climbing and what to check before your next renewal.",
+      "description": "Kentucky home insurance rates rose again in 2026. Why rates are climbing and what to check before your next renewal.",
       "pillar": "local",
       "topic_type": "guide",
       "search_intent": "informational",
@@ -2914,7 +2921,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "published",
       "source": "queue-lock",
       "locked_at": "2026-10-03",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Seasonality set to year-round (research tagged it medicare-enrollment, which does not fit a small-group health topic). Overlaps the live group-health-insurance-small-business-kentucky post in subject; keep this one focused on groups under 10 employees. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-14 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-09 after the normal licensed review and shows 2026-10-14 (display_date).",
@@ -2973,7 +2980,16 @@
       "final_reminder_dates": [
         "2026-12-06",
         "2026-12-08"
-      ]
+      ],
+      "approved_by": "Jill Boone",
+      "approved_by_email": "jill@thewayagency.com",
+      "approved_sha256": "e274b68cff2d73d84f75e3de994f496a0a24fb72e0f19cfb0bef2f1607222933",
+      "approved_date": "2026-12-09",
+      "approved_publish_date": "2026-12-09",
+      "approved_via": "silence",
+      "approval_mac": "JLU79TVfG8ey6eRCAxzwovcH20X1W-cdQlFWxaSIPNk",
+      "credited_sha256": "0536c9c62336092a394edc46f236a692f6b425688d817aa4e4b22abd539efc7e",
+      "credit_mac": "T79GJYTgJagYjklI8SqrwSGqbYS7i1HZpAK5vzisdDY"
     },
     {
       "publish_date": "2026-12-12",
@@ -3013,7 +3029,7 @@
       "page_role": "seasonal",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "in-review",
+      "status": "published",
       "source": "queue-lock",
       "locked_at": "2026-10-03",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. Overlaps kentucky-home-insurance-rates-rising-2026 in subject; its local rate figures in the research are dated, so use 2026 statewide figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-17 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-12 after the normal licensed review and shows 2026-10-17 (display_date).",
@@ -3069,7 +3085,20 @@
       "reviewer_slug": "sheilia-royal",
       "review_sent_date": "2026-11-28",
       "consent_notice": "2026-12-12:sheilia@thewayagency.com:11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9",
-      "reminder_sent": true
+      "reminder_sent": true,
+      "final_reminder_dates": [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      "approved_by": "Sheilia Royal",
+      "approved_by_email": "sheilia@thewayagency.com",
+      "approved_sha256": "11e1678dc42b8d1c54ef682c56175258fa542a7c1ffd172fbd97baa42447f4a9",
+      "approved_date": "2026-12-12",
+      "approved_publish_date": "2026-12-12",
+      "approved_via": "silence",
+      "approval_mac": "mEU88j1UbuhtM7E9eDFusIrgRjf4nqfw36HF4iyZw58",
+      "credited_sha256": "7dee6c483c503d0fe27fa07533a0445b0a809106d07f6e707047189ccb629869",
+      "credit_mac": "t73z0KnC5mkYTprdYtbL6s9V-W5X49VjxHTLJQti2nI"
     },
     {
       "publish_date": "2026-12-19",
@@ -3108,7 +3137,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "approved",
+      "status": "error",
       "source": "queue-lock",
       "locked_at": "2026-10-09",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date).",
@@ -3171,7 +3200,9 @@
       "approved_sha256": "34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9",
       "approved_date": "2026-12-03",
       "approved_publish_date": "2026-12-19",
-      "approval_mac": "T73pEBnepnIgKLsoqsdO0FzvYPtbLlcuiNplo6GiUho"
+      "approval_mac": "T73pEBnepnIgKLsoqsdO0FzvYPtbLlcuiNplo6GiUho",
+      "error_reason": "approved_bytes_changed",
+      "error_at": "2026-12-19T15:18:38.366Z"
     }
   ],
   "slots": [
@@ -3352,6 +3383,34 @@
       "locked_slug": null,
       "locked_at": null,
       "reserved_at": "2026-12-05"
+    },
+    {
+      "date": "2027-01-06",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-09"
+    },
+    {
+      "date": "2027-01-09",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-12"
+    },
+    {
+      "date": "2027-01-13",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-16"
+    },
+    {
+      "date": "2027-01-16",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-19"
     }
   ],
   "coverage_targets": {

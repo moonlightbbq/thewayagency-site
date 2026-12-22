@@ -5,7 +5,7 @@ description: Standard homeowners insurance excludes flood damage in every state.
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-05-30
-modified: 2026-05-30
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/flood.html
 tags: flood insurance, homeowners insurance, coverage gaps, NFIP, kentucky
@@ -52,7 +52,7 @@ Flood insurance is available through the NFIP and from a growing number of priva
 
 ## Do you need flood insurance if you are not in a flood zone?
 
-This is where the statistics matter. According to [FEMA](https://www.fema.gov/blog/floods-can-happen-anywhere-be-prepared-flood-insurance), nearly one in three NFIP flood insurance claims over the 2014–2024 period — about 29% — came from properties located outside high-risk flood zones.
+This is where the statistics matter. According to [FEMA](https://www.fema.gov/blog/floods-can-happen-anywhere-be-prepared-flood-insurance), nearly one in three NFIP flood insurance claims over the 2014–2024 period, about 29%, came from properties located outside high-risk flood zones.
 
 Floods do not respect map boundaries. Here is why properties outside flood zones still flood:
 
@@ -67,11 +67,7 @@ In Kentucky, severe thunderstorms regularly drop heavy rain in short bursts. Fla
 
 The cost depends on your flood zone, your home's elevation, the age of the building, and the coverage amount. Under the NFIP's Risk Rating 2.0 pricing system, rates are more individualized than they used to be.
 
-General ranges for Kentucky homeowners:
-
-- **High-risk flood zone (Zone A/AE):** $1,200 to $3,000+ per year
-- **Moderate-risk zone (Zone X shaded):** $400 to $1,000 per year
-- **Low-risk zone (Zone X unshaded):** $300 to $600 per year (Preferred Risk Policies, when available, can be even lower)
+As a general pattern, homes in a high-risk flood zone (Zone A/AE) pay the most, and homes in moderate-risk or low-risk zones (Zone X) usually pay less. We can go over your flood zone with you and what it means for your coverage.
 
 Private flood insurance has become more competitive and may offer lower rates for some properties, especially newer homes with good elevation. An independent agent can compare NFIP and private options.
 
@@ -99,7 +95,7 @@ If you do not have flood insurance, here is what we recommend:
 
 5. **Review your homeowners policy.** While you are thinking about water damage, check whether you have water backup coverage on your homeowners policy. It is a separate issue from flooding but equally important.
 
-Flood damage is one of the most common and most expensive natural disasters in the United States. The average flood claim is over $50,000. A single inch of water in your home can cause $25,000 in damage. And none of it is covered by homeowners insurance.
+Flood damage is one of the most common and most expensive natural disasters in the United States. Even a little water in your home can cause costly damage. And none of it is covered by homeowners insurance.
 
 A separate flood policy closes this gap. It is one of the most important coverage decisions you can make as a homeowner.
 

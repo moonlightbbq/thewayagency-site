@@ -1,5 +1,6 @@
 {
   "term-life": {
+    "closer": "Tell us how much your family would need and for how long, and we'll compare term life quotes.",
     "direct_answer": "Term life insurance pays a tax-free death benefit to your beneficiaries if you die during the policy term, which is typically 10, 20, or 30 years. It is the most affordable type of life insurance because it provides pure death benefit protection without building cash value. A healthy 35-year-old can typically get $500,000 in coverage for $25 to $50 per month, making it accessible for most families.",
     "who_needs_it": "Term life insurance is essential for anyone whose death would create a financial burden for their family. If you have a mortgage, children, a spouse who depends on your income, student loans with a co-signer, or business debts, term life protects against the financial devastation of losing that income. With the average mortgage balance ranging from $150,000 to $300,000 in many markets, a $250,000 to $500,000 term policy can keep a family in their home and maintain their standard of living. Most financial advisors recommend coverage equal to 10 to 12 times your annual income. The Way Agency shops multiple carriers to find the best rates based on your health profile, age, and coverage needs.",
     "what_it_covers": [
@@ -41,6 +42,7 @@
     ]
   },
   "whole-life": {
+    "closer": "Tell us what you want the policy to do, and we'll compare whole life with term so you can choose.",
     "direct_answer": "Whole life insurance is permanent coverage that lasts your entire lifetime, with level premiums that never increase, a guaranteed death benefit, and a cash value component that grows at a guaranteed rate over time. Unlike term life, whole life does not expire and builds an asset you can borrow against or surrender for cash. It costs significantly more than term life, typically 5 to 10 times more for the same death benefit amount.",
     "who_needs_it": "Whole life insurance is appropriate for anyone with lifelong coverage needs that term insurance cannot address. If you want to ensure your family receives a death benefit no matter when you die, fund final expenses without burdening your family, create a tax-advantaged legacy for heirs, or build a conservative cash value asset for retirement supplement, whole life serves those purposes. Business owners use whole life for buy-sell agreement funding and key person insurance. Wealthier individuals use it for estate planning and wealth transfer. However, whole life is not the right choice for most young families who simply need large amounts of affordable coverage; term life is better for pure income replacement. The Way Agency helps clients honestly evaluate whether whole life, term life, or a combination is the best fit for their financial goals.",
     "what_it_covers": [
@@ -84,6 +86,7 @@
     ]
   },
   "annuities": {
+    "closer": "Tell us what you want the money to do and when you'll need it, and we'll explain the annuity options that fit.",
     "direct_answer": "An annuity is a contract with an insurance company where you make a lump-sum payment or series of payments, and in return, the insurer provides guaranteed income payments either immediately or starting at a future date. Annuities are primarily used for retirement income planning, offering protection against the risk of outliving your savings. They come in three main types: fixed (guaranteed interest rate), fixed indexed (returns tied to a market index with downside protection), and variable (invested in sub-accounts with market risk).",
     "who_needs_it": "Annuities serve people who are approaching or in retirement and want guaranteed income they cannot outlive. If Social Security and any pension do not fully cover your monthly expenses, an annuity can fill the gap with predictable payments. They are also valuable for risk-averse savers who want tax-deferred growth without stock market volatility (fixed and fixed indexed annuities). For workers who do not have pension plans and rely on Social Security and personal savings, annuities can provide the income floor that creates retirement confidence. The Way Agency works with clients to determine whether an annuity belongs in their retirement plan and, if so, which type and how much of their savings to annuitize. We are transparent about the tradeoffs, including fees, surrender charges, and liquidity limitations.",
     "what_it_covers": [
@@ -127,6 +130,7 @@
     ]
   },
   "disability": {
+    "closer": "Tell us what you earn and what coverage you have through work, and we'll quote disability coverage for the gap.",
     "direct_answer": "Disability insurance replaces a portion of your income, typically 50 to 70 percent, if you are unable to work due to illness or injury. It is available as short-term disability (covering 3 to 6 months) or long-term disability (covering years or until age 65). This is income protection, not health insurance; it pays you a monthly benefit to cover your bills, mortgage, and living expenses when you cannot earn a paycheck.",
     "who_needs_it": "Disability insurance is critically important for working adults because most states have no state disability insurance program. Only a handful of states (such as California, New York, and New Jersey) provide state-mandated short-term disability benefits. In most states, workers who become disabled have only Social Security Disability Insurance (SSDI) as a public safety net, and SSDI has strict qualification criteria, a 5-month waiting period, and approval rates below 30% on initial application. If your paycheck stops and you have a mortgage, car payment, or family to support, the financial impact is immediate. Workers in physically demanding jobs, including manufacturing, construction, and agriculture, face higher disability risk. Even office workers face significant risk from conditions like cancer, back injuries, and mental health disorders. The Way Agency helps individuals and businesses secure disability coverage that matches their income and obligations.",
     "what_it_covers": [
@@ -172,6 +176,7 @@
     ]
   },
   "final-expense": {
+    "closer": "Tell us your age and the amount you want to leave for final costs, and we'll compare final expense policies.",
     "direct_answer": "Final expense insurance is a small whole life policy, typically ranging from $5,000 to $25,000, designed to cover funeral and burial costs, outstanding medical bills, and small debts so your family is not burdened with these expenses after your death. It features simplified underwriting with no medical exam, making it accessible to older adults and those with health conditions that might disqualify them from traditional life insurance.",
     "who_needs_it": "Final expense insurance is designed for seniors and older adults who want to ensure their families are not left paying for funeral costs, which average $7,000 to $12,000 nationally. It is particularly relevant for those who do not have enough savings designated for burial costs, who were declined for traditional life insurance due to health conditions, or who let earlier life insurance policies lapse. Many retirees carry small outstanding debts or medical bills that would pass to their estate or burden surviving family members. Unlike traditional whole life or term life, final expense policies are available to applicants ages 50 to 85 with only a health questionnaire rather than a medical exam. The Way Agency helps families choose between guaranteed-issue and simplified-issue policies based on health status and budget.",
     "what_it_covers": [

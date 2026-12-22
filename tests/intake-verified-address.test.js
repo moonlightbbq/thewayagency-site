@@ -126,7 +126,8 @@ async function step3(w, values = {}) {
   await w.nextStep(3);
   return { advanced: !$(w, 'step-4').classList.contains('hidden'), error: $(w, 'step3-error').textContent };
 }
-const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && e[0] === 'event').map((e) => [e[1], JSON.parse(JSON.stringify(e[2] || {}))]);
+// trackIntake() pushes {event, event_category:'intake', ...params} to the dataLayer (lead-measurement 3.3.9).
+const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && !Array.isArray(e) && e.event_category === 'intake').map((e) => { const { event, ...params } = JSON.parse(JSON.stringify(e)); return [event, params]; });
 const plain = (o) => JSON.parse(JSON.stringify(o));
 
 describe('every visitor gets the new step 3 (the A/B is concluded)', () => {
@@ -610,7 +611,7 @@ describe('the /api/intake payload', () => {
         w.showStep(4);
         await w.submitIntake();
         assert.equal(posts.length, 0, 'offline path ran');
-        const queued = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [queued] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(queued && queued.payload);
         assert.equal(queued.payload.city, 'Louisville', 'the address still rides the queue');
         assert.equal(queued.payload.formData.address_verified, true);

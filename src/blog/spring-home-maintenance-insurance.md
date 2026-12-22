@@ -97,7 +97,7 @@ If you ever need to file a claim, a current home inventory makes the process fas
 
 Working smoke detectors and security systems are not just safety essentials. Many carriers offer discounts for:
 
-- Monitored security systems (up to 15-20% discount with some carriers)
+- Monitored security systems (a discount with some carriers)
 - Smoke and carbon monoxide detectors on every level
 - Water leak detection systems
 - Smart home devices that alert you to problems
@@ -117,7 +117,7 @@ Spring in [Owensboro](/insurance/owensboro-ky.html) and across western Kentucky 
 
 Insurance companies reward lower risk. Here is how maintenance translates to real savings:
 
-**Roof condition** is one of the biggest factors in your premium. A new roof can save you 10-25% on your homeowners premium with many carriers. Some carriers will not even write a policy on a home with a roof over 20 years old.
+**Roof condition** is one of the biggest factors in your premium. A newer roof can lower your homeowners premium with many carriers. Some carriers will not even write a policy on a home with a roof over 20 years old.
 
 **Claims history** follows your property. Preventable claims from deferred maintenance raise your rates and stay on your record for three to five years. The best way to keep your premiums low is to prevent the claim in the first place.
 

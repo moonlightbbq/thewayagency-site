@@ -1,6 +1,14 @@
 {
   "blocked": [
-    "poseidon-crc"
+    "poseidon-crc",
+    "caleb-royal--agreatfamilyo"
   ],
+  "blocked_reasons": {
+    "caleb-royal--agreatfamilyo": "Related party: the reviewer shares the owner's family name and the review praises 'a great family owned business'. An insider review is never shown as an independent client review (FTC endorsement guides, 16 CFR 255.5 and 465). Blocked 2026-12-10, site review integration round."
+  },
+  "home_approved": [
+    "brian-osbourne"
+  ],
+  "home_approved_note": "Reviews a person has read and chosen for the home page review row (scripts/lib/proof.js pickRecentReviews). Add an id only after reading the review and checking the reviewer is not family, staff or another related party. Seeded with the one review the home page already showed before 2026-12 (hand-placed in src/pages/index.html).",
   "manual_overrides": {}
 }

@@ -4,7 +4,7 @@ slug: insurance-checklist-hvac-contractors
 description: HVAC contractors in Kentucky face unique risks from equipment damage to worker injuries on rooftops. Here's the coverage you need and what general contractors require.
 author: The Way Agency
 date: 2026-05-27
-modified: 2026-05-27
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /commercial/general-liability.html
 tags: HVAC insurance, contractor insurance, commercial insurance, kentucky, workers comp
@@ -22,7 +22,7 @@ The right insurance protects your business, your employees, and your ability to 
 - **Property damage:** A technician damages a customer's wall while installing ductwork. A refrigerant leak ruins inventory in a commercial building. A unit your company installed falls and damages a vehicle.
 - **Completed operations:** A furnace you installed six months ago malfunctions and causes a fire. Completed operations coverage handles claims that arise after you have finished a job and left the property.
 
-Most HVAC contractors need at least $1 million per occurrence and $2 million aggregate in general liability coverage. If you work as a subcontractor, the general contractor will almost certainly require proof of general liability insurance before you set foot on their job site.
+Many HVAC contractors carry $1 million per occurrence and $2 million aggregate in general liability coverage. If you work as a subcontractor, expect the general contractor to ask for proof of general liability insurance before you start on their job site, at the limits the contract sets.
 
 ## Workers compensation insurance
 
@@ -56,7 +56,7 @@ Commercial auto covers:
 - **Physical damage** to your vehicles (collision and comprehensive)
 - **Hired and non-owned auto** coverage for employees using personal vehicles or rented vehicles for work
 
-HVAC service vehicles are expensive to equip. A fully outfitted service van might carry $10,000 to $30,000 in tools and equipment. Make sure your policy covers the contents of the vehicle, not just the vehicle itself. Some commercial auto policies include tools and equipment coverage; others require a separate inland marine policy.
+HVAC service vehicles are expensive to equip. A fully outfitted service van can carry thousands of dollars in tools and equipment. Make sure your policy covers the contents of the vehicle as well as the vehicle itself. Some commercial auto policies include tools and equipment coverage; others require a separate inland marine policy.
 
 ## Inland marine (tools and equipment) insurance
 
@@ -154,12 +154,12 @@ As an independent agency, we work with carriers that specialize in contractor in
 
 ### FAQ: Does Kentucky require HVAC contractors to carry insurance?
 
-Kentucky requires workers compensation for any employer with one or more employees. General liability and commercial auto are not legally required by the state, but most general contractors, commercial clients, and many residential customers require proof of insurance before you can work on their projects. In practice, you cannot operate a competitive HVAC business without it.
+Yes. To hold a Kentucky HVAC license, a contractor must carry at least $500,000 of general liability insurance and $300,000 of property damage insurance ([KRS 198B.668](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46948)). Kentucky also requires workers compensation for an employer with one or more employees, and liability coverage on every registered vehicle. General contractors, commercial clients and some residential customers also often ask for proof of insurance before you can work on their projects.
 
 ### FAQ: How much does HVAC contractor insurance cost in Kentucky?
 
-Costs vary based on your revenue, number of employees, types of work, and claims history. A small residential HVAC shop might pay $5,000 to $10,000 per year for a basic insurance package (general liability, workers comp, commercial auto). Larger operations with more employees and commercial work will pay more. An independent agent can help you get competitive quotes from multiple carriers.
+Costs vary based on your revenue, number of employees, types of work, and claims history. A small residential HVAC shop with a basic insurance package (general liability, workers comp, commercial auto) will usually pay less than a larger operation with more employees and commercial work. An independent agent can help you get competitive quotes from multiple carriers.
 
 ### FAQ: Do I need insurance if I am a one-person HVAC operation?
 
-Yes. Even sole proprietors face liability risk, and most customers and general contractors will require proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but general contractors often require it anyway. Commercial auto and tools coverage protect your ability to earn a living.
+Yes. Even sole proprietors face liability risk, and customers and general contractors often ask for proof of general liability insurance. You may be exempt from workers compensation as a sole proprietor with no employees, but some general contractors ask for it anyway. Commercial auto and tools coverage protect your ability to earn a living.

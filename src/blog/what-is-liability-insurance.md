@@ -5,7 +5,7 @@ description: Liability insurance protects you when you're responsible for someon
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-05-13
-modified: 2026-05-13
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/umbrella.html
 tags: liability insurance, insurance basics, personal liability, business liability, education
@@ -23,7 +23,7 @@ Liability insurance kicks in when you are found legally responsible for:
 - **Property damage** to someone else's belongings or property (you back into a neighbor's fence, your child throws a ball through a window)
 - **Legal defense costs** if you are sued, even if the lawsuit has no merit
 
-Your insurance company pays the injured party's medical bills, repair costs, and any legal judgments or settlements, up to your policy limit. It also pays for your legal defense, which can cost tens of thousands of dollars even for a straightforward case.
+Your insurance company pays the injured party's medical bills, repair costs, and any legal judgments or settlements, up to your policy limit. It also pays for your legal defense, which can be expensive even for a straightforward case.
 
 You do not buy liability insurance as a standalone policy in most cases. Instead, it is built into other policies you already have or should have.
 
@@ -39,7 +39,7 @@ Every [auto insurance](/personal/auto.html) policy includes liability coverage. 
 
 These minimums are the legal requirement, not a recommendation. A serious accident can easily exceed these limits. If you cause an accident with $80,000 in injuries and you carry the minimum, you are personally responsible for the remaining $55,000.
 
-Most agents recommend carrying at least 100/300/100 limits. The premium difference between minimum and adequate liability limits is often just a few hundred dollars per year.
+Most agents recommend carrying at least 100/300/100 limits. The premium difference between minimum and adequate liability limits is often small compared to the extra protection.
 
 ### Homeowners insurance
 
@@ -76,7 +76,7 @@ This is why liability limits should reflect what you have to lose, not just what
 
 If your auto or homeowners liability limits are not enough, an [umbrella insurance](/personal/umbrella.html) policy fills the gap. An umbrella policy sits on top of your auto and homeowners liability coverage and provides an additional $1 million to $5 million in protection.
 
-The cost is remarkably low. A $1 million umbrella policy typically costs $200 to $400 per year. It is one of the best values in insurance for anyone who:
+The cost is low compared to the protection it adds. It is one of the best values in insurance for anyone who:
 
 - Owns a home or significant assets
 - Has a swimming pool, trampoline, or dog
@@ -96,7 +96,7 @@ The short answer: everyone. If you can cause harm to another person or their pro
 
 **Business owners** need it because a customer injury, a product defect, or a professional mistake can lead to a lawsuit that threatens the business.
 
-**Renters** need it too. A renters insurance policy includes personal liability coverage, and it costs as little as $15 per month. If you cause a fire in your apartment, liability coverage pays for the damage to other units and your landlord's building.
+**Renters** need it too. A renters insurance policy includes personal liability coverage. If you cause a fire in your apartment, liability coverage pays for the damage to other units and your landlord's building.
 
 **Parents of teen drivers** especially need adequate liability coverage. Teen drivers are statistically more likely to cause an accident, and the damages from a serious accident can be catastrophic.
 
@@ -116,13 +116,13 @@ If you own a business, your general liability limits should reflect the nature o
 
 **"Liability insurance covers intentional acts."** No. Liability insurance only covers accidents and negligence. If you intentionally harm someone or damage their property, your insurer will not pay the claim.
 
-**"The minimum auto liability is enough."** Kentucky's 25/50/25 minimum was set when medical costs were a fraction of what they are today. A single ER visit can exceed $25,000. The minimums keep you legal, not protected.
+**"The minimum auto liability is enough."** Kentucky's 25/50/25 minimum was set when medical costs were a fraction of what they are today. A single serious injury can use up the $25,000 per-person limit. The minimums keep you legal, not protected.
 
 ## Review your liability limits
 
 Pull out your auto and homeowners declarations pages and look at your liability limits. If you see the state minimum on your auto policy or $100,000 on your homeowners, it is worth a conversation with your agent about increasing them.
 
-Raising liability limits is one of the most cost-effective things you can do in insurance. The premium increase is small compared to the additional protection, and an umbrella policy adds a massive layer of coverage for a few hundred dollars a year.
+Raising liability limits is one of the most cost-effective things you can do in insurance. The premium increase is small compared to the additional protection, and an umbrella policy adds a massive layer of coverage for a modest premium.
 
 ### FAQ: What does liability insurance cover?
 
@@ -134,7 +134,7 @@ Liability insurance covers costs when you are found legally responsible for anot
 
 ### FAQ: Do I need liability insurance if I rent?
 
-Yes. A renters insurance policy includes personal liability coverage. If you cause a fire, water damage, or someone is injured in your apartment, liability coverage pays for the damage and legal costs. Without it, you are personally responsible for potentially tens of thousands of dollars in damages.
+Yes. A renters insurance policy includes personal liability coverage. If you cause a fire, water damage, or someone is injured in your apartment, liability coverage pays for the damage and legal costs. Without it, you are personally responsible for potentially large damages.
 
 ### FAQ: What happens if damages exceed my liability limit?
 

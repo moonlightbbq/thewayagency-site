@@ -68,14 +68,14 @@ function startStubSage(rules) {
  * Refuses the repo itself unless { repo: true } (only build-for-tests.js passes it):
  * a test that builds builds in copySite().
  */
-function runBuild(root, sageApi, { repo = false } = {}) {
+function runBuild(root, sageApi, { repo = false, env = {} } = {}) {
   if (!repo && fs.realpathSync(root) === fs.realpathSync(ROOT)) {
     return Promise.reject(new Error('runBuild: a test builds in copySite(), never in the repo (other test files read build/ while it runs)'));
   }
   return new Promise((resolve) => {
     execFile(process.execPath, [path.join(root, 'scripts', 'build.js')], {
       cwd: root,
-      env: { ...process.env, SAGE_API: sageApi },
+      env: { ...process.env, SAGE_API: sageApi, ...env },
       timeout: 120000,
       maxBuffer: 32 * 1024 * 1024,
     }, (err, stdout, stderr) => {

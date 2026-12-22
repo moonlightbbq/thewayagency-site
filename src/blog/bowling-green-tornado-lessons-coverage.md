@@ -5,7 +5,7 @@ description: The 2021 Bowling Green tornado showed Kentucky families the gaps in
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-03
-modified: 2026-06-03
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /personal/home.html
 tags: tornado insurance, kentucky, bowling green, home insurance, storm damage
@@ -31,7 +31,7 @@ If you have not checked your policy recently, look at your declarations page. If
 
 ### Lesson 2: Many homes were underinsured for the cost of rebuilding
 
-Even homeowners with replacement cost policies ran into trouble. Their dwelling coverage limits had not kept up with construction costs. A home insured for $180,000 might cost $260,000 to rebuild in 2022 or 2023 because of lumber prices, labor shortages, and demand after a major disaster.
+Even homeowners with replacement cost policies ran into trouble. Their dwelling coverage limits had not kept up with construction costs. A home insured years earlier could cost far more than its dwelling limit to rebuild in 2022 or 2023 because of lumber prices, labor shortages, and demand after a major disaster.
 
 Your dwelling coverage should reflect the cost to rebuild your home from the ground up, not the market value or what you paid for it. These are different numbers, and the gap has grown in recent years.
 
@@ -59,7 +59,7 @@ Filing a claim after a tornado is not like filing a claim after a fender bender.
 
 **Documentation made the difference.** Families who had home inventories, photos of their belongings, receipts, or video walkthroughs of their homes before the storm had much smoother claims experiences. Those who had nothing to show what they owned struggled to prove their losses.
 
-**Public adjusters entered the picture.** After major events, public adjusters and contractors show up offering to handle your claim for a percentage of the payout. Some are legitimate; others are not. Your insurance agent can help you navigate this and advocate on your behalf at no additional cost. That is part of what we do. If you want to understand the full claims process, read our guide on [what happens when you file a claim](/blog/what-happens-when-you-file-insurance-claim.html).
+**Public adjusters entered the picture.** After major events, public adjusters and contractors show up offering to handle your claim for a percentage of the payout. Some are legitimate; others are not. Talk to your insurance agent before you sign anything. We help you report the claim and follow up with the carrier, and we add no fee for that help. If you want to understand the full claims process, read our guide on [what happens when you file a claim](/blog/what-happens-when-you-file-insurance-claim.html).
 
 ## How to prepare now
 
@@ -81,7 +81,7 @@ Here is what you can do today:
 
 The Bowling Green tornado was a reminder that severe weather does not care about county lines, income levels, or how long you have lived somewhere. It hits without warning, and the financial recovery depends entirely on decisions you made before the storm arrived.
 
-We work with top-rated carriers, which means we can shop your coverage to find the right combination of protection and price. But more than that, we can sit down with you and walk through your policy to find the gaps before a storm finds them for you.
+We work with several insurance companies, which means we can compare your coverage across them for the right mix of protection and price. But more than that, we can sit down with you and walk through your policy to find the gaps before a storm finds them for you.
 
 If it has been more than a year since you reviewed your [homeowners policy](/personal/home.html), now is a good time. If you are in the Bowling Green area or anywhere in Kentucky, we are here to help.
 
@@ -91,7 +91,7 @@ Yes, standard homeowners insurance covers tornado damage to your home and belong
 
 ### FAQ: What is the difference between replacement cost and actual cash value?
 
-Replacement cost pays what it costs to repair or replace your property at current prices. Actual cash value deducts depreciation based on the age and condition of the item. For a roof, the difference can be tens of thousands of dollars. Replacement cost coverage costs more in premium but pays significantly more at claim time.
+Replacement cost pays what it costs to repair or replace your property at current prices. Actual cash value deducts depreciation based on the age and condition of the item. For an older roof, the difference can be large. Replacement cost coverage costs more in premium but pays significantly more at claim time.
 
 ### FAQ: How do I know if my home is underinsured?
 

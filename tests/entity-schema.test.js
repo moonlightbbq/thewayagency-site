@@ -189,9 +189,23 @@ describe('city and county hubs name the place only as an area served', () => {
       assert.equal(web.mainEntity['@id'], svc['@id']);
       assert.equal(web.url, `https://www.thewayagency.com/insurance/${city.slug}`);
       // The city, and its county where the page names it, only as areas served.
-      assert.deepEqual(svc.areaServed[0], { '@type': 'City', name: `${city.city}, ${city.state}`, containedInPlace: { '@type': 'State', name: { KY: 'Kentucky', IN: 'Indiana', TN: 'Tennessee' }[city.state] } });
+      // The official name leads where data has one, the page's short form as
+      // alternateName, and sameAs only from data (AEO-13).
+      const stateNode = { '@type': 'State', name: { KY: 'Kentucky', IN: 'Indiana', TN: 'Tennessee' }[city.state] };
+      assert.deepEqual(svc.areaServed[0], {
+        '@type': 'City',
+        name: `${city.official_name || city.city}, ${city.state}`,
+        ...(city.official_name ? { alternateName: `${city.city}, ${city.state}` } : {}),
+        ...(city.same_as ? { sameAs: city.same_as } : {}),
+        containedInPlace: stateNode,
+      });
       assert.equal(svc.areaServed.length, 2);
-      assert.deepEqual(svc.areaServed[1], { '@type': 'AdministrativeArea', name: `${city.county}, ${city.state}`, containedInPlace: svc.areaServed[0].containedInPlace });
+      assert.deepEqual(svc.areaServed[1], {
+        '@type': 'AdministrativeArea',
+        name: `${city.county}, ${city.state}`,
+        ...(city.county_same_as ? { sameAs: city.county_same_as } : {}),
+        containedInPlace: stateNode,
+      });
       assert.ok(page.mainText.includes(city.county));
       assert.deepEqual(svc.provider, orgRef());
       // Call and text, paired.
@@ -205,7 +219,7 @@ describe('city and county hubs name the place only as an area served', () => {
       clean(html, `insurance/${county.slug}.html`);
       noLocationClaims(html, `insurance/${county.slug}.html`);
       const svc = tops(html).find((j) => j['@type'] === 'Service');
-      assert.deepEqual(svc.areaServed, [{ '@type': 'AdministrativeArea', name: `${county.county_name}, ${county.state}`, containedInPlace: { '@type': 'State', name: 'Kentucky' } }]);
+      assert.deepEqual(svc.areaServed, [{ '@type': 'AdministrativeArea', name: `${county.county_name}, ${county.state}`, ...(county.same_as ? { sameAs: county.same_as } : {}), containedInPlace: { '@type': 'State', name: 'Kentucky' } }]);
       assert.equal(svc.name, _readPage(html).h1);
     });
   }
@@ -312,7 +326,14 @@ describe('blog Article markup (SCHEMA-04)', () => {
       assert.ok(teamHtml.includes(`id="${a.author.url.slice(TEAM_URL.length)}"`), `${f}: the author fragment names a team card`);
       assert.match(a.datePublished, /^\d{4}-\d{2}-\d{2}$/, f);
       // No real date of the last body edit is known (entity-schema D5): dateModified = datePublished, no visible "Last updated".
-      assert.equal(a.dateModified, a.datePublished, f);
+      // A page corrected since (COPY-03) shows the byline's "Updated <time>" line, and dateModified is that date, later than datePublished.
+      const shown = /<span>Updated <time datetime="(\d{4}-\d{2}-\d{2})">/.exec(html);
+      if (shown) {
+        assert.equal(a.dateModified, shown[1], `${f}: dateModified is the Updated date the byline shows`);
+        assert.ok(a.dateModified > a.datePublished, `${f}: an update comes after publication`);
+      } else {
+        assert.equal(a.dateModified, a.datePublished, f);
+      }
       assert.ok(!/Last updated: March 2026/.test(html), f);
       assert.equal(a.image, undefined, f);
     }

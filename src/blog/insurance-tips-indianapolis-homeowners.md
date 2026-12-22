@@ -5,7 +5,7 @@ description: Indianapolis homeowners face tornado risk, hail damage, and rising 
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-08-05
-modified: 2026-08-05
+modified: 2026-12-13
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: home insurance indianapolis indiana, indianapolis homeowners insurance, home insurance marion county IN
@@ -51,7 +51,7 @@ If your home has a finished basement, consider whether a separate flood policy o
 
 ### Bundle strategically
 
-Most carriers offer a multi-policy discount when you bundle your [home and auto insurance](/personal/auto.html). In Indianapolis, this discount typically ranges from 5 to 15 percent on each policy. But bundling only makes sense if the combined cost with the discount is actually lower than buying from two separate carriers.
+Most carriers offer a multi-policy discount when you bundle your [home and auto insurance](/personal/auto.html). The size of the discount varies by carrier. But bundling only makes sense if the combined cost with the discount is actually lower than buying from two separate carriers.
 
 An independent agent can run the comparison both ways. Sometimes bundling wins. Sometimes splitting home and auto across two carriers saves more. The best approach depends on your specific risk profile and which carriers are most competitive for your situation.
 
@@ -59,7 +59,7 @@ An independent agent can run the comparison both ways. Sometimes bundling wins. 
 
 Indianapolis is a metro area with real traffic, active neighborhoods, and plenty of opportunities for liability exposure. If someone is injured on your property, if your dog bites a visitor, or if you cause a serious car accident, your home and auto liability limits might not be enough.
 
-An [umbrella policy](/personal/umbrella.html) adds $1 million or more of additional liability coverage for typically $200 to $400 per year. For homeowners with assets to protect, it is one of the most cost-effective policies available.
+An [umbrella policy](/personal/umbrella.html) adds $1 million or more of additional liability coverage. The price depends on the limit and on the home and auto policies it sits over. For homeowners with assets to protect, it is one of the most cost-effective policies available.
 
 ## Common mistakes Indianapolis homeowners make
 
@@ -67,9 +67,9 @@ An [umbrella policy](/personal/umbrella.html) adds $1 million or more of additio
 
 **Not updating coverage after renovations.** Finished a basement? Added a deck? Remodeled the kitchen? Those improvements increase your home's replacement cost. If your policy does not reflect them, you are paying for coverage that does not cover what you have built.
 
-**Ignoring sewer backup coverage.** Indianapolis has an aging sewer system, and combined sewer overflows are a known issue. Sewer backup coverage is an inexpensive endorsement (usually $30 to $75 per year) that covers damage from backed-up drains and sewers. Most standard policies exclude this.
+**Ignoring sewer backup coverage.** Indianapolis has an aging sewer system, and combined sewer overflows are a known issue. Sewer backup coverage is an inexpensive endorsement that covers damage from backed-up drains and sewers. Most standard policies exclude this.
 
-**Skipping a home inventory.** If you filed a claim tomorrow, could you list everything in your house and prove what it was worth? Walk through your home with your phone and record a video of each room. Store it in the cloud. This alone can save you thousands on a claim.
+**Skipping a home inventory.** If you filed a claim tomorrow, could you list everything in your house and prove what it was worth? Walk through your home with your phone and record a video of each room. Store it in the cloud. This alone can make a claim much easier to prove.
 
 ## What makes Indianapolis a unique insurance market
 
@@ -83,13 +83,13 @@ An independent agent who understands the Indianapolis market can find carriers t
 
 ## Working with an independent agent in Indiana
 
-We are licensed in Indiana and work with homeowners across the [Indianapolis metro area](/insurance/indianapolis-in.html). As an independent agency, we are not tied to one carrier. We shop your coverage across top-rated carriers and find the best combination of price, coverage, and claims service for your situation.
+We are licensed in Indiana and work with homeowners across the [Indianapolis metro area](/insurance/indianapolis-in.html). As an independent agency, we are not tied to one carrier. We shop your coverage across several carriers and compare price, coverage, and claims service for your situation.
 
 If you are an Indianapolis homeowner who has not reviewed your coverage recently, a quick conversation can identify gaps, savings opportunities, or both. We are here to help.
 
-### FAQ: What is the average cost of homeowners insurance in Indianapolis?
+### FAQ: What does homeowners insurance cost in Indianapolis?
 
-Home insurance in Indianapolis typically ranges from $1,200 to $2,500 per year, depending on your home's age, condition, location, coverage limits, and deductible. Older homes and homes in high-claim zip codes tend to cost more. An independent agent can shop multiple carriers to find the most competitive rate for your situation.
+The price of home insurance in Indianapolis depends on your home's age, condition, location, coverage limits, and deductible. Older homes and homes in high-claim zip codes tend to cost more. An independent agent can shop multiple carriers to find the most competitive rate for your situation.
 
 ### FAQ: Do Indianapolis homeowners need flood insurance?
 

@@ -141,8 +141,10 @@ function relatedBlockedProblems(site, blockedSlugs, skipRels = new Set()) {
   const out = [];
   for (const [route, { rel, html }] of site) {
     if (!rel.startsWith('blog/') || skipRels.has(rel)) continue;
-    const i = html.indexOf('>Related Articles</h2>');
-    if (i < 0) continue;
+    // The heading is "Related articles" since DES-11 (sentence case); either case is read.
+    const h = /<h2[^>]*>Related articles<\/h2>/i.exec(html);
+    if (!h) continue;
+    const i = h.index;
     const end = html.indexOf('</section>', i);
     const block = html.slice(i, end < 0 ? undefined : end);
     for (const m of block.matchAll(/href="\/blog\/([a-z0-9-]+)(?:\.html)?"/g)) {

@@ -626,7 +626,7 @@ describe('src/js/app.js writes testimonial JSON as text, never as markup (third 
       const card = dom.window.document.querySelector('.twa-testimonial-card');
       assert.equal(card.querySelector('p').textContent, '"SYNTHETIC They found us a better rate & kept our coverage."');
       assert.equal(card.querySelector('span[style*="font-weight:600"]').textContent, 'Test Client A.');
-      assert.equal(card.querySelector('span[style*="FBBC05"]').textContent, '★'.repeat(4));
+      assert.equal(card.querySelector('span[style*="B7791F"]').textContent, '★'.repeat(4));
       assert.deepEqual([...card.querySelectorAll('span[style*="eff6ff"]')].map((x) => x.textContent), ['Auto', 'Home owners']);
     } finally {
       dom.window.close();

@@ -277,6 +277,23 @@ if (jsonLdUrlIssues === 0) pass('JSON-LD URLs reference valid paths');
   else if (blogProblems === 0) pass(`Blog HTML: ${blogPages} blog pages carry no javascript:, no event-handler attribute and no script URL; their posts hold only the generator's elements and attributes`);
 }
 
+// 7e0. Raw markdown on built blog pages (site review 2026-12 follow-up): a
+// visitor never sees "[text](/url)", "**" or "*x*" printed as
+// text (blog FAQ answers used to print them). Rules: scripts/lib/blog-raw-markdown.js.
+{
+  const { rawMarkdownProblems } = require('./lib/blog-raw-markdown');
+  const blogDir = path.join(BUILD, 'blog');
+  let pages = 0;
+  let problems = 0;
+  if (fs.existsSync(blogDir)) {
+    for (const name of fs.readdirSync(blogDir).filter((n) => n.endsWith('.html'))) {
+      pages++;
+      for (const p of rawMarkdownProblems(fs.readFileSync(path.join(blogDir, name), 'utf8'), `blog/${name}`)) { error(`Blog raw markdown: ${p}`); problems++; }
+    }
+  }
+  if (pages > 0 && problems === 0) pass(`Blog raw markdown: ${pages} blog pages print no markdown link, bold, italic or table markup`);
+}
+
 // 7e1. Data-driven pages (security lap 2026-11, L5c-02 / L7b-02): the pages
 // scripts/builders/pages.js renders from data/*.json carry no "javascript:", no
 // event-handler or srcdoc attribute and no script URL. Their template has none
@@ -319,19 +336,23 @@ if (fs.existsSync(carrierDir)) {
   else pass(`${carrierPages.length} carrier pages (including index)`);
 }
 
-// 7d. Turnstile loads only where a widget renders, async; app.js is deferred (PERF-02).
-// A deferred Turnstile loader on every page held DOMContentLoaded, and with it all of
-// app.js's set-up, on 179 pages that never render a widget.
+// 7d. Turnstile loads only where a widget renders (PERF-02), and there only on the
+// first use of the form (SEO-04): no page carries Cloudflare's api.js tag; the widget
+// pages load /src/js/turnstile-on-demand.js, deferred, which adds it on demand.
+// app.js is deferred. A deferred Turnstile loader on every page held DOMContentLoaded,
+// and with it all of app.js's set-up, on 179 pages that never render a widget; a
+// widget rendered at page entry cost every reader about 1.8 MB.
 const TURNSTILE_PAGES = new Set(['contact.html', 'about/careers/apply.html', 'intake/index.html', 'snowball-2026.html', 'boogi-bliss-advent-2026.html']);
 let turnstileIssues = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(BUILD, file).split(path.sep).join('/');
   const loaders = html.match(/<script\b[^>]*challenges\.cloudflare\.com\/turnstile[^>]*>/g) || [];
-  if (loaders.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
-  if (rel !== 'intake/index.html') {
-    for (const tag of loaders) if (!/\sasync\b/.test(tag)) { error(`Turnstile loader is not async in ${rel}`); turnstileIssues++; }
-  }
+  if (loaders.length) { error(`Turnstile api.js loaded at page entry in ${rel} (load it on demand: /src/js/turnstile-on-demand.js)`); turnstileIssues++; }
+  const onDemand = html.match(/<script\b[^>]*src="\/src\/js\/turnstile-on-demand\.js[^"]*"[^>]*>/g) || [];
+  if (onDemand.length && !TURNSTILE_PAGES.has(rel)) { error(`Turnstile loaded on a page with no widget: ${rel}`); turnstileIssues++; }
+  if (TURNSTILE_PAGES.has(rel) && onDemand.length !== 1) { error(`Widget page ${rel} must load /src/js/turnstile-on-demand.js once (found ${onDemand.length})`); turnstileIssues++; }
+  for (const tag of onDemand) if (!/\sdefer\b/.test(tag)) { error(`turnstile-on-demand.js is not deferred in ${rel}`); turnstileIssues++; }
   if (/<link\b[^>]*rel="preconnect"[^>]*href="https:\/\/challenges\.cloudflare\.com"[^>]*crossorigin/.test(html)) {
     error(`crossorigin preconnect to challenges.cloudflare.com in ${rel} (the script request is no-cors)`); turnstileIssues++;
   }
@@ -339,7 +360,7 @@ for (const file of htmlFiles) {
     if (!/\sdefer\b/.test(tag)) { error(`app.js is not deferred in ${rel}`); turnstileIssues++; }
   }
 }
-if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js deferred everywhere');
+if (turnstileIssues === 0) pass('Turnstile only on widget pages, on demand (deferred loader); app.js deferred everywhere');
 
 // 7e. Call-and-text pairing (CONV-04; CONTENT_RULES rule 3). Every tel: link has
 // an sms: peer in its parent or grandparent, both go to +15024135335 (third-party
@@ -388,6 +409,40 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (pairingProblems === 0) pass(`Call/text pairing: every tel: link has an sms: peer to +15024135335 (${used.size} listed exemptions in use); ${navPages} menus carry the pair`);
 }
 
+// Copy lint (site review 2026-12-08, VIS-14): no ".." after a sentence, no
+// spaced hyphen standing in for a dash, no shouted NOT in visible copy.
+// Blog, health and compliance pages are out of scope (scripts/lib/copy-lint.js).
+{
+  const { copyLintProblems, staleHeld } = require('./lib/copy-lint');
+  let copyProblems = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    for (const p of copyLintProblems(fs.readFileSync(file, 'utf8'), rel)) { error(`Copy lint: ${p}`); copyProblems++; }
+  }
+  for (const h of staleHeld((rel) => { try { return fs.readFileSync(path.join(BUILD, rel), 'utf8'); } catch (_) { return null; } })) {
+    error(`Copy lint: HELD entry no longer matches its page, remove it: ${h}`); copyProblems++;
+  }
+  if (!copyProblems) pass('Copy lint: no double periods, spaced hyphens or shouted words in visible copy');
+}
+
+// 7e1c. Landmarks (A11Y-08): the H1 and the hero sit inside <main id="main">, so
+// "Skip to main content" lands on the page title and the hero's quote, call and
+// text buttons; a floating contact control in the HTML sits in
+// <aside aria-label="Quick contact">. Rules: scripts/lib/landmarks.js (dependency-free).
+{
+  const { landmarkProblems, quickContactProblems } = require('./lib/landmarks');
+  let landmarkIssues = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    const html = fs.readFileSync(file, 'utf8');
+    for (const p of [...landmarkProblems(html), ...quickContactProblems(html)]) {
+      error(`Landmarks: ${rel}: ${p}`);
+      landmarkIssues++;
+    }
+  }
+  if (landmarkIssues === 0) pass('Landmarks: every page H1 and hero sits inside <main id="main">; floating contact controls sit in the Quick contact aside');
+}
+
 // 7e2. Google rating badge (TRUST-14): every badge names Google and links to the
 // listing, never the write-a-review form; the old "(N reviews)" badge text and
 // any unfilled badge marker are gone. The rating is read the way the build reads
@@ -395,7 +450,7 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
 // survive anywhere; otherwise every visible count and rating equals the data.
 // Dependency-free (CI runs this on Node 18): review-badge.js has no requires.
 {
-  const { googleRating } = require('./lib/review-badge');
+  const { googleRating, ratingTextProblems } = require('./lib/review-badge');
   let rating = null;
   try {
     rating = googleRating(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'locations.json'), 'utf8')).agency);
@@ -407,6 +462,9 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
     const rel = path.relative(BUILD, file).split(path.sep).join('/');
     if (/\(\d+\+? reviews?\)/.test(html)) { error(`Review badge: ${rel} still shows "(N reviews)" without naming Google`); badgeProblems++; }
     if (html.includes('render:review-badge')) { error(`Review badge: ${rel} has an unfilled review-badge marker`); badgeProblems++; }
+    if (html.includes('render:stat-band')) { error(`Stat band: ${rel} has an unfilled stat-band marker`); badgeProblems++; }
+    // Visible text too: a figure and its label in separate elements (DES-02, BEN-03).
+    for (const p of ratingTextProblems(html, rel, rating)) { error(`Review badge: ${p}`); badgeProblems++; }
     const counts = [...html.matchAll(/\b(\d[\d,]*)(\+?)\s+(?:Google\s+)?reviews?\b/gi)];
     const ratings = [...html.matchAll(/\b(\d\.\d)\s+on Google\b/g)];
     if (rating === null) {
@@ -434,6 +492,19 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   }
 }
 
+// 7e3. Proof markers (BEN-04, DES-13): scripts/lib/proof.js fills every
+// <!--render:proof:...--> pair at build time; one left in a page means a page
+// shipped without its proof strip or review cards.
+{
+  let left = 0;
+  for (const file of htmlFiles) {
+    if (fs.readFileSync(file, 'utf8').includes('render:proof:')) {
+      error(`Proof markers: ${path.relative(BUILD, file).split(path.sep).join('/')} has an unfilled render:proof marker`); left++;
+    }
+  }
+  if (left === 0) pass('Proof markers: none left unfilled');
+}
+
 // 7f. CTA article (CONV-04): "Get a Auto Insurance Quote" and the like.
 {
   let articleProblems = 0;
@@ -452,6 +523,43 @@ if (turnstileIssues === 0) pass('Turnstile only on widget pages (async); app.js 
   if (!intake.includes('function ensureIntakeMaps(') || /\(async function loadIntakeGoogleMaps\(/.test(intake) || /<script[^>]+src="https:\/\/maps\.googleapis\.com/.test(intake)) {
     error('Intake: Google Maps must load on demand from showStep() (ensureIntakeMaps), not at page load');
   } else pass('Intake: Google Maps loads only after step 1');
+}
+
+// 7h. /intake/ paints step 1 without waiting on a script (UX-11/SEO-03): no external
+// script in <head> that is neither async nor defer. And every <label> on the page,
+// the ones its script renders included, names a control (A11Y-03): it has for= or
+// wraps its input.
+{
+  const p = path.join(BUILD, 'intake', 'index.html');
+  const intake = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  const head = (intake.match(/<head>[\s\S]*?<\/head>/) || [''])[0];
+  const blocking = (head.match(/<script\b[^>]*\ssrc=[^>]*>/g) || []).filter((t) => !/\s(async|defer)\b/.test(t));
+  if (blocking.length) error(`Intake: render-blocking script in <head>: ${blocking.join(' ')}`);
+  else pass('Intake: no render-blocking script in <head>');
+  const bare = [];
+  for (const m of intake.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)) {
+    if (/\sfor=/.test(m[1]) || /<(input|select|textarea)\b/.test(m[2])) continue;
+    bare.push(m[0].slice(0, 80));
+  }
+  if (bare.length) error(`Intake: ${bare.length} <label> without for= or a wrapped control: ${bare.slice(0, 3).join(' | ')}`);
+  else pass('Intake: every <label> names its control');
+}
+
+// 7i. The GTM noscript is injected after the first "<body": a comment that names
+// <body> takes it instead, and its "-->" spills the comment's tail onto the page.
+{
+  let spilled = 0;
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const at = html.indexOf('<!-- Google Tag Manager (noscript) -->');
+    if (at < 0) continue;
+    const bodyAt = html.search(/<body\b[^>]*>/);
+    const before = html.slice(0, at);
+    if (bodyAt < 0 || bodyAt > at || before.lastIndexOf('<!--') > before.lastIndexOf('-->')) {
+      error(`GTM noscript injected outside <body> or inside a comment in ${path.relative(BUILD, file)}`); spilled++;
+    }
+  }
+  if (spilled === 0) pass('GTM noscript sits in <body> on every page');
 }
 
 // 7h. Nav logo is the right-sized asset with dimensions (PERF-08): the 1979x390
@@ -817,6 +925,84 @@ if (fs.existsSync(redirectsPath)) {
   }
   if (report.length > 40) error(`Internal .html URLs: ... and ${report.length - 40} more files`);
   if (total === 0) pass(`No internal URL names a page by its .html file${exempted ? ` (${exempted} in compliance-page <main> wait on owner D2, OA-19)` : ''}`);
+}
+
+// 15. Head assets (SEO-11, DES-09, SEO-05; scripts/lib/head-assets.js): every
+// page loads the self-hosted Montserrat (no Google Fonts Montserrat), links the
+// mark icon set, and shares its section's 1200x630 card unless it names its own
+// image; every file those links name exists. Dependency-free.
+{
+  const { headAssetProblems, FONT_FILES, ICONS, SHARE_DIR, SHARE_CARDS } = require('./lib/head-assets');
+  const problems = [];
+  let pages = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    if (rel.startsWith('src/')) continue;
+    pages++;
+    problems.push(...headAssetProblems(fs.readFileSync(file, 'utf8'), rel));
+  }
+  const files = [...Object.values(FONT_FILES), ...Object.values(ICONS), ...Object.values(SHARE_CARDS).map((c) => `${SHARE_DIR}/${c.file}`), '/favicon.ico'];
+  for (const f of files) if (!fs.existsSync(path.join(BUILD, f))) problems.push(`${f} is linked but not in the build`);
+  for (const p of problems.slice(0, 40)) error(`Head assets: ${p}`);
+  if (problems.length > 40) error(`Head assets: ... and ${problems.length - 40} more`);
+  if (problems.length === 0) pass(`Head assets: ${pages} pages load the self-hosted font, link the mark icons, and share a section card or their own image`);
+}
+
+// 16. lastmod records (SEO-13; scripts/lib/page-lastmod.js): data/lastmod.json
+// is well formed, and the pages it no longer dates (new or changed since it was
+// refreshed) are listed, never given another date. Only a warning, here and in
+// tests/lastmod.test.js: a stale record never blocks a deploy or turns CI red
+// (SAGE, Hive and admin edits change page words on main directly).
+{
+  const { loadManifest, manifestProblems } = require('./lib/page-lastmod');
+  const manifest = loadManifest();
+  const problems = manifestProblems(manifest, new Date().toISOString().slice(0, 10));
+  for (const p of problems) error(`data/lastmod.json: ${p}`);
+  const { sitemapEntries } = require('./builders/sitemap');
+  const entries = sitemapEntries(BUILD, { manifest });
+  const undated = entries.filter((e) => !e.lastmod).map((e) => e.route);
+  if (undated.length) warn(`lastmod: ${undated.length} sitemap page(s) have no current record in data/lastmod.json (their lastmod is omitted until the change records its date: scripts/lastmod-manifest.js --date <day it ships>): ${undated.slice(0, 8).join(', ')}${undated.length > 8 ? ', ...' : ''}`);
+  if (problems.length === 0) pass(`lastmod: ${entries.filter((e) => e.lastmodSource === 'manifest').length} pages dated from data/lastmod.json, ${entries.filter((e) => e.lastmodSource === 'page').length} from the page itself`);
+}
+
+// 17. Page context (lead-measurement 3.3.3, 4.3): on every built page that loads
+// GTM, the context script comes BEFORE gtm.js (the Google tag fires on gtm.init and
+// reads the page_* push); a literal context parses and uses only the Appendix A
+// enums; and a production build contains no TWA_ENV (that is what puts test_mode on
+// a form post). Separate from section 10's privacy checks.
+{
+  const { PAGE_TYPES, LINES, MARKETS } = require('./lib/page-context');
+  let env = 'production';
+  try { env = JSON.parse(fs.readFileSync(path.join(BUILD, 'version.json'), 'utf8')).env || 'production'; } catch (e) { /* older build: production */ }
+  const problems = [];
+  let withGtm = 0, literal = 0;
+  for (const file of htmlFiles) {
+    const rel = path.relative(BUILD, file).split(path.sep).join('/');
+    if (rel.startsWith('src/')) continue;
+    const h = fs.readFileSync(file, 'utf8');
+    const gtmAt = h.indexOf('googletagmanager.com/gtm.js');
+    const ctxAt = h.indexOf('TWA_PAGE_CTX');
+    if (gtmAt !== -1) {
+      withGtm++;
+      if (ctxAt === -1) problems.push(`${rel}: loads GTM with no page context`);
+      else if (ctxAt > gtmAt) problems.push(`${rel}: the page context comes after the GTM snippet`);
+    }
+    const lit = h.match(/window\.TWA_PAGE_CTX=(\{"[^;]*?\});/);
+    if (lit) {
+      literal++;
+      let c = null;
+      try { c = JSON.parse(lit[1]); } catch (e) { problems.push(`${rel}: the page context is not valid JSON`); }
+      if (c && (!PAGE_TYPES.includes(c.page_type) || !LINES.includes(c.page_line) || !MARKETS.includes(c.page_market))) {
+        problems.push(`${rel}: the page context is outside the enums (${lit[1].slice(0, 120)})`);
+      }
+    }
+    if (env === 'production' && h.includes('window.TWA_ENV=')) problems.push(`${rel}: a production build carries TWA_ENV`);
+    if (env === 'production' && /gtm_(auth|preview|cookies_win)=/.test(h)) problems.push(`${rel}: a production build carries a GTM environment`);
+    if (/^(portal|partner)\/index\.html$|^login\.html$/.test(rel) && ctxAt !== -1) problems.push(`${rel}: a token or sign-in page carries the page context`);
+  }
+  for (const p of problems.slice(0, 40)) error(`Page context: ${p}`);
+  if (problems.length > 40) error(`Page context: ... and ${problems.length - 40} more`);
+  if (problems.length === 0) pass(`Page context: ${withGtm} GTM pages carry it before gtm.js (${literal} literal, all in the enums); ${env} build`);
 }
 
 // Summary

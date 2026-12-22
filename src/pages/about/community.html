@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -114,9 +114,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -125,19 +127,19 @@
       <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
-  <section class="hero" style="min-height:30vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><h1 class="hero__title">Giving back</h1></div><div class="hero__accent"></div></section>
   <main id="main">
-    <section class="section"><div class="container container--narrow">
-      <p class="text-lg">We do not operate a traditional storefront. Instead, we invest that overhead back into the communities we serve. For us, being part of a community means more than doing business there &mdash; it means showing up.</p>
+  <section class="hero" style="min-height:30vh;"><div class="hero__bg"></div><div class="hero__texture"></div><div class="hero__content"><h1 class="hero__title">Giving back</h1></div><div class="hero__accent"></div></section>
+    <section class="section"><div class="container container--reading">
+      <p class="text-lg">We do not operate a traditional storefront. Instead, we invest that overhead back into the communities we serve. For us, being part of a community means more than doing business there: it means showing up.</p>
 
       <h2>How we invest</h2>
-      <p>We sponsor local sports teams, support non-profit organizations, and participate in community events throughout Kentucky, Indiana, Ohio, and Tennessee. These are not marketing exercises &mdash; they reflect what we believe: that the communities where our clients live, work, and raise their families deserve our investment.</p>
+      <p>We sponsor local sports teams, support non-profit organizations, and participate in community events throughout Kentucky, Indiana, Ohio, and Tennessee. These are not marketing exercises. They reflect what we believe: that the communities where our clients live, work, and raise their families deserve our investment.</p>
 
       <h2>Partner with us</h2>
       <p>If you represent a local team, non-profit, school, or community organization and would like to discuss sponsorship or partnership opportunities, we would love to hear from you.</p>
       <p><a href="/contact" style="font-weight:600;">Contact us about partnerships</a></p>
     </div></section>
-    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Have a question?</h2><p class="cta-banner__text">We are here to help.</p><div class="cta-banner__actions"><a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a><a href="/contact" class="btn btn--outline-white btn--lg">Contact Us</a></div></div></section>
+    <section class="cta-banner"><div class="container"><h2 class="cta-banner__title">Have a question?</h2><p class="cta-banner__text">We are here to help.</p><div class="cta-banner__actions"><a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a></div><!--render:contact-pair--></div></section>
   </main>
   <footer class="footer">
     <div class="footer__grid">
@@ -194,7 +196,7 @@
         <h2 class="footer__heading">Service Areas</h2>
         <div class="footer__link-list">
           <a href="/insurance/owensboro-ky">Owensboro &amp; Daviess County</a>
-          <a href="/insurance/mt-washington-ky">Mt Washington &amp; Bullitt County</a>
+          <a href="/insurance/mt-washington-ky">Mt. Washington &amp; Bullitt County</a>
           <a href="/about/locations">All service areas</a>
         </div>
       </div>
@@ -203,9 +205,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -219,7 +222,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -92,7 +92,7 @@
         "name": "Should I require tenants to have renters insurance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Renters insurance protects your tenants' personal belongings and provides them liability coverage, which reduces the chance they'll try to file claims against your landlord policy. Most renters insurance costs tenants $15 to $30 per month, and you can require it as a condition of the lease."
+          "text": "Yes. Renters insurance protects your tenants' personal belongings and provides them liability coverage, which reduces the chance they'll try to file claims against your landlord policy. You can require it as a condition of the lease."
         }
       }
     ]
@@ -163,9 +163,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -175,7 +177,8 @@
     </div>
   </nav>
 
-  <section class="hero" style="min-height:35vh;">
+  <main id="main">
+  <section class="hero hero--article" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
@@ -185,27 +188,25 @@
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <article class="product-content blog-content">
-      <div class="blog-meta">
-        <span class="blog-author">Written by <a href="/about/team">Sheilia Royal</a>, Agency Principal, The Way Agency</span>
-        <span>|</span>
-        <span>Published February 15, 2026</span>
-        <span>|</span>
-        <span>5 min read</span>
+      <div class="blog-meta blog-meta--post">
+        <span class="blog-meta__text">
+        <span>Written by <a href="/about/team#sheilia-royal" class="blog-meta__author">Sheilia Royal</a>, Agency Principal, The Way Agency</span>
+        <span class="blog-meta__dates"><span class="blog-meta__date-list"><span>Published <time datetime="2026-02-15">February 15, 2026</time></span><span>5 min read</span></span></span>
+        </span>
       </div>
 
       <p class="text-lg">If you own a rental property, your standard homeowners policy will not cover it. Homeowners insurance and landlord insurance are built for different risks, and using the wrong one can leave you uninsured when you need coverage most. Here is what separates the two and how to make sure your rental property is properly protected.</p>
 
-      <h2>HO-3 vs. DP-3: The Core Difference</h2>
+      <h2>HO-3 vs. DP-3: The core difference</h2>
       <p>A standard homeowners policy (HO-3) is designed for owner-occupied residences. It covers your home's structure, your personal belongings inside, liability if someone is injured on your property, and additional living expenses if you're displaced. The key requirement is that you live in the home as your primary residence.</p>
       <p>A landlord policy, typically written as a dwelling fire policy (DP-3), is designed for properties you own but rent to others. It covers the building structure and your liability as a landlord, but it does not cover the tenant's personal belongings or your own belongings inside the property. The DP-3 is specifically underwritten for the risks that come with tenant-occupied properties.</p>
 
-      <h2>Why Landlords Cannot Use a Homeowners Policy</h2>
+      <h2>Why landlords cannot use a homeowners policy</h2>
       <p>Insurance carriers price homeowners policies based on the assumption that you live in the home, maintain it daily, and have a personal stake in its condition. Rental properties carry different risks: tenants may not report maintenance issues promptly, the property may sit vacant between leases, and the wear patterns differ from owner-occupied homes.</p>
       <p>If you file a claim on a homeowners policy for a property you're renting out, the carrier can deny the claim entirely. They may also cancel the policy retroactively. This is not a gray area  -  it is a fundamental mismatch between the policy type and the property's use.</p>
 
-      <h2>What Landlord Insurance Covers</h2>
+      <h2>What landlord insurance covers</h2>
       <p>A properly structured landlord policy includes several coverages that homeowners policies do not offer for rental situations:</p>
       <ul>
         <li><strong>Dwelling coverage:</strong> repairs or rebuilds the structure after covered perils like fire, wind, hail, or vandalism</li>
@@ -215,15 +216,15 @@
       </ul>
       <p>Loss of rental income coverage is one of the most important features. If a fire damages your rental and repairs take four months, this coverage replaces the rent you would have collected during that period.</p>
 
-      <h2>What About the Tenant's Belongings?</h2>
-      <p>Your landlord policy does not cover your tenant's furniture, electronics, clothing, or other personal property. That is what renters insurance is for. As a landlord, you should require tenants to carry renters insurance as a condition of the lease. Most renters policies cost between $15 and $30 per month and provide the tenant with personal property coverage, liability protection, and additional living expenses if they're displaced.</p>
+      <h2>What about the tenant's belongings?</h2>
+      <p>Your landlord policy does not cover your tenant's furniture, electronics, clothing, or other personal property. That is what renters insurance is for. As a landlord, you should require tenants to carry renters insurance as a condition of the lease. A renters policy provides the tenant with personal property coverage, liability protection, and additional living expenses if they're displaced.</p>
       <p>Requiring renters insurance protects both parties. The tenant has coverage for their belongings, and you reduce the likelihood of disputes or claims against your policy for tenant losses.</p>
 
-      <h2>How Much Does Landlord Insurance Cost?</h2>
-      <p>Landlord insurance typically costs 15% to 25% more than a comparable homeowners policy because rental properties carry higher risk. The exact premium depends on the property's location, age, construction type, number of units, and claims history. In Kentucky, a single-family rental property might cost $1,200 to $2,500 per year to insure, depending on these factors.</p>
+      <h2>How much does landlord insurance cost?</h2>
+      <p>Landlord insurance usually costs more than a comparable homeowners policy because rental properties carry higher risk. The exact premium depends on the property's location, age, construction type, number of units, and claims history.</p>
       <p>As an independent agency, we can compare landlord policies across multiple carriers to find the best combination of coverage and price for your specific property.</p>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2>Frequently asked questions</h2>
       <div style="margin-top:var(--space-lg);">
         <div class="faq-item">
           <button class="faq-item__question">
@@ -244,11 +245,12 @@
             Should I require tenants to have renters insurance?
             <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <div class="faq-item__answer"><div class="faq-item__answer-inner">Yes. Renters insurance protects your tenants' personal belongings and provides them liability coverage, which reduces the chance they'll try to file claims against your landlord policy. Most renters insurance costs tenants $15 to $30 per month, and you can require it as a condition of the lease.</div></div>
+          <div class="faq-item__answer"><div class="faq-item__answer-inner">Yes. Renters insurance protects your tenants' personal belongings and provides them liability coverage, which reduces the chance they'll try to file claims against your landlord policy. You can require it as a condition of the lease.</div></div>
         </div>
       </div>
 
-      <h2 style="margin-top:var(--space-2xl);">Related Articles</h2>
+      <section class="post-related">
+      <h2 class="post-related__heading">Keep reading</h2>
       <div class="related-posts">
         <a href="/personal/home" class="card" style="text-decoration:none;">
           <h3 class="card__title" style="font-size:var(--text-xl);">Homeowners Insurance</h3>
@@ -261,16 +263,7 @@
           <span class="card__link">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </a>
       </div>
-
-      <div style="background:var(--light-bg);border:1px solid var(--border);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
-        <p style="font-weight:600;color:var(--navy);margin-bottom:var(--space-sm);">Ready to get covered?</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);font-weight:300;margin-bottom:var(--space-lg);">Whether you live in it or rent it out, we'll find the right policy.</p>
-        <a href="/intake/?product=homeowners" class="btn btn--primary">Get a Quote</a>
-      </div>
-
-      <div class="product-meta">
-        <span>Related coverage: <a href="/personal/home">Homeowners Insurance</a></span>
-      </div>
+      </section>
     </article>
 
     <section class="cta-banner">
@@ -278,9 +271,9 @@
         <h2 class="cta-banner__title">Own a rental property?</h2>
         <p class="cta-banner__text">Make sure it's covered with the right policy. Landlord insurance quotes from multiple carriers, no obligation.</p>
         <div class="cta-banner__actions">
-          <a href="/intake/" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Ask a Question</a>
+          <a href="/intake/?product=homeowners" class="btn btn--primary btn--lg">Get a Quote</a>
         </div>
+        <!--render:contact-pair-->
       </div>
     </section>
   </main>
@@ -340,7 +333,7 @@
         <h2 class="footer__heading">Service Areas</h2>
         <div class="footer__link-list">
           <a href="/insurance/owensboro-ky">Owensboro &amp; Daviess County</a>
-          <a href="/insurance/mt-washington-ky">Mt Washington &amp; Bullitt County</a>
+          <a href="/insurance/mt-washington-ky">Mt. Washington &amp; Bullitt County</a>
           <a href="/about/locations">All service areas</a>
         </div>
       </div>
@@ -349,9 +342,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -365,7 +359,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

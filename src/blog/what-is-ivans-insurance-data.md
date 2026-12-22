@@ -56,8 +56,6 @@ IVANS is not just one type of transaction. Several categories of data move throu
 
 **eDocs and attachments.** Full policy documents, endorsement forms, and other paperwork that carriers generate can be delivered electronically through IVANS. Instead of waiting for a paper copy in the mail, your agency receives the digital version as soon as it is available.
 
-**Commission statements.** This is an agency-side benefit, but it matters to you indirectly. When commission data flows automatically, your agency spends less time on accounting and more time on service. That translates to faster responses when you call with a question.
-
 **Messages and alerts.** Carriers can send automated messages through IVANS to notify agencies about policy changes, upcoming cancellations, payment issues, and other time-sensitive matters. This early warning system means your agent can reach out to you before a small issue becomes a big problem.
 
 ## How this changes your experience with us

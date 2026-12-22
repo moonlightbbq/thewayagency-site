@@ -354,7 +354,8 @@ function hasKeyDeep(v, key) {
   if (v && typeof v === 'object') return Object.keys(v).some((k) => k === key || hasKeyDeep(v[k], key));
   return false;
 }
-const bylineOf = (html) => (html.match(/<div class="blog-meta">[\s\S]*?<\/div>/) || [''])[0];
+// The byline block (class "blog-meta blog-meta--post" since DES-11; it holds no <div>).
+const bylineOf = (html) => (html.match(/<div class="blog-meta(?: [a-z-]+)*">[\s\S]*?<\/div>/) || [''])[0];
 /**
  * Whether the page carries a STRUCTURED review credit: the byline's "Reviewed
  * by" element or a JSON-LD reviewedBy. Wording in the text (a title, the body)
@@ -1016,7 +1017,10 @@ describe('fix round 5: a credit split across a line break is read the way the pa
 });
 
 describe('fix round 5: calendar titles and descriptions on the cards get the wording check (a warning since the scope decision)', () => {
-  test('a card whose calendar text reads as a credit is kept as written and flagged in the build log', () => {
+  // Site review 2026-12 follow-up: a markdown post's card prints the post's own
+  // front matter (checked when the post renders), so its calendar text never
+  // prints; a hand-made page's card still prints its calendar text, flagged.
+  test('a card whose calendar text reads as a credit: a markdown post prints its front matter instead; a hand-made page keeps it, flagged in the build log', () => {
     const { LEGACY_BLOG_PAGES } = require('../scripts/lib/legacy-blog-pages');
     const legacy = Object.keys(LEGACY_BLOG_PAGES).find((f) => f !== 'index.html');
     const legacySlug = legacy.slice(0, -'.html'.length);
@@ -1033,18 +1037,22 @@ describe('fix round 5: calendar titles and descriptions on the cards get the wor
       const gen = site.run('generate-blog.js');
       assert.equal(gen.status, 0, gen.stderr);
       const index = fs.readFileSync(path.join(site.tmp, 'build', 'blog', 'index.html'), 'utf8');
-      assert.match(index, new RegExp(`>Reviewed by ${REVIEWER.name}: SYNTHETIC card<`), 'the calendar title, as written');
+      assert.ok(!index.includes(`Reviewed by ${REVIEWER.name}`), 'the markdown post\'s calendar title never prints');
+      assert.ok(!index.includes(`checked by ${REVIEWER.name}`), 'nor its calendar description');
+      assert.ok(index.includes(`>SYNTHETIC ${named('test-card')}<`), 'the card prints the post\'s front-matter title');
+      assert.ok(index.includes(`SYNTHETIC description for ${named('test-card')}`), 'and its front-matter description');
       assert.ok(index.includes(`href="/blog/${legacySlug}"`), 'the frozen page keeps its card');
-      assert.match(index, />SYNTHETIC plain card</);
-      assert.match(gen.stdout, new RegExp(`! test-card: review-credit wording in the calendar title: "Reviewed by ${REVIEWER.name}: SYNTHETIC card"`));
-      assert.match(gen.stdout, new RegExp(`! test-card: review-credit wording in the calendar description: "Every answer here was checked by ${REVIEWER.name}\\."`));
+      assert.ok(index.includes(`Approved by ${REVIEWER.name}, Licensed Test Agent`), 'the frozen page\'s card prints its calendar title, as written');
+      assert.ok(index.includes(`>SYNTHETIC ${named('test-card-ok')}<`));
+      assert.doesNotMatch(gen.stdout, /! test-card: review-credit wording in the calendar/);
       assert.match(gen.stdout, new RegExp(`! ${legacySlug}: review-credit wording in the calendar title`));
       assert.doesNotMatch(gen.stdout, /! test-card-ok: review-credit wording/);
       // Related Articles are ranked by relevance (BLOG-03): the shared
       // related_cluster puts test-card in test-card-ok's Related section.
       const related = site.page('test-card-ok');
       assert.ok(!structuredCredit(related), 'a card title is text, not a credit');
-      assert.match(related, new RegExp(`Related Articles[\\s\\S]*>Reviewed by ${REVIEWER.name}: SYNTHETIC card<`));
+      assert.ok(related.includes('Related articles'));
+      assert.ok(related.slice(related.indexOf('Related articles')).includes(`>SYNTHETIC ${named('test-card')}<`), 'the Related card prints the front-matter title');
     } finally {
       site.done();
     }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -55,7 +55,7 @@
       "url": "https://www.thewayagency.com/about/team#audrey-lillpop"
     },
     "datePublished": "2025-12-10",
-    "dateModified": "2025-12-10",
+    "dateModified": "2026-12-11",
     "publisher": {
       "@type": "Organization",
       "@id": "https://www.thewayagency.com/#organization",
@@ -76,7 +76,7 @@
         "name": "Is Kentucky a no-fault car insurance state?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kentucky is a choice no-fault state. By default, your policy includes Personal Injury Protection (PIP) that covers your medical expenses regardless of who caused the accident. However, Kentucky drivers can reject no-fault coverage and retain the right to sue for all damages. If you keep the no-fault option, you can only step outside the no-fault system and sue the at-fault driver if your injuries meet a specific threshold."
+          "text": "Kentucky is a choice no-fault state. Every vehicle except a motorcycle must carry Personal Injury Protection (PIP), which pays your medical bills and lost wages no matter who caused the accident. The choice is about your right to sue. You can reject Kentucky's limits on that right (the tort limitation) by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits. If you don't reject it, you can sue for pain and suffering only once your medical expenses pass $1,000 or the injury meets one of the other thresholds the law lists, such as a broken bone or a permanent injury. (KRS 304.39-080, KRS 304.39-110, KRS 304.39-060)"
         }
       },
       {
@@ -92,7 +92,7 @@
         "name": "What does PIP cover in Kentucky?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kentucky's basic PIP coverage provides up to $10,000 per person for medical expenses, lost wages (up to $200 per week), and funeral expenses resulting from a car accident. PIP pays regardless of who caused the accident. You can purchase higher PIP limits for additional protection. PIP does not cover vehicle damage  -  that is handled by collision or the at-fault driver's liability coverage."
+          "text": "Kentucky's basic PIP coverage pays up to $10,000 per person per accident for economic loss, such as medical bills and lost wages, no matter who caused the accident. Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (KRS 304.39-020, KRS 304.39-130, 2026 Ky. Acts ch. 149). You can purchase higher PIP limits for additional protection. PIP does not cover vehicle damage  -  that is handled by collision or the at-fault driver's liability coverage."
         }
       }
     ]
@@ -163,9 +163,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -175,7 +177,8 @@
     </div>
   </nav>
 
-  <section class="hero" style="min-height:35vh;">
+  <main id="main">
+  <section class="hero hero--article" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
     <div class="hero__content">
@@ -185,22 +188,21 @@
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <article class="product-content blog-content">
-      <div class="blog-meta">
-        <span class="blog-author">Written by <a href="/about/team">Audrey Lillpop</a>, Licensed Agent, The Way Agency</span>
-        <span>|</span>
-        <span>Published December 10, 2025</span>
-        <span>|</span>
-        <span>6 min read</span>
+      <div class="blog-meta blog-meta--post">
+        <img class="blog-meta__avatar" src="/src/assets/images/team/audrey-lillpop.webp" alt="" width="48" height="48" loading="eager">
+        <span class="blog-meta__text">
+        <span>Written by <a href="/about/team#audrey-lillpop" class="blog-meta__author">Audrey Lillpop</a>, Licensed Agent, The Way Agency</span>
+        <span class="blog-meta__dates"><span class="blog-meta__date-list"><span>Published <time datetime="2025-12-10">December 10, 2025</time></span><span>Updated <time datetime="2026-12-11">December 11, 2026</time></span><span>6 min read</span></span></span>
+        </span>
       </div>
 
-      <p class="text-lg">Kentucky is a choice no-fault state, which means your own Personal Injury Protection (PIP) covers your first $10,000 in medical expenses regardless of who caused the accident. But knowing the steps to take at the scene, when to file a claim, and when you might need an attorney can save you time, money, and stress. Here is what to do.</p>
+      <p class="text-lg">Kentucky is a choice no-fault state, which means your own Personal Injury Protection (PIP) pays up to $10,000 per person for your medical bills, lost wages and other economic loss, no matter who caused the accident. But knowing the steps to take at the scene, when to file a claim, and when you might need an attorney can save you time, money, and stress. Here is what to do.</p>
 
-      <h2>Step 1: Check for Injuries and Call 911</h2>
+      <h2>Step 1: Check for injuries and call 911</h2>
       <p>Your first priority is safety. Check yourself and your passengers for injuries. If anyone is hurt, call 911 immediately. Even if the accident seems minor, calling the police creates an official accident report  -  a document your insurance company will need during the claims process. In Kentucky, you are required to report any accident that results in injury, death, or property damage exceeding $500.</p>
 
-      <h2>Step 2: Move to Safety and Document the Scene</h2>
+      <h2>Step 2: Move to safety and document the scene</h2>
       <p>If the vehicles are drivable and it is safe to do so, move them out of traffic. Turn on your hazard lights. Then document everything:</p>
       <ul>
         <li>Take photos of all vehicles involved from multiple angles</li>
@@ -211,20 +213,20 @@
         <li>Note the responding officer's name and badge number, and ask how to obtain a copy of the police report</li>
       </ul>
 
-      <h2>Step 3: Seek Medical Attention</h2>
+      <h2>Step 3: Seek medical attention</h2>
       <p>Even if you feel fine at the scene, see a doctor within 24 to 48 hours. Some injuries  -  whiplash, concussions, internal bleeding  -  may not produce symptoms immediately. A medical record created shortly after the accident strengthens any future insurance or legal claim. Your PIP coverage will pay for this visit regardless of fault.</p>
 
-      <h2>Step 4: Notify Your Insurance Agent</h2>
+      <h2>Step 4: Notify your insurance agent</h2>
       <p>Contact your insurance agent as soon as possible. Most policies require prompt notification of an accident, and delays can complicate your claim. Provide the facts of what happened without speculating about fault. Your agent will guide you through the next steps and help you understand which coverages apply.</p>
 
-      <h2>Understanding Kentucky's No-Fault System and PIP</h2>
-      <p>Kentucky is one of a handful of choice no-fault states. By default, your auto policy includes PIP coverage that pays up to $10,000 per person for medical expenses, lost wages (up to $200 per week), and funeral expenses  -  regardless of who caused the accident. PIP is your first line of coverage after any auto accident in Kentucky.</p>
-      <p>Because Kentucky is a choice no-fault state, you can reject the no-fault option when you purchase your policy. If you keep no-fault coverage, you can only step outside the system and sue the at-fault driver if your medical expenses exceed $1,000 or you suffer a permanent injury, fracture, or disfigurement. If you rejected no-fault, you retain full rights to sue.</p>
+      <h2>Understanding Kentucky's no-fault system and PIP</h2>
+      <p>Kentucky is one of a handful of choice no-fault states. Every vehicle except a motorcycle must carry PIP (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032">KRS 304.39-080(5)</a>, <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758">KRS 304.39-110(3)</a>), which pays up to $10,000 per person per accident for economic loss, such as medical bills and lost wages, no matter who caused the accident (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854">KRS 304.39-020</a>, <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30027">KRS 304.39-040</a>). Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855">KRS 304.39-130</a>; <a href="https://apps.legislature.ky.gov/law/acts/26RS/documents/0149.pdf">2026 Ky. Acts ch. 149</a>, sections 2 and 7). PIP is your first line of coverage after any auto accident in Kentucky.</p>
+      <p>The choice is about your right to sue. You can reject Kentucky's limits on that right (the tort limitation) by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030">KRS 304.39-060</a>). If you don't reject it, you can still sue for pain and suffering once your medical expenses pass $1,000, or if the injury includes a broken bone, loss of a body part, permanent injury, permanent loss of a bodily function, permanent disfigurement or death (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030">KRS 304.39-060(2)(b)</a>).</p>
 
-      <h2>Statute of Limitations</h2>
+      <h2>Statute of limitations</h2>
       <p>In Kentucky, you have two years from the date of the accident to file a personal injury lawsuit. The statute of limitations for property damage is also two years. While your insurance claim should be filed immediately, these deadlines apply to any legal action you might pursue against the at-fault driver. Missing this deadline means losing your right to sue entirely.</p>
 
-      <h2>When You Need an Attorney</h2>
+      <h2>When you need an attorney</h2>
       <p>Most fender benders and minor accidents can be handled through the insurance claims process without legal representation. However, consider consulting an attorney if:</p>
       <ul>
         <li>You suffered serious or permanent injuries</li>
@@ -234,14 +236,14 @@
         <li>You are unsure whether to accept a settlement offer</li>
       </ul>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2>Frequently asked questions</h2>
       <div style="margin-top:var(--space-lg);">
         <div class="faq-item">
           <button class="faq-item__question">
             Is Kentucky a no-fault car insurance state?
             <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <div class="faq-item__answer"><div class="faq-item__answer-inner">Kentucky is a choice no-fault state. By default, your policy includes Personal Injury Protection (PIP) that covers your medical expenses regardless of who caused the accident. However, Kentucky drivers can reject no-fault coverage and retain the right to sue for all damages. If you keep the no-fault option, you can only step outside the no-fault system and sue the at-fault driver if your injuries meet a specific threshold.</div></div>
+          <div class="faq-item__answer"><div class="faq-item__answer-inner">Kentucky is a choice no-fault state. Every vehicle except a motorcycle must carry Personal Injury Protection (PIP), which pays your medical bills and lost wages no matter who caused the accident. The choice is about your right to sue. You can reject Kentucky's limits on that right (the tort limitation) by filing the Department of Insurance form before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits. If you don't reject it, you can sue for pain and suffering only once your medical expenses pass $1,000 or the injury meets one of the other thresholds the law lists, such as a broken bone or a permanent injury. (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032">KRS 304.39-080</a>, <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758">KRS 304.39-110</a>, <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030">KRS 304.39-060</a>)</div></div>
         </div>
         <div class="faq-item">
           <button class="faq-item__question">
@@ -255,11 +257,12 @@
             What does PIP cover in Kentucky?
             <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <div class="faq-item__answer"><div class="faq-item__answer-inner">Kentucky's basic PIP coverage provides up to $10,000 per person for medical expenses, lost wages (up to $200 per week), and funeral expenses resulting from a car accident. PIP pays regardless of who caused the accident. You can purchase higher PIP limits for additional protection. PIP does not cover vehicle damage  -  that is handled by collision or the at-fault driver's liability coverage.</div></div>
+          <div class="faq-item__answer"><div class="faq-item__answer-inner">Kentucky's basic PIP coverage pays up to $10,000 per person per accident for economic loss, such as medical bills and lost wages, no matter who caused the accident. Lost wages are capped at $500 a week on a policy issued or renewed on or after July 15, 2026, and at $200 a week on a policy last issued or renewed before then (<a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854">KRS 304.39-020</a>, <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855">KRS 304.39-130</a>; <a href="https://apps.legislature.ky.gov/law/acts/26RS/documents/0149.pdf">2026 Ky. Acts ch. 149</a>). You can purchase higher PIP limits for additional protection. PIP does not cover vehicle damage  -  that is handled by collision or the at-fault driver's liability coverage.</div></div>
         </div>
       </div>
 
-      <h2 style="margin-top:var(--space-2xl);">Related Articles</h2>
+      <section class="post-related">
+      <h2 class="post-related__heading">Related coverage</h2>
       <div class="related-posts">
         <a href="/personal/auto" class="card" style="text-decoration:none;">
           <h3 class="card__title" style="font-size:var(--text-xl);">Auto Insurance</h3>
@@ -272,16 +275,7 @@
           <span class="card__link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </a>
       </div>
-
-      <div style="background:var(--light-bg);border:1px solid var(--border);border-radius:var(--border-radius-lg);padding:var(--space-2xl);margin:var(--space-2xl) 0;text-align:center;">
-        <p style="font-weight:600;color:var(--navy);margin-bottom:var(--space-sm);">Ready to get covered?</p>
-        <p style="color:var(--slate);font-size:var(--text-sm);font-weight:300;margin-bottom:var(--space-lg);">Make sure you have the right auto coverage before an accident happens.</p>
-        <a href="/intake/?product=auto" class="btn btn--primary">Get a Quote</a>
-      </div>
-
-      <div class="product-meta">
-        <span>Related coverage: <a href="/personal/auto">Auto Insurance</a></span>
-      </div>
+      </section>
     </article>
 
     <section class="cta-banner">
@@ -290,8 +284,9 @@
         <p class="cta-banner__text">Make sure your Kentucky auto policy has the right limits and deductibles. No obligation — we're happy to take a look.</p>
         <div class="cta-banner__actions">
           <a href="/intake/?product=auto" class="btn btn--primary btn--lg">Get a Quote</a>
-          <a href="/contact" class="btn btn--outline-white btn--lg">Ask a Question</a>
+          <a href="/contact" class="btn btn--outline-white btn--lg">Review my coverage</a>
         </div>
+        <!--render:contact-pair-->
       </div>
     </section>
   </main>
@@ -351,7 +346,7 @@
         <h2 class="footer__heading">Service Areas</h2>
         <div class="footer__link-list">
           <a href="/insurance/owensboro-ky">Owensboro &amp; Daviess County</a>
-          <a href="/insurance/mt-washington-ky">Mt Washington &amp; Bullitt County</a>
+          <a href="/insurance/mt-washington-ky">Mt. Washington &amp; Bullitt County</a>
           <a href="/about/locations">All service areas</a>
         </div>
       </div>
@@ -360,9 +355,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/?product=auto">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -376,7 +372,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

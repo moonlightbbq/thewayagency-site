@@ -22,8 +22,8 @@ test('the form posts the snowball-2026 campaign to the giveaway endpoint', () =>
   assert.match(html, /<form id="giveawayForm"/);
   assert.match(html, /fetch\('https:\/\/sage\.thewayagency\.com\/api\/intake\/giveaway'/);
   assert.match(html, /campaign: 'snowball-2026', page: '\/snowball-2026'/);
-  assert.match(html, /onload=_sbTurnstileReady/);
-  assert.match(html, /window\._sbTurnstileReady = initTurnstile;/);
+  // Turnstile loads on the first use of the form (SEO-04).
+  assert.match(html, /TWA_TURNSTILE\.loadOnFirstUse\(form, initTurnstile\)/);
 });
 
 test('the page uses the site Turnstile key, and the placeholders are filled', () => {

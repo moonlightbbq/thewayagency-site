@@ -21,11 +21,10 @@ writes the HTML into `legal-archive/<version>/<page>.html` **if no snapshot
 exists for that version yet**. Snapshots are write-once per version: once a
 version has been archived, that folder is frozen.
 
-You can also run the snapshot on its own:
-
-```bash
-npm run snapshot:legal
-```
+On the operator's host the build runs only in the sandbox
+(`~/scripts/site-sandbox-run.sh`, from a worktree), which copies nothing back.
+Save each new snapshot with the host helper `~/scripts/site-legal-snapshot.sh`
+instead (see step 3 below).
 
 ## The version rule
 
@@ -38,8 +37,18 @@ wording or section change beyond pure styling), you must:
    `2026.06`). Use `YYYY.MM` for the first revision in a month, or
    `YYYY.MM.N` for subsequent revisions within the same month.
 2. **Set the `Updated` chip** to today's date.
-3. Run `npm run build`. The new version snapshot is written into
-   `legal-archive/<new-version>/`.
+3. Save the snapshot with the host helper, once per changed page:
+
+   ```
+   ~/scripts/site-legal-snapshot.sh <worktree> <new-version> <page>
+   ```
+
+   It builds in the sandbox and writes `legal-archive/<new-version>/<page>.html`
+   only if the build passed, the built page carries that Version chip, the
+   snapshot is not tracked or present yet (write-once), and no symlink sits on
+   the path. Never redirect sandbox output into the worktree yourself: a host
+   redirect follows a symlink committed to the repo. Read the new file before
+   committing it.
 4. **Commit the new `legal-archive/<version>/` folder** along with the page
    change in the same commit.
 

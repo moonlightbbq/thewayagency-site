@@ -8,19 +8,19 @@
     },
     "/personal/": {
       "title": "Personal Insurance in Kentucky | Home, Auto & More | The Way Agency",
-      "description": "Personal insurance from top-rated carriers: home, auto, renters, umbrella, flood, motorcycle, boat, classic car, earthquake, and pet insurance in KY, IN, OH & TN.",
+      "description": "Personal insurance compared across the insurance companies we represent: home, auto, renters, umbrella, flood, motorcycle, boat, classic car, earthquake, and pet insurance in KY, IN, OH & TN.",
       "schema_types": ["Service", "ItemList", "BreadcrumbList"],
       "last_reviewed": "2026-03"
     },
     "/commercial/": {
       "title": "Commercial Insurance | Business Coverage | The Way Agency",
-      "description": "Commercial insurance for your business: general liability, commercial property, commercial auto, workers comp, cyber, bonds, and more from top-rated carriers.",
+      "description": "Commercial insurance for your business: general liability, commercial property, commercial auto, workers comp, cyber, bonds, and more, compared across the insurance companies we represent.",
       "schema_types": ["Service", "ItemList", "BreadcrumbList"],
       "last_reviewed": "2026-03"
     },
     "/life/": {
       "title": "Life Insurance | Term, Whole, Annuities & More | The Way Agency",
-      "description": "Life insurance and lifetime financial protection: term life, whole life, annuities, disability, and final expense coverage from top-rated carriers.",
+      "description": "Life insurance and lifetime financial protection: term life, whole life, annuities, disability, and final expense coverage, compared across the insurance companies we represent.",
       "schema_types": ["Service", "ItemList", "BreadcrumbList"],
       "last_reviewed": "2026-05"
     },

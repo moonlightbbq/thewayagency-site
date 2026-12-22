@@ -25,8 +25,8 @@ test('the form posts the boogi-bliss-advent-2026 campaign to the giveaway endpoi
   assert.match(html, /fetch\('https:\/\/sage\.thewayagency\.com\/api\/intake\/giveaway'/);
   assert.match(html, /campaign: 'boogi-bliss-advent-2026', page: '\/boogi-bliss-advent-2026'/);
   assert.match(html, /conversion_source: 'boogi-bliss-advent-2026'/);
-  assert.match(html, /onload=_bbTurnstileReady/);
-  assert.match(html, /window\._bbTurnstileReady = initTurnstile;/);
+  // Turnstile loads on the first use of the form (SEO-04).
+  assert.match(html, /TWA_TURNSTILE\.loadOnFirstUse\(form, initTurnstile\)/);
   // Nothing left over from the page it was copied from.
   assert.doesNotMatch(html, /snowball|_sbTurnstile|sb-count|sb-form-title/i);
 });

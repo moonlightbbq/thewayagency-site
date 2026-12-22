@@ -127,7 +127,8 @@ async function until(cond, what) {
 const shortExposures = (w) => (w.dataLayer || []).filter((e) => e && e.event === 'ab_exposure' && e.test_name === 'intake-short-form');
 // The step_number of every gtag event called `name`.
 const stepsOf = (w, name, msg) => [...gtagEvents(w)].filter(([n, p]) => n === name && (!msg || p.error_message === msg)).map(([, p]) => p.step_number);
-const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && e[0] === 'event').map((e) => [e[1], JSON.parse(JSON.stringify(e[2] || {}))]);
+// trackIntake() pushes {event, event_category:'intake', ...params} to the dataLayer (lead-measurement 3.3.9).
+const gtagEvents = (w) => (w.dataLayer || []).filter((e) => e && !Array.isArray(e) && e.event_category === 'intake').map((e) => { const { event, ...params } = JSON.parse(JSON.stringify(e)); return [event, params]; });
 const isShortPage = (w) => w.document.body.classList.contains('twa-intake-short')
   && w.getComputedStyle($(w, 'short-submit')).display === 'block'
   && !!$(w, 'biz-name-step1-group').closest('#step-2');
@@ -597,7 +598,7 @@ describe('the short form\'s business name', () => {
         w.eval(`selectedProducts = ${JSON.stringify(cart)}; turnstileToken = '${TOKEN}'`);
         await w.submitShort();
         assert.equal(posts.length, 1);
-        const q = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [q] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(q && q.payload, 'queued');
         assert.deepEqual(stepsOf(w, 'intake_validation_error', 'submit_queued_offline'), [2]);
         assert.equal($(w, 'step2-error').classList.contains('hidden'), false);
@@ -748,7 +749,7 @@ describe('?twa_form=long: the four-step form, as it always was', () => {
         w.showStep(4);
         await w.submitIntake();
         assert.equal(posts.length, 1);
-        const q = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
+        const [q] = JSON.parse(w.localStorage.getItem('twa_intake_queue'));
         assert.ok(q && q.payload, 'queued');
         return { live: posts[0], queued: q.payload };
       } finally { w.close(); }

@@ -75,7 +75,7 @@ Pull out your homeowners [declarations page](/blog/understanding-your-insurance-
 
 ## Umbrella policy review
 
-**Do you have an umbrella policy?** If you have assets to protect (a home, savings, retirement accounts), an umbrella policy adds $1 million or more in liability coverage above your auto and home policies for typically $200 to $400 per year. If you do not have one, this is worth adding.
+**Do you have an umbrella policy?** If you have assets to protect (a home, savings, retirement accounts), an umbrella policy adds $1 million or more in liability coverage above your auto and home policies. If you do not have one, this is worth adding, and we can go over it during your review.
 
 **Are your underlying limits high enough?** Umbrella policies require minimum underlying limits on your auto and home policies. Make sure your base policies meet those requirements.
 

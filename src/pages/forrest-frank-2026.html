@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -42,6 +42,8 @@
       --ff-gold-soft:#F0C765; --ff-mut:#9DB0CC; --ff-ink:#EAF2FB; --ff-line:rgba(255,255,255,.12);
     }
     body{ background:#081428; }
+    /* Dark page: the site focus ring (navy) is cyan here (A11Y-05). */
+    main{ --focus-ring:var(--ff-cyan); }
 
     .ff-hero{ position:relative; overflow:hidden;
       padding:calc(var(--nav-height, 72px) + 64px) 20px 84px;
@@ -67,9 +69,9 @@
       background-repeat:repeat-x; opacity:.9; }
     @media (prefers-reduced-motion:no-preference){ .ff-bulbs{ animation:ffTwinkle 1.9s steps(2) infinite } }
     @keyframes ffTwinkle{ 50%{ opacity:.5 } }
-    .ff-presented{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ff-gold-soft); font-weight:700; margin:0; }
-    .ff-now{ font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:var(--ff-cyan-light); font-weight:700; margin:6px 0 0; }
-    .ff-name{ font-family:'Montserrat',system-ui,sans-serif; font-weight:700; font-size:clamp(38px,7.6vw,64px);
+    .ff-presented{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ff-gold-soft); font-weight:600; margin:0; }
+    .ff-now{ font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:var(--ff-cyan-light); font-weight:600; margin:6px 0 0; }
+    .ff-name{ font-family:'Montserrat',system-ui,sans-serif; font-weight:600; font-size:clamp(38px,7.6vw,64px);
       letter-spacing:.04em; text-transform:uppercase; margin:6px 0 4px; line-height:1; color:#fff; text-shadow:0 0 30px rgba(32,188,238,.55); }
     .ff-venue{ font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ff-mut); margin:0; }
 
@@ -85,7 +87,7 @@
     .ff-card input[type=text], .ff-card input[type=email], .ff-card input[type=tel], .ff-card textarea{
       background:rgba(8,16,32,.6); border:1px solid rgba(255,255,255,.15); border-radius:11px; color:#fff; }
     .ff-card input::placeholder, .ff-card textarea::placeholder{ color:#6f83a3; }
-    .ff-card input:focus, .ff-card textarea:focus{ outline:none; border-color:var(--ff-cyan); box-shadow:0 0 0 3px rgba(32,188,238,.2); }
+    .ff-card input:focus, .ff-card textarea:focus{ outline:2px solid var(--ff-cyan); outline-offset:2px; border-color:var(--ff-cyan); box-shadow:0 0 0 3px rgba(32,188,238,.2); }
     .ff-card .form-privacy{ color:var(--ff-mut); }
     .ff-card .form-privacy a{ color:var(--ff-cyan-light); }
 
@@ -101,12 +103,12 @@
     .ff-yn label:has(input:checked){ border-color:var(--ff-cyan); background:rgba(32,188,238,.15); color:#fff; }
 
     .ff-card .btn--primary{ background:linear-gradient(180deg,var(--ff-cyan),var(--ff-blue)); color:#04283c;
-      font-weight:800; border:0; box-shadow:0 0 38px -8px rgba(32,188,238,.7); transition:transform .12s, filter .12s; }
+      font-weight:600; border:0; box-shadow:0 0 38px -8px rgba(32,188,238,.7); transition:transform .12s, filter .12s; }
     .ff-card .btn--primary:hover{ filter:brightness(1.06); transform:translateY(-2px); }
 
     .ff-ended{ text-align:center; color:var(--ff-ink); }
     .ff-ended p{ margin:0 0 14px; color:var(--ff-mut); font-size:15px; line-height:1.55; }
-    .ff-ended .ff-ended__title{ color:#fff; font-weight:700; font-size:17px; }
+    .ff-ended .ff-ended__title{ color:#fff; font-weight:600; font-size:17px; }
     .ff-ended a{ color:var(--ff-cyan-light); }
     .ff-ended__contact a{ white-space:nowrap; }
     .ff-ended .ff-ended__actions a.btn{ color:#04283c; }
@@ -186,9 +188,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -301,7 +305,7 @@
         <h2 class="footer__heading">Service Areas</h2>
         <div class="footer__link-list">
           <a href="/insurance/owensboro-ky">Owensboro &amp; Daviess County</a>
-          <a href="/insurance/mt-washington-ky">Mt Washington &amp; Bullitt County</a>
+          <a href="/insurance/mt-washington-ky">Mt. Washington &amp; Bullitt County</a>
           <a href="/about/locations">All service areas</a>
         </div>
       </div>
@@ -310,9 +314,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -326,7 +331,7 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
   <script src="/src/js/app.js" defer></script>

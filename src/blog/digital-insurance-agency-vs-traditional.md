@@ -32,7 +32,7 @@ Think of it the way you think about your bank. You still have a banker you can c
 
 One of the most immediate differences between a tech-enhanced agency and a traditional one is speed. In a conventional setup, getting quotes from multiple [carriers](/carriers/) often meant your agent had to manually enter your information into each carrier's system one at a time. That could take days, sometimes longer, especially for more complex policies.
 
-With modern quoting platforms, your agent can enter your information once and pull comparative rates from top-rated carriers in minutes. This is not just faster for you — it is more thorough. When the process is quick, your agent can afford to check more options, which means you are more likely to end up with the best combination of price and coverage rather than settling for whichever carrier happened to come back first.
+With modern quoting platforms, your agent can enter your information once and pull comparative rates from several carriers in minutes. This is not just faster for you — it is more thorough. When the process is quick, your agent can afford to check more options, which means you are more likely to end up with the best combination of price and coverage rather than settling for whichever carrier happened to come back first.
 
 The application process itself has gotten faster too. Digital applications with pre-filled data, electronic signatures, and instant submission mean that once you decide on a policy, it can often be bound the same day. Compare that to the old process of mailing paper applications back and forth, and the difference is measured in weeks, not hours. For clients who need coverage quickly — a new home closing, a vehicle purchase, a business launching — that speed matters.
 
@@ -64,7 +64,7 @@ None of this changes the underlying claims process — the carrier still has to 
 
 For all the advantages that technology brings, it does not replace the value of working with a real person who understands your situation. Software can pull quotes and send reminders, but it cannot sit across from you and explain why one policy is a better fit for your family than another. It cannot hear the concern in your voice when you are worried about whether your coverage is enough. It cannot use twenty years of experience to spot a gap that no algorithm would catch.
 
-The best modern agencies understand this. Technology is a tool, not a replacement. It handles the repetitive, time-consuming tasks — data entry, document management, scheduling, rate comparisons — so that your agent can spend their time on the work that actually requires a human: listening, advising, advocating for you during a claim, and building a relationship that lasts longer than a single policy term.
+The best modern agencies understand this. Technology is a tool, not a replacement. It handles the repetitive, time-consuming tasks — data entry, document management, scheduling, rate comparisons — so that your agent can spend their time on the work that actually requires a human: listening, advising, helping you through a claim, and building a relationship that lasts longer than a single policy term.
 
 This matters especially in the independent agency model. An independent agent already works for you rather than for a single carrier. When you add modern tools to that independence, you get an agent who can move quickly, compare broadly, and stay on top of your coverage without being slowed down by outdated processes.
 

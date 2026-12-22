@@ -112,8 +112,11 @@ describe('built surfaces derive the states', () => {
     };
     const ind = ctx.landingData.industries[0];
     const html = inject(pages.generateIndustryPage(ind, ctx), 'industry', ind);
-    assert.ok(html.includes(`Insurance for ${ind.name.toLowerCase()} in Kentucky, Indiana, Ohio, and Tennessee.`));
-    assert.ok(html.includes('across Kentucky, Indiana, Ohio, and Tennessee, here are'));
+    assert.ok(html.includes(`Insurance for ${pages.runningName(ind.name)} in Kentucky, Indiana, Ohio, and Tennessee.`)); // acronyms kept (COPY-11)
+    // The body's old "Based on our experience ... across <states>" line is now each
+    // industry's own coverage_intro (VIS-04, site review 2026-12); the states stay
+    // derived in the description above and the areaServed nodes below.
+    assert.ok(!html.includes('Based on our experience working with'));
     const served = [...html.matchAll(/"areaServed":\s*(\[[^\]]*\])/g)].map((m) => JSON.parse(m[1]).map((s) => s.name));
     assert.ok(served.length >= 1);
     for (const s of served) assert.deepEqual(s, ['Kentucky', 'Indiana', 'Ohio', 'Tennessee']);
@@ -195,13 +198,17 @@ describe('hand-made pages (Y0 rulings)', () => {
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
     assert.doesNotMatch(ld, /Ohio|"OH"/);
   });
-  test('terms and privacy are 2026.11, and the archive holds that version', () => {
+  test('terms is 2026.11 and privacy 2026.12 (the analytics sentence, D13), and each archive holds its version', () => {
+    const V = { terms: ['2026.11', 'November 14'], privacy: ['2026.12', 'December 11'] };
     for (const p of ['terms', 'privacy']) {
+      const [ver, upd] = V[p];
       const html = read(`src/pages/${p}.html`);
-      assert.match(html, />Version 2026\.11<\/span>/, p);
-      assert.match(html, />Updated November 14, 2026<\/span>/, p);
-      const main = (h) => /<main[\s\S]*<\/main>/.exec(h)[0];
-      assert.equal(main(read(`legal-archive/2026.11/${p}.html`)), main(html), p);
+      assert.match(html, new RegExp(`>Version ${ver.replace('.', '\\.')}<\/span>`), p);
+      assert.match(html, new RegExp(`>Updated ${upd}, 2026<\\/span>`), p);
+      // <main> without the page hero, as scripts/snapshot-legal-pages.js compares it:
+      // the hero moved inside <main> (A11Y-08) after 2026.11 was archived.
+      const { extractMain } = require('../scripts/snapshot-legal-pages');
+      assert.equal(extractMain(read(`legal-archive/${ver}/${p}.html`)), extractMain(html), p);
       assert.match(read(`legal-archive/2026.10/${p}.html`), />Version 2026\.10<\/span>/, `${p} 2026.10 kept`);
     }
   });

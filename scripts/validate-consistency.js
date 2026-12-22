@@ -372,6 +372,13 @@ const canonicalFooterHrefs = extractFooterHrefs(canonicalFooter);
   let a11yErrors = 0;
 
   const nonUtility = htmlFiles.filter(f => classify(f) !== 'utility');
+  // version.json says which kind of build this is. A preview build that was given
+  // no GTM environment carries no GTM snippet at all.
+  let previewWithoutGtm = false;
+  try {
+    previewWithoutGtm = JSON.parse(fs.readFileSync(path.join(BUILD, 'version.json'), 'utf8')).env === 'preview'
+      && !htmlFiles.some((f) => fs.readFileSync(f, 'utf8').includes('GTM-MCQG9SN3'));
+  } catch (e) { /* no version.json: treat as production */ }
 
   for (const file of nonUtility) {
     const html = fs.readFileSync(file, 'utf8');
@@ -530,7 +537,8 @@ const canonicalFooterHrefs = extractFooterHrefs(canonicalFooter);
         error(`GTM container on a token/auth page: ${r}`);
         scriptErrors++;
       }
-    } else if (!html.includes('GTM-MCQG9SN3')) {
+    } else if (!html.includes('GTM-MCQG9SN3') && !previewWithoutGtm) {
+      // A preview build with no GTM environment loads no GTM on purpose (lead-measurement 3.3.2).
       error(`Missing GTM container (GTM-MCQG9SN3): ${r}`);
       scriptErrors++;
     }
@@ -545,7 +553,8 @@ const canonicalFooterHrefs = extractFooterHrefs(canonicalFooter);
   const intakePage = htmlFiles.find(f => rel(f) === 'intake/index.html');
   if (intakePage) {
     const html = fs.readFileSync(intakePage, 'utf8');
-    if (!html.includes('challenges.cloudflare.com/turnstile')) {
+    // Turnstile loads on demand (SEO-04): the page carries the on-demand loader.
+    if (!html.includes('/src/js/turnstile-on-demand.js')) {
       error(`Intake page missing Turnstile: intake/index.html`);
       scriptErrors++;
     }

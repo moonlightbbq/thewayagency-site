@@ -62,7 +62,7 @@ We are grateful for every client, partner, and community member who made 2026 a 
 
 If you are looking for an insurance agency that cares about more than policies and premiums, we would love to connect. Learn more [about us](/about/) or visit our [community page](/about/community.html) to see how we are involved.
 
-And if you need insurance — for your home, your car, your business, or your family — we are here to help. We represent top-rated carriers, we are licensed in Kentucky, Indiana, and Tennessee, and we work for you, not for one insurance company.
+And if you need insurance — for your home, your car, your business, or your family — we are here to help. We work with several insurance companies, we are licensed in Kentucky, Indiana, and Tennessee, and we work for you, not for one insurance company.
 
 ### FAQ: Why does The Way Agency invest in community involvement?
 
@@ -70,7 +70,7 @@ Our name comes from John 14:6, and serving others is central to our values. We l
 
 ### FAQ: How can I get involved with The Way Agency's community efforts?
 
-Reach out to us through our [contact page](/about/) or on social media. We are always looking for partners, volunteers, and ideas for how to serve our community better. If there is an organization or cause in the Owensboro area you think we should know about, let us know.
+Reach out to us through our [contact page](/contact) or on social media. We are always looking for partners, volunteers, and ideas for how to serve our community better. If there is an organization or cause in the Owensboro area you think we should know about, let us know.
 
 ### FAQ: Does The Way Agency serve areas outside of Owensboro?
 

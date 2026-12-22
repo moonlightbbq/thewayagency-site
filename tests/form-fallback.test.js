@@ -146,13 +146,14 @@ describe('/contact failure states', () => {
     } finally { ctx.w.close(); }
   });
 
-  test('400 shows the server\'s own words, no fallback and no event', async () => {
+  test('400 shows the server\'s own words, no fallback, and one http_4xx event', async () => {
     const ctx = await loadContact({ answer: { status: 400, body: { error: 'Please enter a valid phone number.' } } });
     try {
       const el = await submitContact(ctx);
       assert.equal(el.textContent, 'Please enter a valid phone number.');
       assert.equal(el.querySelectorAll('a').length, 0);
-      assert.equal(ctx.w.dataLayer.filter((e) => e && e.event === 'lead_submit_error').length, 0);
+      assert.deepEqual(Array.from(ctx.w.dataLayer).filter((e) => e && e.event === 'lead_submit_error').map((e) => ({ ...e })),
+        [{ event: 'lead_submit_error', form_type: 'contact', error_code: 'http_4xx' }]);
     } finally { ctx.w.close(); }
   });
 
@@ -194,7 +195,7 @@ async function loadIntake({ turnstile = 'ok', answer = { status: 200, body: { ok
   if (turnstile === 'ok') w.eval(`turnstileToken = ${JSON.stringify(TOKEN)}`);
   return { w, d, posts, configCalls };
 }
-const intakeErrors = (w) => (w.dataLayer || []).filter((e) => e && e.event === 'lead_submit_error');
+const intakeErrors = (w) => Array.from(w.dataLayer || []).filter((e) => e && e.event === 'lead_submit_error');
 function intakeValuesIntact(d) {
   assert.equal(d.getElementById('i_fname').value, 'Zz');
   assert.equal(d.getElementById('i_email').value, 'zz.privacycheck@example.com');
@@ -205,10 +206,11 @@ function intakeValuesIntact(d) {
 // its errors must land on step 4, never in the hidden #step2-error.
 // The quick-lead link is four-step only, so that case loads with ?twa_form=long.
 // button: [id, label restored after a failure], or null when not checked.
-for (const [label, run, errId, formType, query, button] of [
-  ['final submit (short form, step 2)', (w) => w.submitShort(), 'step2-error', 'intake_final', '', ['submit-btn-short', 'Get My Quote']],
-  ['final submit (four-step ?twa_form=long, step 4)', (w) => w.submitIntake(), 'step4-error', 'intake_final', '?twa_form=long', ['submit-btn', 'Submit Quote Request']],
-  ['quick lead (four-step ?twa_form=long, step 2)', (w) => w.submitQuickLead(), 'step2-error', 'intake_quick', '?twa_form=long', null],
+// netCode: a full quote is stored for replay when the request fails; a quick lead is not.
+for (const [label, run, errId, formType, query, button, netCode] of [
+  ['final submit (short form, step 2)', (w) => w.submitShort(), 'step2-error', 'quote_full', '', ['submit-btn-short', 'Get My Quote'], 'offline_queued'],
+  ['final submit (four-step ?twa_form=long, step 4)', (w) => w.submitIntake(), 'step4-error', 'quote_full', '?twa_form=long', ['submit-btn', 'Submit Quote Request'], 'offline_queued'],
+  ['quick lead (four-step ?twa_form=long, step 2)', (w) => w.submitQuickLead(), 'step2-error', 'quote_quick', '?twa_form=long', null, 'network'],
 ]) {
   const buttonRestored = (d) => {
     if (!button) return;
@@ -274,7 +276,7 @@ for (const [label, run, errId, formType, query, button] of [
       } finally { ctx.w.close(); }
     });
 
-    for (const [status, code] of [[403, 'http_403'], [429, 'http_429'], [500, 'http_5xx']]) {
+    for (const [status, code] of [[403, 'http_403'], [413, 'http_4xx'], [429, 'http_429'], [500, 'http_5xx']]) {
       test(`(c/d) server ${status}: call and text fallback`, async () => {
         const ctx = await loadIntake({ query, answer: { status, body: { error: 'Verification failed' } } });
         try {
@@ -291,30 +293,30 @@ for (const [label, run, errId, formType, query, button] of [
       const ctx = await loadIntake({ query, answer: 'reject' });
       try {
         await run(ctx.w);
-        checkFallback(ctx.w, ctx.d.getElementById(errId), intakeErrors(ctx.w), formType, 'network', { email: true });
+        checkFallback(ctx.w, ctx.d.getElementById(errId), intakeErrors(ctx.w), formType, netCode, { email: true });
         intakeValuesIntact(ctx.d);
         buttonRestored(ctx.d);
       } finally { ctx.w.close(); }
     });
 
-    test('400 field message is unchanged (no fallback, no event)', async () => {
+    test('400 field message is unchanged (no fallback), with one http_4xx event', async () => {
       const ctx = await loadIntake({ query, answer: { status: 400, body: { error: 'Please enter a valid email.' } } });
       try {
         await run(ctx.w);
         const el = ctx.d.getElementById(errId);
         assert.equal(el.textContent, 'Please enter a valid email.');
         assert.equal(el.querySelectorAll('a').length, 0);
-        assert.equal(intakeErrors(ctx.w).length, 0);
+        assert.deepEqual(intakeErrors(ctx.w).map((e) => ({ ...e })), [{ event: 'lead_submit_error', form_type: formType, error_code: 'http_4xx' }]);
       } finally { ctx.w.close(); }
     });
 
-    test('OUT_OF_AREA decline is unchanged', async () => {
+    test('OUT_OF_AREA: the visitor sees the same decline, with one out_of_area event', async () => {
       const ctx = await loadIntake({ query, answer: { status: 400, body: { code: 'OUT_OF_AREA', error: "We aren't licensed in Ohio." } } });
       try {
         await run(ctx.w);
         assert.ok(ctx.d.getElementById(errId).classList.contains('hidden'));
         assert.match(ctx.d.body.textContent, /We aren't licensed in Ohio\./);
-        assert.equal(intakeErrors(ctx.w).length, 0);
+        assert.deepEqual(intakeErrors(ctx.w).map((e) => ({ ...e })), [{ event: 'lead_submit_error', form_type: formType, error_code: 'out_of_area' }]);
       } finally { ctx.w.close(); }
     });
   });

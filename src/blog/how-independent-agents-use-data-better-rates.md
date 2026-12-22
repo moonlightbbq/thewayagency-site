@@ -34,7 +34,7 @@ When we say we use data, we are talking about three things in particular.
 
 **Carrier appetite matching.** Every insurance carrier has an appetite, a profile of the risks they want to write. One carrier might be aggressively pursuing homeowners in western Kentucky. Another might have pulled back from writing auto policies for drivers under 25. A third might have a new program for small commercial accounts in the restaurant space.
 
-These appetites shift constantly. We track them so we know where to place your policy for the best combination of price, coverage, and long-term stability.
+These appetites shift constantly. We track them so we can weigh price, coverage, and long-term stability when we place your policy.
 
 **Loss ratio analysis.** A carrier's loss ratio tells us how much they are paying out in claims relative to premiums collected. When that ratio climbs in a particular line of business or area, rate increases usually follow. We watch these trends to steer you toward carriers with healthier books of business, the ones more likely to keep your rates stable at renewal.
 
@@ -70,7 +70,7 @@ This is especially valuable in a hard market, when rates across the industry are
 
 A captive agent, someone who works for a single carrier like State Farm or Allstate, can only see their own company's data. They know their rates and their programs, but they have no visibility into what the rest of the market is doing. If their company raises rates, the captive agent has no alternative to offer you.
 
-An independent agent sees across the entire market. We work with [top-rated carriers](/carriers/) and have access to rate data, appetite information, and program details from all of them. It is not just that we have data. It is that we have data from across the market, which gives us context no single carrier can provide.
+An independent agent sees across the entire market. We work with [several carriers](/carriers/) and have access to rate data, appetite information, and program details from each of them. It is not just that we have data. It is that we have data from across the market, which gives us context no single carrier can provide.
 
 This is also why working with a local independent agent matters. National online quote tools can compare prices, but they cannot tell you which carrier is pulling back from writing in your county or which one just launched a program that fits your situation. That takes local knowledge combined with market-wide data.
 

@@ -2,7 +2,7 @@
 title: "Business Insurance in Bullitt County: A Guide for Mt. Washington Companies"
 slug: mt-washington-business-insurance
 date: 2026-03-26
-modified: 2026-03-26
+modified: 2026-12-13
 author: Sheilia Royal
 author_slug: sheilia-royal
 author_title: Agency Principal / Licensed Agent
@@ -24,15 +24,15 @@ The coverage you need depends on your industry, but most local businesses requir
 
 This is the foundation. General liability covers bodily injury, property damage, and personal injury claims from third parties. If a customer slips in your shop, if your work damages a client's property, or if someone sues you for advertising injury, general liability responds.
 
-In Mt. Washington, most general liability policies cost between $500 and $3,000 per year for small businesses, depending on revenue, industry, and claims history. Contractors typically pay more because their work involves higher physical risk.
+In Mt. Washington, the price of a general liability policy for a small business depends on revenue, industry, and claims history. Contractors typically pay more because their work involves higher physical risk.
 
 ### Workers compensation
 
 **Kentucky requires workers compensation for any business with one or more employees.** This is not optional. Workers comp covers medical expenses and lost wages when an employee is injured on the job.
 
-Penalties for operating without workers comp in Kentucky include fines, stop-work orders, and personal liability for employee injuries. If you have employees, even part-time, you need this coverage.
+An employer that fails to carry required coverage can be fined $100 to $1,000 per offense, and each employee and each day without coverage counts as a separate offense ([KRS 342.990(7)(c)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607)). You can also be personally liable for employee injuries. If you have employees, even part-time, you need this coverage.
 
-For contractors in Bullitt County, workers comp classification codes matter. The rate you pay is based on your trade. An electrician pays a different rate than a roofer. Making sure your employees are classified correctly can save thousands of dollars per year without reducing coverage.
+For contractors in Bullitt County, workers comp classification codes matter. The rate you pay is based on your trade. An electrician pays a different rate than a roofer. Making sure your employees are classified correctly keeps you from paying a higher rate than your work calls for, without reducing coverage.
 
 ### Commercial auto
 
@@ -42,7 +42,7 @@ For Mt. Washington contractors who drive to job sites across Bullitt County and 
 
 ### Bonds
 
-Many construction and service contracts in Kentucky require surety bonds. A surety bond guarantees that you will complete the work and pay your subcontractors. General contractors bidding on public projects in Bullitt County often need performance and payment bonds.
+Some construction and service contracts in Kentucky call for surety bonds. A surety bond guarantees that you will complete the work and pay your subcontractors. General contractors bidding on public projects in Bullitt County often need performance and payment bonds.
 
 We write bonds through multiple surety markets and can usually get approval within a few days, even for newer businesses.
 
@@ -64,16 +64,7 @@ Accounting firms, consultants, real estate offices, and other professional servi
 
 ## How much does business insurance cost in Mt. Washington?
 
-Costs vary significantly by industry, size, and risk:
-
-| Coverage | Typical Cost |
-|---|---|
-| General liability | $500 - $3,000/year |
-| Workers compensation | $1,000 - $8,000/year |
-| Commercial auto | $1,200 - $4,000/year |
-| Bonds | $100 - $500/year (per $10K bond) |
-
-These are rough ranges. Your actual cost depends on your specific business. We get quotes from multiple carriers and present options side by side so you can see exactly what each covers and costs.
+Costs vary significantly by industry, size and risk. General liability follows your trade and revenue, workers compensation follows your payroll and job classes, commercial auto follows your vehicles and drivers, and a bond follows its amount and your credit. Your actual cost depends on your specific business. We get quotes from multiple carriers and present options side by side so you can see exactly what each covers and costs.
 
 ## Why an independent agent matters for commercial insurance
 

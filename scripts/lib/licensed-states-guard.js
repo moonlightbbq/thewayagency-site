@@ -22,6 +22,19 @@
  * by commas, "and", "&" / "&amp;" or "/", anywhere in the file: text, FAQ
  * answers, JSON-LD and JSON-fed content. A single state is never a list.
  *
+ * And every COUNT of states the agency's copy prints ("3 States Licensed",
+ * "all four states", "Four States.") equals the number of licensed states
+ * (DES-02, BEN-03, 12/08 review). The list check alone never saw a count: the
+ * About stat band said "3 States Licensed" for weeks while entity.json listed
+ * four, because a numeral next to the word "States" is not a list of state
+ * names. Counts are read from the page's visible text (tags, comments, styles
+ * and non-JSON-LD scripts removed), so a figure and its label in separate
+ * elements still read as "3 States Licensed". On a non-blog page every count
+ * must match; in blog text (posts, the listing and the feed) only a count in a
+ * licensing or service sentence is checked, so "required in all 50 states"
+ * stays a fact about the law. A count that is right for another reason passes
+ * only through an explicit COUNT_ALLOW rule (file, count, reason).
+ *
  * A list that is right for another reason (a person's own licences, geography,
  * a law that names other states, frozen or published blog text) passes only
  * through an explicit ALLOW rule naming the file, the exact states and why.
@@ -99,6 +112,71 @@ const ALLOW = Object.freeze([
   { file: 'life/disability.html', codes: 'CA,NJ,NY', reason: 'law: the states with their own short-term disability programs' },
 ]);
 
+/**
+ * The explicit exceptions to the count check: { file, count, reason }. A rule
+ * allows that exact count in that exact file, nothing else.
+ */
+const COUNT_ALLOW = Object.freeze([
+  ...['blog/community-involvement-2026.html', 'blog/community-spotlight-local-businesses.html', 'blog/small-business-insurance-evansville-in.html']
+    .map((file) => ({ file, count: 3, reason: PUBLISHED_POST_REASON })),
+]);
+
+const COUNT_WORDS = Object.freeze({ one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 });
+const STATE_COUNT = /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})(?:\s+|-)(?:U\.?S\.?\s+)?states?\b/gi;
+// A blog sentence about the agency's own licences or service area.
+const LICENSING_SENTENCE = /\blicensed\b|\bwe (?:serve|work|write|insure|cover)\b|\bserving (?:clients|families|businesses)\b|\bour (?:agency|agents|states)\b/i;
+
+/** The text a reader (or a crawler reading JSON-LD) sees: no tags, comments, styles or scripts other than JSON-LD. */
+function visibleText(text, rel) {
+  if (!/\.html?$/i.test(rel)) return text;
+  return text
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+}
+
+const isBlogText = (rel) => rel.startsWith('blog/');
+
+/**
+ * Every count of states in a file's visible text: [{ n, text, sentence }].
+ * Code files (.js, .mjs) are not copy and are not read.
+ */
+function findStateCounts(text, rel = 'page.html') {
+  if (/\.m?js$/i.test(rel)) return [];
+  const t = visibleText(String(text), rel);
+  const out = [];
+  STATE_COUNT.lastIndex = 0;
+  let m;
+  while ((m = STATE_COUNT.exec(t))) {
+    const w = m[1].toLowerCase();
+    const n = COUNT_WORDS[w] || Number(w);
+    const start = Math.max(t.lastIndexOf('. ', m.index) + 1, 0);
+    const endDot = t.indexOf('. ', m.index + m[0].length);
+    const sentence = t.slice(start, endDot < 0 ? t.length : endDot + 1).trim();
+    out.push({ n, text: m[0], sentence });
+  }
+  return out;
+}
+
+/** Count problems in one file: { problems, used } (used: the COUNT_ALLOW rules that let a count through). */
+function stateCountProblems(text, rel, licensed, countAllow = COUNT_ALLOW) {
+  const want = new Set(licensed).size;
+  const problems = [];
+  const used = [];
+  for (const c of findStateCounts(text, rel)) {
+    if (c.n === want) continue;
+    if (isBlogText(rel) && !LICENSING_SENTENCE.test(c.sentence)) continue;
+    const rule = countAllow.find((r) => r.file === rel && r.count === c.n);
+    if (rule) { used.push(rule); continue; }
+    problems.push(`${rel}: "${c.text}" counts ${c.n} state${c.n === 1 ? '' : 's'}, but data/entity.json licenses ${want} (${licensed.join(', ')}); render the count from data/entity.json licensed_states (scripts/lib/stat-band.js) instead of typing it`);
+  }
+  return { problems, used };
+}
+
 function allowed(rel, codes, allow) {
   const key = codes.join(',');
   return allow.find((r) => r.file === rel && r.codes === key) || null;
@@ -112,7 +190,7 @@ function allowed(rel, codes, allow) {
  * @param {object[]} [allow]  ALLOW by default
  * @returns {{ problems: string[], used: object[] }}
  */
-function licensedStateProblems(text, rel, licensed, allow = ALLOW) {
+function licensedStateProblems(text, rel, licensed, allow = ALLOW, countAllow = COUNT_ALLOW) {
   const lic = new Set(licensed);
   const want = [...lic].sort().join(',');
   const inOrder = licensed.join(', ');
@@ -132,7 +210,9 @@ function licensedStateProblems(text, rel, licensed, allow = ALLOW) {
     if (outside.length) problems.push(`${rel}: "${l.text}" names ${outside.join(', ')}, which data/entity.json does not license (licensed: ${want})`);
     else problems.push(`${rel}: "${l.text}" lists the agency's states but leaves out ${[...lic].filter((c) => !l.codes.includes(c)).join(', ')} (licensed: ${want})`);
   }
-  return { problems, used };
+  const counts = stateCountProblems(text, rel, licensed, countAllow);
+  problems.push(...counts.problems);
+  return { problems, used, usedCounts: counts.used };
 }
 
 /** The built pages of the Accident and Health products: health/*, and each ACCIDENT_HEALTH_PRODUCTS page. */
@@ -187,9 +267,10 @@ function areaServedProblems(html, rel, licensed, health) {
 const TEXT_FILE = /\.(html?|txt|json|xml|js|mjs)$/i;
 
 /** The guard over a built tree. */
-function licensedStateProblemsInTree(dir, licensed, allow = ALLOW, { health } = {}) {
+function licensedStateProblemsInTree(dir, licensed, allow = ALLOW, { health, countAllow = COUNT_ALLOW } = {}) {
   const problems = [];
   const usedRules = new Set();
+  const usedCountRules = new Set();
   let files = 0;
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -199,14 +280,15 @@ function licensedStateProblemsInTree(dir, licensed, allow = ALLOW, { health } = 
       files++;
       const rel = path.relative(dir, p).split(path.sep).join('/');
       const text = fs.readFileSync(p, 'utf8');
-      const r = licensedStateProblems(text, rel, licensed, allow);
+      const r = licensedStateProblems(text, rel, licensed, allow, countAllow);
       problems.push(...r.problems);
+      r.usedCounts.forEach((u) => usedCountRules.add(u));
       if (health && /\.html?$/i.test(e.name)) problems.push(...areaServedProblems(text, rel, licensed, health));
       r.used.forEach((u) => usedRules.add(u));
     }
   };
   if (fs.existsSync(dir)) walk(dir);
-  return { problems, files, usedRules: [...usedRules] };
+  return { problems, files, usedRules: [...usedRules], usedCountRules: [...usedCountRules] };
 }
 
-module.exports = { US_STATES, ALLOW, FROZEN_BLOG, findStateLists, licensedStateProblems, licensedStateProblemsInTree, isAccidentHealthPage, areaServedLists, areaServedProblems };
+module.exports = { US_STATES, ALLOW, COUNT_ALLOW, FROZEN_BLOG, findStateLists, findStateCounts, stateCountProblems, visibleText, licensedStateProblems, licensedStateProblemsInTree, isAccidentHealthPage, areaServedLists, areaServedProblems };

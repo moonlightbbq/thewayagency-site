@@ -7,7 +7,8 @@
  * readers cache item content; a later correction does not reliably reach
  * them. Holding these posts keeps stale Medicare figures out of feed caches.
  * The posts stay on the site, in the blog index, in the sitemap and in
- * Related Articles; nothing else reads this file.
+ * Related Articles. scripts/lib/health-hold.js reuses feedHoldReason to hold
+ * the same posts' CTA band; nothing else reads this file.
  *
  * Rule: a post is held when its slug is listed below, when its category is
  * health or life_health, or when its slug, title or a tag names Medicare,

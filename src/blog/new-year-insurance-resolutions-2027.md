@@ -31,7 +31,7 @@ Insurance rates change every year. Carriers adjust their pricing based on claims
 
 But shopping the right way matters. Comparing two quotes with different coverage limits is not a real comparison. You need apples-to-apples quotes with the same limits, deductibles, and endorsements.
 
-This is where an independent agent earns their keep. We [compare quotes from many carriers](/blog/how-to-compare-insurance-quotes.html) and make sure the comparison is fair. We do this at no extra cost to you, because we are paid by the carrier you choose, not by you directly.
+This is where an independent agent earns their keep. We [compare quotes from many carriers](/blog/how-to-compare-insurance-quotes.html) and make sure the comparison is fair. We add no fee for our help. The carrier sets the premium.
 
 If it has been more than two years since you shopped, add this to your January to-do list.
 
@@ -39,7 +39,7 @@ If it has been more than two years since you shopped, add this to your January t
 
 There are a few coverage gaps that are more common than they should be:
 
-**No umbrella policy.** If you own a home, have savings, or earn a solid income, a $1 million umbrella policy is one of the best values in insurance. It typically costs $200 to $400 per year and adds an extra layer of liability protection above your auto and home policies.
+**No umbrella policy.** If you own a home, have savings, or earn a solid income, a $1 million umbrella policy is one of the best values in insurance. It adds an extra layer of liability protection above your auto and home policies.
 
 **No flood insurance.** Standard homeowners policies do not cover flood damage. If you are in a flood-prone area of Kentucky, especially along the Ohio River or in low-lying areas, a separate flood policy is worth the conversation.
 

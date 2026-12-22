@@ -52,6 +52,18 @@ const seoData = loadJson(path.join(DATA, 'seo.json'));
 const landingData = loadJson(path.join(DATA, 'landing-pages.json'));
 // Guides, related industries and nearby hubs (LOCAL-01, BLOG-03, TECH-01, MKT-04).
 const internalLinks = loadJson(path.join(DATA, 'internal-links.json'));
+// Hero photos by route (VIS-02): empty until photography is decided; a page with no
+// entry prints no photo slot. How to add one: scripts/lib/hero-photo.js.
+const heroPhotosData = loadJson(path.join(DATA, 'hero-photos.json'));
+{
+  const problems = require('./lib/hero-photo').heroPhotosProblems(heroPhotosData, ROOT);
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+}
+// Kentucky facts with primary sources (COPY-13, BEN-14, AEO-08; scripts/lib/ky-facts.js).
+const kyFacts = loadJson(path.join(DATA, 'ky-facts.json'));
 const agency = locations.agency;
 const office = locations.offices[0];
 
@@ -66,6 +78,7 @@ for (const file of ['content-personal.json', 'content-commercial.json', 'content
 
 // ─── Shared Templates ───────────────────────────
 const { renderNav, renderFooter: _renderFooter, renderScripts, renderHead_GTM, renderBody_GTM } = require('./shared-templates');
+const { buildEnv } = require('./lib/build-env');
 const { googleRating } = require('./lib/review-badge');
 // The Google rating, or null when it is missing, has no listing URL or is more
 // than 30 days old: then no badge renders anywhere (TRUST-14).
@@ -78,7 +91,7 @@ function renderFooter() {
 // Pages load base/components/leadgen.css as ordinary render-blocking links. They are
 // same-origin, versioned (?v=) and immutable-cached (_headers). The old hand-kept
 // critical.css plus media="print" swap restyled sections after first paint (PERF-03).
-const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, renderHead_GTM, renderBody_GTM });
+const injectVersion = createInjectVersion({ buildVersion, gitInfo, buildDate, reviews: _reviews, licensedStates: require('./lib/licensed-states').licensedStates(), office, testimonials, testimonialsBlocklist, renderHead_GTM, renderBody_GTM, env: buildEnv(), heroPhotos: heroPhotosData.photos });
 
 // ─── Schema Markup ──────────────────────────────
 // Owner-verified entity facts (base locality, sameAs, founding date): data/entity.json.
@@ -86,7 +99,33 @@ const entity = loadJson(path.join(DATA, 'entity.json'));
 const injectSchema = createSchemaInjector({ agency, office, entity });
 
 // ─── Shared Context ─────────────────────────────
-const ctx = { products, office, agency, team, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews: _reviews, richContent, landingData, internalLinks, seoData, renderNav, renderFooter, renderScripts };
+const ctx = { products, office, agency, team, knowledgeBase, carriers, testimonials, testimonialsBlocklist, reviews: _reviews, richContent, landingData, internalLinks, seoData, kyFacts, renderNav, renderFooter, renderScripts };
+
+// ─── Data guard: Kentucky facts ─────────────────
+// data/ky-facts.json and the hubs' answer_first (scripts/lib/ky-facts.js
+// validate). It runs here, before any page is written, because Cloudflare
+// Pages runs this file and SAGE's data pushes skip CI. An ERROR (a missing or
+// non-primary source, a rule labelled with the wrong scope, Medicare/Medicaid
+// wording, a life or health page, a reviewer without a sign-off record, a
+// future date) refuses the build, so the last good deploy stays live. A
+// WARNING (an unused fact or rule, answer length, style) is printed and the
+// build goes on: tests/ky-facts.test.js fails CI on it instead.
+{
+  const { validate: validateKyFacts, validationContext } = require('./lib/ky-facts');
+  const { errors: kyErrors, warnings: kyWarnings } = validateKyFacts(kyFacts, validationContext({ products, landingData, team }));
+  if (kyWarnings.length) {
+    console.warn(`\n⚠ Kentucky facts: ${kyWarnings.length} warning(s) (the build goes on; CI fails on them):`);
+    kyWarnings.slice(0, 50).forEach((p) => console.warn('  - ' + p));
+    if (kyWarnings.length > 50) console.warn(`  ... and ${kyWarnings.length - 50} more`);
+  }
+  if (kyErrors.length) {
+    console.error('\n✗ Kentucky facts guard failed:');
+    kyErrors.slice(0, 50).forEach((p) => console.error('  - ' + p));
+    if (kyErrors.length > 50) console.error(`  ... and ${kyErrors.length - 50} more`);
+    throw new Error(`Kentucky facts guard failed (${kyErrors.length} issue(s)).`);
+  }
+  console.log(`  ✓ Kentucky facts: ${Object.keys(kyFacts.facts || {}).length} sourced facts on ${Object.keys(kyFacts.pages || {}).length} product pages, hub answers valid`);
+}
 
 // ─── Build ──────────────────────────────────────
 console.log('🔨 Building The Way Agency site...\n');
@@ -98,6 +137,7 @@ assets.writeVersionJson(BUILD, {
   commit: gitInfo.commit,
   branch: gitInfo.branch,
   builtAt: buildDate,
+  env: buildEnv().preview ? 'preview' : 'production',
 });
 
 // 2. Copy static assets
@@ -255,6 +295,24 @@ assets.copyRootFiles(ROOT, BUILD);
 // 8. Copy portal pages
 const portalPages = assets.copyPortalPages(SRC, BUILD, injectVersion);
 
+// 8-bis. "Mt. Washington" never wraps between "Mt." and "Washington": a
+//     no-break space in the body text of every built page (scripts/lib/no-break-place-names.js).
+{
+  const { noBreakPlaceNames } = require('./lib/no-break-place-names');
+  let nbspFiles = 0;
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const before = fs.readFileSync(full, 'utf8');
+      const after = noBreakPlaceNames(before);
+      if (after !== before) { fs.writeFileSync(full, after); nbspFiles++; }
+    }
+  })(BUILD);
+  console.log(`  ✓ No-break "Mt.&nbsp;Washington" in ${nbspFiles} built pages`);
+}
+
 // 8a. Strict CSP on the PII pages (security lap 2026-11, L7a-06): fill each
 //     page's inline-script hashes into build/_headers from the BUILT HTML, then
 //     fail the build if any built PII page runs an inline script, inline
@@ -368,14 +426,39 @@ console.log('  ✓ Legal pages clean (em dashes / anchors)');
 {
   const { licensedStateProblemsInTree } = require('./lib/licensed-states-guard');
   const { licensedStates, healthLicensedStates } = require('./lib/licensed-states');
-  const { problems: stateProblems, files: stateFiles, usedRules } = licensedStateProblemsInTree(BUILD, licensedStates(), undefined, { health: healthLicensedStates() });
+  const { problems: stateProblems, files: stateFiles, usedRules, usedCountRules } = licensedStateProblemsInTree(BUILD, licensedStates(), undefined, { health: healthLicensedStates() });
   if (stateProblems.length) {
     console.error('\n✗ Licensed-states guard failed:');
     stateProblems.slice(0, 50).forEach((p) => console.error('  - ' + p));
     if (stateProblems.length > 50) console.error(`  ... and ${stateProblems.length - 50} more`);
     throw new Error(`Licensed-states guard failed (${stateProblems.length} issue(s)).`);
   }
-  console.log(`  ✓ Licensed states: ${stateFiles} built text files agree with data/entity.json (${usedRules.length} explicit exception rules used)`);
+  console.log(`  ✓ Licensed states: ${stateFiles} built text files agree with data/entity.json, lists and counts (${usedRules.length} list and ${usedCountRules.length} count exception rules used)`);
+}
+// 11a5. Guard: every Google rating and review count a built page shows equals
+//       the data the footer badge reads (googleRating), or none shows when that
+//       is null. Read from visible text, so a figure typed into one element and
+//       its label into the next ("5.0" / "Google Rating") is caught (DES-02, BEN-03).
+{
+  const { ratingTextProblems } = require('./lib/review-badge');
+  const ratingProblems = [];
+  let ratingFiles = 0;
+  const walkHtml = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkHtml(p); continue; }
+      if (!/\.html?$/i.test(e.name)) continue;
+      ratingFiles++;
+      ratingProblems.push(...ratingTextProblems(fs.readFileSync(p, 'utf8'), path.relative(BUILD, p).split(path.sep).join('/'), _reviews));
+    }
+  };
+  walkHtml(BUILD);
+  if (ratingProblems.length) {
+    console.error('\n✗ Google rating text guard failed:');
+    ratingProblems.slice(0, 50).forEach((p) => console.error('  - ' + p));
+    throw new Error(`Google rating text guard failed (${ratingProblems.length} issue(s)).`);
+  }
+  console.log(`  ✓ Google rating text: ${ratingFiles} built pages show only the data's rating and review count`);
 }
 // The Google rating badge renders only from a fresh sync with a listing URL (TRUST-14).
 if (_reviews) console.log(`  ✓ Review badge: "${_reviews.rating} on Google", ${_reviews.count} reviews, synced ${_reviews.syncedAt.slice(0, 10)}`);
@@ -398,6 +481,18 @@ else console.warn('  ⚠ Review badge hidden: the Google rating is missing, has 
 // Network-optional by design: checkDeclineCopy() warns and returns no problems when
 // SAGE is unreachable, so a deploy is never blocked by a blip. The server enforces
 // the rules regardless; this is the tripwire that tells us the two sides drifted.
+// 11c. Guard: every hero photo in data/hero-photos.json reached its page (VIS-02).
+//      A key no built page has ("/personal/auto/" for /personal/auto, a typo)
+//      would otherwise build clean and never show.
+{
+  const unplaced = injectVersion.heroPhotosUnplaced();
+  if (unplaced.length) {
+    console.error('\n✗ Hero photo guard failed: data/hero-photos.json maps route(s) no built page has (use the page\'s canonical route exactly):');
+    unplaced.forEach((r) => console.error('  - ' + r));
+    process.exit(1);
+  }
+}
+
 (async () => {
   const { checkIntakeGate, checkDeclineCopy } = require('./check-intake-gate');
   const gateProblems = checkIntakeGate().concat(await checkDeclineCopy());

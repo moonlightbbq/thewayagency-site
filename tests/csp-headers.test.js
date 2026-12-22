@@ -65,6 +65,82 @@ describe('CSP (TECH-08)', () => {
   });
 });
 
+describe('CSP hardening (SEO-15)', () => {
+  let p;
+  before(() => { p = csp(); });
+
+  test('no whole-CDN or scheme-wide script source', () => {
+    for (const s of p['script-src']) assert.ok(!/jsdelivr|unpkg|cdnjs/.test(s) && s !== 'https:' && s !== '*', s);
+    const rules = HEADERS.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    assert.doesNotMatch(rules, /cdn\.jsdelivr\.net/, 'no _headers rule allows jsDelivr');
+  });
+
+  test("object-src 'none', base-uri 'self', form-action 'self', frame-ancestors 'none'", () => {
+    assert.deepEqual(p['object-src'], ["'none'"]);
+    assert.deepEqual(p['base-uri'], ["'self'"]);
+    assert.deepEqual(p['form-action'], ["'self'"]);
+    assert.deepEqual(p['frame-ancestors'], ["'none'"]);
+  });
+
+  test("'unsafe-inline' stays only with its reason written down", () => {
+    if (p['script-src'].includes("'unsafe-inline'")) assert.match(HEADERS, /# Why script-src keeps 'unsafe-inline'/);
+  });
+
+  test('every <form> in the built site submits to this origin (form-action self)', () => {
+    const BUILD = path.join(__dirname, '..', 'build');
+    const forms = [];
+    (function walk(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) forms.push(...(fs.readFileSync(f, 'utf8').match(/<form\b[^>]*>/g) || []));
+      }
+    })(BUILD);
+    assert.ok(forms.length > 0);
+    for (const tag of forms) {
+      const action = (/\saction="([^"]*)"/.exec(tag) || [])[1];
+      assert.ok(action === undefined || action.startsWith('/') && !action.startsWith('//'), tag);
+    }
+  });
+});
+
+describe('cache and HSTS (SEO-12)', () => {
+  const blocks = {};
+  let cur = null;
+  for (const line of HEADERS.split('\n')) {
+    if (/^#/.test(line) || !line.trim()) continue;
+    if (/^\S/.test(line)) { cur = line.trim(); blocks[cur] = blocks[cur] || []; } else if (cur) blocks[cur].push(line.trim());
+  }
+  const cache = (route) => (blocks[route] || []).filter((l) => /^Cache-Control:/i.test(l)).map((l) => l.replace(/^Cache-Control:\s*/i, ''));
+
+  test('no Cache-Control rule for HTML: Pages serves it max-age=0, must-revalidate', () => {
+    assert.ok(!('/' in blocks), 'no "/" block');
+    assert.ok(!('/*.html' in blocks), 'no "/*.html" block');
+    assert.deepEqual(cache('/*'), []);
+  });
+
+  test('versioned CSS and JS stay immutable; unversioned assets get 7 days, not immutable', () => {
+    assert.deepEqual(cache('/src/css/*'), ['public, max-age=31536000, immutable']);
+    assert.deepEqual(cache('/src/js/*'), ['public, max-age=31536000, immutable']);
+    assert.deepEqual(cache('/src/assets/*'), ['public, max-age=604800']);
+  });
+
+  test('the HSTS line states what the zone serves: 6 months, no preload', () => {
+    const hsts = (blocks['/*'] || []).filter((l) => /^Strict-Transport-Security:/i.test(l));
+    assert.deepEqual(hsts, ['Strict-Transport-Security: max-age=15552000']);
+  });
+
+  test('pages load CSS and JS with ?v= (so immutable is safe)', () => {
+    const BUILD = path.join(__dirname, '..', 'build');
+    for (const rel of ['index.html', 'personal/auto.html', 'about/team.html', 'blog/index.html']) {
+      const html = fs.readFileSync(path.join(BUILD, rel), 'utf8');
+      for (const m of html.matchAll(/(?:href|src)="(\/src\/(?:css|js)\/[^"]+)"/g)) {
+        if (m[1].startsWith('/src/css/fonts/')) continue; // versioned by file name
+        assert.match(m[1], /\?v=/, `${rel}: ${m[1]}`);
+      }
+    }
+  });
+});
+
 describe('X-XSS-Protection', () => {
   test('is 0 site-wide (the legacy filter is off; CSP does the work, L7a-06 remediation)', () => {
     const lines = HEADERS.split('\n').filter((l) => /^\s+X-XSS-Protection:/i.test(l));

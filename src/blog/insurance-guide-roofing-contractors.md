@@ -5,7 +5,7 @@ description: Roofing is one of the highest-risk trades for insurance. Here's wha
 author: The Way Agency
 author_title: Independent Insurance Agency
 date: 2026-06-24
-modified: 2026-06-24
+modified: 2026-12-13
 reading_time: 7 min read
 related_page: /commercial/general-liability.html
 tags: roofing insurance, contractor insurance, workers comp, general liability, kentucky
@@ -13,7 +13,7 @@ tags: roofing insurance, contractor insurance, workers comp, general liability, 
 
 Roofing is one of the toughest trades to insure. The combination of heights, heavy materials, weather exposure, and property damage risk makes it one of the highest-rated classifications in the insurance industry. If you run a roofing company in Kentucky, you already know your insurance costs are significant.
 
-But high risk does not mean you are stuck paying whatever the first carrier quotes you. Understanding what coverage you need, how carriers price it, and where to find competitive options can save you thousands per year without cutting corners on protection.
+But high risk does not mean you are stuck paying whatever the first carrier quotes you. Understanding what coverage you need and how carriers price it can help you avoid overpaying without cutting corners on protection.
 
 Here is a practical guide to [insurance for roofing contractors](/industries/roofing-contractors.html) in Kentucky.
 
@@ -28,9 +28,9 @@ Here is a practical guide to [insurance for roofing contractors](/industries/roo
 - **Completed operations.** If a roof you installed leaks six months later and causes water damage inside the home, completed operations coverage responds.
 - **Legal defense.** Even if a claim is baseless, general liability pays for attorneys to defend you.
 
-For roofing, general liability is rated based on your revenue or payroll. The rate is higher than most trades because the risk of property damage and injury is higher. Expect to pay $8,000 to $20,000 per year or more depending on your revenue, crew size, and claims history.
+For roofing, general liability is rated based on your revenue or payroll. The rate is higher than most trades because the risk of property damage and injury is higher. What you pay depends on your revenue, crew size, and claims history.
 
-Most general contractors and commercial property owners require you to carry at least $1,000,000 per occurrence and $2,000,000 aggregate. Some larger projects require $5,000,000, which is where an umbrella or excess liability policy comes in.
+General contractors and commercial property owners set their own limits in the contract; $1,000,000 per occurrence and $2,000,000 aggregate is a common ask. Larger projects may ask for more, which is where an umbrella or excess liability policy comes in.
 
 ### Workers compensation insurance
 
@@ -44,7 +44,7 @@ Your actual premium depends on:
 - **Experience modification rate (EMR).** Your EMR reflects your company's claims history compared to the industry average. An EMR below 1.0 means you are better than average and pay less. Above 1.0 means you pay more. A strong safety program is the single best way to lower your EMR over time.
 - **State rates.** Kentucky rates are set by NCCI and approved by the state. They change periodically based on industry-wide loss experience.
 
-For a roofing crew with $500,000 in annual payroll, workers comp premiums can range from $75,000 to $150,000 or more depending on your EMR and the carrier.
+For a roofing crew, the workers comp premium depends on your payroll, your EMR, and the carrier.
 
 ### Commercial auto insurance
 
@@ -76,7 +76,7 @@ Roofing insurance is expensive, but not all carriers price it the same way. Here
 
 ### Work with an independent agent
 
-Captive agents represent one carrier. If that carrier does not like roofing risk, you are stuck with a high quote or a declination. An independent agent works with top-rated carriers, including specialty markets that focus on construction and trades. We can shop your coverage across multiple companies to find the best rate for your specific situation.
+Captive agents represent one carrier. If that carrier does not like roofing risk, you are stuck with a high quote or a declination. An independent agent works with several carriers, including specialty markets that focus on construction and trades. We can shop your coverage across multiple companies and compare the options for your situation.
 
 ### Maintain a clean safety record
 
@@ -108,7 +108,7 @@ If you are a roofing contractor in Kentucky looking for coverage, we work with c
 
 ### FAQ: How much does insurance cost for a roofing company in Kentucky?
 
-It depends on your revenue, payroll, crew size, claims history, and experience modification rate. A small roofing company with $500,000 in revenue and a few employees might pay $30,000 to $60,000 per year for a full insurance package (general liability, workers comp, commercial auto). Larger operations pay more. The best way to get an accurate number is to request quotes from multiple carriers through an independent agent.
+It depends on your revenue, payroll, crew size, claims history, and experience modification rate, and on which coverages your package includes (general liability, workers comp, commercial auto). Larger operations with more employees usually pay more than a small crew. The best way to get an accurate number is to request quotes from multiple carriers through an independent agent.
 
 ### FAQ: Do I need insurance if I am a sole proprietor roofer with no employees?
 

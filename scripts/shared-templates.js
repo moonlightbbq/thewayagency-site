@@ -17,6 +17,44 @@ const { escHtml: esc } = require('./lib/html-safety');
 const { stateCodesText } = require('./lib/entity');
 const { licensedStates } = require('./lib/licensed-states'); // the footer's licence line: data/entity.json
 
+// The call + text pair of every CTA group (VIS-15, UX-01, BEN-08): "Call or text
+// (502) 413-5335" with two equal tap targets, the number shown once, both links
+// to the agency's one number and no prefilled text body (CONTENT_RULES rule 3).
+// It sits under the primary button in heroes and CTA bands (components.css
+// .contact-pair). Hand-made pages write the marker CONTACT_PAIR_MARKER and the
+// build fills it (scripts/builders/seo.js), so there is one copy of the markup.
+const CONTACT_PAIR_MARKER = '<!--render:contact-pair-->';
+const CONTACT_PHONE_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const CONTACT_TEXT_SVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+function renderContactPair() {
+  return '<div class="contact-pair">'
+    + '<span class="contact-pair__label">Call or text (502) 413-5335</span>'
+    + renderContactActions('(502) 413-5335')
+    + '</div>';
+}
+
+/** '(502) 413-5335' -> '+15024135335' for tel: and sms: links. */
+function phoneHref(phone) {
+  const d = String(phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (d.length !== 10) throw new Error(`contact pair: cannot read phone "${phone}"`);
+  return `+1${d}`;
+}
+
+/**
+ * The pair's two buttons alone (Call, Text), for a card that already says "call or
+ * text us" (the /personal/ help card): 44px targets from the CTA system, with
+ * hrefs read from the office phone in data/locations.json.
+ */
+function renderContactActions(phone) {
+  const href = phoneHref(phone);
+  const shown = esc(phone);
+  return '<span class="contact-pair__actions">'
+    + `<a class="contact-pair__btn" href="tel:${href}" aria-label="Call ${shown}">${CONTACT_PHONE_SVG}Call</a>`
+    + `<a class="contact-pair__btn" href="sms:${href}" aria-label="Text ${shown}">${CONTACT_TEXT_SVG}Text</a>`
+    + '</span>';
+}
+
 function renderNav() {
   return `  <nav class="nav" id="nav">
     <div class="nav__inner">
@@ -83,9 +121,11 @@ function renderNav() {
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -101,7 +141,7 @@ function renderNav() {
 // block as text (tests/priority-hubs.test.js keeps every copy identical to this).
 const SERVICE_AREA_LINKS = [
   ['/insurance/owensboro-ky', 'Owensboro &amp; Daviess County'],
-  ['/insurance/mt-washington-ky', 'Mt Washington &amp; Bullitt County'],
+  ['/insurance/mt-washington-ky', 'Mt. Washington &amp; Bullitt County'],
   ['/about/locations', 'All service areas'],
 ];
 
@@ -174,9 +214,10 @@ ${renderServiceAreasColumn()}
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
         </div>
       </div>
@@ -189,28 +230,76 @@ ${renderServiceAreasColumn()}
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in ${stateCodesText(licensedStates(), { conj: '&amp;' })}. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in ${stateCodesText(licensedStates(), { conj: '&amp;' })}. Way Associates, Inc dba The Way Agency.</p>
   </footer>`;
 }
 
-function renderHead_GTM() {
-  // GTM head snippet + Microsoft Clarity — goes in <head> before </head>
-  return `
-  <!-- Google Tag Manager -->
+// The inline script that gives every page its analytics context (lead-measurement
+// 3.3.3). It MUST come before the GTM snippet: the Google tag fires on gtm.init,
+// and the page_* push has no event key, so it has to be in the dataLayer by then.
+// Values are JSON-encoded with "<" escaped; the push carries no identity, only
+// the page's own type, line and market.
+const CTX_ENUM_LINES = ['personal', 'commercial', 'life', 'health'];
+const CTX_ENUM_MARKETS = ['owensboro', 'mt-washington', 'ky-other', 'in', 'tn', 'oh'];
+function jsLiteral(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+function renderPageContextScript(pageCtx, env) {
+  const e = env || {};
+  const parts = ['window.dataLayer=window.dataLayer||[];'];
+  if (e.preview) parts.push('window.TWA_ENV="preview";');
+  if (e.ga4CookieSuffix) parts.push(`window.TWA_GA4_COOKIE_SUFFIX=${jsLiteral(e.ga4CookieSuffix)};`);
+  if (pageCtx && pageCtx.page_type === 'quote_form') {
+    // /intake/: the line and market come from the hand-off URL, validated against
+    // the enums. Only these two keys are ever read: never a name, email or phone.
+    parts.push(`(function(){var q=new URLSearchParams(location.search),L=${jsLiteral(CTX_ENUM_LINES)},M=${jsLiteral(CTX_ENUM_MARKETS)};`
+      + 'window.TWA_PAGE_CTX={page_type:"quote_form",page_line:L.indexOf(q.get("line"))>-1?q.get("line"):"general",'
+      + 'page_market:M.indexOf(q.get("market"))>-1?q.get("market"):"none"};})();');
+  } else if (pageCtx) {
+    parts.push(`window.TWA_PAGE_CTX=${jsLiteral({ page_type: pageCtx.page_type, page_line: pageCtx.page_line, page_market: pageCtx.page_market })};`);
+  }
+  if (pageCtx) {
+    // The session keeps its first market page, except that a market handed over
+    // in the /intake/ URL wins: the lead belongs to the page whose form was used.
+    const keepFirst = pageCtx.page_type === 'quote_form' ? '' : '&&!sessionStorage.getItem("twa_mkt")';
+    parts.push('(function(c){try{if(c.page_market!=="none"' + keepFirst + ')sessionStorage.setItem("twa_mkt",c.page_market)}catch(e){}'
+      + 'dataLayer.push({page_type:c.page_type,page_line:c.page_line,page_market:c.page_market})})(window.TWA_PAGE_CTX);');
+  }
+  return `  <script>${parts.join('\n  ')}</script>`;
+}
+
+// env = scripts/lib/build-env.js buildEnv(). Production (no env): the context
+// script, then GTM, then Clarity. Preview build: GTM only through its
+// "Preview builds" environment query string (none set: no GTM at all), never Clarity.
+function renderHead_GTM({ pageCtx, env, clarity = true } = {}) {
+  const e = env || {};
+  const out = [''];
+  if (pageCtx || e.preview || e.ga4CookieSuffix) out.push(renderPageContextScript(pageCtx, e));
+  if (!e.preview || e.gtmEnvQs) {
+    const qs = e.preview ? e.gtmEnvQs : '';
+    out.push(`  <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl${qs ? `+${jsLiteral(qs)}` : ''};f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-MCQG9SN3');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","w1trotz02p");</script>`;
+  <!-- End Google Tag Manager -->`);
+  }
+  if (clarity && !e.preview) {
+    out.push(`  <!-- Microsoft Clarity -->
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","w1trotz02p");</script>`);
+  }
+  return out.join('\n');
 }
 
-function renderBody_GTM() {
-  // GTM noscript — goes immediately after <body>
+function renderBody_GTM({ env } = {}) {
+  // GTM noscript — goes immediately after <body>. A preview build with no GTM
+  // environment loads no GTM, so it has no noscript frame either.
+  const e = env || {};
+  if (e.preview && !e.gtmEnvQs) return '';
+  const qs = e.preview ? e.gtmEnvQs.replace(/&/g, '&amp;') : '';
   return `  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCQG9SN3"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCQG9SN3${qs}"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->`;
 }
@@ -220,4 +309,4 @@ function renderScripts() {
   <script src="/src/js/app.js" defer></script>`;
 }
 
-module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderServiceAreasColumn, SERVICE_AREA_LINKS };
+module.exports = { renderNav, renderFooter, renderScripts, renderHead_GTM, renderBody_GTM, renderPageContextScript, renderServiceAreasColumn, SERVICE_AREA_LINKS, renderContactPair, renderContactActions, CONTACT_PAIR_MARKER };

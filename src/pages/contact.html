@@ -15,7 +15,7 @@
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://challenges.cloudflare.com">
   <link rel="dns-prefetch" href="https://sage.thewayagency.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/src/css/base.css">
   <link rel="stylesheet" href="/src/css/components.css">
@@ -48,7 +48,7 @@
   }
   </script>
 
-  <style>#contact-error a{color:inherit;font-weight:600;text-decoration:underline;white-space:nowrap}</style>
+  <style>#contact-error a{color:inherit;font-weight:600;text-decoration:underline;white-space:nowrap}#turnstile-container.is-interactive{margin:var(--space-md) 0}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -117,9 +117,11 @@
           <div class="nav__dropdown-menu" style="grid-template-columns:1fr;">
             <a href="/about/" class="nav__dropdown-item">Who We Are</a>
             <a href="/about/team" class="nav__dropdown-item">Our Team</a>
-            <a href="/about/locations" class="nav__dropdown-item">Locations</a>
+            <a href="/about/locations" class="nav__dropdown-item">Where We Serve</a>
             <a href="/about/community" class="nav__dropdown-item">Community</a>
             <a href="/about/careers" class="nav__dropdown-item">Careers</a>
+            <a href="/about/claims" class="nav__dropdown-item">Claims &amp; Policy Help</a>
+            <a href="/contact" class="nav__dropdown-item">Contact</a>
           </div>
         </div>
         <a href="/blog/" class="nav__link">Blog</a>
@@ -129,6 +131,7 @@
     </div>
   </nav>
 
+  <main id="main">
   <section class="hero" style="min-height:35vh;">
     <div class="hero__bg"></div>
     <div class="hero__texture"></div>
@@ -140,7 +143,6 @@
     <div class="hero__accent"></div>
   </section>
 
-  <main id="main">
     <section class="section">
       <div class="container">
         <div class="grid grid--2" style="gap:var(--space-3xl);">
@@ -165,7 +167,7 @@
                   PO Box 187<br>
                   Owensboro, KY 42302
                 </address>
-                <p style="font-size:var(--text-sm);color:var(--slate);">Mail only. We have no walk-in office; we work with clients by phone, text and email.</p>
+                <p style="color:var(--text-muted);">Mail only. We have no walk-in office; we work with clients by phone, text and email.</p>
               </div>
               <div>
                 <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-xs);">Hours</h3>
@@ -209,7 +211,7 @@
                 <label for="subject">What can we help with? *</label>
                 <select id="subject" name="subject" required>
                   <option value="">Select one...</option>
-                  <option value="callback">Request a callback</option>
+                  <option value="callback">Request a call or text back</option>
                   <option value="quote">I need a quote</option>
                   <option value="review">I want a coverage review</option>
                   <option value="claim">I have a question about a claim</option>
@@ -218,37 +220,43 @@
                 </select>
               </div>
               <div id="callback-time-group" class="form-group" style="display:none;">
-                <label for="cb_time">Preferred Callback Time</label>
+                <label for="cb_time">How should we reach you?</label>
+                <!-- UX-15: "text" rides the existing preferred_time select; it is folded
+                     into the message below like the call windows, so SAGE needs no change. -->
                 <select id="cb_time" name="preferred_time">
-                  <option value="">Any time during business hours</option>
-                  <option value="morning">Morning (9:00 – 11:00 AM)</option>
-                  <option value="afternoon">Afternoon (12:00 – 3:00 PM)</option>
-                  <option value="evening">Late Afternoon (3:00 – 5:00 PM)</option>
+                  <option value="">A call, any time during business hours</option>
+                  <option value="morning">A call in the morning (9:00 – 11:00 AM)</option>
+                  <option value="afternoon">A call in the afternoon (12:00 – 3:00 PM)</option>
+                  <option value="evening">A call in the late afternoon (3:00 – 5:00 PM)</option>
+                  <option value="text">A text message instead of a call</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="message">Message <span id="msg-counter" style="font-weight:400;color:var(--slate);float:right"></span></label>
                 <textarea id="message" name="message" placeholder="Tell us how we can help..." maxlength="5000"></textarea>
               </div>
-              <div id="turnstile-container" style="margin:var(--space-md) 0;display:flex;justify-content:center;"></div>
-              <div id="contact-error" style="display:none;color:#ef4444;font-size:12px;margin-bottom:12px" role="alert" aria-live="polite"></div>
-              <div id="contact-success" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
-                <div style="font-size:28px;margin-bottom:8px">&#10003;</div>
-                <h3 style="color:#166534;margin-bottom:4px">Message Sent!</h3>
-                <p style="font-size:var(--text-sm);color:#166534" id="contact-success-msg">We'll get back to you soon.</p>
-              </div>
+              <!-- interaction-only: takes no space unless Cloudflare asks this visitor to click (UX-15). -->
+              <div id="turnstile-container" style="display:flex;justify-content:center;"></div>
+              <div id="contact-error" style="display:none;color:var(--error);font-size:var(--text-sm);font-weight:500;margin-bottom:12px" role="alert" aria-live="polite"></div>
               <button type="submit" id="contact-submit-btn" class="btn btn--primary btn--lg" style="width:100%;">Send Message</button>
               <p class="form-privacy">
                 Your information is safe with us. We never sell your data. <a href="/privacy">Privacy Policy</a>
               </p>
             </form>
+            <!-- Outside the form on purpose: a successful send hides the form, and
+                 the confirmation used to sit inside it, so visitors saw a blank area. -->
+            <div id="contact-success" data-clarity-mask="True" style="display:none;text-align:center;padding:var(--space-lg);background:#f0fdf4;border-radius:var(--border-radius);margin-bottom:12px">
+              <div style="font-size:28px;margin-bottom:8px" aria-hidden="true">&#10003;</div>
+              <h3 id="contact-success-heading" tabindex="-1" aria-describedby="contact-success-msg" style="color:#166534;margin-bottom:4px">Message Sent!</h3>
+              <p style="color:#166534" id="contact-success-msg">We'll get back to you soon.</p>
+            </div>
             <noscript>
               <div style="padding:var(--space-lg);background:var(--linen);border-radius:var(--border-radius);margin-top:var(--space-lg);text-align:center;">
                 <p style="font-weight:600;margin-bottom:8px;">Contact us directly:</p>
                 <p>Phone: <a href="tel:+15024135335">(502) 413-5335</a></p>
                 <p>Text: <a href="sms:+15024135335">(502) 413-5335</a></p>
                 <p>Email: <a href="mailto:hello@thewayagency.com">hello@thewayagency.com</a></p>
-                <p style="margin-top:8px;font-size:var(--text-sm);color:var(--slate);">Mailing address (mail only): PO Box 187, Owensboro, KY 42302</p>
+                <p style="margin-top:8px;color:var(--text-muted);">Mailing address (mail only): PO Box 187, Owensboro, KY 42302</p>
               </div>
             </noscript>
           </div>
@@ -299,6 +307,13 @@
       try {
         turnstileWidgetId = turnstile.render('#turnstile-container', {
           sitekey: TURNSTILE_KEY,
+          // Invisible unless Cloudflare needs a click, so no empty band sits
+          // above Send Message (UX-15). The box gets its spacing only once it shows.
+          appearance: 'interaction-only',
+          'before-interactive-callback': function() {
+            var box = document.getElementById('turnstile-container');
+            if (box) box.classList.add('is-interactive');
+          },
           callback: function(token) { turnstileToken = token; },
           'expired-callback': function() { turnstileToken = null; },
           'error-callback': function(code) {
@@ -310,11 +325,13 @@
         });
       } catch(e) { console.error('[Turnstile]', e); }
     }
-    // Turnstile's api.js (end of <body>) uses ?onload=_contactTurnstileReady and calls
-    // this once ready, regardless of script order. A load-listener here is unreliable:
-    // this inline script runs before the deferred api.js tag exists in the DOM.
-    window._contactTurnstileReady = initTurnstile;
-    if (window.turnstile) { initTurnstile(); }
+    // Turnstile loads on the first use of the form, not at page entry (SEO-04):
+    // /src/js/turnstile-on-demand.js is deferred, so it is ready by DOMContentLoaded
+    // (this script runs while the page is still parsing, before it).
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.turnstile) initTurnstile();
+      else if (window.TWA_TURNSTILE) TWA_TURNSTILE.loadOnFirstUse(form, initTurnstile);
+    });
 
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -334,11 +351,14 @@
       if (!fname || fname.length > 100) { showErr('Please enter a valid first name.'); return; }
       if (!lname || lname.length > 100) { showErr('Please enter a valid last name.'); return; }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) { showErr('Please enter a valid email address.'); return; }
-      // Mirrors normalizePhone() in sage (src/lib/phone.js): 10 digits, or 11
-      // with a leading 1. Sage rejects anything else, so a looser check here
-      // would let a lead clear the form and then 400 where nobody sees it.
+      // The site's one phone rule (TWA.isValidPhone in src/js/attribution.js,
+      // bundled in app.js): sage's normalizePhone() (10 digits, or 11 with a
+      // leading 1) plus no area code or exchange starting with 0 or 1. If app.js
+      // failed to load, sage's own rule still applies here.
       var phoneDigits = phone.replace(/\D/g, '');
-      var phoneOk = phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1');
+      var phoneOk = (window.TWA && TWA.isValidPhone)
+        ? TWA.isValidPhone(phone)
+        : (phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1'));
       if (!phone || !phoneOk) { showErr('Please enter a valid 10-digit phone number.'); return; }
       if (!subject) { showErr('Please select what we can help with.'); return; }
       if (msg && msg.length > 5000) { showErr('Message must be under 5000 characters.'); return; }
@@ -356,9 +376,11 @@
       // The lead API refuses a submission without one, so with no Turnstile at all
       // (blocked script, old browser) say so at once and offer call and text.
       if (!turnstileToken) {
+        // A submit before the form's first use loaded Turnstile asks for it now.
+        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
         if (!window.turnstile) {
           showFallback('We couldn\'t run the security check in this browser, so your message wasn\'t sent.');
-          pushSubmitError('turnstile_unavailable');
+          pushSubmitError(subject, 'turnstile_unavailable');
           return;
         }
         if (turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
@@ -366,7 +388,7 @@
         for (var _i = 0; _i < 25 && !turnstileToken; _i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
         if (!turnstileToken) {
           showFallback('The security check didn\'t finish, so your message wasn\'t sent. Please try again in a moment, or reach us directly:');
-          pushSubmitError(turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
+          pushSubmitError(subject, turnstileErrorFamily ? 'turnstile_' + turnstileErrorFamily : 'turnstile_timeout');
           return;
         }
       }
@@ -390,8 +412,10 @@
         payload._tracking = TWA.getTrackingIds();
         payload.attribution = TWA.getAttribution();
       }
+      // A preview build's message never becomes a real lead (CONV-11).
+      if (window.TWA_ENV === 'preview') payload.test_mode = true;
       if (subject === 'callback' && cbTime) {
-        payload.message = (cbTime ? 'Preferred callback time: ' + cbTime + '. ' : '') + (msg || '');
+        payload.message = (cbTime === 'text' ? 'Please text back instead of calling. ' : 'Preferred callback time: ' + cbTime + '. ') + (msg || '');
       }
 
       function resetAfterFailure() {
@@ -410,7 +434,7 @@
         // Only a request that never got an answer is a connection problem.
         resetAfterFailure();
         showFallback('We couldn\'t reach our server. Check your connection and try again, or reach us directly:', { email: true });
-        pushSubmitError('network');
+        pushSubmitError(subject, 'network');
         return;
       }
       var d = {};
@@ -418,11 +442,11 @@
       if (!r.ok) {
         // The server answered: say what happened, never "Connection error".
         resetAfterFailure();
-        if (r.status === 400) { showErr(d.error || 'Please check the form and try again.'); return; }
-        if (r.status === 403) { showFallback('We couldn\'t verify this submission, so it wasn\'t sent.'); pushSubmitError('http_403'); return; }
-        if (r.status === 429) { showFallback('We\'ve had several messages from this connection recently. Please try again later.'); pushSubmitError('http_429'); return; }
+        if (r.status === 400) { showErr(d.error || 'Please check the form and try again.'); pushSubmitError(subject, d.code === 'OUT_OF_AREA' ? 'out_of_area' : 'http_4xx'); return; }
+        if (r.status === 403) { showFallback('We couldn\'t verify this submission, so it wasn\'t sent.'); pushSubmitError(subject, 'http_403'); return; }
+        if (r.status === 429) { showFallback('We\'ve had several messages from this connection recently. Please try again later.'); pushSubmitError(subject, 'http_429'); return; }
         showFallback('Our system didn\'t accept the message just now, so it wasn\'t sent.');
-        pushSubmitError(r.status >= 500 ? 'http_5xx' : 'http_4xx');
+        pushSubmitError(subject, r.status >= 500 ? 'http_5xx' : 'http_4xx');
         return;
       }
       clearTimeout(reenableTimer);
@@ -436,20 +460,37 @@
         // Conversion events fire here, once, on server accept — not pre-flight,
         // and not from app.js (its handler is disabled via data-own-submit).
         try {
+          var formType = formTypeFor(subject);
+          if (window.TWA && TWA.pushLeadEvent) {
+            TWA.pushLeadEvent(formType === 'service_request' ? 'service_request_submitted' : 'lead_submit_success',
+              { lead_id: d.sessionId || '', form_type: formType });
+          }
+        } catch(e) {}
+        try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'lead_contact_submitted', category: 'conversion', source: payload.source, page_path: window.location.pathname });
-          window.dataLayer.push({ event: 'conversion', conversion_type: 'contact_form', conversion_reference: d.reference || '', conversion_source: payload.source });
+          if (['claim', 'billing'].indexOf(subject) === -1) {
+            window.dataLayer.push({ event: 'lead_contact_submitted', category: 'conversion', source: payload.source, page_path: window.location.pathname });
+            window.dataLayer.push({ event: 'conversion', conversion_type: 'contact_form', conversion_reference: d.reference || '', conversion_source: payload.source });
+          }
           if (window.fbq) fbq('track', 'Contact', { content_name: 'contact_form' });
           if (window.TWA) TWA.pushEnhancedConversion({ email: email, phone: phone, firstName: fname, lastName: lname });
         } catch(e) {}
-        form.style.display = 'none';
-        successEl.style.display = 'block';
         var successMsg = subject === 'callback'
-          ? 'Thanks, ' + fname + '! We\'ll call you back soon.'
+          ? 'Thanks, ' + fname + (cbTime === 'text' ? '! We\'ll text you back soon.' : '! We\'ll call you back soon.')
           : 'Thanks, ' + fname + '! We\'ll get back to you within one business day.';
         document.getElementById('contact-success-msg').textContent = successMsg + (d.reference ? ' Ref: #' + d.reference : '');
+        // #contact-success sits after the form, so hiding the form leaves it showing.
+        form.style.display = 'none';
+        successEl.style.display = 'block';
+        // Move focus to the confirmation (the focused button just vanished) and bring it into view.
+        try {
+          var successHeading = document.getElementById('contact-success-heading');
+          if (successHeading) successHeading.focus({ preventScroll: true });
+          if (successEl.scrollIntoView) successEl.scrollIntoView({ block: 'center' });
+        } catch (e) {}
       } else {
         showErr(d.error || 'Submission failed. Please try again.');
+        pushSubmitError(subject, 'http_4xx');
         btn.disabled = false; btn.textContent = 'Send Message';
         if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
         turnstileToken = null;
@@ -468,9 +509,18 @@
       errEl.append('.');
       errEl.style.display = 'block';
     }
-    // One event per failure: a code only, no message text and no form values.
-    function pushSubmitError(code) {
-      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: 'contact', error_code: code }); } catch (e) {}
+    // D2: only a sales inquiry is a lead. A claim or billing message is a service
+    // request: its own event, never a lead or a conversion. Keep this list in sync
+    // with SAGE's LEAD_SUBJECTS (services/conversions.js). The success and the
+    // error event name the form the same way.
+    var LEAD_SUBJECTS = ['quote', 'review', 'callback', 'other'];
+    function formTypeFor(subject) {
+      if (LEAD_SUBJECTS.indexOf(subject) === -1) return 'service_request';
+      return subject === 'callback' ? 'callback' : 'contact';
+    }
+    // One event per failed attempt: a code only, no message text and no form values.
+    function pushSubmitError(subject, code) {
+      try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit_error', form_type: formTypeFor(subject), error_code: code }); } catch (e) {}
     }
   })();
   </script>
@@ -530,7 +580,7 @@
         <h2 class="footer__heading">Service Areas</h2>
         <div class="footer__link-list">
           <a href="/insurance/owensboro-ky">Owensboro &amp; Daviess County</a>
-          <a href="/insurance/mt-washington-ky">Mt Washington &amp; Bullitt County</a>
+          <a href="/insurance/mt-washington-ky">Mt. Washington &amp; Bullitt County</a>
           <a href="/about/locations">All service areas</a>
         </div>
       </div>
@@ -539,9 +589,10 @@
         <div class="footer__link-list">
           <a href="/about/">About Us</a>
           <a href="/about/team">Our Team</a>
-          <a href="/about/locations">Locations</a>
+          <a href="/about/locations">Where We Serve</a>
           <a href="/blog/">Blog</a>
           <a href="/intake/">Get a Quote</a>
+          <a href="/about/claims">Claims &amp; Policy Help</a>
           <a href="/contact">Contact</a>
           <a href="/about/careers">Careers</a>
         </div>
@@ -555,10 +606,10 @@
         <a href="/terms">Terms</a>
       </div>
     </div>
-    <p style="max-width:var(--max-width);margin:var(--space-sm) auto 0;padding:0 var(--space-xl);font-size:11px;color:rgba(255,255,255,0.3);">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
+    <p class="footer__license">Licensed in KY, IN, OH &amp; TN. Way Associates, Inc dba The Way Agency.</p>
   </footer>
   <div id="ai-chat-root"></div>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=_contactTurnstileReady" async></script>
+  <script src="/src/js/turnstile-on-demand.js" defer></script>
   <script src="/src/js/app.js" defer></script>
 </body>
 </html>
