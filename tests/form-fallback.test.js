@@ -359,3 +359,47 @@ for (const [label, run, errId, formType, query, button, netCode] of [
     });
   });
 }
+
+// A posted token is spent. The stub gives each render or reset a token of its own.
+describe('/intake/ quick lead: a spent token is never posted again, and a retry never gets stuck', () => {
+  async function load() {
+    const ctx = await loadIntake({ query: '?twa_form=long', turnstile: 'stuck', answer: { status: 500, body: {} } });
+    let n = 0; const widgets = {};
+    const give = (id) => setTimeout(() => widgets[id].callback(`token-${++n}-${TOKEN}`), 0);
+    ctx.w.turnstile = {
+      render(_el, opts) { const id = `w${Object.keys(widgets).length}`; widgets[id] = opts; give(id); return id; },
+      reset(id) { if (widgets[id]) give(id); },
+    };
+    return ctx;
+  }
+  const tokens = (ctx) => ctx.posts.bodies.map((b) => b.cfToken);
+  for (const [name, first, second] of [
+    ['quick lead refused, then pressed again', 'submitQuickLead', 'submitQuickLead'],
+    ['quick lead refused, then the full form', 'submitQuickLead', 'submitIntake'],
+    ['full form refused, then the quick lead', 'submitIntake', 'submitQuickLead'],
+  ]) {
+    test(name, async () => {
+      const ctx = await load();
+      try {
+        await ctx.w[first]();
+        await ctx.w[second]();
+        assert.equal(ctx.posts.length, 2);
+        assert.ok(tokens(ctx).every((t) => /^token-/.test(t)));
+        assert.notEqual(tokens(ctx)[0], tokens(ctx)[1]);
+      } finally { ctx.w.close(); }
+    });
+  }
+  test('the full form spends the quick widget\'s token: the quick lead still works afterwards', async () => {
+    const ctx = await load();
+    try {
+      ctx.w.eval("_quick.id = turnstile.render('#turnstile-quick', { callback: (t) => { turnstileToken = _quick.token = t; _quick.stale = false; } })");
+      await sleep(20);
+      await ctx.w.submitIntake();
+      await sleep(20);
+      ctx.w.eval('turnstileToken = null');
+      await ctx.w.submitQuickLead();
+      assert.equal(ctx.posts.length, 2);
+      assert.notEqual(tokens(ctx)[0], tokens(ctx)[1]);
+    } finally { ctx.w.close(); }
+  });
+});

@@ -2654,6 +2654,13 @@ let _turnstileInteractive = false; // stays true after the tick, until the token
 // The quick lead's own widget (step 2 of the four-step form) keeps its own state, so
 // its box or its expiry never speaks for the full form's check.
 const _quick = { id: null, token: null, stale: false, interactive: false };
+// A posted token is spent, whatever SAGE answers: forget it and mark the widget it
+// came from, so the next press gets a fresh one.
+function spendTurnstileToken() {
+  if (!turnstileToken) return;
+  if (turnstileToken === _quick.token) { _quick.token = null; _quick.stale = true; } else _turnstileStale = true;
+  turnstileToken = null;
+}
 let _turnstileWaitEl = null; // the error box of the submit now waiting
 function showTickBox(el) { el.textContent = 'Please tick the security box to finish sending.'; el.classList.remove('hidden'); }
 async function waitForTurnstileToken(err, interactive = () => _turnstileInteractive) {
@@ -4451,6 +4458,7 @@ async function sendQuickLead() {
       attribution: TWA.getAttribution(), // Y-89: the quick lead sent none
       ...testModeField(),
     };
+    spendTurnstileToken();
     const posted = postedRequest(body);
     const res = await fetch(SAGE_API + '/api/intake', {
       method: 'POST',
@@ -4740,8 +4748,7 @@ async function sendIntake() {
       renderSubmitError(err, res.status, d, 'quote_full');
       btn.textContent = SUBMIT_LABEL;
       btn.disabled = false;
-      if (window.turnstile && turnstileWidgetId != null) { turnstile.reset(turnstileWidgetId); turnstileToken = null; }
-      return;
+      return; // the finally below spends the token and resets the widget
     }
     const data = await res.json();
     if (data.ok) {
@@ -4809,10 +4816,13 @@ async function sendIntake() {
   } finally {
     btn.textContent = SUBMIT_LABEL;
     btn.disabled = false;
+    spendTurnstileToken();
     // Reset Turnstile for retry
     if (window.turnstile && turnstileWidgetId != null) {
       turnstile.reset(turnstileWidgetId);
       turnstileToken = null;
+      _turnstileStale = false;
+      _turnstileInteractive = false;
     }
   }
 }
