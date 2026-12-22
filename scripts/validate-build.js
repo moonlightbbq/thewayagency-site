@@ -821,7 +821,7 @@ if (fs.existsSync(redirectsPath)) {
     const feedXml = fs.readFileSync(feedPath, 'utf8');
     const problems = feedProblems(feedXml, { routes, expectedSlugs: posts.map(p => p.slug) });
     for (const slug of held) {
-      if (feedXml.includes(`/blog/${slug}<`) || feedXml.includes(`/blog/${slug}.html<`)) problems.push(`feed lists ${slug}, which scripts/lib/feed-hold.js holds out until the Medicare corrections are live`);
+      if (feedXml.includes(`/blog/${slug}<`) || feedXml.includes(`/blog/${slug}.html<`)) problems.push(`feed lists ${slug}, which scripts/lib/feed-hold.js holds out (health posts stay out of the feed)`);
     }
     for (const p of problems) error(p);
     if (problems.length === 0) pass(`Feed lists the ${Math.min(20, posts.length)} newest posts, newest first, at extensionless URLs (${held.size} health/Medicare posts held out)`);

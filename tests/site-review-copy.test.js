@@ -88,10 +88,29 @@ describe('product pages name the coverage properly and close with their own line
       assert.equal((html.match(/class="testimonial-card"/g) || []).length, want, p.id);
     }
   });
-  test('held: health pages are unchanged by this batch (licensed health signer, PR #63)', () => {
-    const t = text(built('health/medicare.html'));
-    assert.match(t, /We're not just selling insurance\./);
-    assert.match(t, /Who needs medicare\?/);
+  test('health pages are a request funnel, not a knowledge base (owner 2026-12-14)', () => {
+    const LINE = ['health/medicare.html', 'health/medicaid.html', 'health/individual-health.html', 'health/family-health.html', 'health/group-health.html', 'health/supplemental-health.html', 'health/dental-vision.html'];
+    for (const page of [...LINE, 'health/index.html']) {
+      const html = built(page);
+      const t = text(html);
+      if (page !== 'health/index.html') {
+        assert.match(t, /How it works/, page);
+        assert.match(t, /A licensed health agent works with you from there\./, page);
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        assert.doesNotMatch(main, />[^<]*\bQuote\b[^<]*</, `${page}: a health page asks for a request, never a quote`);
+      }
+      assert.match(t, /someone from our agency will follow up/i, page);
+      assert.doesNotMatch(t, /licensed agent will follow up/i, page);
+      assert.doesNotMatch(html, /FAQPage|class="faq-section"|<h2[^>]*>Sources<\/h2>|coverage-list|exclusion-list/, `${page}: no FAQs, coverage lists or sources`);
+      assert.doesNotMatch(t, /Part [ABCD]\b|open enrollment|penalt|premium tax credit|COBRA|Medigap|kynect|\$\d|\d+(\.\d+)?%/i, `${page}: no health rules or figures`);
+      assert.doesNotMatch(t, /KeyLife|Key Life|compare all available plans|find the right carriers|[Ff]ree quote/, page);
+    }
+    // The health posts are gone, redirected to their health page.
+    const redirects = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8');
+    for (const [slug, to] of [['medicare-enrollment-guide', '/health/medicare'], ['medicare-enrollment-guide-louisville-2026', '/health/medicare'], ['medicare-open-enrollment-2027', '/health/medicare'], ['group-health-insurance-small-business-kentucky', '/health/group-health'], ['small-business-health-insurance-kentucky-under-10-employees', '/health/group-health']]) {
+      assert.match(redirects, new RegExp(`^/blog/${slug} ${to} 301$`, 'm'), slug);
+      assert.ok(!fs.existsSync(path.join(BUILD, 'blog', `${slug}.html`)), `${slug} still built`);
+    }
   });
 });
 
@@ -169,9 +188,7 @@ describe('the second priority market has one short name and its official one (CO
   test('MUST-FAIL before: the hub mixed "Mt Washington" and "Mt. Washington"; only the held Medicare answer keeps the old form', () => {
     const t = text(built('insurance/mt-washington-ky.html'));
     const old = t.match(/\bMt Washington\b/g) || [];
-    // The one held string: the Bullitt County Medicare FAQ answer (licensed health signer, PR #63).
-    assert.ok(old.length <= 1, `${old.length} "Mt Washington" on the hub`);
-    if (old.length) assert.match(t, /We help Mt Washington and Bullitt County clients compare Medicare/);
+    assert.equal(old.length, 0, `${old.length} "Mt Washington" on the hub`);
     assert.ok((t.match(/\bMt\. Washington\b/g) || []).length > 10);
   });
   test('footers and home page use "Mt. Washington"', () => {

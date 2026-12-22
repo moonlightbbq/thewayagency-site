@@ -102,13 +102,14 @@ describe('VIS-17: the mid-post CTA sits between sections', () => {
     assert.match(injectMidPostCTA(sections(4), 'personal', '', { tags: 'community, local' }), /Questions about personal insurance\?/);
   });
 
-  test('a health post keeps its words exactly (licensed health review pending) and adds no call or text link', () => {
+  test('a health post asks for a request and says a licensed agent follows up: no free offer, no comparison claim, no call or text link', () => {
     for (const [cat, rel, fmCat] of [['health', '', 'health'], ['health', '/health/group-health', ''], ['life_health', '', 'life_health']]) {
       const out = injectMidPostCTA(sections(4), cat, rel, { frontMatterCategory: fmCat });
       const label = { health: 'health insurance', life_health: 'life and health insurance', '': 'insurance' }[fmCat];
       assert.match(out, new RegExp(`Need help with ${label}\\?`), `${cat} ${rel}`);
-      assert.match(out, /Get a free quote from an independent agent\. We compare the insurance companies we represent for you\./);
-      assert.doesNotMatch(out, /tel:|sms:|Questions about/);
+      assert.match(out, /Send us your question, and someone from our agency will follow up\./);
+      assert.match(out, />Send a Request</);
+      assert.doesNotMatch(out, /tel:|sms:|Questions about|[Ff]ree|[Ww]e compare/);
     }
   });
 
@@ -165,7 +166,7 @@ describe('DES-11: the post template', () => {
     assert.match(html, /<section class="post-related">\s*<h2 class="post-related__heading">Related coverage<\/h2>\s*<div class="related-posts">[\s\S]*?<\/div>\s*<\/section>/);
     assert.doesNotMatch(html, /<h2 style="[^"]*">Related/);
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       const page = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       assert.match(page, /<section class="post-related">\s*<h2 class="post-related__heading">(Related coverage|Related articles|Keep reading)<\/h2>/, file);
       assert.doesNotMatch(page, /<h2 style="[^"]*">(Related|Keep reading)/, file);
@@ -178,7 +179,7 @@ describe('DES-11: the post template', () => {
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
       const html = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       assert.equal(legacyPageProblem(file, html), null, `${file}: its hash is the frozen one`);
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       assert.doesNotMatch(html, /Ready to get covered\?/, file);
       const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
       assert.doesNotMatch(article, /class="btn btn--primary/, `${file}: the banner below is the one quote button`);
@@ -201,7 +202,7 @@ describe('DES-11: the post template', () => {
   test('the hand-made pages: sentence-case headings and the editorial byline, as on a generated post', () => {
     const team = new Map(readJson('data/team.json').team.map((m) => [m.name, m]));
     for (const file of Object.keys(LEGACY_BLOG_PAGES)) {
-      if (file === 'index.html' || file === 'medicare-enrollment-guide.html') continue;
+      if (file === 'index.html') continue;
       const html = fs.readFileSync(path.join(LEGACY_SRC, file), 'utf8');
       const article = doc(html.slice(html.indexOf('<article'), html.indexOf('</article>') + '</article>'.length));
       for (const h of article.querySelectorAll('h2:not([class]), h3:not([class])')) {
