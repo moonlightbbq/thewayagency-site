@@ -19,7 +19,80 @@
     { "name": "Palomar", "slug": "palomar", "status": "appointed", "am_best_rating": "A-" },
     { "name": "Progressive", "slug": "progressive", "status": "appointed", "am_best_rating": "A+", "description": "One of the largest auto insurers in the U.S. with competitive rates for a wide range of drivers, including high-risk and young drivers.", "lines": ["auto", "motorcycle", "boat", "renters"], "strengths": ["Competitive auto rates", "Name Your Price tool", "Snapshot usage-based discount", "Broad acceptance"] },
     { "name": "State Auto", "slug": "state-auto", "status": "appointed", "am_best_rating": "A" },
-    { "name": "Steadily", "slug": "steadily", "status": "appointed", "am_best_rating": null, "description": "Landlord insurance specialist built for rental property owners, with fast online quoting and broad appetite for single-family rentals through small portfolios. Coverage is purpose-built for the way landlords actually use their properties.", "lines": ["home"], "strengths": ["Landlord and rental property focus", "Fast online quoting", "Single-family through small-portfolio rentals", "Coverage designed around landlord workflows"] },
+    {
+      "name": "Steadily",
+      "slug": "steadily",
+      "status": "appointed",
+      "am_best_rating": null,
+      "description": "Steadily writes landlord insurance for people who own rental property, including short-term rentals.",
+      "lines": [
+        "dwelling_fire"
+      ],
+      "profile": {
+        "product": "dwelling_fire",
+        "read_on": "2026-12-22",
+        "answer": {
+          "question": "What is Steadily landlord insurance?",
+          "text": "Steadily is a company that offers landlord insurance. A landlord policy is for the owner of a rental property: it can cover the building, the owner's liability and lost rent. It doesn't cover the tenant's belongings, which is what renters insurance is for."
+        },
+        "facts": [
+          {
+            "text": "Property types Steadily lists: single-family homes, multi-family buildings, condo units, accessory dwelling units and homes under renovation. It also covers short-term rentals.",
+            "source": "Steadily home page",
+            "url": "https://www.steadily.com/"
+          },
+          {
+            "text": "Coverages it lists include fire, water, storm and hail, landlord liability, loss of rent, and vandalism and burglary.",
+            "source": "Steadily home page",
+            "url": "https://www.steadily.com/"
+          },
+          {
+            "text": "Liability limits run from $300,000 to $1 million per occurrence, with a $2 million aggregate limit.",
+            "source": "Steadily liability page",
+            "url": "https://www.steadily.com/landlord-coverages/liability"
+          },
+          {
+            "text": "Loss of rent coverage replaces the rent you lose when a covered event makes the rental uninhabitable.",
+            "source": "Steadily home page",
+            "url": "https://www.steadily.com/"
+          }
+        ],
+        "ask": {
+          "heading": "What to have ready for a quote",
+          "items": [
+            "The property address, year built and type of building",
+            "How it is rented: by the year, by the month or by the night",
+            "Whether it is occupied, vacant or being renovated",
+            "The ages of the roof, wiring, plumbing and heating",
+            "Any claims on the property and the name of the current insurer"
+          ]
+        },
+        "faqs": [
+          {
+            "question": "Can I keep my homeowners policy if I rent the house out?",
+            "answer": "Don't assume so. A homeowners policy is written for a home you live in, and a claim can be denied if the house is rented and the insurer wasn't told. Call us before the tenant moves in."
+          },
+          {
+            "question": "Does Steadily cover short-term rentals?",
+            "answer": "Steadily says it does. Tell us if you rent by the night, even for part of the year, so the policy matches how the property is used."
+          }
+        ],
+        "links": [
+          {
+            "text": "File a claim with Steadily",
+            "url": "https://www.steadily.com/claims"
+          },
+          {
+            "text": "Contact Steadily",
+            "url": "https://www.steadily.com/contact-us"
+          }
+        ],
+        "related": {
+          "text": "Landlord insurance, including the Kentucky notice rules",
+          "url": "/personal/landlord"
+        }
+      }
+    },
     { "name": "Travelers", "slug": "travelers", "status": "appointed", "am_best_rating": "A++", "description": "A Fortune 500 company and one of the oldest insurers in the U.S. Broad personal and commercial offerings with strong claims handling.", "lines": ["home", "auto", "umbrella", "flood"], "strengths": ["Financial stability", "Broad coverage options", "IntelliDrive telematics discount", "Excellent claims service"] },
     { "name": "United Marine", "slug": "united-marine", "status": "appointed", "am_best_rating": null }
   ],

@@ -429,9 +429,11 @@ describe('facts batch, integration round', () => {
     assert.doesNotMatch(post, /commission|compensated|advoca|in your corner|fair settlement|push back/i);
     assert.match(post, /We add no fee for our help\. The carrier sets the premium\./);
     for (const ind of read('landing-pages.json').industries) {
-      assert.doesNotMatch(ind.ky_notes, /\b(?:Most|Many)\b|\bfrequently\b|must carry workers comp|Workers comp is required/, ind.slug);
+      // An answer-first page (ky_links) points to the signed Kentucky blocks: tests/answer-first.test.js.
+      assert.equal(typeof (ind.ky_links ? ind.ky_intro : ind.ky_notes), 'string', ind.slug);
+      assert.doesNotMatch(ind.ky_links ? ind.ky_intro : ind.ky_notes, /\b(?:Most|Many)\b|\bfrequently\b|must carry workers comp|Workers comp is required/, ind.slug);
     }
-    assert.match(text(mainOf(built('industries/electrical-contractors.html'))), /Kentucky requires workers comp for electrical contractors with 1\+ employees\./);
+    assert.match(text(mainOf(built('industries/plumbing-contractors.html'))), /Kentucky-specific requirements/);
     assert.doesNotMatch(text(mainOf(built('personal/motorcycle.html'))), /number[- ]one/i);
     for (const rel of ['insurance/mt-washington-ky.html', 'insurance/shepherdsville-ky.html']) {
       const body = text(mainOf(built(rel)));

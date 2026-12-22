@@ -1785,15 +1785,83 @@
         "Umbrella liability",
         "Professional liability for design-build"
       ],
-      "ky_notes": "Kentucky requires workers comp for electrical contractors with 1+ employees.",
       "business_noun": "electrical contracting business",
       "why_us": [
-        { "title": "Limits that match the contract", "text": "Project owners and general contractors may set general liability limits and ask for additional insured status in the contract. We set the policy up to match the contract and issue the certificates." },
-        { "title": "Completed operations", "text": "A wiring problem can surface months after the job is finished. We check that your general liability includes completed operations coverage for as long as your contracts require." },
-        { "title": "Design-build work", "text": "If you design as well as install, ask us about professional liability for the design side." },
-        { "title": "Help with a claim", "text": "If a fire is traced back to wiring you installed, even months later, report it to your carrier promptly; after hours, use the carrier's 24/7 claims line. We help you file it and gather the job records the carrier asks for." }
+        {
+          "title": "Limits that match the contract",
+          "text": "Project owners and general contractors may set general liability limits and ask for additional insured status in the contract. We set the policy up to match the contract and issue the certificates."
+        },
+        {
+          "title": "Completed operations",
+          "text": "A wiring problem can surface months after the job is finished. We check that your general liability includes completed operations coverage for as long as your contracts require."
+        },
+        {
+          "title": "Design-build work",
+          "text": "If you design as well as install, ask us about professional liability for the design side."
+        },
+        {
+          "title": "Help with a claim",
+          "text": "If a fire is traced back to wiring you installed, even months later, report it to your carrier promptly; after hours, use the carrier's 24/7 claims line. We help you file it and gather the job records the carrier asks for."
+        }
       ],
-      "cta_text": "Send us the insurance requirements from your next contract and we will quote limits and endorsements that meet them."
+      "cta_text": "Send us the insurance requirements from your next contract and we will quote limits and endorsements that meet them.",
+      "answer": {
+        "question": "What insurance does an electrical contractor need?",
+        "text": "An electrical contractor usually needs general liability with completed operations coverage, workers' comp, commercial auto, and coverage for tools and equipment. Larger contracts can add umbrella limits and additional insured wording. Check completed operations first: faulty wiring can cause a fire long after the job is finished."
+      },
+      "coverage_notes": [
+        {
+          "name": "General liability with completed operations",
+          "text": "Responds to claims that your work injured someone or damaged their property, including damage that shows up after you've finished and left."
+        },
+        {
+          "name": "Workers compensation",
+          "text": "Pays medical care and part of lost wages when an employee is hurt at work, such as a shock, a burn or a fall from a ladder."
+        },
+        {
+          "name": "Commercial auto",
+          "text": "Covers the vans, pickups and bucket trucks the business owns. Tell us about employees who drive their own vehicles for work, because that needs its own coverage."
+        },
+        {
+          "name": "Tools and equipment",
+          "text": "Covers meters, benders, wire pullers and other tools in the truck or at the job. A commercial auto policy covers the truck, not the tools inside it."
+        },
+        {
+          "name": "Umbrella liability",
+          "text": "Adds limits above general liability, auto and employer's liability when a contract asks for more than those policies carry."
+        },
+        {
+          "name": "Professional liability for design-build",
+          "text": "Responds to claims that a design you drew up was wrong, which general liability usually leaves out."
+        }
+      ],
+      "ky_intro": "Kentucky sets insurance rules for licensed electrical contractors and for employers. We keep each rule in one place, with a link to the law:",
+      "ky_links": [
+        {
+          "text": "Kentucky license insurance rules for electrical, HVAC and plumbing contractors",
+          "url": "/commercial/general-liability#ky-block-title"
+        },
+        {
+          "text": "Kentucky's workers' comp rules, with the statutes",
+          "url": "/commercial/workers-compensation#ky-block-title"
+        }
+      ],
+      "contracts": "A general contractor or building owner may ask for a certificate of insurance, additional insured status for ongoing and completed work, and wording that makes your policy pay first. The certificate only reports what the policy already says, so the endorsements have to be on the policy before you start. Send us the contract's insurance page before you bid.",
+      "example": "An electrical contractor wires a kitchen remodel. Eight months later a connection overheats and the fire damages the house. The homeowner's insurer pays for the repairs, then looks to the contractor. That's a completed operations claim, and the contractor's general liability policy is the one asked to respond, subject to its terms and limits.",
+      "faqs": [
+        {
+          "question": "Does general liability cover a fire that starts after the job is done?",
+          "answer": "It can, if the policy includes completed operations coverage. An occurrence policy looks at when the damage happens, not when you did the wiring, so keep the coverage in force after the job ends."
+        },
+        {
+          "question": "Does a certificate of insurance make the customer an additional insured?",
+          "answer": "No. A certificate shows the coverage you have on the day it is issued. Adding someone to your policy takes an endorsement, so send us the contract wording and we can request the right one."
+        },
+        {
+          "question": "Are my tools covered if they are stolen from my truck?",
+          "answer": "Not by the commercial auto policy, which covers the truck. Tools and equipment coverage is the one to check, along with its deductible and any rule about locked vehicles."
+        }
+      ]
     },
     {
       "name": "Plumbing Contractors",
@@ -1833,15 +1901,79 @@
         "Umbrella liability",
         "Surety bonds for larger projects"
       ],
-      "ky_notes": "Kentucky requires workers comp for roofing companies with 1+ employees. Comp is priced by class code, so we check each employee's classification with you. We quote general liability at the limits your contracts require.",
       "business_noun": "roofing company",
       "why_us": [
-        { "title": "Workers comp classification", "text": "Workers comp is priced by class code, so each employee should be classed for the work they actually do. We review the classifications with you before the policy is written." },
-        { "title": "Certificates for homeowners and contractors", "text": "Homeowners and general contractors often ask for proof of coverage before you start. We issue certificates when you need them." },
-        { "title": "Bonds for larger projects", "text": "When a project calls for a bid, performance or payment bond, we can place it alongside your insurance." },
-        { "title": "Help with a claim", "text": "If a crew member falls or rain gets in under a roof you have opened, report it to your carrier promptly; after hours, use the carrier's 24/7 claims line. We help you file it and follow it through with the carrier." }
+        {
+          "title": "Workers comp classification",
+          "text": "Workers comp is priced by class code, so each employee should be classed for the work they actually do. We review the classifications with you before the policy is written."
+        },
+        {
+          "title": "Certificates for homeowners and contractors",
+          "text": "Homeowners and general contractors often ask for proof of coverage before you start. We issue certificates when you need them."
+        },
+        {
+          "title": "Bonds for larger projects",
+          "text": "When a project calls for a bid, performance or payment bond, we can place it alongside your insurance."
+        },
+        {
+          "title": "Help with a claim",
+          "text": "If a crew member falls or rain gets in under a roof you have opened, report it to your carrier promptly; after hours, use the carrier's 24/7 claims line. We help you file it and follow it through with the carrier."
+        }
       ],
-      "cta_text": "Tell us about your crew and the roofs you work on, and we will quote workers comp and liability classed for that work."
+      "cta_text": "Tell us about your crew and the roofs you work on, and we will quote workers comp and liability classed for that work.",
+      "answer": {
+        "question": "What insurance does a roofing contractor need?",
+        "text": "A roofing contractor usually needs workers' comp, general liability, commercial auto, and coverage for tools and equipment. Larger jobs can add umbrella limits or a surety bond. Read the exclusions in the general liability policy before you buy it: some roofing policies leave out rain that gets in while the roof is open."
+      },
+      "coverage_notes": [
+        {
+          "name": "General liability",
+          "text": "Responds to claims that your work injured someone or damaged their property. Ask about open roofs, torch or hot work, height limits and work done by subcontractors, because a policy can exclude any of them."
+        },
+        {
+          "name": "Workers compensation",
+          "text": "Pays medical care and part of lost wages when a crew member is hurt at work, such as a fall from a roof or ladder."
+        },
+        {
+          "name": "Commercial auto",
+          "text": "Covers the trucks and trailers that haul shingles, tear-off debris and equipment."
+        },
+        {
+          "name": "Tools and equipment",
+          "text": "Covers nail guns, compressors, ladders and lifts in the truck or at the job."
+        },
+        {
+          "name": "Umbrella liability",
+          "text": "Adds limits above general liability, auto and employer's liability when a commercial job or property manager asks for more."
+        },
+        {
+          "name": "Surety bonds for larger projects",
+          "text": "Guarantee the project owner that you'll finish the job and pay your bills. If the surety pays a claim, you're expected to pay it back."
+        }
+      ],
+      "ky_intro": "Kentucky sets workers' comp rules for employers, including who counts as covered when the owner works on the roof. We keep the rules in one place, with a link to each law:",
+      "ky_links": [
+        {
+          "text": "Kentucky's workers' comp rules, with the statutes",
+          "url": "/commercial/workers-compensation#ky-block-title"
+        }
+      ],
+      "contracts": "A homeowner may only want proof of coverage. A general contractor or property manager may also ask for workers' comp on every crew, umbrella limits and additional insured status. If you use subcontractors, collect their certificates before they go up, because crews without their own workers' comp can end up on your premium audit.",
+      "example": "A crew tears off half a roof and covers it with tarps overnight. A storm lifts one tarp, and rain ruins the ceiling and furniture below. Whether the roofer's general liability policy pays depends on how it treats open roofs. One policy covers the damage and another excludes it, which is why we read that line with you first.",
+      "faqs": [
+        {
+          "question": "Does workers' comp cover me if I own the roofing company?",
+          "answer": "It depends on your state and on how the business is set up. Tell us whether you're a sole proprietor, a partnership, an LLC or a corporation, and we can check whether you're covered or have to add yourself."
+        },
+        {
+          "question": "Will general liability pay to redo a roof that leaks?",
+          "answer": "Usually not. General liability is for the damage your work causes to other property, such as a stained ceiling. The cost of doing your own work over is commonly excluded."
+        },
+        {
+          "question": "Is a surety bond the same as insurance?",
+          "answer": "No. Insurance protects your company. A bond protects the project owner, and you agree to repay the surety if it pays a claim."
+        }
+      ]
     },
     {
       "name": "General Contractors",
