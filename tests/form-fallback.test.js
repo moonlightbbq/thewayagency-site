@@ -23,12 +23,18 @@ const SITEKEY = 'test-key-test-key-test-key';
 const PII = ['Zz', 'Privacycheck', 'zz.privacycheck@example.com', '5555550123', '(555) 555-0123'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// turnstile: 'none' (not loaded), 'stuck' (never returns a token), 'ok' (token at once)
+// turnstile: 'none' (not loaded), 'stuck' (never returns a token), 'ok' (token at once),
+// 'tick' (Cloudflare shows a box; the visitor ticks it 11 seconds later)
 function turnstileStub(mode) {
   if (mode === 'none') return undefined;
   return {
-    render(_el, opts) { if (mode === 'ok') setTimeout(() => opts.callback(TOKEN), 0); return 'w1'; },
-    reset() {},
+    resets: 0,
+    render(_el, opts) {
+      if (mode === 'ok') setTimeout(() => opts.callback(TOKEN), 0);
+      if (mode === 'tick') { setTimeout(() => opts['before-interactive-callback']?.(), 0); setTimeout(() => opts['after-interactive-callback']?.(), 10600); setTimeout(() => opts.callback(TOKEN), 11000); }
+      return 'w1';
+    },
+    reset() { this.resets += 1; },
   };
 }
 
@@ -116,7 +122,7 @@ describe('/contact failure states', () => {
   test('(b) a token that never arrives: fallback after the poll, no POST', async () => {
     const ctx = await loadContact({ turnstile: 'stuck' });
     try {
-      const el = await submitContact(ctx, 5600);
+      const el = await submitContact(ctx, 10800);
       assert.equal(ctx.posts.length, 0);
       checkFallback(ctx.w, el, ctx.w.dataLayer, 'contact', 'turnstile_timeout');
       contactValuesIntact(ctx.d);
@@ -154,6 +160,20 @@ describe('/contact failure states', () => {
       assert.equal(el.querySelectorAll('a').length, 0);
       assert.deepEqual(Array.from(ctx.w.dataLayer).filter((e) => e && e.event === 'lead_submit_error').map((e) => ({ ...e })),
         [{ event: 'lead_submit_error', form_type: 'contact', error_code: 'http_4xx' }]);
+    } finally { ctx.w.close(); }
+  });
+
+  test('MUST-FAIL before: a box to tick is waited for, extra presses never restart it, and it sends once', async () => {
+    const ctx = await loadContact({ turnstile: 'tick' });
+    try {
+      const el = await submitContact(ctx, 1000);
+      assert.match(el.textContent, /tick the security box/);
+      assert.equal(ctx.d.getElementById('contact-submit-btn').disabled, true);
+      await submitContact(ctx, 100);
+      await submitContact(ctx, 11000);
+      assert.equal(ctx.w.turnstile.resets, 0, 'the running check was thrown away');
+      assert.equal(ctx.posts.length, 1);
+      assert.equal(ctx.w.dataLayer.filter((e) => e && e.event === 'lead_submit_error').length, 0);
     } finally { ctx.w.close(); }
   });
 
@@ -273,6 +293,20 @@ for (const [label, run, errId, formType, query, button, netCode] of [
         assert.equal(ctx.posts.length, 0);
         checkFallback(ctx.w, ctx.d.getElementById(errId), intakeErrors(ctx.w), formType, 'turnstile_timeout');
         intakeValuesIntact(ctx.d);
+      } finally { ctx.w.close(); }
+    });
+
+    test('MUST-FAIL before: a box to tick is waited for and never restarted', async () => {
+      const ctx = await loadIntake({ query, turnstile: 'tick' });
+      try {
+        const done = run(ctx.w);
+        await sleep(1000);
+        assert.match(ctx.d.getElementById(errId).textContent, /tick the security box/);
+        await sleep(9000); // still before the tick; a used token may be reset afterwards
+        assert.equal(ctx.w.turnstile.resets, 0, 'the running check was thrown away');
+        await done;
+        assert.equal(ctx.posts.length, 1);
+        assert.equal(intakeErrors(ctx.w).filter((e) => /^turnstile/.test(e.error_code)).length, 0);
       } finally { ctx.w.close(); }
     });
 

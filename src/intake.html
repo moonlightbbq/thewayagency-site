@@ -2645,6 +2645,25 @@ const TURNSTILE_GATE_COPY = {
   'no-script': 'We couldn\'t run the security check in this browser, so your request wasn\'t sent.',
 };
 
+// One check at a time. A check still running is never reset (that threw away the
+// visitor's progress on every press of the button, 2026-12): only one that
+// expired or failed is. Wait 10 seconds for a check that runs by itself, 60 once
+// Cloudflare shows a box to tick.
+let _turnstileStale = false;
+let _turnstileInteractive = false; // stays true after the tick, until the token or a reset: the result comes a moment later
+let _turnstileWaitEl = null; // the error box of the submit now waiting
+function showTickBox(el) { el.textContent = 'Please tick the security box to finish sending.'; el.classList.remove('hidden'); }
+async function waitForTurnstileToken(err) {
+  _turnstileWaitEl = err;
+  if (_turnstileInteractive) showTickBox(err);
+  for (let i = 0; i < (_turnstileInteractive ? 300 : 50) && !turnstileToken; i++) {
+    await new Promise(r => setTimeout(r, 200));
+  }
+  _turnstileWaitEl = null;
+  if (turnstileToken) err.classList.add('hidden');
+  return !!turnstileToken;
+}
+
 function initTurnstileOnReview() {
   if (!_turnstileSiteKey || turnstileWidgetId != null) return; // already rendered or no key
   if (!window.turnstile) return; // script not loaded yet
@@ -2652,9 +2671,10 @@ function initTurnstileOnReview() {
     // The short form submits from step 2, so its widget mounts there.
     turnstileWidgetId = turnstile.render(isShortForm() ? '#turnstile-step2' : '#turnstile-container', {
       sitekey: _turnstileSiteKey,
-      callback: (token) => { turnstileToken = token; },
-      'expired-callback': () => { turnstileToken = null; },
-      'error-callback': (code) => { turnstileToken = null; noteTurnstileError(code); },
+      callback: (token) => { turnstileToken = token; _turnstileStale = false; _turnstileInteractive = false; },
+      'before-interactive-callback': () => { _turnstileInteractive = true; if (_turnstileWaitEl) showTickBox(_turnstileWaitEl); },
+      'expired-callback': () => { turnstileToken = null; _turnstileStale = true; },
+      'error-callback': (code) => { turnstileToken = null; _turnstileStale = true; noteTurnstileError(code); },
       theme: 'light',
     });
   } catch (e) { console.warn('[Turnstile] Render failed:', e); }
@@ -4357,17 +4377,14 @@ async function sendQuickLead() {
     try {
       turnstile.render('#turnstile-quick', {
         sitekey: _turnstileSiteKey,
-        callback: (token) => { turnstileToken = token; },
-        'expired-callback': () => { turnstileToken = null; },
-        'error-callback': (code) => { turnstileToken = null; noteTurnstileError(code); },
+        callback: (token) => { turnstileToken = token; _turnstileStale = false; _turnstileInteractive = false; },
+        'before-interactive-callback': () => { _turnstileInteractive = true; document.getElementById('turnstile-quick').removeAttribute('style'); if (_turnstileWaitEl) showTickBox(_turnstileWaitEl); },
+        'expired-callback': () => { turnstileToken = null; _turnstileStale = true; },
+        'error-callback': (code) => { turnstileToken = null; _turnstileStale = true; noteTurnstileError(code); },
         theme: 'light',
       });
     } catch (e) { /* Turnstile may already be rendered */ }
-    // Wait for token (up to 5 seconds)
-    for (let i = 0; i < 25 && !turnstileToken; i++) {
-      await new Promise(r => setTimeout(r, 200));
-    }
-    if (!turnstileToken) {
+    if (!(await waitForTurnstileToken(err))) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
       pushSubmitError('quote_quick', turnstileErrorCode());
       restoreLink();
@@ -4609,16 +4626,14 @@ async function sendIntake() {
   }
   // If Turnstile token expired or never loaded, try to refresh and wait
   if (!turnstileToken && gate === 'ready') {
-    if (turnstileWidgetId != null) {
-      turnstile.reset(turnstileWidgetId);
-    } else {
+    if (turnstileWidgetId == null) {
       initTurnstileOnReview();
+    } else if (_turnstileStale) {
+      _turnstileStale = false;
+      _turnstileInteractive = false;
+      turnstile.reset(turnstileWidgetId);
     }
-    // Poll for token (up to 5 seconds)
-    for (let i = 0; i < 25 && !turnstileToken; i++) {
-      await new Promise(r => setTimeout(r, 200));
-    }
-    if (!turnstileToken) {
+    if (!(await waitForTurnstileToken(err))) {
       showContactFallback(err, 'The security check didn\'t finish, so your request wasn\'t sent. Please try again in a moment, or reach us directly:');
       pushSubmitError('quote_full', turnstileErrorCode());
       btn.textContent = SUBMIT_LABEL;
