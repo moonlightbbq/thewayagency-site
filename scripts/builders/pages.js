@@ -35,6 +35,8 @@ const { escHtml, jsonLd, safeInlineHtml, safeUrl } = require('../lib/html-safety
 // The call + text pair every CTA group ends with (VIS-15, UX-01).
 const { renderContactPair, renderContactActions } = require('../shared-templates');
 const { marketFor } = require('../lib/page-context');
+// Answer-first sections for the industry and carrier pages that have them in data.
+const { renderAnswer, renderCoverageNotes, renderKyLinks, renderContracts, renderFaqs, renderCarrierProfile } = require('./answer-first');
 
 // Health line pages (/health/ and /health/*, Medicare included) keep their
 // pre-batch hero AND closing CTA band until the licensed health signer acts on
@@ -1240,6 +1242,15 @@ ${ind.why_us.map(w => `        <p><strong>${esc(w.title)}.</strong> ${esc(w.text
   const coverageIntro = ind.coverage_intro ? `
         <p>${esc(ind.coverage_intro)}</p>` : '';
 
+  // An industry with coverage_notes says what each policy does; one with
+  // ky_links points to the signed Kentucky sections instead of restating a rule
+  // (AI-answer plan A5). The others keep the plain list and ky_notes.
+  const coverageBlock = ind.coverage_notes ? renderCoverageNotes(ind.coverage_notes) : `        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
+            ${coverageList}
+        </ul>`;
+  const kyBlock = ind.ky_links ? renderKyLinks(ind) : `        <h2>Kentucky-specific requirements</h2>
+        <p>${esc(ind.ky_notes)}</p>`;
+
   const indFormHtml = renderInlineForm(ind.slug, { industry: ind.slug, line: 'commercial' })
     .replace('%%FORM_HEADING%%', literal(`Get a quote for your ${business}`))
     .replace('%%FORM_SUBTEXT%%', literal(`Tell us about your ${business} and we'll come back with options from the commercial carriers we represent.`));
@@ -1283,15 +1294,13 @@ ${renderHero({
 ${crumbs.html}
     <section class="section">
       <div class="container container--reading">
-        <h2>What ${inameLc} typically need</h2>${coverageIntro}
-        <ul style="list-style:disc;padding-left:var(--space-xl);margin-bottom:var(--space-xl);">
-            ${coverageList}
-        </ul>
+${renderAnswer(ind.answer)}        <h2>${ind.coverage_notes ? 'What each policy does' : `What ${inameLc} typically need`}</h2>${coverageIntro}
+${coverageBlock}
 
-        <h2>Kentucky-specific requirements</h2>
-        <p>${esc(ind.ky_notes)}</p>
+${kyBlock}
 
 ${indFormHtml}
+${renderContracts(ind)}${renderFaqs(ind.faqs, `Questions from ${inameLc}`)}
 ${renderGuides(`/industries/${ind.slug}`, ctx, 'Guides')}
         <p><a href="/industries/">All industries we insure</a></p>
 
@@ -1413,8 +1422,10 @@ function generateCarrierPage(carrier, line, ctx) {
 
   // The carrier's name, encoded once for the page body.
   const cname = esc(carrier.name);
+  const quoteHref = carrier.profile && carrier.profile.product ? `/intake/?product=${encodeURIComponent(carrier.profile.product)}` : '/intake/';
 
-  const productCards = linkedProducts.length > 0 ? `
+  // A sourced profile already links its product page.
+  const productCards = linkedProducts.length > 0 && !carrier.profile ? `
         <h2>Coverage lines we place with ${cname}</h2>
         <div class="grid ${balancedGridClass(linkedProducts.length)} grid--spaced">
 ${linkedProducts.map(p => `          <a href="${link(p.url, `products.json ${p.id} url`)}" class="card card--compact">
@@ -1462,7 +1473,7 @@ ${renderHero({
     title: cname,
     subtitle: carrier.description || `We represent ${carrier.name} for ${lineName.toLowerCase()}.`,
     buttons: [
-      { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+      { href: quoteHref, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
     ],
     minHeight: '38vh',
     variant: 'compact',
@@ -1472,6 +1483,7 @@ ${breadcrumbs.html}
     <section class="section">
       <div class="container container--reading">
         ${ratingBadge}
+${renderCarrierProfile(carrier)}
         ${productCards}
         ${strengthsList}
         <h2>How it works</h2>
@@ -1484,7 +1496,7 @@ ${renderCTA({
       title: `Ready to see what ${carrier.name} can offer?`,
       text: "Request a quote and we'll compare options from multiple carriers, including " + carrier.name + ".",
       buttons: [
-        { href: '/intake/', text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
+        { href: quoteHref, text: 'Get a Quote', className: 'btn btn--primary btn--lg' },
         { href: '/contact', text: 'Review my coverage', className: 'btn btn--outline-white btn--lg' },
       ],
       contactMethods: true,
