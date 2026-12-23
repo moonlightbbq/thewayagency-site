@@ -2159,7 +2159,8 @@
       "reviewer_email": "kelly@thewayagency.com",
       "reviewer_slug": "kelly-mccallister",
       "review_sent_date": "2026-12-13",
-      "consent_notice": "2026-12-30:kelly@thewayagency.com:19742945c46f6ded1fcfd774eee9593552d920dc653b3062b2812fdfac82e33c"
+      "consent_notice": "2026-12-30:kelly@thewayagency.com:9d7df6059e13adea698bac0f4be920ab424f3151cacdfdde3292eafe68db0b0e",
+      "reminder_sent": true
     },
     {
       "week": 44,
