@@ -663,7 +663,10 @@
           showError('The security check did not finish. Please try again, or email your application to hello@thewayagency.com.');
           return;
         }
-        hideError();
+        // Read the form again: the applicant may have fixed something while the check ran.
+        submitBtn.textContent = 'Submit Application';
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        return;
       }
 
       submitBtn.textContent = 'Submitting...';

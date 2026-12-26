@@ -160,10 +160,12 @@ test('apply form: a check still running is never reset, and pressing Submit agai
     f.send(); await f.wait(2000);
     assert.match(f.error(), /tick the security box/);
     f.send(); await f.wait(2000); f.send();
+    f.d.getElementById('apply-lname').value = 'Corrected';
     await f.wait(14000);
     assert.strictEqual(f.stub.resets, 0);
     assert.strictEqual(f.posts.length, 1);
     assert.strictEqual(f.posts[0].cfToken, 'tok');
+    assert.strictEqual(f.posts[0].lastName, 'Corrected', 'a correction made while the check ran is sent');
     assert.ok(f.received());
   } finally { f.w.close(); }
 });
