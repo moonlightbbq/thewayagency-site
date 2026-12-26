@@ -134,8 +134,9 @@
     <div class="hero__texture"></div>
     <div class="hero__content">
       <p class="hero__eyebrow">About Us</p>
-      <h1 class="hero__title">Insurance shouldn't<br>be confusing</h1>
-      <p class="hero__subtitle">We help families and businesses across Kentucky, Indiana, Ohio, and Tennessee find the right coverage without the complexity.</p>
+      <!-- HERO (BEN-02) -->
+      <h1 class="hero__title hero__title--sentence">One independent agency, several insurance companies to choose from</h1>
+      <p class="hero__subtitle">We help families and businesses compare insurance companies and choose coverage they understand, in Owensboro, Mt. Washington and across Kentucky, Indiana, Ohio and Tennessee.</p>
       <!--render:contact-pair-->
     </div>
     <div class="hero__accent"></div>
@@ -234,7 +235,8 @@
     </section>
 
     <!-- ════════ WHY THE WAY + VALUES ════════ -->
-    <section class="section section--navy">
+    <!-- The home page's "Our standard" section quotes this one and links here (#why-the-way, BEN-11) -->
+    <section class="section section--navy" id="why-the-way">
       <div class="container container--narrow" style="text-align:center;">
         <h2 style="color:var(--white);">Why "The Way"</h2>
         <p style="color:rgba(255,255,255,0.85);font-size:var(--text-lg);line-height:1.8;margin-left:auto;margin-right:auto;">Our name comes from John 14:6: <em>&ldquo;I am the way and the truth and the life. No one comes to the Father except through me.&rdquo;</em> That verse is the guiding light of our agency. It shapes how we treat our clients, how we run our business, and the standard we hold ourselves to.</p>
@@ -246,34 +248,23 @@
     <!-- ════════ OUR VALUES ════════ -->
     <section class="section">
       <div class="container">
-        <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Our values</h2>
-        <div class="grid grid--4">
-          <div style="text-align:center;padding:var(--space-lg);">
-            <div class="icon-disc icon-disc--lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">People first</h3>
+        <h2 style="margin-bottom:var(--space-xl);">Our values</h2>
+        <!-- VIS-05: values as text under a rule; the icons in circles are gone -->
+        <div class="values-list">
+          <div class="values-list__item">
+            <h3 class="values-list__title">People first</h3>
             <p>There is a person behind every policy. We listen well, communicate clearly, and serve with genuine care.</p>
           </div>
-          <div style="text-align:center;padding:var(--space-lg);">
-            <div class="icon-disc icon-disc--lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Integrity always</h3>
+          <div class="values-list__item">
+            <h3 class="values-list__title">Integrity always</h3>
             <p>We recommend coverage we can stand behind. We do what is right, even when it is not the easiest option.</p>
           </div>
-          <div style="text-align:center;padding:var(--space-lg);">
-            <div class="icon-disc icon-disc--lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Clarity and education</h3>
+          <div class="values-list__item">
+            <h3 class="values-list__title">Clarity and education</h3>
             <p>Insurance can be confusing. We make it simple. We explain coverage in plain language and help clients feel confident.</p>
           </div>
-          <div style="text-align:center;padding:var(--space-lg);">
-            <div class="icon-disc icon-disc--lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">Service that lasts</h3>
+          <div class="values-list__item">
+            <h3 class="values-list__title">Service that lasts</h3>
             <p>We stay engaged after the sale. We remain responsive through changes, renewals, questions, and claims.</p>
           </div>
         </div>

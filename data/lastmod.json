@@ -2,12 +2,12 @@
   "_about": "Content dates behind the sitemap lastmod for pages that state no date of their own (SEO-13). The build prints a date only while the page still hashes to it. Model: scripts/lib/page-lastmod.js. A page whose words changed since its record has no lastmod (the build warns; nothing fails) until someone records the day the change shipped: node scripts/build.js && node scripts/lastmod-manifest.js --date YYYY-MM-DD --write.",
   "pages": {
     "/": {
-      "lastmod": "2026-12-10",
-      "hash": "2a2d47ce37e0d30f"
+      "lastmod": "2026-12-11",
+      "hash": "bd6badaf84da7f74"
     },
     "/about/": {
-      "lastmod": "2026-12-10",
-      "hash": "7c1701db2232d95c"
+      "lastmod": "2026-12-11",
+      "hash": "b189f96ccbde6458"
     },
     "/about/careers": {
       "lastmod": "2026-12-10",

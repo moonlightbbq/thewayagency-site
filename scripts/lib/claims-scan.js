@@ -84,6 +84,16 @@ const RULES = Object.freeze([
     ],
   },
   {
+    id: 'local-agent',
+    why: 'nobody is called a local agent: one producer is a Tennessee resident, and IN, OH and TN have no staff (RW-D10, LOCAL-05)',
+    patterns: [/\blocal agents?\b/gi],
+    // carriers.json describes a carrier's own agent network (Allstate's "Local agents"), and the
+    // content backlog is an unpublished planning queue. A blog post may describe a competitor's
+    // local agents, so blog posts get a warning only.
+    skipFile: (rel) => rel === 'data/carriers.json' || rel === 'data/content-backlog.json',
+    softFile: (rel) => isBlogMarkdown(rel),
+  },
+  {
     id: 'licensing',
     why: 'two of the four agents hold no Tennessee or Ohio licence (TRUST-03)',
     patterns: [/\bEach agent is licensed in (?:Kentucky|Indiana|Ohio|Tennessee)(?:,? (?:and )?(?:Kentucky|Indiana|Ohio|Tennessee))+\b/g, /\blicensed across (?:three|four) states\b/gi],
