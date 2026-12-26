@@ -393,6 +393,10 @@
     var emailValid = null;
     var phoneValid = null;
     var turnstileWidgetId = null;
+    var turnstileStale = false;       // the last check expired or failed: only then is a reset right
+    var turnstileInteractive = false; // Cloudflare showed a box to tick; true until the token or a reset
+    var turnstileWaiting = false;     // a submit is already waiting for the token
+    var TICK_BOX = 'Please tick the security box to finish sending.';
 
     // Pre-select position from URL param
     var params = new URLSearchParams(window.location.search);
@@ -416,14 +420,28 @@
     syncProducerFields();
 
     // Turnstile
+    // Wait for the token, as /contact does: 10 seconds for a check that runs by
+    // itself, 60 once Cloudflare shows a box to tick. A check still running is
+    // never reset: that threw away the applicant's progress on every press.
+    async function waitForToken() {
+      if (turnstileWidgetId == null) initTurnstile();
+      else if (turnstileStale) { turnstileStale = false; turnstileInteractive = false; turnstile.reset(turnstileWidgetId); }
+      if (turnstileInteractive) showError(TICK_BOX);
+      for (var i = 0; i < (turnstileInteractive ? 300 : 50) && !turnstileToken; i++) { await new Promise(function(r) { setTimeout(r, 200); }); }
+      return !!turnstileToken;
+    }
     function initTurnstile() {
       if (turnstileWidgetId != null || !window.turnstile) return;
       try {
         turnstileWidgetId = turnstile.render('#turnstile-container', {
           sitekey: TURNSTILE_KEY,
-          callback: function(token) { turnstileToken = token; },
-          'expired-callback': function() { turnstileToken = null; },
-          'error-callback': function() { turnstileToken = null; },
+          'before-interactive-callback': function() {
+            turnstileInteractive = true;
+            if (turnstileWaiting) showError(TICK_BOX);
+          },
+          callback: function(token) { turnstileToken = token; turnstileStale = false; turnstileInteractive = false; },
+          'expired-callback': function() { turnstileToken = null; turnstileStale = true; },
+          'error-callback': function() { turnstileToken = null; turnstileStale = true; },
         });
       } catch(e) { console.error('[Turnstile]', e); }
     }
@@ -456,6 +474,11 @@
       submitBtn.disabled = false;
       if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
       turnstileToken = null;
+    }
+
+    // A refusal always leaves the applicant another way to reach us.
+    function withEmail(msg) {
+      return msg.replace(/([^.!?\s])\s*$/, '$1.') + ' You can also email us at hello@thewayagency.com.';
     }
 
     function handleFile(file) {
@@ -605,6 +628,7 @@
     // Submit
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
+      if (turnstileWaiting) return; // one submit at a time while the check runs
       hideError();
 
       var position = document.getElementById('apply-position').value;
@@ -626,14 +650,20 @@
       // Ensure Turnstile
       if (!turnstileToken) {
         // A submit before the form's first use loaded Turnstile asks for it now.
-        if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
-        if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
-        else initTurnstile();
-        for (var _t = 0; _t < 25 && !turnstileToken; _t++) { await new Promise(function(r) { setTimeout(r, 200); }); }
-        if (!turnstileToken) {
-          showError('Security verification is loading. Please wait a moment and try again.');
+        var gotToken = false;
+        turnstileWaiting = true;
+        submitBtn.textContent = 'Checking...';
+        try {
+          if (!window.turnstile && window.TWA_TURNSTILE) await TWA_TURNSTILE.load();
+          if (window.turnstile) gotToken = await waitForToken();
+        } catch(te) { console.error('[Turnstile]', te); }
+        turnstileWaiting = false;
+        if (!gotToken) {
+          submitBtn.textContent = 'Submit Application';
+          showError('The security check did not finish. Please try again, or email your application to hello@thewayagency.com.');
           return;
         }
+        hideError();
       }
 
       submitBtn.textContent = 'Submitting...';
@@ -694,10 +724,10 @@
           document.getElementById('apply-success').style.display = 'block';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          submitFailed(data.error || 'Submission failed. Please try again.');
+          submitFailed(withEmail(data.error || 'Submission failed. Please try again.'));
         }
       } catch(err) {
-        submitFailed((err && err.shown) || 'Something went wrong. Please try again or email us at hello@thewayagency.com.');
+        submitFailed((err && err.shown) ? withEmail(err.shown) : 'Something went wrong. Please try again or email us at hello@thewayagency.com.');
       }
     });
   })();
