@@ -67,7 +67,7 @@ If your student does take a car to campus, make sure the policy reflects their n
 
 ### Health insurance considerations
 
-Under the Affordable Care Act, you can keep your child on your health insurance plan until age 26, regardless of whether they are in school, married, or employed. If they are on your plan, make sure the plan's network includes providers near their college. An out-of-network emergency room visit can result in unexpectedly high bills.
+If your child is on your health insurance plan, make sure the plan's network includes providers near their college. Care outside the plan's network can cost more.
 
 ## Extracurricular activities and sports
 

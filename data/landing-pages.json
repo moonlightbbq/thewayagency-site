@@ -54,8 +54,9 @@
           "body": "Owensboro's economy is built on agriculture, bourbon and spirits production, healthcare centered on Owensboro Health, manufacturing, and a growing professional-services base. We represent commercial carriers that write farm and ranch policies, general liability, commercial property and auto, workers comp, product liability for distilleries and food producers, and contractor bonding compliant with Kentucky licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Owensboro",
-          "body": "Owensboro residents have strong access to local care through Owensboro Health Regional Hospital and its network of affiliated clinics, with tertiary care available in Louisville and Evansville. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred providers in-network while balancing monthly premium and out-of-pocket exposure. Life insurance planning ranges from young families to business owners needing buy-sell and key-person coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Owensboro",
+          "body": "Life insurance planning ranges from young families to business owners needing buy-sell and key-person coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Serving Daviess County beyond Owensboro proper",
@@ -83,10 +84,6 @@
         {
           "question": "Do you write farm insurance in Daviess County?",
           "answer": "Yes, we write farm insurance for Daviess County operations through our farm and ranch carriers. We do not write standalone multi-peril crop insurance (MPCI) policies. For dedicated crop coverage we refer clients to specialist crop insurance agencies and coordinate with their farm package on our side."
-        },
-        {
-          "question": "What is the difference between Medicare Advantage and Medicare Supplement?",
-          "answer": "Medicare Advantage (Part C) is an all-in-one plan that replaces Original Medicare and usually includes drug coverage with a defined network. Medicare Supplement (Medigap) works alongside Original Medicare and pays the gaps Medicare does not, with broader provider access. The right choice depends on your doctors, prescriptions, and budget."
         },
         {
           "question": "How quickly will I hear back after requesting a quote in Owensboro?",
@@ -121,8 +118,9 @@
           "body": "Henderson County's economy is anchored by agriculture, manufacturing, and small-business services, with operations along the river and the rail corridor feeding into regional logistics. We represent commercial carriers that write farm and ranch, general liability, commercial property and auto, workers comp, and contractor bonding aligned with Kentucky licensing requirements. Cross-border exposure for businesses that work in both Kentucky and Indiana is a routine conversation."
         },
         {
-          "heading": "Medicare and life insurance in Henderson",
-          "body": "Henderson residents have access to local care through Deaconess Henderson Hospital and the broader Deaconess and Owensboro Health networks, with tertiary care available in Evansville and Louisville. We compare Medicare Advantage and Medicare Supplement plans with a focus on keeping preferred providers in-network across both sides of the river while managing premium and out-of-pocket costs. Life insurance needs span young families, farm-succession planning, and small-business buy-sell arrangements."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Henderson",
+          "body": "Life insurance needs span young families, farm-succession planning, and small-business buy-sell arrangements. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "Henderson sits next door to our home base in Owensboro, which means clients here get the same direct access to a licensed agent, the same carrier options, and the same claims support we bring to Daviess County clients.",
@@ -184,8 +182,9 @@
           "body": "Louisville's economy runs on logistics, healthcare, bourbon, and manufacturing. Businesses tied to UPS Worldport operations, the Ford Louisville Assembly Plant supplier network, GE Appliance Park, and the bourbon distilleries along Main Street's Whiskey Row all have specialized commercial insurance needs. We represent carriers that insure contractors and trucking, and write distilled-spirits liability, product liability, and workers comp."
         },
         {
-          "heading": "Medicare and life insurance in Louisville",
-          "body": "Louisville residents benefit from one of the strongest healthcare networks in the region, anchored by Norton Healthcare, UofL Health, Baptist Health Louisville, and Jewish Hospital. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing monthly premium and out-of-pocket costs. Life insurance needs range from young families in the East End to business owners needing key-person and buy-sell coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Louisville",
+          "body": "Life insurance needs range from young families in the East End to business owners needing key-person and buy-sell coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Kentucky Derby and special-event exposure in Louisville",
@@ -205,10 +204,6 @@
         {
           "question": "How do you handle commercial insurance for UPS Worldport or supplier-network businesses in Louisville?",
           "answer": "Businesses tied to UPS Worldport, the Ford Louisville Assembly supplier network, or GE Appliance Park typically need a layered program of general liability, commercial auto, workers compensation, and property coverage. We represent specialty commercial carriers that write trucking, manufacturing, and logistics risk."
-        },
-        {
-          "question": "Which Louisville hospital networks should I check Medicare Advantage plan compatibility against?",
-          "answer": "Louisville's care networks include Norton Healthcare, UofL Health, Baptist Health Louisville, and Jewish Hospital. Medicare Advantage plans use defined provider networks, so check that your preferred primary care doctor and specialists are in-network before enrolling. Medicare Supplement plans work alongside Original Medicare and have broader provider access."
         },
         {
           "question": "How much auto insurance is required by law in Kentucky?",
@@ -255,8 +250,9 @@
           "body": "Fayette County's economy is built on the equine industry, higher education, healthcare centered on UK HealthCare and Baptist Health Lexington, and a manufacturing base that includes the Toyota Motor Manufacturing Kentucky plant in nearby Georgetown and its local supplier network. We represent commercial carriers that write equine and farm, professional services, general liability, commercial auto and property, workers comp, and contractor bonding compliant with Kentucky licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Lexington",
-          "body": "Lexington residents have strong access to care through UK HealthCare, Baptist Health Lexington, CHI Saint Joseph Health, and the surrounding network of specialist practices that serve much of central and eastern Kentucky. When we help seniors compare Medicare Advantage and Medicare Supplement options, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket trade-offs. Life insurance planning ranges from young families to horse-farm and small-business succession."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Lexington",
+          "body": "Life insurance planning ranges from young families to horse-farm and small-business succession. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Lexington and all of Fayette County by phone, text and email.",
@@ -268,10 +264,6 @@
         {
           "question": "How do you handle commercial insurance for Toyota supplier-network businesses around Lexington?",
           "answer": "Businesses tied to the Toyota Motor Manufacturing Kentucky plant in Georgetown or its supplier network typically need general liability, commercial auto, workers compensation, and product liability. We represent specialty commercial carriers that understand manufacturing supply-chain exposure and Kentucky workers comp underwriting."
-        },
-        {
-          "question": "Which Lexington hospital networks should I match Medicare Advantage providers against?",
-          "answer": "Lexington care networks include UK HealthCare, Baptist Health Lexington, and CHI Saint Joseph Health, plus the specialist practices that serve central and eastern Kentucky. Medicare Advantage plans use defined provider networks. Confirm your primary care doctor and any specialists are in-network before enrolling. Supplement plans have broader access."
         },
         {
           "question": "What is the minimum auto liability Kentucky requires?",
@@ -318,8 +310,9 @@
           "body": "Warren County's economy combines automotive manufacturing centered on the GM Corvette plant and its supplier network, higher education through WKU, healthcare, and a broad base of construction, logistics, and service businesses serving the I-65 corridor. We represent commercial carriers that write manufacturing and supplier risk, general liability, commercial property and auto, workers comp, builders risk, and contractor bonding aligned with Kentucky licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Bowling Green",
-          "body": "Bowling Green residents have access to care through Med Center Health and its Medical Center at Bowling Green, plus the surrounding network of specialists serving south-central Kentucky, with tertiary options in Nashville and Louisville. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred primary care doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance conversations span young families, WKU staff, and small-business owners."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Bowling Green",
+          "body": "Life insurance conversations span young families, WKU staff, and small-business owners. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Bowling Green and all of Warren County by phone, text and email.",
@@ -381,8 +374,9 @@
           "body": "Hardin County's commercial base runs on the Fort Knox support economy, manufacturing and logistics along the I-65 corridor, healthcare centered on Baptist Health Hardin, and a strong contractor and service-trade community. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, and contractor bonding compliant with Kentucky licensing requirements, plus options for defense-contractor and DoD-adjacent work."
         },
         {
-          "heading": "Medicare and life insurance in Elizabethtown",
-          "body": "Elizabethtown residents have access to care through Baptist Health Hardin and its affiliated specialist network, with tertiary options available in Louisville and Lexington. We compare Medicare Advantage and Medicare Supplement plans with attention to keeping preferred providers in-network while balancing premium and out-of-pocket costs. Life insurance planning in Hardin County often involves active-duty and veteran families layering supplemental coverage on top of existing SGLI or VGLI."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Elizabethtown",
+          "body": "Life insurance planning in Hardin County often involves active-duty and veteran families layering supplemental coverage on top of existing SGLI or VGLI. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Elizabethtown and all of Hardin County by phone, text and email.",
@@ -394,10 +388,6 @@
         {
           "question": "What auto insurance limits should I-65 commuters from Elizabethtown to Louisville carry?",
           "answer": "Kentucky requires 25/50/25 plus $10,000 PIP at minimum. For daily I-65 commuters, we typically recommend 100/300/100 or higher with matching uninsured and underinsured motorist limits. A serious highway accident can quickly exceed minimum limits and leave you personally responsible for the difference."
-        },
-        {
-          "question": "Which Elizabethtown hospital networks should I match Medicare Advantage providers against?",
-          "answer": "Elizabethtown residents have access to care through Baptist Health Hardin and its affiliated specialist network, with tertiary options in Louisville and Lexington. Medicare Advantage plans use defined provider networks; confirm your primary care doctor and specialists are in-network before enrolling. Supplement plans have broader access across Kentucky."
         },
         {
           "question": "Do you write coverage for DoD-adjacent or defense-contractor work in Hardin County?",
@@ -476,8 +466,9 @@
           "body": "Contractors, trades, service companies, and retail businesses along US-31E need commercial insurance that fits their work. If your trade license or your contracts call for a bond, we quote that too. We represent specialty commercial carriers that understand the needs of Bullitt County businesses."
         },
         {
-          "heading": "Medicare and life insurance",
-          "body": "For Medicare and life insurance, Mt. Washington residents benefit from proximity to Baptist Health, UofL Health, and Louisville's specialist network. We help seniors and families navigate plan options with a focus on keeping preferred providers in-network while managing costs."
+          "slug": "medicare",
+          "heading": "Life and health insurance",
+          "body": "For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Insurance across Bullitt County beyond Mt. Washington",
@@ -516,7 +507,7 @@
         },
         {
           "question": "Do you handle Medicare in Bullitt County?",
-          "answer": "Yes. We help Mt Washington and Bullitt County clients compare Medicare Advantage and Medicare Supplement options each year during Annual Enrollment, with attention to keeping preferred providers in network and managing premium and out-of-pocket cost."
+          "answer": "Yes. Mt. Washington and Bullitt County residents can send us a Medicare request or call, and someone from our agency will follow up."
         },
         {
           "question": "How quickly will I hear back after requesting a quote in Mt. Washington?",
@@ -551,8 +542,9 @@
           "body": "Bullitt County's commercial base along the I-65 corridor in Shepherdsville is anchored by logistics, warehousing, distribution, and the bourbon-storage footprint that extends from the Bardstown and Clermont side of the region. Construction and trades building Bullitt County's new homes round out the commercial picture. We represent commercial carriers that write general liability, commercial property and auto, workers compensation, builders risk, surety bonds, commercial trucking and cargo, and inland marine."
         },
         {
-          "heading": "Medicare and life insurance in Shepherdsville",
-          "body": "Shepherdsville residents have access to care through Norton Healthcare and Baptist Health Louisville, with the broader Louisville-metro specialist network just a short drive up I-65. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network across Bullitt and Jefferson counties while managing premium and out-of-pocket costs. Life insurance conversations span young families locking in term rates, business owners addressing key-person and buy-sell coverage, and retirees planning for final expense."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Shepherdsville",
+          "body": "Life insurance conversations span young families locking in term rates, business owners addressing key-person and buy-sell coverage, and retirees planning for final expense. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Insurance across Bullitt County beyond Shepherdsville",
@@ -618,8 +610,9 @@
           "body": "Franklin County's commercial base includes bourbon producers such as Buffalo Trace and the surrounding supplier network, state-government contractors and professional-services firms, construction and trades, and a growing hospitality sector tied to the Kentucky Bourbon Trail. We represent commercial carriers that write distilled-spirits product liability, general liability, commercial property and auto, workers comp, professional liability, and contractor bonding compliant with Kentucky licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Frankfort",
-          "body": "Frankfort residents have access to local care through Frankfort Regional Medical Center, with tertiary care readily available in Lexington and Louisville. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred providers in-network across the region while managing premium and out-of-pocket costs. Life insurance conversations span state-employee families, small-business owners, and retirees planning for final expense and legacy needs."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Frankfort",
+          "body": "Life insurance conversations span state-employee families, small-business owners, and retirees planning for final expense and legacy needs. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Frankfort and all of Franklin County by phone, text and email.",
@@ -630,7 +623,7 @@
         },
         {
           "question": "How does state-employee benefits coverage interact with private insurance you write?",
-          "answer": "State of Kentucky employees typically carry KEHP health coverage and may layer supplemental life, disability, or specialty health through private carriers. We can quote supplemental life, disability income, and individual health policies that complement existing state benefits. We do not displace or replace KEHP coverage."
+          "answer": "State of Kentucky employees typically carry KEHP health coverage and may layer supplemental life, disability, or specialty health through private carriers. We can quote supplemental life and disability income policies that complement existing state benefits. For individual health questions, send us a request or call, and someone from our agency will follow up. We do not displace or replace KEHP coverage."
         },
         {
           "question": "What flood considerations apply to Frankfort homes along the Kentucky River?",
@@ -681,8 +674,9 @@
           "body": "Vanderburgh County's economy runs on manufacturing, healthcare centered on Deaconess and Ascension St. Vincent Evansville, logistics tied to the river and rail, and a growing base of professional services and contractors. We represent commercial carriers that write general liability, commercial property and auto, workers comp, product liability, and contractor bonding aligned with Indiana licensing requirements, plus options for businesses that operate across the Ohio River into Kentucky."
         },
         {
-          "heading": "Medicare and life insurance in Evansville",
-          "body": "Evansville residents have strong access to care through Deaconess Health System, Ascension St. Vincent Evansville, and affiliated specialist practices that serve the broader Tri-State region. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred providers in-network across Indiana and Kentucky while managing premium and out-of-pocket costs. Life insurance conversations range from young families to business owners layering key-person and buy-sell coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Evansville",
+          "body": "Life insurance conversations range from young families to business owners layering key-person and buy-sell coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Evansville and all of Vanderburgh County with licensed Indiana agents who know the Tri-State dynamic and the carriers that handle cross-river situations well. Clients here get the same direct agent access we provide in Owensboro.",
@@ -744,8 +738,9 @@
           "body": "Marion County's economy is built on healthcare, life sciences, logistics, advanced manufacturing, and professional services, with major employers including Eli Lilly and Company, IU Health, Community Health Network, and a deep supplier base tied to the interstate crossroads. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, product liability, and contractor bonding compliant with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Indianapolis",
-          "body": "Indianapolis residents have access to one of the strongest healthcare networks in the Midwest, anchored by IU Health, Community Health Network, Ascension St. Vincent, and Franciscan Health. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning in Marion County ranges from young professionals to executive teams layering key-person coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Indianapolis",
+          "body": "Life insurance planning in Marion County ranges from young professionals to executive teams layering key-person coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Indianapolis and all of Marion County by phone, text and email.",
@@ -757,10 +752,6 @@
         {
           "question": "How do you handle commercial insurance for Indianapolis life-sciences or Eli Lilly supplier-network businesses?",
           "answer": "Life-sciences and pharmaceutical-adjacent businesses, including Eli Lilly suppliers and contract research organizations, typically need general liability, product liability, professional liability, cyber liability, commercial property, and workers compensation. We represent specialty commercial carriers that understand life-sciences exposure and Indiana licensing requirements."
-        },
-        {
-          "question": "Which Indianapolis hospital networks should I match Medicare Advantage providers against?",
-          "answer": "Indianapolis care networks include IU Health, Community Health Network, Ascension St. Vincent, and Franciscan Health. Medicare Advantage plans use defined provider networks; confirm your primary care doctor and any specialists are in-network before enrolling. Medicare Supplement plans work alongside Original Medicare and offer broader provider access."
         },
         {
           "question": "What does Indiana require for auto insurance coverage?",
@@ -807,8 +798,9 @@
           "body": "Allen County's economy is anchored by manufacturing, defense contracting, insurance and financial services, and healthcare networks including Parkview Health and Lutheran Health Network. We represent commercial carriers that write general liability, commercial property and auto, workers comp, product liability for manufacturers, professional liability, and contractor bonding compliant with Indiana licensing requirements, plus options for defense-adjacent work."
         },
         {
-          "heading": "Medicare and life insurance in Fort Wayne",
-          "body": "Fort Wayne residents have access to care through Parkview Health, Lutheran Health Network, and affiliated specialist practices that serve much of northeast Indiana and parts of Ohio and Michigan. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred providers in-network while managing premium and out-of-pocket costs. Life insurance conversations span young families, manufacturing professionals, and small-business succession."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Fort Wayne",
+          "body": "Life insurance conversations span young families, manufacturing professionals, and small-business succession. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Fort Wayne and all of Allen County by phone, text and email.",
@@ -820,10 +812,6 @@
         {
           "question": "Do you write coverage for Fort Wayne defense-contracting businesses?",
           "answer": "Yes. Defense-contracting and DoD-adjacent businesses in Fort Wayne typically need general liability, professional liability, commercial auto, workers compensation, cyber liability, and sometimes contractor bonding. We represent carriers that understand government-contractor exposure and Indiana licensing requirements. Specific requirements vary by contract type and DoD security classification."
-        },
-        {
-          "question": "Which Fort Wayne hospital networks should I match Medicare Advantage providers against?",
-          "answer": "Fort Wayne care is anchored by Parkview Health and Lutheran Health Network, plus affiliated specialist practices serving northeast Indiana and parts of Ohio and Michigan. Medicare Advantage plans use defined provider networks; confirm your primary care doctor and specialists are in-network before enrolling. Supplement plans offer broader access."
         },
         {
           "question": "What is Indiana's minimum car insurance requirement?",
@@ -870,8 +858,9 @@
           "body": "Hamilton County's commercial base includes corporate headquarters in sectors like financial services, technology, and professional services, plus a deep bench of advisory firms, medical practices, and contractors serving the high-income residential base. We represent commercial carriers that write professional liability, directors and officers, cyber liability, employment practices liability, commercial property and auto, workers comp, and contractor bonding compliant with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Carmel",
-          "body": "Carmel residents have access to strong care through Ascension St. Vincent Carmel, IU Health North Hospital, and the broader Indianapolis metro healthcare networks. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while balancing premium and out-of-pocket costs. Life insurance conversations in Hamilton County often involve high-net-worth planning, key-person coverage, and estate liquidity."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Carmel",
+          "body": "Life insurance conversations in Hamilton County often involve high-net-worth planning, key-person coverage, and estate liquidity. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Carmel and all of Hamilton County by phone, text and email.",
@@ -933,8 +922,9 @@
           "body": "Fishers has a strong and growing small-business base, including technology firms in the Launch Fishers ecosystem, professional services, retail and hospitality, contractors tied to the residential boom, and corporate offices along the 116th Street corridor. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, cyber liability, and contractor bonding compliant with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Fishers",
-          "body": "Fishers residents have access to care through IU Health Saxony Hospital, Community Hospital North, and the broader Indianapolis metro healthcare networks. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning often involves young families locking in term rates and business owners addressing key-person or buy-sell coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Fishers",
+          "body": "Life insurance planning often involves young families locking in term rates and business owners addressing key-person or buy-sell coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Fishers and all of Hamilton County by phone, text and email.",
@@ -996,8 +986,9 @@
           "body": "St. Joseph County's commercial base runs on higher education tied to Notre Dame, Saint Mary's, and Bethel, advanced manufacturing and medical devices, healthcare networks, and a growing tech and professional-services sector downtown. We represent commercial carriers that write general liability, commercial property and auto, workers comp, product liability for manufacturers, professional liability, and contractor bonding compliant with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in South Bend",
-          "body": "South Bend residents have access to care through Memorial Hospital of South Bend (part of Beacon Health System) and Saint Joseph Health System, plus specialist practices serving the broader Michiana region. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans university families, manufacturing professionals, and small-business owners."
+          "slug": "medicare",
+          "heading": "Life and health insurance in South Bend",
+          "body": "Life insurance planning spans university families, manufacturing professionals, and small-business owners. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve South Bend and all of St. Joseph County by phone, text and email.",
@@ -1059,8 +1050,9 @@
           "body": "Monroe County's commercial base is anchored by Indiana University, healthcare centered on IU Health Bloomington, a life-sciences and technology cluster tied to the Cook Group, and a deep bench of restaurants, retailers, and service businesses around downtown and the Kirkwood district. We represent commercial carriers that write general liability, commercial property and auto, workers comp, product liability, professional liability, and contractor bonding compliant with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Bloomington",
-          "body": "Bloomington residents have access to care through IU Health Bloomington Hospital and affiliated specialist practices, with tertiary care readily available in Indianapolis. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans university families, small-business owners, and retirees enjoying Monroe County's lakes and outdoor lifestyle."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Bloomington",
+          "body": "Life insurance planning spans university families, small-business owners, and retirees enjoying Monroe County's lakes and outdoor lifestyle. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Bloomington and all of Monroe County by phone, text and email.",
@@ -1122,8 +1114,9 @@
           "body": "Tippecanoe County's economy is anchored by Purdue, the Subaru of Indiana Automotive plant, and a growing base of contractors, trades, and food and beverage businesses serving both the student population and permanent residents. Agricultural operations across the surrounding county add another layer. We represent commercial carriers that write general liability, property, commercial auto, workers comp, and contractor bonding aligned with Indiana licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Lafayette",
-          "body": "Lafayette residents have strong access to care through Franciscan Health Lafayette East, IU Health Arnett, and the broader IU Health network stretching toward Indianapolis. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred primary care doctors and specialists in-network while managing premium and out-of-pocket trade-offs. Life insurance conversations range from young Purdue-area families locking in term rates to business owners layering key-person or buy-sell coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Lafayette",
+          "body": "Life insurance conversations range from young Purdue-area families locking in term rates to business owners layering key-person or buy-sell coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Lafayette, West Lafayette, and all of Tippecanoe County by phone, text and email.",
@@ -1185,8 +1178,9 @@
           "body": "Davidson County's economy is built on healthcare, music and entertainment, hospitality, professional services, and a fast-growing tech and corporate-headquarters base, with major institutions including Vanderbilt University, HCA Healthcare, and the Nissan North America headquarters in neighboring Williamson County. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, liquor liability, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Nashville",
-          "body": "Nashville residents have access to one of the strongest healthcare networks in the Southeast, anchored by Vanderbilt University Medical Center, Ascension Saint Thomas, HCA TriStar, and affiliated specialist practices. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans young professionals, music and hospitality workers, and executives needing key-person coverage."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Nashville",
+          "body": "Life insurance planning spans young professionals, music and hospitality workers, and executives needing key-person coverage. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Nashville and all of Davidson County by phone, text and email.",
@@ -1198,10 +1192,6 @@
         {
           "question": "How do you handle commercial insurance for Nashville music industry or hospitality businesses?",
           "answer": "Music venues, recording studios, hospitality businesses, and tour-related operations typically need general liability, commercial property, liquor liability where alcohol is served, professional liability, and commercial auto. We represent carriers that write entertainment and hospitality risk and understand Tennessee licensing requirements."
-        },
-        {
-          "question": "Which Nashville hospital networks should I match Medicare Advantage providers against?",
-          "answer": "Nashville's care networks include Vanderbilt University Medical Center, Ascension Saint Thomas, HCA TriStar, and the affiliated specialist practices serving Middle Tennessee. Medicare Advantage plans use defined provider networks; confirm your primary care doctor and specialists are in-network before enrolling. Supplement plans have broader access."
         },
         {
           "question": "What auto insurance limits make sense for Nashville interstate driving?",
@@ -1248,8 +1238,9 @@
           "body": "Shelby County's economy is anchored by logistics, healthcare, manufacturing, and professional services, with major employers including FedEx, International Paper, AutoZone, and a deep base of contractors, warehousers, and trucking operations tied to the river and interstate crossroads. We represent commercial carriers that write general liability, commercial property and auto, workers comp, commercial trucking, cargo, professional liability, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Memphis",
-          "body": "Memphis residents have access to care through Methodist Le Bonheur Healthcare, Baptist Memorial Health Care, Regional One Health, and affiliated specialist networks. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning in Shelby County spans young families, logistics and healthcare professionals, and business-succession needs."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Memphis",
+          "body": "Life insurance planning in Shelby County spans young families, logistics and healthcare professionals, and business-succession needs. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Earthquake insurance and the New Madrid Seismic Zone in Memphis",
@@ -1315,8 +1306,9 @@
           "body": "Knox County's economy is anchored by the University of Tennessee system, Oak Ridge National Laboratory and its contractor ecosystem, healthcare, and a strong manufacturing and logistics base tied to the interstate crossroads. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, product liability, cyber liability for research-adjacent firms, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Knoxville",
-          "body": "Knoxville residents have access to strong care through the University of Tennessee Medical Center, Covenant Health, and affiliated specialist practices serving much of East Tennessee. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance conversations span young families, university and research professionals, and retirees drawn to East Tennessee's outdoor lifestyle."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Knoxville",
+          "body": "Life insurance conversations span young families, university and research professionals, and retirees drawn to East Tennessee's outdoor lifestyle. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Wildfire exposure in East Tennessee around Knoxville",
@@ -1382,8 +1374,9 @@
           "body": "Hamilton County's economy is anchored by manufacturing led by Volkswagen Chattanooga, logistics and transportation, healthcare, and a growing tech and professional-services base tied to the Gig City fiber network. We represent commercial carriers that write general liability, commercial property and auto, workers comp, product liability for manufacturers, commercial trucking, cyber liability, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Chattanooga",
-          "body": "Chattanooga residents have access to care through Erlanger Health System, CHI Memorial, and Parkridge Health System, with affiliated specialist networks serving southeast Tennessee and north Georgia. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans young families, manufacturing professionals, and small-business owners."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Chattanooga",
+          "body": "Life insurance planning spans young families, manufacturing professionals, and small-business owners. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Chattanooga and all of Hamilton County by phone, text and email.",
@@ -1441,12 +1434,13 @@
           "body": "Montgomery County's commercial base runs on defense-adjacent contracting and services tied to Fort Campbell, construction and trades supporting rapid residential growth, logistics along the I-24 corridor, and a broad base of retail, restaurants, and professional services. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, and contractor bonding compliant with Tennessee licensing requirements, plus options for DoD-adjacent work."
         },
         {
-          "heading": "Medicare and life insurance in Clarksville",
-          "body": "Clarksville residents have access to care through Tennova Healthcare Clarksville and affiliated specialist practices, with tertiary options readily available in Nashville. When we compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning in Montgomery County often involves active-duty and veteran families layering supplemental coverage on top of existing SGLI or VGLI."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Clarksville",
+          "body": "Life insurance planning in Montgomery County often involves active-duty and veteran families layering supplemental coverage on top of existing SGLI or VGLI. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         },
         {
           "heading": "Military benefits coordination for Fort Campbell families in Clarksville",
-          "body": "Fort Campbell families often already carry Servicemembers' Group Life Insurance (SGLI) or Veterans' Group Life Insurance (VGLI) and may use TRICARE for health coverage, but those programs leave important gaps. SGLI tops out below what most families with kids and a mortgage actually need, VGLI rates climb significantly with age, and TRICARE Select or For Life may still benefit from a Medicare Supplement for retirees. We help active-duty, veteran, and retiree households in Clarksville compare supplemental term life, permanent life, and Medicare options that fit the specific realities of a military career."
+          "body": "Fort Campbell families often already carry Servicemembers' Group Life Insurance (SGLI) or Veterans' Group Life Insurance (VGLI) and may use TRICARE for health coverage, but SGLI and VGLI leave important gaps. SGLI tops out below what most families with kids and a mortgage actually need, and VGLI rates climb significantly with age. We help active-duty, veteran, and retiree households in Clarksville compare supplemental term life and permanent life options that fit the specific realities of a military career."
         }
       ],
       "context_closing": "We serve Clarksville and all of Montgomery County by phone, text and email.",
@@ -1508,8 +1502,9 @@
           "body": "Rutherford County's economy is anchored by MTSU, automotive-adjacent manufacturing including the Nissan Smyrna Assembly Plant just next door, healthcare, and a growing base of professional services, contractors, restaurants, and retail supporting rapid population growth. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, product liability, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Murfreesboro",
-          "body": "Murfreesboro residents have access to care through Ascension Saint Thomas Rutherford, TriStar StoneCrest, and the broader Nashville-metro healthcare networks. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans young families, university staff, and small-business owners."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Murfreesboro",
+          "body": "Life insurance planning spans young families, university staff, and small-business owners. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Murfreesboro and all of Rutherford County by phone, text and email.",
@@ -1571,8 +1566,9 @@
           "body": "Williamson County's commercial base includes corporate headquarters in healthcare, hospitality, financial services, and technology, anchored by companies like Nissan North America and Mars Petcare along the Cool Springs corridor, plus a deep base of professional-services firms, medical practices, and contractors. We represent commercial carriers that write professional liability, directors and officers, cyber liability, employment practices liability, commercial property and auto, workers comp, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Franklin",
-          "body": "Franklin residents have access to care through Williamson Medical Center, Vanderbilt Health Williamson County, and the broader Nashville-metro healthcare networks. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance conversations often involve high-net-worth planning, executive benefits, and estate-liquidity strategies."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Franklin",
+          "body": "Life insurance conversations often involve high-net-worth planning, executive benefits, and estate-liquidity strategies. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Franklin and all of Williamson County by phone, text and email.",
@@ -1634,8 +1630,9 @@
           "body": "Washington County's commercial base runs on healthcare anchored by Ballad Health and the East Tennessee State University system, manufacturing, logistics, and a growing base of professional services, restaurants, and contractors supporting regional growth. We represent commercial carriers that write general liability, commercial property and auto, workers comp, professional liability, and contractor bonding compliant with Tennessee licensing requirements."
         },
         {
-          "heading": "Medicare and life insurance in Johnson City",
-          "body": "Johnson City residents have access to care through Ballad Health, anchored locally by Johnson City Medical Center and affiliated specialist practices serving much of East Tennessee. When we help seniors compare Medicare Advantage and Medicare Supplement plans, we focus on keeping preferred doctors and specialists in-network while managing premium and out-of-pocket costs. Life insurance planning spans young families, university and healthcare professionals, and retirees drawn to the region's mountain lifestyle."
+          "slug": "medicare",
+          "heading": "Life and health insurance in Johnson City",
+          "body": "Life insurance planning spans young families, university and healthcare professionals, and retirees drawn to the region's mountain lifestyle. For Medicare or other health insurance, send us a request or call, and someone from our agency will follow up."
         }
       ],
       "context_closing": "We serve Johnson City and all of Washington County by phone, text and email.",
@@ -1706,7 +1703,7 @@
         },
         {
           "heading": "Communities we serve across Daviess County",
-          "body": "Owensboro is the county seat and our home base; the <a href=\"/insurance/owensboro-ky\">Owensboro insurance page</a> covers city neighborhoods in detail (see its <a href=\"/insurance/owensboro-ky#homeowners\">homeowners</a>, <a href=\"/insurance/owensboro-ky#auto\">auto</a>, <a href=\"/insurance/owensboro-ky#commercial\">commercial</a>, and <a href=\"/insurance/owensboro-ky#medicare\">Medicare</a> sections). We also serve Whitesville (KY-54 east, agricultural), Philpot (KY-54 east of Owensboro, rural residential), Maceo (KY-144 and US-60 along the Ohio River corridor, with proximity to the river driving flood considerations), and Masonville (KY-54 west, newer residential growth). The same Daviess County considerations apply across these communities: severe Kentucky storms, Ohio River and Panther Creek flood exposure, and drivers who carry no insurance."
+          "body": "Owensboro is the county seat and our home base; the <a href=\"/insurance/owensboro-ky\">Owensboro insurance page</a> covers city neighborhoods in detail (see its <a href=\"/insurance/owensboro-ky#homeowners\">homeowners</a>, <a href=\"/insurance/owensboro-ky#auto\">auto</a>, <a href=\"/insurance/owensboro-ky#commercial\">commercial</a>, and <a href=\"/insurance/owensboro-ky#medicare\">life and health</a> sections). We also serve Whitesville (KY-54 east, agricultural), Philpot (KY-54 east of Owensboro, rural residential), Maceo (KY-144 and US-60 along the Ohio River corridor, with proximity to the river driving flood considerations), and Masonville (KY-54 west, newer residential growth). The same Daviess County considerations apply across these communities: severe Kentucky storms, Ohio River and Panther Creek flood exposure, and drivers who carry no insurance."
         }
       ],
       "context_closing": "Daviess County is home for The Way Agency. We serve the county with the same independent posture we bring to every market: many carriers, a licensed Kentucky agent on every account, and ongoing service that does not end when the policy is signed.",

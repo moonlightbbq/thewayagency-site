@@ -142,14 +142,14 @@ describe('menu and footer labels (UX-14, BEN-10)', () => {
   });
 
   test('every hand-made page with the menu carries the same About menu', () => {
-    assert.ok(HANDMADE_WITH_NAV.length >= 36, `${HANDMADE_WITH_NAV.length}`);
+    assert.ok(HANDMADE_WITH_NAV.length >= 35, `${HANDMADE_WITH_NAV.length}`);
     for (const f of HANDMADE_WITH_NAV) assert.equal(aboutMenu(fs.readFileSync(f, 'utf8')), ABOUT, path.relative(ROOT, f));
   });
 
   test('the footer Company column links Where We Serve, Claims & Policy Help and Contact, everywhere', () => {
     const sources = [['renderFooter', renderFooter(OFFICE, null)],
       ...htmlFiles(path.join(ROOT, 'src')).map((f) => [path.relative(ROOT, f), fs.readFileSync(f, 'utf8')]).filter(([, h]) => h.includes('footer__heading">Company<'))];
-    assert.ok(sources.length >= 37);
+    assert.ok(sources.length >= 36);
     for (const [where, html] of sources) {
       const col = companyColumn(html);
       assert.match(col, /<a href="\/about\/locations">Where We Serve<\/a>/, where);

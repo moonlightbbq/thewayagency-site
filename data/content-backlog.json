@@ -70,8 +70,8 @@
       "proposed_at": "2026-09-21",
       "approved_at": null,
       "approved_by": null,
-      "status": "proposed",
-      "notes": "Returned to the backlog 2026-09-21. The smart-calendar adapter had dated it 2026-09-02, outside its own medicare-enrollment window (2026-09-15..2026-12-07), so check-data-integrity failed on it and it never got markdown or published. Undated here so fill-slots places it against the real eligibility filter."
+      "status": "rejected",
+      "notes": "Rejected 2026-12-14 (owner): health is a request funnel on the site, not a knowledge base; no health or Medicare posts. Earlier notes: Returned to the backlog 2026-09-21. The smart-calendar adapter had dated it 2026-09-02, outside its own medicare-enrollment window (2026-09-15..2026-12-07), so check-data-integrity failed on it and it never got markdown or published. Undated here so fill-slots places it against the real eligibility filter."
     },
     {
       "slug": "medicare-supplement-plans-kentucky",
@@ -95,8 +95,8 @@
       "proposed_at": "2026-09-21",
       "approved_at": null,
       "approved_by": null,
-      "status": "proposed",
-      "notes": "Returned to the backlog 2026-09-21. The smart-calendar adapter had dated it 2026-09-09, outside its own medicare-enrollment window (2026-09-15..2026-12-07), so check-data-integrity failed on it and it never got markdown or published. Undated here so fill-slots places it against the real eligibility filter."
+      "status": "rejected",
+      "notes": "Rejected 2026-12-14 (owner): health is a request funnel on the site, not a knowledge base; no health or Medicare posts. Earlier notes: Returned to the backlog 2026-09-21. The smart-calendar adapter had dated it 2026-09-09, outside its own medicare-enrollment window (2026-09-15..2026-12-07), so check-data-integrity failed on it and it never got markdown or published. Undated here so fill-slots places it against the real eligibility filter."
     },
     {
       "slug": "25000-final-expense-benefit-real-kentucky-seniors",
@@ -959,8 +959,8 @@
       "proposed_at": "2026-11-29",
       "approved_at": null,
       "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by the smart calendar: the tax-season window is open on 2026-12-02, the first Wednesday the queue can use. Needs approval before the queue can schedule it."
+      "status": "rejected",
+      "notes": "Rejected 2026-12-14 (owner): health is a request funnel on the site, not a knowledge base; no health or Medicare posts. Earlier notes: Proposed by the smart calendar: the tax-season window is open on 2026-12-02, the first Wednesday the queue can use. Needs approval before the queue can schedule it."
     },
     {
       "slug": "fortified-roof-kentucky-home-insurance-discount",

@@ -31,14 +31,7 @@ const ROOT = path.join(__dirname, '..');
 const PENDING = [
   { rule: 'claims-role', file: 'src/pages/about/claims.html', match: 'a person picks up', max: 1, until: 'TRUST-13 / D12, claims PR-5' },
   { rule: 'office', file: 'src/intake.html', match: 'A local agent serving', max: 1, until: 'LOCAL-06 intake subtitle, held for owner decision D19' },
-  { rule: 'stock-phrase', file: 'data/content-health.json', match: 'not just', max: 1, until: 'health copy waits for the licensed health signer (PR #63); VIS-03 site review 2026-12' },
-  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'not just', max: 1, until: 'the product template keeps its health-page pull-line (healthHold) until the licensed health signer reviews health copy (PR #63); VIS-03' },
-  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'someone in your corner', max: 1, until: 'healthHold pull-line, as above' },
-  { rule: 'stock-phrase', file: 'scripts/builders/pages.js', match: 'No pressure, no jargon', max: 1, until: 'healthHold form subtext, as above' },
   { rule: 'place-name', file: 'scripts/builders/llms.js', match: 'Mt Washington', max: 2, until: 'the llms files wait on owner decision D1 (site review 2026-12); COPY-18' },
-  { rule: 'place-name', file: 'data/landing-pages.json', match: 'Mt Washington', max: 1, until: 'the Bullitt County Medicare FAQ answer waits for the licensed health signer (PR #63); COPY-18' },
-  { rule: 'superlative', file: 'data/seo.json', match: 'top-rated', max: 1, until: 'the /health/ description: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
-  { rule: 'superlative', file: 'data/content-health.json', match: 'among the most affordable', max: 1, until: 'the supplemental health cost line: health copy waits for the licensed health signer (PR #63); COPY-08 site review 2026-12' },
 ];
 
 function hard(findings) { return findings.filter((f) => f.severity === 'hard'); }
@@ -489,8 +482,6 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
       if (eyebrow !== `Independent agency · Licensed in ${STATE[city.state]}`) problems.push(`${city.slug}: eyebrow "${eyebrow}"`);
       if (/twenty-five years|\b40\+/.test(html)) problems.push(`${city.slug}: tenure or count`);
       for (const p of scanHtml(html, `build/insurance/${city.slug}.html`)) {
-        // The held Bullitt County Medicare FAQ answer (PR #63), printed twice: the FAQ and its FAQPage schema.
-        if (city.slug === 'mt-washington-ky' && p === 'place-name "Mt Washington"' && html.includes('We help Mt Washington and Bullitt County clients compare Medicare')) continue;
         problems.push(`${city.slug}: ${p}`);
       }
     }
@@ -526,9 +517,6 @@ describe('generated hubs, product and carrier pages carry no retracted claim', (
         // Printed as encoded text (scripts/lib/html-safety.js escHtml, L7b-02).
         for (const t of wanted) if (!html.includes(escHtml(t.text))) problems.push(`${rel}: missing its own-line testimonial ${t.id}`);
         for (const p of scanHtml(html, rel)) {
-          if (lineKey === 'health' && p.startsWith('stock-phrase ')) continue; // held health copy (PR #63)
-          // The supplemental health cost line, held with the rest of the health copy (PR #63; PENDING above).
-          if (lineKey === 'health' && p === 'superlative "among the most affordable"') continue;
           problems.push(`${rel}: ${p}`);
         }
       }

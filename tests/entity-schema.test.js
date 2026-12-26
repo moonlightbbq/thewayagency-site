@@ -311,7 +311,7 @@ describe('blog Article markup (SCHEMA-04)', () => {
   test('the frozen hand-made posts: @id, url and mainEntityOfPage are the canonical URL, publisher by @id, one person as author, full dates', () => {
     const dir = path.join(ROOT, 'src', 'pages', 'blog');
     const posts = fs.readdirSync(dir).filter((x) => x.endsWith('.html') && x !== 'index.html');
-    assert.equal(posts.length, 12);
+    assert.equal(posts.length, 11); // medicare-enrollment-guide retired 2026-12-14 (health is a request funnel)
     for (const f of posts) {
       const html = fs.readFileSync(path.join(dir, f), 'utf8');
       const url = `https://www.thewayagency.com/blog/${f.replace(/\.html$/, '')}`;
