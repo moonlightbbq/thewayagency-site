@@ -212,7 +212,7 @@ describe('facts batch, review round 1', () => {
     .map((m) => text(m[2]).trim()).filter(Boolean);
   // Names that keep their capitals in a sentence-case heading.
   const PROPER = ['The Way Agency', '"The Way"', 'The Way', 'Personal Insurance', 'Commercial Insurance', 'Life & Health', 'Employee Benefits Division Leader',
-    'P&C Insurance Agent', 'Owensboro', 'Mt. Washington', 'Daviess County', 'Bullitt County', 'Kentucky', 'Indiana', 'Ohio', 'Tennessee', 'Google'];
+    'P&C Insurance Agent', 'P&C Insurance Producer', 'Forrest Frank', 'Snowball Daddy Daughter Dance', 'BooGi Bliss', 'Owensboro', 'Mt. Washington', 'Daviess County', 'Bullitt County', 'Kentucky', 'Indiana', 'Ohio', 'Tennessee', 'Google'];
   const titleCaseWords = (h) => {
     let s = h;
     for (const p of PROPER) s = s.split(p).join(' ');
@@ -298,7 +298,7 @@ describe('facts batch, review round 1', () => {
     assert.doesNotMatch(head, pcOnly, 'careers meta speaks for every role');
     // Once in the body: the P&C card.
     assert.equal((text(mainOf(careers)).match(/no production ceilings/gi) || []).length, 1);
-    assert.match(text(mainOf(careers)), /P&C Insurance Agent Compensation with no production ceilings/);
+    assert.match(text(mainOf(careers)), /P&C Insurance Producer Compensation with no production ceilings/);
     for (const rel of ['about/careers.html', 'about/careers/intern.html', 'about/careers/pc-insurance-agent.html', 'about/careers/employee-benefits-leader.html']) {
       assert.doesNotMatch(text(built(rel)), /fast-growing|rapidly growing/i, rel);
     }

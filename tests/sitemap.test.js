@@ -66,7 +66,8 @@ test('lists indexable self-canonical pages with true dates only', () => {
 });
 
 test('the apply form and job pages stay out until the owner decides (url-hygiene D4, TRUST-09)', () => {
-  assert.deepEqual([...HELD_FOR_OWNER].sort(), ['/about/careers/apply', '/about/careers/employee-benefits-leader', '/about/careers/intern', '/about/careers/pc-insurance-agent']);
+  // The P&C producer posting is open (owner 2026-12-08), so it is listed.
+  assert.deepEqual([...HELD_FOR_OWNER].sort(), ['/about/careers/apply', '/about/careers/employee-benefits-leader', '/about/careers/intern']);
 });
 
 test('two runs give byte-identical output, whatever the files\' mtimes', () => {

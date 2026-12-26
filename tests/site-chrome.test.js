@@ -229,6 +229,7 @@ describe('focus indicators (A11Y-05)', () => {
   const DARK_BG = /background(?:-color|-image)?\s*:[^;}]*(?:var\(--navy(?:-dark)?\)|var\(--blue-dark\)|#173358|#0f2240|#1a4a7a)/i;
   const EXEMPT = {
     '.hero__bg': 'decorative layer inside .hero, which sets the ring; nothing focusable inside',
+    '.rc-btn--navy': 'the button is the control; its ring sits on the light section around it (producer recruiting page)',
     '.lob-card--personal': 'the card is the link; its ring sits on the light section around it',
     '.lob-card--commercial': 'the card is the link; its ring sits on the light section around it',
     '.blog-filter__pill--active': 'the pill is the button; its ring sits on the light page',

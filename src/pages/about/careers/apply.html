@@ -44,6 +44,7 @@
     .apply-form .form-group textarea{min-height:120px;resize:vertical}
     .apply-form .form-group{margin-bottom:var(--space-lg)}
     .apply-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)}
+    .apply-form .form-row[hidden]{display:none}
     @media(max-width:600px){.apply-form .form-row{grid-template-columns:1fr}}
     .apply-form .form-group select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
     .upload-zone{border:2px dashed var(--border);border-radius:var(--border-radius-lg);padding:var(--space-2xl);text-align:center;cursor:pointer;transition:all .2s;background:var(--light-bg)}
@@ -207,6 +208,30 @@
               </div>
             </div>
 
+            <!-- P&C producers only (shown by syncProducerFields): both optional. -->
+            <div class="form-row" id="apply-producer-fields" hidden>
+              <div class="form-group">
+                <label for="apply-license">P&amp;C License (Optional)</label>
+                <select id="apply-license">
+                  <option value="">Select one...</option>
+                  <option value="licensed">I'm licensed</option>
+                  <option value="studying">I'm studying for it</option>
+                  <option value="not_yet">Not yet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="apply-state">Where You Live (Optional)</label>
+                <select id="apply-state">
+                  <option value="">Select a state...</option>
+                  <option value="KY">Kentucky</option>
+                  <option value="IN">Indiana</option>
+                  <option value="OH">Ohio</option>
+                  <option value="TN">Tennessee</option>
+                  <option value="other">Another state</option>
+                </select>
+              </div>
+            </div>
+
             <div class="form-group">
               <label for="apply-message">Tell Us About Yourself</label>
               <textarea id="apply-message" placeholder="What draws you to this role? What experience or skills do you bring?" maxlength="5000"></textarea>
@@ -217,7 +242,7 @@
               <div id="upload-zone" class="upload-zone" tabindex="0" role="button" aria-label="Upload resume">
                 <svg class="upload-zone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <p class="upload-zone__text"><strong>Click to upload</strong> or drag and drop</p>
-                <p class="upload-zone__hint">PDF or Word document, 5MB max</p>
+                <p class="upload-zone__hint">PDF or Word document, 3MB max</p>
               </div>
               <div id="upload-file" style="display:none;">
                 <div class="upload-zone__file">
@@ -249,7 +274,7 @@
         <div id="apply-success" class="apply-success" style="display:none;">
           <svg class="apply-success__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
           <h2>Application Received</h2>
-          <p>Thank you for your interest in The Way Agency. We will review your application and be in touch soon.</p>
+          <p>Thank you for your interest in The Way Agency. We will review your application and reach out within one business day.</p>
           <a href="/about/careers" class="btn btn--outline">Back to Careers</a>
         </div>
 
@@ -348,7 +373,7 @@
     var API_URL = 'https://sage.thewayagency.com/api/careers/apply';
     var VALIDATE_URL = 'https://sage.thewayagency.com/api/intake/validate';
     var TURNSTILE_KEY = '0x4AAAAAACuOvP2DfWPQJz9W';
-    var MAX_FILE_SIZE = 5 * 1024 * 1024;
+    var MAX_FILE_SIZE = 3000000; // SAGE refuses a larger resume (routes/careers.js MAX_RESUME_SIZE)
 
     var form = document.getElementById('applyForm');
     var errorEl = document.getElementById('apply-error');
@@ -381,6 +406,14 @@
         }
       }
     }
+
+    // License and state are asked of producers only.
+    var positionSelect = document.getElementById('apply-position');
+    var producerFields = document.getElementById('apply-producer-fields');
+    function isProducerRole() { return positionSelect.value === 'P&C Insurance Agent'; }
+    function syncProducerFields() { producerFields.hidden = !isProducerRole(); }
+    positionSelect.addEventListener('change', syncProducerFields);
+    syncProducerFields();
 
     // Turnstile
     function initTurnstile() {
@@ -415,6 +448,16 @@
 
     fileInput.addEventListener('change', function() { if (fileInput.files.length) handleFile(fileInput.files[0]); });
 
+    // A security token works once, so every failed submit asks for a fresh one:
+    // without this, pressing Submit again is refused too.
+    function submitFailed(msg) {
+      showError(msg);
+      submitBtn.textContent = 'Submit Application';
+      submitBtn.disabled = false;
+      if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
+      turnstileToken = null;
+    }
+
     function handleFile(file) {
       var validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
       if (validTypes.indexOf(file.type) === -1) {
@@ -422,7 +465,7 @@
         return;
       }
       if (file.size > MAX_FILE_SIZE) {
-        showError('File must be under 5MB.');
+        showError('File must be under 3MB.');
         return;
       }
       selectedFile = file;
@@ -607,6 +650,10 @@
           cfToken: turnstileToken || '',
           _hp_company: hp,
         };
+        if (isProducerRole()) {
+          payload.licenseStatus = document.getElementById('apply-license').value;
+          payload.homeState = document.getElementById('apply-state').value;
+        }
         // Where did applicants find the posting? (TWA is bundled in app.js.)
         if (window.TWA) {
           payload.twa_vid = TWA.getVisitorId();
@@ -630,9 +677,10 @@
           body: JSON.stringify(payload),
         });
         if (!resp.ok) {
-          var errMsg = 'Submission failed (HTTP ' + resp.status + ')';
-          try { var d = await resp.json(); errMsg = d.error || errMsg; } catch(pe) {}
-          throw new Error(errMsg);
+          // SAGE's own reason (a resume it cannot take, a missing field), when it gives one.
+          var refusal = new Error('HTTP ' + resp.status);
+          try { var d = await resp.json(); if (typeof d.error === 'string') refusal.shown = d.error; } catch(pe) {}
+          throw refusal;
         }
         var data = await resp.json();
 
@@ -646,16 +694,10 @@
           document.getElementById('apply-success').style.display = 'block';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          showError(data.error || 'Submission failed. Please try again.');
-          submitBtn.textContent = 'Submit Application';
-          submitBtn.disabled = false;
-          if (window.turnstile && turnstileWidgetId != null) turnstile.reset(turnstileWidgetId);
-          turnstileToken = null;
+          submitFailed(data.error || 'Submission failed. Please try again.');
         }
       } catch(err) {
-        showError('Something went wrong. Please try again or email us at hello@thewayagency.com.');
-        submitBtn.textContent = 'Submit Application';
-        submitBtn.disabled = false;
+        submitFailed((err && err.shown) || 'Something went wrong. Please try again or email us at hello@thewayagency.com.');
       }
     });
   })();
