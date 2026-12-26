@@ -3412,6 +3412,13 @@
       "locked_slug": null,
       "locked_at": null,
       "reserved_at": "2026-12-23"
+    },
+    {
+      "date": "2027-01-23",
+      "state": "reserved",
+      "locked_slug": null,
+      "locked_at": null,
+      "reserved_at": "2026-12-26"
     }
   ],
   "coverage_targets": {
