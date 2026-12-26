@@ -1363,6 +1363,198 @@
       "approved_by": null,
       "status": "proposed",
       "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+    },
+    {
+      "slug": "kentucky-statutory-employer-workers-comp-subcontractors",
+      "title": "The Kentucky Contractor Trap: Who Pays When Your Sub Has No Workers Comp",
+      "description": "A plain-language guide to KRS 342.610, the Kentucky law that makes general contractors liable for uninsured subcontractors' workers comp claims, and what Bullitt and Daviess County contractors must do to protect themselves.",
+      "primary_keyword": "workers comp subcontractors Kentucky",
+      "secondary_keywords": [
+        "KRS 342.610 statutory employer",
+        "uninsured subcontractor Kentucky liability",
+        "COI audit contractors Kentucky",
+        "do I need workers comp if I use 1099 contractors Kentucky"
+      ],
+      "pillar": "education",
+      "topic_type": "explainer",
+      "search_intent": "informational",
+      "funnel_stage": "middle",
+      "conversion_goal": "quote-request",
+      "related_cluster": "commercial-workforce",
+      "seasonality_window": null,
+      "target_month": "2027-02",
+      "target_product_page": "/commercial/workers-compensation.html",
+      "target_location_pages": [
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html",
+        "/industries/general-contractors.html"
+      ],
+      "secondary_internal_links": [
+        "/commercial/workers-compensation.html",
+        "/insurance/mt-washington-ky.html",
+        "/insurance/owensboro-ky.html",
+        "/industries/general-contractors.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1c96d871-7817-48e3-bb59-36ca64f7ee86",
+      "priority_score": 76,
+      "score_breakdown": {
+        "demand": 18,
+        "winnability": 18,
+        "business_value": 18,
+        "aeo": 12,
+        "timing": 10
+      },
+      "research_brief": {
+        "demand_evidence": "Workers comp queries are top performers in the dossier: 'do you have to have workers comp' (pos 1.0, 100% CTR) and 'workers compensation for general contractors' (pos 1.0, 100% CTR). The existing post workers-comp-requirements-kentucky-2026 ranks well but covers the threshold question. The subcontractor liability angle (KRS 342.610) is a sibling topic in the same query cluster and was not published in the dossier inventory.",
+        "serp_landscape": "Page 1 for 'workers comp subcontractors Kentucky' and 'KRS 342.610 statutory employer': workcompprofessionals.com (published 43 days ago, strong), eliteriskagent.com (Owensboro agency, published 30 days ago), novainsurancegroup.com (Nicholasville, published 45 days ago), kentuckycontractorauthority.com, rbisomerset.com (Somerset KY agency). None of these is a Bullitt or Daviess County agency. All competing pages are from other KY independent agencies, confirming the format is proven. The Boswell Agency and Clear Choice do not have this specific post.",
+        "differentiation_angle": "The post must open with the statutory employer rule as the hook (you hired a licensed sub with a signed contract and they still became your workers comp claim because their policy lapsed mid-project), cite KRS 342.610 specifically, explain the COI audit system in plain language, and add the Bullitt County residential construction boom context. Daviess County GCs near the Owensboro industrial corridor also face this risk with trade subs. The agency's E-E-A-T edge: local agents who have seen this scenario play out at audit time.",
+        "direct_answer_target": "Under KRS 342.610, any Kentucky contractor who hires a subcontractor without valid workers comp coverage becomes legally responsible for that subcontractor's injured workers. A signed 'independent contractor' agreement and a 1099 do not override the statute. The only protection is a current certificate of insurance from every sub before work begins.",
+        "questions_to_answer": [
+          "What happens if my subcontractor does not have workers comp in Kentucky?",
+          "Does KRS 342.610 apply to me if I use 1099 contractors?",
+          "What is a statutory employer in Kentucky?",
+          "How often should I collect certificates of insurance from subs?",
+          "Can I recover money from an uninsured sub after I pay their claim?",
+          "Does my own workers comp policy cover my subcontractors automatically?"
+        ],
+        "entities_to_cover": [
+          "KRS 342.610 (statutory employer provision)",
+          "KRS 342.630 (one-employee threshold)",
+          "certificate of insurance (COI)",
+          "Kentucky Department of Workers Claims",
+          "KEMI (Kentucky Employers Mutual Insurance)",
+          "experience modification rate",
+          "COI audit",
+          "additional insured endorsement",
+          "ghost policy",
+          "sole proprietor opt-out election"
+        ],
+        "local_angle": "Bullitt County is in an active residential construction cycle with new subdivisions along the I-65 corridor from Brooks to Mt. Washington. GCs in this market routinely subcontract framing, plumbing, and electrical work. Daviess County contractors serving the Owensboro industrial corridor face the same exposure with mechanical and fabrication subs. A local independent agent who reviews COIs and flags lapsed policies before the job starts is the practical fix this post leads to.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article"
+        ],
+        "internal_links": [
+          "/commercial/workers-compensation.html",
+          "/insurance/mt-washington-ky.html",
+          "/insurance/owensboro-ky.html",
+          "/industries/general-contractors.html"
+        ],
+        "sources": [
+          "https://www.workcompprofessionals.com/kentucky-contractors-statutory-employer-workers-comp/ (KRS 342.610 statutory employer rule, COI audit recommendation)",
+          "https://www.kemi.com/treatment-of-contract-labor-and-subcontractors-effective-january-2022/ (KEMI official guidance on uninsured subcontractor premium charges)",
+          "https://novainsurancegroup.com/blog/what-insurance-does-a-subcontractor-need-in-kentucky/ (workers comp required from first employee, KRS 342 citation)",
+          "https://kentuckycontractorauthority.com/kentucky-contractor-workers-compensation-requirements/ (KRS 342.630 one-employee threshold, COI verification steps)",
+          "https://firsthr.app/compliance-hub/kentucky/kentucky-workers-compensation (KRS 342.610 statutory text and employer posting requirements)"
+        ]
+      },
+      "proposed_at": "2026-12-26",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1c96d871-7817-48e3-bb59-36ca64f7ee86); needs approval before it can be scheduled."
+    },
+    {
+      "slug": "manufacturing-insurance-owensboro-daviess-county",
+      "title": "Manufacturing Insurance in Owensboro: A Daviess County Business Guide",
+      "description": "A local guide for Owensboro and Daviess County manufacturers on the core coverages a production facility needs, what a small shop pays in Kentucky, and how equipment breakdown and product liability fit into a complete program.",
+      "primary_keyword": "manufacturing insurance Owensboro Kentucky",
+      "secondary_keywords": [
+        "Daviess County manufacturing insurance",
+        "product liability insurance Kentucky manufacturer",
+        "equipment breakdown insurance Kentucky",
+        "business interruption insurance manufacturer Kentucky"
+      ],
+      "pillar": "local",
+      "topic_type": "local-guide",
+      "search_intent": "informational",
+      "funnel_stage": "top",
+      "conversion_goal": "consultation",
+      "related_cluster": "commercial-specialty",
+      "seasonality_window": null,
+      "target_month": "2027-02",
+      "target_product_page": "/commercial/commercial-property.html",
+      "target_location_pages": [
+        "/insurance/owensboro-ky.html",
+        "/insurance/daviess-county-ky.html",
+        "/industries/manufacturing.html"
+      ],
+      "secondary_internal_links": [
+        "/commercial/commercial-property.html",
+        "/commercial/general-liability.html",
+        "/commercial/workers-compensation.html",
+        "/insurance/owensboro-ky.html",
+        "/insurance/daviess-county-ky.html",
+        "/industries/manufacturing.html"
+      ],
+      "page_role": "supporting",
+      "refresh_cycle": "annual",
+      "source": "topic-research",
+      "research_task_id": "1c96d871-7817-48e3-bb59-36ca64f7ee86",
+      "priority_score": 68,
+      "score_breakdown": {
+        "demand": 14,
+        "winnability": 17,
+        "business_value": 16,
+        "aeo": 11,
+        "timing": 10
+      },
+      "research_brief": {
+        "demand_evidence": "The site has a /industries/manufacturing.html page with no blog support content. Manufacturing is identified in the dossier competitor data (Alfa Vision query, Owensboro local searches) as an Owensboro-market priority. The Greater Owensboro EDC reports 125 manufacturing establishments producing $1.4 billion in Daviess County GDP (2023), confirming a sizable commercial client base. Manufacturing is listed as one of Kentucky's top commercial insurance demand sectors (Kentucky has approximately 340,000 small businesses with manufacturing as a top industry per coverforgeusa.com).",
+        "serp_landscape": "Page 1 for 'manufacturing insurance Owensboro Kentucky': manufacturinginsurancegroup.com (a national niche broker with a dedicated Owensboro page, 93 days old), T.H.E. Insurance Group (local Owensboro agency, very thin page, no blog post), allenthomasgroup.com (national broker, Owensboro business page), linvilleinsurance.com and durrettinsurance.com (Kentucky/Indiana agencies, thin pages). No local independent Owensboro agency has a blog post on this topic. T.H.E. Insurance Group's page is essentially a one-paragraph stub indexed over a decade ago. The manufacturinginsurancegroup.com page is strong but generic and does not mention Owensboro's actual industrial base (Metalsa automotive frames, bourbon support, healthcare).",
+        "differentiation_angle": "The post wins by naming Owensboro's actual manufacturing context (Metalsa's automotive frame plant in Daviess County, the bourbon support and distillery supply chain, healthcare manufacturing) and explaining how those specific operations drive different coverage needs: product liability for automotive components, equipment breakdown for precision metal fabrication, business interruption for facilities integrated into regional supply chains. The Way Agency's Owensboro presence (second market) is a direct E-E-A-T signal no national broker page can replicate.",
+        "direct_answer_target": "A small Owensboro manufacturing operation with under 20 employees typically pays $3,000 to $6,000 per year for a bundled program covering general liability, commercial property, and workers compensation. Mid-size shops adding product liability and equipment breakdown coverage can expect $10,000 to $25,000 annually, depending on the type of product manufactured and the value of machinery on the floor.",
+        "questions_to_answer": [
+          "What insurance does a manufacturing business in Owensboro need?",
+          "How much does manufacturing insurance cost in Kentucky?",
+          "What is product liability insurance for manufacturers?",
+          "Does my commercial property policy cover equipment breakdown?",
+          "What is business interruption insurance and do Kentucky manufacturers need it?",
+          "Is workers comp required for every manufacturing employee in Kentucky?"
+        ],
+        "entities_to_cover": [
+          "commercial property insurance",
+          "general liability",
+          "product liability",
+          "equipment breakdown coverage",
+          "business interruption (business income) insurance",
+          "workers compensation (KRS 342.630)",
+          "commercial auto",
+          "umbrella policy",
+          "Daviess County manufacturing GDP ($1.4B, 2023)",
+          "Kentucky workers compensation (KEMI)",
+          "Ohio River flood exposure",
+          "tornado risk (western Kentucky)"
+        ],
+        "local_angle": "Owensboro sits at the center of Daviess County's $1.4 billion manufacturing economy. The Metalsa automotive frame plant, bourbon production support businesses, and healthcare supply operations all require coverage that standard small business BOPs do not fully address. The Way Agency serves Owensboro as its second market and can place specialty commercial lines through Smart Choice that local captive agents cannot access. References to Smothers Park area businesses and the Ohio River industrial corridor ground the post in Owensboro's real commercial geography.",
+        "recommended_schema": [
+          "FAQPage",
+          "Article"
+        ],
+        "internal_links": [
+          "/commercial/commercial-property.html",
+          "/commercial/general-liability.html",
+          "/commercial/workers-compensation.html",
+          "/insurance/owensboro-ky.html",
+          "/insurance/daviess-county-ky.html",
+          "/industries/manufacturing.html"
+        ],
+        "sources": [
+          "https://manufacturinginsurancegroup.com/kentucky/owensboro/ (Daviess County $1.4B manufacturing GDP, Metalsa plant, small shop cost $3K-$6K/yr)",
+          "https://coverforgeusa.com/states/kentucky/business (Kentucky 340K small businesses, manufacturing as top industry)",
+          "https://castironinsurance.com/manufacturing-insurance-kentucky/ (Kentucky state regulations requiring workers comp for manufacturing businesses)",
+          "https://allenthomasgroup.com/commercial-insurance/kentucky/owensboro/ (manufacturing insurance packages for Owensboro/Daviess County, tornado/hail exposure)",
+          "https://www.theinsurancegroupowensboro.com/business-insurance/manufacturers-insurance/ (T.H.E. Insurance Group Owensboro manufacturers page, thin competitor)"
+        ]
+      },
+      "proposed_at": "2026-12-26",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "proposed",
+      "notes": "Proposed by topic research (task 1c96d871-7817-48e3-bb59-36ca64f7ee86); needs approval before it can be scheduled."
     }
   ]
 }
