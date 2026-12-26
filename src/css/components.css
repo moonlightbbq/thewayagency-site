@@ -111,7 +111,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero__title-accent{color:var(--cyan)}
 /* Career pages: the title is centred over their centred column. */
 .hero--center .hero__content{text-align:center}
-.hero--center .hero__title,.hero--center .hero__subtitle{margin-left:auto;margin-right:auto}
+.hero--center .hero__eyebrow,.hero--center .hero__title,.hero--center .hero__subtitle{margin-left:auto;margin-right:auto}
 .hero--compact .hero__content{padding:var(--space-3xl) var(--gutter)}
 .hero--compact .hero__title{max-width:760px}
 .hero--compact .hero__subtitle{font-size:var(--text-body);line-height:1.65;max-width:600px;margin-bottom:var(--space-xl)}
