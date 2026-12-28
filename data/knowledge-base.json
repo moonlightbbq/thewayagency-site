@@ -2370,7 +2370,7 @@
     {
       "id": "policy-data-online",
       "question": "Can I see my policy data online?",
-      "answer": "Yes. Through our customer portal, you can view your active policies, upload documents, check the status of your submissions, and communicate with your agent. We also provide dec page summaries and coverage details so you always know what you are paying for and what is covered.",
+      "answer": "Not with us yet. Your insurance company's website is usually the fastest place to see your policy, ID cards and bills. You can also call or text us, and we will send you a copy or go over your coverage with you.",
       "category": "general",
       "product": null,
       "tags": [
@@ -2444,7 +2444,7 @@
     {
       "id": "policy-endorsements",
       "question": "How does your agency handle policy endorsements?",
-      "answer": "An endorsement is a change to your existing policy, such as adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, emailing, or through the customer portal. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
+      "answer": "An endorsement is a change to your existing policy, such as adding a driver, updating your address, increasing coverage limits, or adding a new vehicle. You can request endorsements by calling, texting, or emailing us. We send most endorsement requests to the carrier the same business day, and we confirm the change with you once the carrier has made it.",
       "category": "general",
       "product": null,
       "tags": [
