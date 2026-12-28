@@ -499,12 +499,13 @@ p.field-error{margin:4px 0 0;font-size:var(--text-sm);font-weight:500;line-heigh
 /* The intro line under a section heading; the eyebrow keeps its own style (same specificity, so it is excluded here). */
 .section-header p:not(.section-header__eyebrow){color:var(--text);font-weight:400;margin:0 auto}
 
-/* ── Job Posting ── */
 /* Community page: a name, then what we supported under it. */
 .giving-list{list-style:none;padding:0;margin:var(--space-sm) 0 0}
 .giving-list li{padding:var(--space-md) 0;border-top:1px solid var(--border);color:var(--text);line-height:1.5}
 .giving-list li:last-child{padding-bottom:0}
 .giving-list strong{display:block;color:var(--navy)}
+
+/* ── Job Posting ── */
 .job-meta{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-2xl)}
 .job-meta__tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--light-bg);border:1px solid var(--border);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:500;color:var(--navy);white-space:nowrap}
 .job-meta__tag svg{width:14px;height:14px;color:var(--cyan);flex-shrink:0}
