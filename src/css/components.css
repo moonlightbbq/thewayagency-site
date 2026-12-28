@@ -109,6 +109,9 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero:has([data-ab-test="hero-cta"]) .hero__content{width:auto}
 .hero__accent{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 40%,var(--green) 100%);z-index:2}
 .hero__title-accent{color:var(--cyan)}
+/* Career pages: the title is centred over their centred column. */
+.hero--center .hero__content{text-align:center}
+.hero--center .hero__eyebrow,.hero--center .hero__title,.hero--center .hero__subtitle{margin-left:auto;margin-right:auto}
 .hero--compact .hero__content{padding:var(--space-3xl) var(--gutter)}
 .hero--compact .hero__title{max-width:760px}
 .hero--compact .hero__subtitle{font-size:var(--text-body);line-height:1.65;max-width:600px;margin-bottom:var(--space-xl)}
@@ -177,6 +180,7 @@ a.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color
 .card__text{color:var(--text);font-size:var(--text-base);font-weight:400;line-height:1.6;margin-bottom:var(--space-lg);flex:1}
 .card__link{font-size:var(--text-sm);font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:var(--space-sm);margin-top:auto}
 .card__link:hover,a.card:hover .card__link{color:var(--navy)}
+.card--center .card__link{align-self:center}
 .card__link svg{width:16px;height:16px;flex-shrink:0;transition:transform var(--transition-fast)}
 a.card:hover .card__link svg{transform:translateX(4px)}
 /* Help card that closes a product grid: call and text, side by side. It keeps the
