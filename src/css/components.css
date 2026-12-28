@@ -109,7 +109,7 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero:has([data-ab-test="hero-cta"]) .hero__content{width:auto}
 .hero__accent{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 40%,var(--green) 100%);z-index:2}
 .hero__title-accent{color:var(--cyan)}
-/* Careers, claims, About, Community and Contact: the header is centred. */
+/* The About section and Contact: the header is centred. */
 .hero--center .hero__content{text-align:center}
 .hero--center .hero__actions{justify-content:center}
 .hero.hero--center .contact-pair{justify-content:center;text-align:center}
