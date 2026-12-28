@@ -24,7 +24,7 @@ At [The Way Agency](/about/), we hear from people who assume that a "digital" ag
 
 A digital insurance agency is not an online-only operation. It is not a website that spits out a quote and leaves you to figure out the rest. The term gets thrown around loosely, but what it actually means — when done right — is a traditional agency that has invested in technology to improve every part of the client experience.
 
-That includes things like real-time quoting platforms that pull rates from multiple carriers at once, digital document signing so you are not printing and scanning paperwork, automated reminders so nothing falls through the cracks, and secure client portals where you can access your policy documents anytime. The agent is still there. The relationship is still there. The technology just removes the friction that used to slow everything down.
+That includes things like real-time quoting platforms that pull rates from multiple carriers at once, digital document signing so you are not printing and scanning paperwork, automated reminders so nothing falls through the cracks, and secure links for sending us details and documents. The agent is still there. The relationship is still there. The technology just removes the friction that used to slow everything down.
 
 Think of it the way you think about your bank. You still have a banker you can call or visit, but you also have an app that lets you deposit checks, transfer money, and check your balance at midnight. A modern insurance agency works the same way. The human expertise is the foundation, and the digital tools make that expertise more accessible.
 
