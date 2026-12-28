@@ -2571,42 +2571,6 @@
       "research_brief": null
     },
     {
-      "publish_date": "2026-09-09",
-      "title": "Giving Back: The Way Agency's Community Involvement in 2026",
-      "slug": "community-involvement-2026",
-      "description": "A look back at how The Way Agency served our Owensboro community in 2026 through partnerships, events, and charitable giving.",
-      "pillar": "local",
-      "topic_type": "community-spotlight",
-      "search_intent": "navigational",
-      "funnel_stage": "trust",
-      "primary_keyword": "the way agency community",
-      "secondary_keywords": [
-        "owensboro community involvement",
-        "insurance agency giving back"
-      ],
-      "target_product_page": null,
-      "target_location_pages": [
-        "/insurance/owensboro-ky.html"
-      ],
-      "secondary_internal_links": [
-        "/about/community.html",
-        "/about/"
-      ],
-      "related_cluster": "kentucky-local",
-      "conversion_goal": "trust",
-      "evergreen_or_seasonal": "evergreen",
-      "seasonality_window": null,
-      "refresh_cycle": "none",
-      "page_role": "trust",
-      "is_link_target": false,
-      "receives_future_links": true,
-      "status": "published",
-      "source": "queue-lock",
-      "locked_at": "2026-08-26",
-      "notes": "Written 2026-03-27 and previously dated 2026-12-23 by the restored 1x/week schedule. Evergreen, so the date carried no meaning while 2026-08-05 to 2026-11-03 sat empty. Draft is already on disk.",
-      "research_brief": null
-    },
-    {
       "publish_date": "2026-09-12",
       "title": "Community Spotlight: Local Businesses We're Proud to Insure",
       "slug": "community-spotlight-local-businesses",
@@ -3268,13 +3232,6 @@
       "locked_slug": "insurance-guide-electrical-contractors",
       "locked_at": "2026-08-22",
       "reserved_at": "2026-08-08"
-    },
-    {
-      "date": "2026-09-09",
-      "state": "locked",
-      "locked_slug": "community-involvement-2026",
-      "locked_at": "2026-08-26",
-      "reserved_at": "2026-08-12"
     },
     {
       "date": "2026-09-12",

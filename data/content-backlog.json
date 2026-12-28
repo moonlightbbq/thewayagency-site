@@ -29,6 +29,39 @@
       "notes": "Cannibalizes two live posts: flood-insurance-ohio-river-valley-2026 and owensboro-flood-risk-neighborhood-fema-zones-2026. Needs a distinct angle (commercial flood, or post-claim process) before it earns a slot."
     },
     {
+      "slug": "community-involvement-2026",
+      "title": "Giving Back: The Way Agency's Community Involvement in 2026",
+      "description": "How The Way Agency takes part in the Owensboro community.",
+      "primary_keyword": "the way agency community",
+      "secondary_keywords": [
+        "owensboro community involvement",
+        "insurance agency giving back"
+      ],
+      "related_cluster": "kentucky-local",
+      "pillar": "local",
+      "topic_type": "community-spotlight",
+      "funnel_stage": "trust",
+      "search_intent": "navigational",
+      "conversion_goal": "trust",
+      "page_role": "trust",
+      "refresh_cycle": "none",
+      "seasonality_window": null,
+      "target_product_page": null,
+      "target_location_pages": [
+        "/insurance/owensboro-ky.html"
+      ],
+      "secondary_internal_links": [
+        "/about/community.html",
+        "/about/"
+      ],
+      "source": "taken-down",
+      "proposed_at": "2026-12-28",
+      "approved_at": null,
+      "approved_by": null,
+      "status": "on-hold",
+      "notes": "Taken down 2026-12-28 on the owner's decision: declined 2026-08-29, published 2026-09-09 anyway, and it claims community work nobody confirmed. Old text: docs/held-posts/community-involvement-2026.md. Do not approve it until it is rewritten with confirmed facts. To bring it back: put the rewritten post in src/blog/, approve this topic for a new date (its licensed reviewer must approve it like any post), and remove its two 302 rules in _redirects and tests/community-post-taken-down.test.js."
+    },
+    {
       "slug": "summer-driving-safety-auto-insurance",
       "title": "Summer Road Trip? Check Your Auto Insurance First",
       "primary_keyword": "summer driving safety auto insurance",
