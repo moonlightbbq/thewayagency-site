@@ -109,9 +109,10 @@ body.nav-open{position:fixed;top:calc(var(--scroll-y,0) * -1);left:0;right:0;ove
 .hero:has([data-ab-test="hero-cta"]) .hero__content{width:auto}
 .hero__accent{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0%,var(--cyan) 40%,var(--green) 100%);z-index:2}
 .hero__title-accent{color:var(--cyan)}
-/* Career and claims pages: the title is centred over their centred content. */
+/* Careers, claims, About, Community and Contact: the header is centred. */
 .hero--center .hero__content{text-align:center}
 .hero--center .hero__actions{justify-content:center}
+.hero.hero--center .contact-pair{justify-content:center;text-align:center}
 .hero--center .hero__eyebrow,.hero--center .hero__title,.hero--center .hero__subtitle{margin-left:auto;margin-right:auto}
 .hero--compact .hero__content{padding:var(--space-3xl) var(--gutter)}
 .hero--compact .hero__title{max-width:760px}
