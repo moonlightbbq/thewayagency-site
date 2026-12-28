@@ -1,11 +1,11 @@
 ---
-title: "Insurance for Plumbing Contractors in Kentucky: A Complete 2026 Guide"
+title: "Insurance for Plumbing Contractors in Kentucky: A Complete Guide"
 slug: plumbing-contractor-insurance-kentucky-guide
 description: "Plumbing contractor insurance in Kentucky: the $250,000 liability minimum in KRS 318.030, workers comp, completed operations and water damage coverage."
 author: The Way Agency
 author_title: Independent Insurance Agency
-date: 2026-12-19
-modified: 2026-12-19
+date: 2027-01-13
+modified: 2027-01-13
 reading_time: 8 min read
 related_page: /commercial/general-liability
 category: commercial

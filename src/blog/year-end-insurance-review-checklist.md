@@ -4,8 +4,8 @@ slug: year-end-insurance-review-checklist
 description: Before the new year, review your insurance coverage. Life changes, home improvements, and new vehicles all affect your policies. Here's what to check.
 author: The Way Agency
 author_title: Independent Insurance Agency
-date: 2026-12-16
-modified: 2026-12-16
+date: 2027-11-17
+modified: 2027-11-17
 reading_time: 6 min read
 related_page: /personal/home.html
 tags: insurance review, checklist, year-end, coverage review, kentucky

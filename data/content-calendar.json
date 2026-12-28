@@ -2071,7 +2071,7 @@
     },
     {
       "week": 38,
-      "publish_date": "2026-12-16",
+      "publish_date": "2027-11-17",
       "title": "Year-End Insurance Review Checklist for Kentucky Families",
       "slug": "year-end-insurance-review-checklist",
       "description": "Before the new year, review your insurance coverage. Life changes, home improvements, and new vehicles all affect your policies. Here's what to check.",
@@ -2102,22 +2102,12 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "error",
+      "status": "planned",
       "source": "markdown",
-      "notes": "",
+      "notes": "Held 2026-12-28 to next November (owner): Kelly McCallister approved it 2026-12-02, then #158 edited the text (12/12), so the publisher refused it on 12/16 (approved_bytes_changed). It needs a fresh review for 2027-11-17. Before that review: the Medicare line \"turning 65 in 2027\" must name the right year.",
       "reviewer": "Kelly McCallister",
       "reviewer_email": "kelly@thewayagency.com",
-      "reviewer_slug": "kelly-mccallister",
-      "review_sent_date": "2026-11-28",
-      "consent_notice": "2026-12-16:kelly@thewayagency.com:af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9",
-      "approved_by": "Kelly McCallister",
-      "approved_by_email": "kelly@thewayagency.com",
-      "approved_sha256": "af8b0b3030af07744c8c3914adfde0ae4844750c5fd85983d70ed2a867eb99f9",
-      "approved_date": "2026-12-02",
-      "approved_publish_date": "2026-12-16",
-      "approval_mac": "27gF4J37Vx4MyNefzf4qqomqO6AvJs3PouRXW5zL3Ro",
-      "error_reason": "approved_bytes_changed",
-      "error_at": "2026-12-16T19:44:47.586Z"
+      "reviewer_slug": "kelly-mccallister"
     },
     {
       "week": 40,
@@ -3069,9 +3059,9 @@
       "credit_mac": "t73z0KnC5mkYTprdYtbL6s9V-W5X49VjxHTLJQti2nI"
     },
     {
-      "publish_date": "2026-12-19",
+      "publish_date": "2027-01-13",
       "display_date": "2026-10-21",
-      "title": "Insurance for Plumbing Contractors in Kentucky: A Complete 2026 Guide",
+      "title": "Insurance for Plumbing Contractors in Kentucky: A Complete Guide",
       "slug": "plumbing-contractor-insurance-kentucky-guide",
       "description": "A Kentucky-specific guide covering every coverage type plumbing contractors need to license, bid jobs, and protect against water damage claims, with the actual state minimums from DHBC regulations.",
       "pillar": "product",
@@ -3105,10 +3095,10 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "error",
+      "status": "planned",
       "source": "queue-lock",
       "locked_at": "2026-10-09",
-      "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date).",
+      "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date). Re-queued 2026-12-28 (owner): Audrey Lillpop approved it 2026-12-03, then #158 edited the text (12/12), so the publisher refused it on 12/19 (approved_bytes_changed). It goes to Kelly McCallister for a fresh review and publishes 2027-01-13; it still shows 2026-10-21 (display_date). \"2026\" dropped from the title.",
       "research_brief": {
         "demand_evidence": "The agency already has a plumbing contractors industry page (/industries/plumbing-contractors.html) and the published HVAC and roofing contractor insurance guides have performed well as a cluster. The plumbing guide is the missing sibling. Live SERP shows ContractorNerd, MoneyGeek, and allenthomasgroup.com rank for 'plumbing contractor insurance Kentucky', while rbisomerset.com (a Kentucky independent agency in Somerset) has a targeted post. The agency's existing product page and industry page give it entity authority to rank for a dedicated blog post targeting this query family.",
         "serp_landscape": "Page 1 is mixed: ContractorNerd (national, data-heavy, cost-focused), MoneyGeek (aggregator), allenthomasgroup.com (out-of-state independent agency with a Kentucky-specific page), rbisomerset.com (Kentucky independent agency, thin post), and ServiceTitan (trade software). No post combines the Kentucky DHBC licensing insurance minimums (the $250,000 GL minimum from 815 KAR 20:080 for master plumbers), completed operations coverage detail, water damage liability, and a working Kentucky agent's perspective. The allenthomasgroup page is the strongest competitor but is a generic agency not located in Bullitt or Daviess County.",
@@ -3158,19 +3148,9 @@
           "https://rbisomerset.com/blog/kentucky-plumber-insurance/"
         ]
       },
-      "reviewer": "Audrey Lillpop",
-      "reviewer_email": "audrey@thewayagency.com",
-      "reviewer_slug": "audrey-lillpop",
-      "review_sent_date": "2026-12-03",
-      "consent_notice": "2026-12-19:audrey@thewayagency.com:34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9",
-      "approved_by": "Audrey Lillpop",
-      "approved_by_email": "audrey@thewayagency.com",
-      "approved_sha256": "34850e3c08d1a846f5b222ba00796d23c59e02256da9ee98d06685ab242ebaa9",
-      "approved_date": "2026-12-03",
-      "approved_publish_date": "2026-12-19",
-      "approval_mac": "T73pEBnepnIgKLsoqsdO0FzvYPtbLlcuiNplo6GiUho",
-      "error_reason": "approved_bytes_changed",
-      "error_at": "2026-12-19T15:18:38.366Z"
+      "reviewer": "Kelly McCallister",
+      "reviewer_email": "kelly@thewayagency.com",
+      "reviewer_slug": "kelly-mccallister"
     }
   ],
   "slots": [
@@ -3318,13 +3298,6 @@
       "reserved_at": "2026-11-25"
     },
     {
-      "date": "2026-12-19",
-      "state": "locked",
-      "locked_slug": "plumbing-contractor-insurance-kentucky-guide",
-      "locked_at": "2026-11-27",
-      "reserved_at": "2026-11-25"
-    },
-    {
       "date": "2027-01-02",
       "state": "reserved",
       "locked_slug": null,
@@ -3347,9 +3320,9 @@
     },
     {
       "date": "2027-01-13",
-      "state": "reserved",
-      "locked_slug": null,
-      "locked_at": null,
+      "state": "locked",
+      "locked_slug": "plumbing-contractor-insurance-kentucky-guide",
+      "locked_at": "2026-12-28",
       "reserved_at": "2026-12-16"
     },
     {
