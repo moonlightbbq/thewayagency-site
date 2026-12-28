@@ -119,6 +119,12 @@
 /post/fur-real-dont-let-vet-bills-bite-you /blog/pet-insurance-guide 301
 /post/is-earthquake-insurance-necessary /blog/earthquake-insurance 301
 
+# Taken down for a rewrite (owner decision, 2026-12-28): temporary, so 302. The
+# page is not built, so Pages has no .html to strip and both forms need a rule.
+# Remove both when the rewritten post is published (data/content-backlog.json notes).
+/blog/community-involvement-2026 /about/community 302
+/blog/community-involvement-2026.html /about/community 302
+
 # ─── Legacy URL cleanup (from GSC 404 audit, 2026-04) ───
 
 # Old Mount Washington micro-site → city hub
