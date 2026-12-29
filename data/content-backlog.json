@@ -541,7 +541,7 @@
       "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post.",
       "research_brief": {
         "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
-        "direct_answer_target": "Most homeowners policies cover ice storm damage to the house, such as a roof that collapses under ice, a tree that hits the home, or frozen pipes when you took reasonable care to keep the heat on. Fences, patios, flood water and sewer backup are commonly left out or limited. Check your own policy for limits.",
+        "direct_answer_target": "Most homeowners policies cover ice storm damage to the house, such as a roof that collapses under ice, a tree that hits the home, or frozen pipes when you took reasonable care to keep the heat on. Ice damage to fences and patios, flood water and sewer backup are commonly left out or limited. Check your own policy for limits.",
         "writer_note": "Say 'most' or 'many' policies. Generally covered: weight of ice on the house, trees that hit it, frozen pipes if you took reasonable care to keep heat on or shut off and drained the water. Generally not covered: ice weight or freezing damage to fences, patios and pools; flood; sewer backup; a hotel only because of an off-premises outage. A fence hit by a falling tree is a different case, so don't lump it in. Food spoilage may not be covered. Tree removal has a dollar cap. Never promise coverage or give prices.",
         "verified_facts": [
           {
@@ -665,7 +665,7 @@
         ],
         "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
         "direct_answer_target": "In Kentucky, uninsured motorist (UM) coverage comes with every auto policy under KRS 304.20-020 unless a named insured rejects it in writing. Underinsured motorist (UIM) coverage is available on request under KRS 304.39-320. According to the Insurance Research Council, an estimated 14.1% of Kentucky drivers were uninsured in 2023.",
-        "writer_note": "Say: an estimated 14.1% uninsured, about 1 in 7 (Insurance Research Council, 2023). UM comes at 25/50 unless a named insured rejects it in writing; UIM is offered on request. Both cover injuries, not vehicle damage. Hit-and-run depends on policy wording; Kentucky law does not require it, and policies may require contact. Stacking can depend on how premiums are charged and on wording, and may differ for UM and UIM. Never write 14-18%, 1 in 6, 'stacking rights', 'inexpensive', prices, legal advice or invented claim stories.",
+        "writer_note": "Say: according to the Insurance Research Council, an estimated 14.1% of Kentucky drivers, about 1 in 7, were uninsured in 2023. Keep 'according to' in the same sentence as the figure. UM comes at 25/50 unless a named insured rejects it in writing; UIM is offered on request. Both cover injuries, not vehicle damage. Hit-and-run depends on policy wording; Kentucky law does not require it, and policies may require contact. Stacking can depend on how premiums are charged and on wording, and may differ for UM and UIM. Never write 14-18%, 1 in 6, 'stacking rights', 'inexpensive', prices, legal advice or invented claim stories.",
         "verified_facts": [
           {
             "fact": "According to the Insurance Research Council, as published by the Insurance Information Institute, an estimated 14.1 percent of Kentucky motorists were uninsured in 2023, about one in seven. The estimate is based on insurance claims.",
@@ -700,11 +700,11 @@
             "source": "https://cases.justia.com/kentucky/supreme-court/2010-sc-000144-dg.pdf"
           },
           {
-            "fact": "In Chaffin v. Kentucky Farm Bureau (1990), the Kentucky Supreme Court allowed an insured who paid separate premiums for uninsured motorist coverage on three vehicles to stack those coverages.",
+            "fact": "In Chaffin v. Kentucky Farm Bureau (1990), the Kentucky Supreme Court allowed an insured who paid separate premiums for uninsured motorist coverage on three vehicles to stack those coverages. In 2016 the court did not overrule that decision for uninsured motorist coverage, but it questioned the reasoning.",
             "source": "https://cases.justia.com/kentucky/supreme-court/2016-2014-sc-000354-dg.pdf"
           },
           {
-            "fact": "In Philadelphia Indemnity v. Tryon (2016), the Kentucky Supreme Court held that policies may deny underinsured motorist benefits for vehicles you own but did not list, if the policy's plain meaning clearly and unambiguously excludes that coverage.",
+            "fact": "In Philadelphia Indemnity v. Tryon (2016), the Kentucky Supreme Court held that policies may deny underinsured motorist benefits for vehicles you own but did not list, if the policy's plain meaning clearly and unambiguously excludes that coverage. It also overruled Allstate v. Dicke, which had extended stacking to underinsured motorist coverage, to the extent it is inconsistent.",
             "source": "https://cases.justia.com/kentucky/supreme-court/2016-2014-sc-000354-dg.pdf"
           },
           {
@@ -792,7 +792,7 @@
         ],
         "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
         "direct_answer_target": "Collector car policies are commonly built on agreed value: a covered total loss pays the amount you and the insurer set, less any deductible. Kentucky's historic vehicle plate (KRS 186.043) is for vehicles 25 years or older used mainly for shows, parades, tours and special uses, not general transportation. Plate rules and insurer rules are separate.",
-        "writer_note": "Say: Kentucky's plate is the 'historic vehicle' plate (KRS 186.043): 25 years or older, for shows, parades, tours and special uses, not general transportation; no renewal. Plate rules and insurer rules are separate. Required auto insurance still applies. Explain agreed, stated and actual cash value; agreed value pays less any deductible. Say many insurers want garage storage and another car for daily use. Never mention a 'Collector Vehicle Program', a 3,000-mile state cap or an official 'antique' class. No prices or plate fee. Name no carriers unless the agency confirms them.",
+        "writer_note": "Say: Kentucky's plate is the 'historic vehicle' plate (KRS 186.043): 25 years or older, for shows, parades, tours and special uses, not general transportation; no renewal. Plate rules and insurer rules are separate. Required auto insurance still applies. Explain agreed, stated and actual cash value; agreed value pays less any deductible. Say many insurers want garage storage and another car for daily use. Never mention a 'Collector Vehicle Program', a 3,000-mile state cap or an official 'antique' class. No prices or plate fee. Recommend no carriers. Progressive may be named only as the source for how stated and agreed value pay.",
         "verified_facts": [
           {
             "fact": "KRS 186.043 defines a historic vehicle as a motor vehicle 25 years old or older that is used primarily for exhibition in shows, parades, tours and other special uses, but not for general transportation.",
@@ -1206,7 +1206,7 @@
           "/insurance/owensboro-ky.html"
         ],
         "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
-        "direct_answer_target": "In Kentucky, insurers writing wind or hail coverage owe a discount for a certified FORTIFIED home only when it is actuarially justified and backed by credible evidence of savings. They must also offer an optional endorsement that pays to upgrade the roof when a covered claim requires replacing it. Both apply to policies issued or renewed since March 1, 2026.",
+        "direct_answer_target": "In Kentucky, insurers writing wind or hail coverage owe a discount for a certified FORTIFIED home only when actuarially justified and backed by credible evidence of savings. Insurers must also offer an optional endorsement that pays to upgrade to a FORTIFIED roof when a covered claim requires roof replacement. Both apply to policies issued or renewed since March 1, 2026.",
         "writer_note": "Two laws: KRS 304.13-342 (discount, only if actuarially justified with credible savings evidence) and KRS 304.13-346 (roof upgrade endorsement, must be offered). Both apply to policies issued or renewed on or after March 1, 2026. Say Round 1 grant applications closed October 1, 2026; recheck skh.ky.gov on publish day. Never promise every reader a discount, give a percent or dollar saving, tell readers to apply now, or suggest the grant after a hail claim. Never say rates are climbing, call the endorsement extended replacement cost, or judge a carrier's compliance.",
         "verified_facts": [
           {
@@ -1344,15 +1344,19 @@
         ],
         "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
         "direct_answer_target": "Kentucky's minimum for work vehicles is 25/50/25 liability (or a $60,000 single limit) plus $10,000 in basic PIP, the same floor as for personal vehicles. For-hire carriers need higher limits under KRS 281.655. A personal auto policy may exclude or limit business use, so check its wording before relying on it.",
-        "writer_note": "Say: 25/50/25 (or a $60,000 single limit) plus $10,000 basic PIP is the floor for work vehicles; for-hire carriers need more under KRS 281.655. A personal policy may exclude or limit business use, so check the wording. Never say a personal policy will not pay, claims are routinely denied, or the law requires a commercial policy form. PIP work-loss cap: $500 a week on policies issued or renewed since July 15, 2026; older ones may still have $200. No prices, no 'affordable', no shopping language.",
+        "writer_note": "Say: 25/50/25 (or a $60,000 single limit) plus $10,000 basic PIP is the floor for work vehicles; for-hire carriers need more under KRS 281.655. A personal policy may exclude or limit business use, so check the wording. Never say a personal policy will not pay, claims are routinely denied, or the law requires a commercial policy form. PIP work-loss cap: $500 a week on policies issued or renewed since July 15, 2026; older ones may have a lower cap. No prices, no 'affordable', no shopping language.",
         "verified_facts": [
           {
-            "fact": "KRS 304.39-110 requires vehicle liability limits of at least $25,000 per person and $50,000 per accident for bodily injury plus $25,000 for property damage, or a single limit of at least $60,000 per accident.",
+            "fact": "KRS 304.39-110 requires vehicle liability limits of at least $25,000 per person and $50,000 per accident for bodily injury plus $25,000 for property damage, or a single limit of at least $60,000 per accident, plus basic reparation benefits (PIP). Motorcycles need only the liability part.",
             "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758"
           },
           {
             "fact": "KRS 304.39-020 caps basic reparation benefits, known as PIP or no-fault coverage, at $10,000 per person per accident. They cover economic loss such as medical expense and lost income from work.",
             "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854"
+          },
+          {
+            "fact": "KRS 304.39-130 caps basic reparation (PIP) benefits for work loss and similar losses at $500 a week, for benefits issued or renewed on or after July 15, 2026.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855"
           },
           {
             "fact": "Under KRS 304.20-020, uninsured motorist coverage must be included on motor vehicle liability policies issued in Kentucky for vehicles registered or principally garaged here, unless a named insured rejects it in writing.",
@@ -1379,7 +1383,7 @@
             "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55741"
           },
           {
-            "fact": "The Kentucky Department of Insurance warns that a standard personal auto policy does not cover losses when the vehicle is used for commercial purposes, and that many policies specifically exclude driving for hire.",
+            "fact": "In a consumer alert about ridesharing, the Kentucky Department of Insurance warns that many personal auto policies specifically exclude driving for hire, and tells drivers to ask their insurance agent what would be covered.",
             "source": "https://insurance.ky.gov/ppc/Documents/KYDOI%20caridesharing040121mn.pdf"
           },
           {
@@ -1394,6 +1398,7 @@
         "sources": [
           "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758",
           "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855",
           "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815",
           "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55499",
           "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53171",
