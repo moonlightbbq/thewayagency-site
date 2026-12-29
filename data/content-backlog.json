@@ -528,22 +528,80 @@
       "conversion_goal": "quote-request",
       "page_role": "seasonal",
       "refresh_cycle": "annual",
-      "description": "Seasonal topic for the winter-prep window, proposed by the smart calendar adapter.",
+      "description": "Homeowners insurance often covers ice storm damage such as roof collapse, burst pipes and fallen trees, with limits. See what Kentucky owners should check.",
       "seasonality_window": "winter-prep",
       "target_product_page": null,
       "target_location_pages": [],
       "secondary_internal_links": [],
       "source": "seasonal-auto",
       "proposed_at": "2026-10-09",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by the smart calendar: the winter-prep window is open on 2026-10-14, the first Wednesday the queue can use. Needs approval before the queue can schedule it."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post.",
+      "research_brief": {
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Most homeowners policies cover ice storm damage to the house, such as a roof that collapses under ice, a tree that hits the home, or frozen pipes when you took reasonable care to keep the heat on. Ice damage to fences and patios, flood water and sewer backup are commonly left out or limited. Check your own policy for limits.",
+        "writer_note": "Say 'most' or 'many' policies. Generally covered: weight of ice on the house, trees that hit it, frozen pipes if you took reasonable care to keep heat on or shut off and drained the water. Generally not covered: ice weight or freezing damage to fences, patios and pools; flood; sewer backup; a hotel only because of an off-premises outage. A fence hit by a falling tree is a different case, so don't lump it in. Food spoilage may not be covered. Tree removal has a dollar cap. Never promise coverage or give prices.",
+        "verified_facts": [
+          {
+            "fact": "Most standard homeowners policies cover damage from frozen pipes that burst, ice in gutters that backs water up under the shingles, and the weight of snow or ice on the house, according to the Insurance Information Institute.",
+            "source": "https://www.iii.org/article/surviving-severe-cold-weather"
+          },
+          {
+            "fact": "The ISO HO-3 homeowners form covers frozen plumbing or heating systems only if you used reasonable care to maintain heat, or to shut off the water and drain the systems. Buildings with fire sprinklers need both water and heat kept on.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The ISO HO-3 homeowners form does not cover damage to a fence, pavement, patio or swimming pool caused by freezing, thawing, or the pressure or weight of water or ice.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "Homeowners insurance generally covers both the damage when a tree limb falls on the house or another insured structure and the cost of removing the tree, according to the Insurance Information Institute.",
+            "source": "https://www.iii.org/press-release/october-snowstorm-could-generate-thousands-of-insurance-claims"
+          },
+          {
+            "fact": "The ISO homeowners form caps removal of fallen trees at $500 per tree and $1,000 per loss in the 2011 edition. The 2022 edition raised the caps to $1,500 per tree and $3,000 per loss.",
+            "source": "https://propertycasualty360.com/fcs/2022/02/14/homeowners-ho-00-03-03-22-revisions-section-i-property-coverages-d-e-analysis-part-3"
+          },
+          {
+            "fact": "If a tree felled by ice damages no covered structure, the ISO HO-3 homeowners form pays for removal only when the tree blocks a driveway so a registered vehicle cannot get in or out, or blocks an access ramp.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "Additional living expenses are usually covered when damage from a covered event forces you out of your home. Most policies will not pay for a hotel if you leave only because of a power outage that occurs off premises.",
+            "source": "https://insurance.ky.gov/ppc/Documents/Before%20%26%20After%20the%20Storm_FINAL_2024%20(update-10.24).pdf"
+          },
+          {
+            "fact": "The ISO HO-3 homeowners form excludes a power failure that starts off the property. If that outage leads to a loss from a covered cause at the home, the form pays for the resulting loss.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "Ice or limb damage to a car, including broken glass, is covered only if you have comprehensive coverage. In Kentucky, comprehensive replaces glass without a deductible, while body damage is paid after the deductible.",
+            "source": "https://insurance.ky.gov/ppc/Documents/Before%20%26%20After%20the%20Storm_FINAL_2024%20(update-10.24).pdf"
+          },
+          {
+            "fact": "Most homeowners policies do not cover flood damage or backups in sewers and drains. Flood coverage requires a separate flood policy, and sewer and drain coverage is generally offered as an endorsement.",
+            "source": "https://www.iii.org/article/surviving-severe-cold-weather"
+          },
+          {
+            "fact": "The Kentucky Department of Insurance tells storm victims to call its Consumer Protection Division if they have not heard from their agent, adjuster or insurance company within three days.",
+            "source": "https://insurance.ky.gov/ppc/Documents/Before%20%26%20After%20the%20Storm_FINAL_2024%20(update-10.24).pdf"
+          }
+        ],
+        "sources": [
+          "https://www.iii.org/article/surviving-severe-cold-weather",
+          "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf",
+          "https://www.iii.org/press-release/october-snowstorm-could-generate-thousands-of-insurance-claims",
+          "https://propertycasualty360.com/fcs/2022/02/14/homeowners-ho-00-03-03-22-revisions-section-i-property-coverages-d-e-analysis-part-3",
+          "https://insurance.ky.gov/ppc/Documents/Before%20%26%20After%20the%20Storm_FINAL_2024%20(update-10.24).pdf"
+        ]
+      }
     },
     {
       "slug": "uninsured-underinsured-motorist-coverage-kentucky",
-      "title": "Uninsured and Underinsured Motorist Coverage in Kentucky: What Drivers Need to Know",
-      "description": "A plain-language guide to Kentucky UM and UIM coverage, stacking rights, KRS statutes, and why the state's 14-18% uninsured driver rate makes this coverage essential for every policy.",
+      "title": "Uninsured and Underinsured Motorist Coverage in Kentucky: What to Know",
+      "description": "A plain-language guide to Kentucky UM and UIM coverage: what each pays for, how UM is rejected in writing, when limits may stack, and how to check what your policy has today.",
       "primary_keyword": "uninsured motorist coverage Kentucky",
       "secondary_keywords": [
         "underinsured motorist Kentucky",
@@ -584,10 +642,6 @@
         "timing": 12
       },
       "research_brief": {
-        "demand_evidence": "Live SERP confirms sustained query volume across 'uninsured motorist coverage Kentucky', 'UM UIM coverage Kentucky', and related variants. Kentucky's 14-18% uninsured driver rate (confirmed by multiple authoritative sources) creates evergreen, high-urgency demand. No matching post exists in the content inventory.",
-        "serp_landscape": "Page 1 is dominated by Kentucky personal injury law firms (Aguiar Injury Lawyers, Colyer Law, Forman & Associates, Crooks Bell & Dodds) and legal reference sites (catalog.lawyer, press.farm). One aggregator (autoinsuranceplans.com) holds a spot. No independent insurance agency appears on page 1. Law firm content focuses on claim recovery after accidents, not on purchasing decisions or policy setup. The insurance-buyer angle is completely unserved.",
-        "differentiation_angle": "Law firm posts answer 'what do I do after an accident.' This post answers 'what should I buy, how much, and why.' Agency-specific angles law firms cannot replicate: how carriers structure UM and UIM on a declarations page, how stacking interacts with multi-vehicle households in Bullitt County (I-65 commuter risk), what agents actually see in claim shortfalls, and how to verify coverage on an existing policy today. The KRS 304.20-020 (UM) and KRS 304.39-320 (UIM upon request) anchors give this post statutory specificity no law firm has used in a purchasing-guidance context.",
-        "direct_answer_target": "Kentucky requires insurers to include UM coverage in every auto policy under KRS 304.20-020 unless you reject it in writing. UIM coverage is available on request under KRS 304.39-320 but is not automatic. With roughly one in six Kentucky drivers uninsured, both coverages are essential and relatively inexpensive to add.",
         "questions_to_answer": [
           "What is uninsured motorist coverage and do I have it in Kentucky?",
           "What is the difference between UM and UIM coverage in Kentucky?",
@@ -595,27 +649,10 @@
           "Can I reject UM or UIM coverage in Kentucky?",
           "What is UM/UIM stacking and does Kentucky allow it?",
           "How many drivers in Kentucky are uninsured?",
-          "How much does UM/UIM coverage add to my premium?",
           "What does UM coverage actually pay for in Kentucky?",
           "Does UIM cover hit-and-run accidents in Kentucky?",
           "How do I check if I already have UIM on my current policy?"
         ],
-        "entities_to_cover": [
-          "UM coverage",
-          "UIM coverage",
-          "KRS 304.20-020",
-          "KRS 304.39-320",
-          "stacking",
-          "PIP (Personal Injury Protection)",
-          "Kentucky choice no-fault",
-          "bodily injury liability",
-          "Kentucky Transportation Cabinet",
-          "25/50/25 minimum limits",
-          "declarations page",
-          "Kentucky uninsured driver rate",
-          "HB 390 real-time verification 2026"
-        ],
-        "local_angle": "Bullitt County I-65 corridor is a high-traffic commuter corridor with concentrated accident risk. Owensboro's US-60 and US-431 corridors also carry significant commercial and through traffic. Kentucky's 14-18% uninsured driver rate means Bullitt and Daviess County drivers share roads with roughly one uninsured driver per six vehicles. The agency can share what it sees in coverage gaps at renewal for local clients, lending genuine E-E-A-T weight the law firm pages cannot supply.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -626,32 +663,81 @@
           "/blog/liability-limits-how-much-enough",
           "/blog/understanding-auto-insurance-coverage-options"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "In Kentucky, uninsured motorist (UM) coverage comes with every auto policy under KRS 304.20-020 unless a named insured rejects it in writing. Underinsured motorist (UIM) coverage is available on request under KRS 304.39-320. According to the Insurance Research Council, an estimated 14.1% of Kentucky drivers were uninsured in 2023.",
+        "writer_note": "Say: according to the Insurance Research Council, an estimated 14.1% of Kentucky drivers, about 1 in 7, were uninsured in 2023. Keep 'according to' in the same sentence as the figure. UM comes at 25/50 unless a named insured rejects it in writing; UIM is offered on request. Both cover injuries, not vehicle damage. Hit-and-run depends on policy wording; Kentucky law does not require it, and policies may require contact. Stacking can depend on how premiums are charged and on wording, and may differ for UM and UIM. Never write 14-18%, 1 in 6, 'stacking rights', 'inexpensive', prices, legal advice or invented claim stories.",
+        "verified_facts": [
+          {
+            "fact": "According to the Insurance Research Council, as published by the Insurance Information Institute, an estimated 14.1 percent of Kentucky motorists were uninsured in 2023, about one in seven. The estimate is based on insurance claims.",
+            "source": "https://www.iii.org/fact-statistic/facts-statistics-uninsured-motorists"
+          },
+          {
+            "fact": "KRS 304.20-020 requires uninsured motorist (UM) coverage for bodily injury on liability policies issued in Kentucky for vehicles registered or principally garaged here, at the KRS 304.39-110 injury limits of $25,000 and $50,000, unless a named insured rejects it in writing.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815"
+          },
+          {
+            "fact": "Under KRS 304.20-020, one named insured's written rejection of uninsured motorist coverage binds all insureds. It carries to renewals and replacement policies issued to that named insured by the same insurer or its affiliates until a named insured requests coverage in writing.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815"
+          },
+          {
+            "fact": "KRS 304.39-320(2) requires every insurer to make underinsured motorist (UIM) coverage available to its insureds upon request, so it is not automatically included.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54466"
+          },
+          {
+            "fact": "Under KRS 304.39-320(2), underinsured motorist (UIM) coverage pays your uncompensated damages for injury in a motor vehicle accident above the at-fault driver's liability limits, up to your UIM limits and subject to the coverage terms.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54466"
+          },
+          {
+            "fact": "The Kentucky Department of Insurance personal auto checklist says a written rejection of underinsured motorist coverage is not required, and that insurers must make it available upon request even when the named insured rejects uninsured motorist coverage.",
+            "source": "https://insurance.ky.gov/ppc/Documents/personalauto121409a.pdf"
+          },
+          {
+            "fact": "Under KRS 304.20-020 and subject to policy terms, uninsured motorist coverage can also apply when the other driver's liability limits are below Kentucky's minimum, their insurer denies coverage, or their insurer becomes insolvent within one year after the accident.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815"
+          },
+          {
+            "fact": "In State Farm v. Baldwin (2012), the Kentucky Supreme Court said KRS 304.20-020 does not require hit-and-run coverage. Insurers provide it voluntarily and can define its limits, and policies may require physical contact with the hit-and-run vehicle.",
+            "source": "https://cases.justia.com/kentucky/supreme-court/2010-sc-000144-dg.pdf"
+          },
+          {
+            "fact": "In Chaffin v. Kentucky Farm Bureau (1990), the Kentucky Supreme Court allowed an insured who paid separate premiums for uninsured motorist coverage on three vehicles to stack those coverages. In 2016 the court did not overrule that decision for uninsured motorist coverage, but it questioned the reasoning.",
+            "source": "https://cases.justia.com/kentucky/supreme-court/2016-2014-sc-000354-dg.pdf"
+          },
+          {
+            "fact": "In Philadelphia Indemnity v. Tryon (2016), the Kentucky Supreme Court held that policies may deny underinsured motorist benefits for vehicles you own but did not list, if the policy's plain meaning clearly and unambiguously excludes that coverage. It also overruled Allstate v. Dicke, which had extended stacking to underinsured motorist coverage, to the extent it is inconsistent.",
+            "source": "https://cases.justia.com/kentucky/supreme-court/2016-2014-sc-000354-dg.pdf"
+          },
+          {
+            "fact": "KRS 304.39-020 caps basic reparation benefits, known as PIP or no-fault coverage, at $10,000 per person per accident. They cover economic loss such as medical expense and lost income from work, not pain and suffering.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854"
+          }
+        ],
         "sources": [
-          "https://aguiarinjurylawyers.com/rejecting-um-coverage-kentucky/ (KRS 304.20-020 UM statute)",
-          "https://aguiarinjurylawyers.com/how-do-uninsured-and-underinsured-motorist-coverages-work/ (stacking, KRS 304.39-320)",
-          "https://autoinsuranceplans.com/services/uninsured-motorist-coverages/states/ky/ (HB 390 real-time verification, 14% uninsured rate)",
-          "https://joebuckles.com/uninsured-and-underinsured-motorist-coverage-in-kentucky/ (plain-language UM/UIM Kentucky)",
-          "https://www.lawville.com/what-happens-if-the-other-driver-has-no-insurance/ (UIM upon request KRS 304.20-020)",
-          "https://aguiarinjurylawyers.com/practice-areas/uninsured-motorist/ (14.1% uninsured 2023)"
+          "https://www.iii.org/fact-statistic/facts-statistics-uninsured-motorists",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54466",
+          "https://insurance.ky.gov/ppc/Documents/personalauto121409a.pdf",
+          "https://cases.justia.com/kentucky/supreme-court/2010-sc-000144-dg.pdf",
+          "https://cases.justia.com/kentucky/supreme-court/2016-2014-sc-000354-dg.pdf",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854"
         ]
       },
       "proposed_at": "2026-11-28",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 3e4fb747-e2b9-4b35-8d90-e7031165f531); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "classic-antique-car-insurance-kentucky",
       "title": "Classic and Antique Car Insurance in Kentucky: An Owner's Guide",
-      "description": "How agreed-value collector car policies work in Kentucky, what qualifies as antique or classic under state registration rules, and how specialty coverage differs from standard auto.",
+      "description": "How agreed-value coverage works for collector cars, what Kentucky's 25-year historic vehicle plate allows, and how a specialty policy differs from standard auto.",
       "primary_keyword": "antique car insurance Kentucky",
       "secondary_keywords": [
         "classic car insurance Kentucky",
         "collector car insurance Kentucky",
         "agreed value car insurance Kentucky",
-        "Kentucky antique vehicle registration",
-        "classic car insurance cost Kentucky"
+        "Kentucky antique vehicle registration"
       ],
       "pillar": "product",
       "topic_type": "guide",
@@ -684,15 +770,10 @@
         "timing": 12
       },
       "research_brief": {
-        "demand_evidence": "GSC shows 'antique car insurance' at position 79.5 with 43 impressions and zero clicks in the past 28 days, confirming the site has zero foothold. The query cluster includes 'classic car insurance Kentucky', 'collector car insurance Kentucky', and 'agreed value car insurance Kentucky', all showing interest from enthusiast communities. At pos 79, even modest content could land on page 2-3 within weeks and page 1 within a few months.",
-        "serp_landscape": "Page 1 is fragmented across small local agencies with thin product pages (Old Kentucky Insurance Louisville, Greg Gibson Insurance Ashland, Winchester Insurance Agency, Western Kentucky Insurance Mayfield), Insurox location-specific landing pages (Jeffersontown, Pikeville, Covington), and Kentucky United Insurance with an older article. Nova Insurance Group holds a modern page but it focuses on Central Kentucky. No comprehensive buyer's guide covering both Kentucky Transportation Cabinet registration rules (Antique vs Collector classification) and the agreed-value vs stated-value distinction appears in the top results. All local agency pages are product-only with no educational depth. This is a winnable SERP for a well-structured guide.",
-        "differentiation_angle": "No page on page 1 combines: (1) Kentucky Transportation Cabinet's Antique registration requirement (25+ years, limited use, special plates), (2) the separate Collector Vehicle Program for limited-production vehicles under 25 years old with 3,000-mile-per-year cap, (3) the agreed value vs stated value vs ACV distinction with examples, and (4) a clear cost range (most Kentucky owners pay $250-$700 per year per vehicle). A Bullitt County or Daviess County hook adds locality no Ashland or Winchester agency can supply. The agency can share what specialty carriers it actually places classic car business with, a first-hand signal aggregators cannot replicate.",
-        "direct_answer_target": "Classic and antique car insurance in Kentucky uses agreed-value coverage, meaning you and the carrier set the insured value at policy binding and that amount is paid at total loss with no depreciation. Kentucky Transportation Cabinet defines 'antique' as 25 or more years old with limited use; most Kentucky owners pay $250-$700 per year for specialty coverage.",
         "questions_to_answer": [
           "What qualifies as an antique car in Kentucky for insurance purposes?",
           "What is agreed value coverage and why does it matter for a classic car?",
           "How is classic car insurance different from standard auto in Kentucky?",
-          "How much does classic car insurance cost in Kentucky?",
           "What are the storage requirements for classic car insurance?",
           "Can I drive my classic car to work or use it daily in Kentucky?",
           "What is the Kentucky Transportation Cabinet antique plate requirement?",
@@ -700,23 +781,6 @@
           "What is the difference between agreed value, stated value, and actual cash value?",
           "Do I need a primary vehicle to qualify for collector car insurance in Kentucky?"
         ],
-        "entities_to_cover": [
-          "agreed value coverage",
-          "stated value",
-          "actual cash value (ACV)",
-          "Kentucky Transportation Cabinet antique registration",
-          "Collector Vehicle Program",
-          "specialty auto carriers (Hagerty, Grundy, American Collectors)",
-          "mileage restrictions",
-          "storage requirements",
-          "enclosed garage",
-          "Kentucky antique plates",
-          "restoration coverage",
-          "spare parts coverage",
-          "car show coverage",
-          "25-year rule"
-        ],
-        "local_angle": "Bullitt County has an active car culture and show circuit; the Kentucky Expo Center and local fairgrounds host seasonal events. Owensboro's BBQ festival and riverfront events include car shows. Connecting the guide to cars that attend local Bullitt County and Daviess County shows gives the agency authentic community relevance no national aggregator can produce. The agency should reference which specialty carriers it places (Hagerty, American Collectors, etc.) as a trust signal.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -726,24 +790,76 @@
           "/blog/understanding-auto-insurance-coverage-options",
           "/blog/replacement-cost-vs-actual-cash-value"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Collector car policies are commonly built on agreed value: a covered total loss pays the amount you and the insurer set, less any deductible. Kentucky's historic vehicle plate (KRS 186.043) is for vehicles 25 years or older used mainly for shows, parades, tours and special uses, not general transportation. Plate rules and insurer rules are separate.",
+        "writer_note": "Say: Kentucky's plate is the 'historic vehicle' plate (KRS 186.043): 25 years or older, for shows, parades, tours and special uses, not general transportation; no renewal. Plate rules and insurer rules are separate. Required auto insurance still applies. Explain agreed, stated and actual cash value; agreed value pays less any deductible. Say many insurers want garage storage and another car for daily use. Never mention a 'Collector Vehicle Program', a 3,000-mile state cap or an official 'antique' class. No prices or plate fee. Recommend no carriers. Progressive may be named only as the source for how stated and agreed value pay.",
+        "verified_facts": [
+          {
+            "fact": "KRS 186.043 defines a historic vehicle as a motor vehicle 25 years old or older that is used primarily for exhibition in shows, parades, tours and other special uses, but not for general transportation.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=5928"
+          },
+          {
+            "fact": "The Kentucky Transportation Cabinet's plate listing says a historic vehicle plate is for a vehicle 25 years old or older used only for exhibition in shows, parades, tours and other special uses, not general transportation.",
+            "source": "https://secure.kentucky.gov/kytc/plates/web/LicensePlate/Index"
+          },
+          {
+            "fact": "Under KRS 186.043, historic vehicle registration and plates are valid without renewal as long as the vehicle exists. If the vehicle is sold, the registration is transferred to the new owner by application.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=5928"
+          },
+          {
+            "fact": "KRS 186.0435 lets a regularly registered vehicle at least 25 years old display an authentic Kentucky plate 25 years or older, or a reproduction, if the current plate and registration receipt are kept in the vehicle at all times.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=5929"
+          },
+          {
+            "fact": "KRS 186A.510 defines a classic motor vehicle project as a vehicle at least 25 years old, not in roadworthy condition, and either untitled in Kentucky or coming in with a regular out-of-state title not marked salvage, junk or rebuilt.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6209"
+          },
+          {
+            "fact": "KRS 304.39-080(5) requires vehicle owners, other than government entities, to keep insurance or other approved security continuously on a motor vehicle while it is present or registered in Kentucky. The section has no exception for historic vehicles.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032"
+          },
+          {
+            "fact": "KRS 304.39-110 requires liability limits of at least $25,000 per person and $50,000 per accident for bodily injury plus $25,000 for property damage, or a $60,000 single limit, plus basic reparation benefits. Motorcycles need only the liability part.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758"
+          },
+          {
+            "fact": "With a classic car policy, the owner and insurer agree on the car's value, which is written into the policy, and the car is covered up to that value without depreciation, according to the Insurance Information Institute.",
+            "source": "https://www.iii.org/article/insuring-your-classic-car"
+          },
+          {
+            "fact": "With stated value coverage, an insurer pays the lower of the stated value or the actual cash value if the car is totaled. With agreed value coverage, the payout is the agreed value minus any deductible, according to Progressive.",
+            "source": "https://www.progressive.com/answers/agreed-value-insurance"
+          },
+          {
+            "fact": "Classic car policies do not allow everyday commuting or errands and may include mileage limits, according to the Insurance Information Institute. They allow travel to car shows and club meetups, though some insurers restrict it.",
+            "source": "https://www.iii.org/article/insuring-your-classic-car"
+          },
+          {
+            "fact": "Most classic car insurers require storage in a locked, enclosed, private structure such as a home garage or storage unit, according to the Insurance Information Institute. Some also require the owner to have a primary car for everyday use.",
+            "source": "https://www.iii.org/article/insuring-your-classic-car"
+          }
+        ],
         "sources": [
-          "https://www.theboswellagency.com/kentucky-classic-car-insurance/ (eligibility, agreed value, 2026 cost guide)",
-          "https://novainsurancegroup.com/personal-insurance/classic-car-insurance/ (KY rates $250-$700/year, agreed value, mileage)",
-          "https://www.insurox.com/classic-car-insurance/kentucky/jeffersontown/ (KYTC antique registration 25+ years, Collector program 3,000 mi/yr)",
-          "https://www.insurox.com/classic-car-insurance/kentucky/pikeville/ (KYTC Antique vs Collector classification)",
-          "https://www.kentuckyunitedins.com/article/applying-for-collector-car-insurance-make-sure-you-take-these-steps-beforehand/ (eligibility 25+ years, 7,500 mile restriction)"
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=5928",
+          "https://secure.kentucky.gov/kytc/plates/web/LicensePlate/Index",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=5929",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6209",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758",
+          "https://www.iii.org/article/insuring-your-classic-car",
+          "https://www.progressive.com/answers/agreed-value-insurance"
         ]
       },
       "proposed_at": "2026-11-28",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 3e4fb747-e2b9-4b35-8d90-e7031165f531); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "home-based-business-insurance-kentucky",
-      "title": "Home-Based Business Insurance in Kentucky: What Your Homeowners Policy Won't Cover",
-      "description": "Why Kentucky homeowners insurance excludes business liability and most business property, and what endorsement or policy options home-based business owners need to stay protected.",
+      "title": "Home Business Insurance in Kentucky: What a Homeowners Policy May Not Cover",
+      "description": "Many homeowners policies cap business property and exclude most business liability. See what that means for a Kentucky home business and how to close the gap.",
       "primary_keyword": "home based business insurance Kentucky",
       "secondary_keywords": [
         "does homeowners insurance cover home business Kentucky",
@@ -786,10 +902,6 @@
         "timing": 10
       },
       "research_brief": {
-        "demand_evidence": "No GSC signal directly targets this query, but the 'affordable commercial auto insurance' cluster and the 'small business insurance' query family in the dossier indicate growing commercial intent from home-based entrepreneurs. National publication of this topic is recent (KTVZ/Stacker, Nov 10 2026), signaling rising editorial attention. The Way Agency's own published commercial checklist references this gap in one sentence, confirming the agency sees this question from clients. Nova Insurance Group's BOP page (published Nov 2026) explicitly answers 'do I need a BOP if I work from home?' with a brief FAQ, confirming the question reaches page 1 on adjacent queries.",
-        "serp_landscape": "Page 1 for 'does homeowners insurance cover home business' shows The Zebra, Insureon, Advora, Homewellinsurance, and Morrow Insurance. No Kentucky-specific page ranks. For 'home based business insurance Kentucky', the Insurance Agents of Kentucky site and RiverFront Insurance Partners hold spots with thin content. No major agency in Bullitt County or Daviess County has published on this topic. The SERP is accessible for a Kentucky-specific, well-structured guide.",
-        "differentiation_angle": "National pages explain the gap generically. This post gives Kentucky-specific cost ranges (home business endorsement $150-$300/year on homeowners; in-home business policy $300-$600/year; small BOP $400-$1,500/year as reported by multiple sources) and frames the decision around the three business profiles common in Mt. Washington and Owensboro: tradespeople working from home, online sellers using a garage for inventory, and professional services consultants with client visits. The 'business pursuits exclusion' in Kentucky homeowners policies is the core danger; this post names it plainly and gives readers a three-step test to know if they are exposed.",
-        "direct_answer_target": "Standard Kentucky homeowners insurance typically limits business property coverage to $2,500 and excludes all business liability through the 'business pursuits exclusion.' If you run any business from home, even part-time, your homeowners policy likely leaves you unprotected for client injuries, business equipment, and lost business income.",
         "questions_to_answer": [
           "Does homeowners insurance cover a home-based business in Kentucky?",
           "What is the business pursuits exclusion in a homeowners policy?",
@@ -798,25 +910,9 @@
           "When do I need a Business Owner's Policy instead of an endorsement?",
           "What happens if a client is injured at my home office in Kentucky?",
           "Does my homeowners insurance cover business inventory in my garage?",
-          "How much does home-based business insurance cost in Kentucky?",
           "What coverage do I need if I sell products online from my home in Kentucky?",
           "Can I add business coverage to my current Kentucky homeowners policy?"
         ],
-        "entities_to_cover": [
-          "business pursuits exclusion",
-          "home business endorsement (HO 07 01)",
-          "Business Owner's Policy (BOP)",
-          "general liability",
-          "business personal property sublimit ($2,500 standard)",
-          "business income coverage",
-          "professional liability (E&O)",
-          "product liability",
-          "cyber liability",
-          "Kentucky homeowners policy",
-          "ISO HO 00 03",
-          "Permitted Incidental Occupancies endorsement"
-        ],
-        "local_angle": "Mt. Washington and Bullitt County have seen rapid growth in home-based trades and service businesses, including online sellers, landscapers operating from home, and professional consultants. Owensboro's small-business community includes many sole proprietors and micro-businesses running out of residential addresses near downtown and in Daviess County suburbs. The agency regularly encounters clients who assume coverage exists and find gaps only at claim time, a first-hand E-E-A-T signal no aggregator page can supply.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -829,19 +925,67 @@
           "/insurance/mt-washington-ky.html",
           "/insurance/owensboro-ky.html"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Many homeowners policies cap business property at home at $2,500 or $3,000, depending on the policy form, and exclude most liability tied to a business. That can leave a gap for client injuries, equipment and lost income. An endorsement or a separate business policy can fill it, so start by checking your own policy.",
+        "writer_note": "Say: many homeowners policies cap business property at home at $2,500 or $3,000, depending on the form edition, and exclude most liability tied to a business. Part-time trades count as a business. Small side income may be treated differently, but it is no safe harbor. A detached building used to run a business can lose coverage. Tell readers to check their own policy. Never say Kentucky law sets these limits, 'all' liability is excluded, or stored inventory is never covered. No prices, client stories or local growth claims.",
+        "verified_facts": [
+          {
+            "fact": "The 2011 edition of the ISO HO-3, a standard homeowners policy form, limits coverage to $2,500 for property at the home that is used primarily for business. Insurers' own forms may differ.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The 2022 edition of the ISO HO-3 homeowners form limits coverage to $3,000 for personal property at the home that is used primarily for business.",
+            "source": "https://riskeducation.org/wp-content/uploads/2022/10/Business_Property_Limits-1.pdf"
+          },
+          {
+            "fact": "The 2011 ISO HO-3 homeowners form limits coverage to $1,500 for property away from the home that is used primarily for business, with an exception for certain electronic media in or upon a motor vehicle.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The 2011 ISO HO-3 homeowners form excludes liability for injury or property damage connected with a business conducted from an insured location or engaged in by an insured, with limited exceptions.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "Exceptions to the business liability exclusion in the 2011 ISO HO-3 form include renting part of the home as an office, school or studio, and a part-time or occasional self-employed business with no employees run by an insured under 21.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The 2011 ISO HO-3 homeowners form counts a trade, profession or occupation as a business even when it is part-time or occasional.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The 2022 ISO homeowners form generally does not treat other money-making activities as a business when no insured received more than $5,000 in total compensation in the 12 months before the policy period. The earlier threshold was $2,000.",
+            "source": "https://roughnotes.com/?p=30051"
+          },
+          {
+            "fact": "The 2011 ISO HO-3 homeowners form separately excludes liability for injury or property damage arising from rendering or failing to render professional services.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The 2011 ISO HO-3 homeowners form does not cover a detached structure from which any business is conducted. A structure storing business property is covered only if an insured or tenant of the dwelling solely owns that property and fuel limits are met.",
+            "source": "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+          },
+          {
+            "fact": "The ISO endorsement Permitted Incidental Occupancies (HO 04 42) removes the $3,000 homeowners limit for furnishings, supplies and equipment of the business described in its schedule.",
+            "source": "https://riskeducation.org/wp-content/uploads/2022/10/Business_Property_Limits-1.pdf"
+          },
+          {
+            "fact": "The ISO Home Business Insurance Coverage endorsement (HO 07 01) has eligibility limits. The 2022 edition allows up to three employees and $250,000 in gross annual receipts, and bars making, selling or distributing food products.",
+            "source": "https://www.propertycasualty360.com/fcs/2025/05/19/home-business-insurance-coverage-ho-07-01-03-22-contract-analysis-part-1---eligibility--definitions/"
+          }
+        ],
         "sources": [
-          "https://insuranceproagencies.com/learn/home-business-insurance-gaps (business pursuits exclusion, $2,500 property sublimit, no business liability)",
-          "https://www.afcommerce.com/business-insurance/home-business-insurance.php (endorsement $150-$300/yr, in-home policy $300-$600/yr, BOP $400-$1,500/yr)",
-          "https://advorahq.com/homeowners-insurance-home-business/ (HO 07 01 endorsement, NAIC warning, IRMI source)",
-          "https://www.insuranceagentsofkentucky.com/r/l/home-business-insurance/ (Kentucky-specific gaps, inventory exclusion, equipment breakdown)",
-          "https://novainsurancegroup.com/business-insurance/business-owners-insurance/ (BOP for home-based businesses, KY context)"
+          "https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf",
+          "https://riskeducation.org/wp-content/uploads/2022/10/Business_Property_Limits-1.pdf",
+          "https://roughnotes.com/?p=30051",
+          "https://www.propertycasualty360.com/fcs/2025/05/19/home-business-insurance-coverage-ho-07-01-03-22-contract-analysis-part-1---eligibility--definitions/"
         ]
       },
       "proposed_at": "2026-11-28",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 3e4fb747-e2b9-4b35-8d90-e7031165f531); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "digital-vs-traditional-insurance-cheaper-kentucky",
@@ -997,14 +1141,13 @@
     },
     {
       "slug": "fortified-roof-kentucky-home-insurance-discount",
-      "title": "Kentucky's FORTIFIED Roof Law: Get the Discount Your Insurer Must Offer",
-      "description": "What Kentucky HB 256 requires every insurer to offer, how to qualify for the Strengthen Kentucky Homes grant of up to $10,000, and why most Bullitt and Daviess County homeowners have never been told this discount exists.",
+      "title": "FORTIFIED Roofs in Kentucky: What the Home Insurance Law Really Requires",
+      "description": "Kentucky has new home insurance rules for FORTIFIED roofs. See when an insurer owes a discount, what the roof upgrade endorsement covers, and where the state grant stands.",
       "primary_keyword": "FORTIFIED roof Kentucky home insurance discount",
       "secondary_keywords": [
         "Strengthen Kentucky Homes program grant",
         "Kentucky HB 256 home insurance",
-        "FORTIFIED home endorsement Kentucky",
-        "how to lower home insurance Kentucky 2026"
+        "FORTIFIED home endorsement Kentucky"
       ],
       "pillar": "education",
       "topic_type": "how-to",
@@ -1041,32 +1184,14 @@
         "timing": 10
       },
       "research_brief": {
-        "demand_evidence": "Kentucky's FORTIFIED discount requirement took effect March 1, 2026 under HB 256 (confirmed: insurance.ky.gov Bulletin 2026-08, smarthomeamerica.org). Live searches show liveinsurancenews.com, goforko.com, and roofingcalculator.com ranking on page 1, all published in 2026, all national or inspection-company perspective. No local Kentucky independent agency blog post found on page 1. Home insurance rates rising is a top-performer cluster for this site (the 'kentucky-home-insurance-rates-rising-2026' post exists), and this is a direct actionable follow-up for the same audience.",
-        "serp_landscape": "Page 1 is split between inspection-company blogs (goforko.com, KO Inspections), a news aggregator (liveinsurancenews.com), a national advocacy org (smarthomeamerica.org), and a roofing cost calculator (roofingcalculator.com). No local independent insurance agency holds a position. Content is mostly news-angle or inspection-focused, not agent-perspective with local carrier context. The Kentucky DOI bulletin (insurance.ky.gov/PPC/Documents/2026-08 SKH Bulletin.pdf) is indexed but not a blog format. AI Overviews surface generic FORTIFIED program descriptions without mentioning the grant process or how to actually claim the insurer discount.",
-        "differentiation_angle": "Only a working Kentucky agent can explain which carriers have approved FORTIFIED endorsements (the DOI bulletin found some had non-compliant filings as of October 2026), how the discount is applied at renewal, what the IBHS certification process looks like for a Bullitt County or Daviess County home, and how to combine the grant with the renewal discount for maximum savings. This is first-hand E-E-A-T no aggregator can replicate.",
-        "direct_answer_target": "Kentucky HB 256 (signed 2024, effective March 1, 2026) requires every home insurer in the state to offer an actuarially justified premium discount for homes that earn an IBHS FORTIFIED designation, plus an optional endorsement that covers the cost to upgrade your roof to FORTIFIED standards after a covered loss. Most Kentucky homeowners have not been told this discount exists.",
         "questions_to_answer": [
           "What is the FORTIFIED roof discount in Kentucky and how do I get it?",
-          "How much can I save on home insurance with a FORTIFIED roof in Kentucky?",
           "What is the Strengthen Kentucky Homes grant and who qualifies?",
           "Does my current insurer have to give me a discount if I get FORTIFIED certified?",
           "How do I get a home FORTIFIED certified in Bullitt County or Daviess County?",
           "What is the difference between a FORTIFIED Roof designation and full FORTIFIED Home?",
           "Will every Kentucky insurer apply the discount the same way?"
         ],
-        "entities_to_cover": [
-          "Kentucky HB 256 (2024 Regular Session)",
-          "Strengthen Kentucky Homes Program (SKH)",
-          "IBHS FORTIFIED Home construction standard",
-          "Kentucky DOI Bulletin 2026-08",
-          "KRS 304.13-346",
-          "IBHS FORTIFIED Roof designation",
-          "extended replacement cost endorsement",
-          "Bullitt County",
-          "Daviess County",
-          "Kentucky Department of Insurance Commissioner Sharon Clark"
-        ],
-        "local_angle": "Kentucky home insurance rates have been climbing (the site already has a post on this). A Bullitt County homeowner replacing a roof after a hail claim, or a Daviess County homeowner near the Ohio River facing higher wind/hail exposure, can stack the Strengthen Kentucky Homes grant (up to $10,000) with the now-mandatory insurer discount. The Way Agency can run a replacement-cost estimator and confirm which of its carriers have compliant FORTIFIED endorsements on file, something a comparison aggregator cannot do.",
         "recommended_schema": [
           "FAQPage",
           "Article",
@@ -1080,26 +1205,77 @@
           "/insurance/mt-washington-ky.html",
           "/insurance/owensboro-ky.html"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "In Kentucky, insurers writing wind or hail coverage owe a discount for a certified FORTIFIED home only when actuarially justified and backed by credible evidence of savings. Insurers must also offer an optional endorsement that pays to upgrade to a FORTIFIED roof when a covered claim requires roof replacement. Both apply to policies issued or renewed since March 1, 2026.",
+        "writer_note": "Two laws: KRS 304.13-342 (discount, only if actuarially justified with credible savings evidence) and KRS 304.13-346 (roof upgrade endorsement, must be offered). Both apply to policies issued or renewed on or after March 1, 2026. Say Round 1 grant applications closed October 1, 2026; recheck skh.ky.gov on publish day. Never promise every reader a discount, give a percent or dollar saving, tell readers to apply now, or suggest the grant after a hail claim. Never say rates are climbing, call the endorsement extended replacement cost, or judge a carrier's compliance.",
+        "verified_facts": [
+          {
+            "fact": "KRS 304.13-342 requires insurers writing wind or hail coverage in Kentucky to discount that coverage for a certified FORTIFIED property only if the discount is actuarially justified and sufficient, credible evidence shows cost savings from the construction standards.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54978"
+          },
+          {
+            "fact": "Under KRS 304.13-342, an insurer that offers a FORTIFIED discount must apply it to a Kentucky property once the insurer obtains or receives a certificate of compliance with the most recent version of the applicable standard.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54978"
+          },
+          {
+            "fact": "KRS 304.13-346 requires insurers to offer an optional endorsement on Kentucky single-family homes that are not FORTIFIED. It pays the cost to upgrade when a covered claim requires replacing the roof.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57338"
+          },
+          {
+            "fact": "KRS 304.13-342 on FORTIFIED discounts and KRS 304.13-346 on the upgrade endorsement both apply to policies issued or renewed on or after March 1, 2026.",
+            "source": "https://apps.legislature.ky.gov/law/acts/24RS/documents/0102.pdf"
+          },
+          {
+            "fact": "Kentucky Department of Insurance Bulletin 2026-08, dated September 30, 2026, says the endorsement under KRS 304.13-346 may not exclude roof rafter framing, sheathing or decking, or costlier roof materials needed to reach the FORTIFIED designation.",
+            "source": "https://insurance.ky.gov/PPC/Documents/2026-08%20SKH%20Bulletin.pdf"
+          },
+          {
+            "fact": "The Strengthen Kentucky Homes grant covers up to $10,000 in construction costs for a FORTIFIED roof upgrade. The state pays the contractor after the project and paperwork are complete, and the homeowner pays all costs beyond the grant.",
+            "source": "https://skh.ky.gov/images/FAQ.pdf"
+          },
+          {
+            "fact": "Under 806 KAR 2:200, a Strengthen Kentucky Homes grant applicant must be a Kentucky resident who owns the home. It must be an insurable, owner-occupied primary residence: a single-family home, duplex or qualifying townhome, not a condominium or mobile home.",
+            "source": "https://apps.legislature.ky.gov/law/kar/titles/806/002/200/"
+          },
+          {
+            "fact": "As of December 29, 2026, Round 1 of the Strengthen Kentucky Homes grant program was closed to new applications, effective October 1, 2026. Applicants already on the waitlist get first priority for future funding rounds.",
+            "source": "https://skh.ky.gov/"
+          },
+          {
+            "fact": "To qualify for a Strengthen Kentucky Homes grant, a home must be in good repair, as determined by a FORTIFIED Evaluator, and must not have an open insurance claim involving the roof.",
+            "source": "https://skh.ky.gov/"
+          },
+          {
+            "fact": "A FORTIFIED designation lasts five years, can be renewed after an evaluator reinspects the home, and can transfer to a new owner when the home is sold.",
+            "source": "https://skh.ky.gov/images/FAQ.pdf"
+          },
+          {
+            "fact": "FORTIFIED Home has three levels: Roof, Silver and Gold. Gold requires an engineered continuous load path that ties the roof to the walls and the walls to the foundation.",
+            "source": "https://fortifiedhome.org/gold/"
+          }
+        ],
         "sources": [
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54978",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57338",
+          "https://apps.legislature.ky.gov/law/acts/24RS/documents/0102.pdf",
           "https://insurance.ky.gov/PPC/Documents/2026-08%20SKH%20Bulletin.pdf",
-          "https://www.smarthomeamerica.org/resources/kentucky",
-          "https://goforko.com/kentuckys-strengthen-kentucky-homes-program-how-to-get-up-to-10000-for-a-fortified-roof/",
-          "https://www.liveinsurancenews.com/new-kentucky-law-discount/8571684/",
-          "https://www.insurancejournal.com/news/southeast/2026/10/05/888021.htm",
-          "https://apps.legislature.ky.gov/recorddocuments/bill/24RS/HB256/HCS1.pdf"
+          "https://skh.ky.gov/images/FAQ.pdf",
+          "https://apps.legislature.ky.gov/law/kar/titles/806/002/200/",
+          "https://skh.ky.gov/",
+          "https://fortifiedhome.org/gold/"
         ]
       },
       "proposed_at": "2026-12-12",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "commercial-auto-insurance-kentucky-small-business",
-      "title": "Commercial Auto Insurance for Kentucky Small Businesses: What You Need to Know",
-      "description": "When Kentucky's 25/50/25 commercial auto requirement applies, what it costs for contractors and service businesses, and why a personal auto policy will not pay a business-use claim in Bullitt or Daviess County.",
-      "primary_keyword": "affordable commercial auto insurance Kentucky",
+      "title": "Commercial Auto Insurance for Kentucky Small Businesses: What to Know",
+      "description": "Kentucky's 25/50/25 minimum and $10,000 in PIP apply to work vehicles too, and for-hire carriers need more. How business use can affect a personal policy, and what to ask your advisor.",
+      "primary_keyword": "commercial auto insurance Kentucky small business",
       "secondary_keywords": [
         "commercial vehicle insurance Kentucky small business",
         "Kentucky commercial auto requirements",
@@ -1144,31 +1320,14 @@
         "timing": 7
       },
       "research_brief": {
-        "demand_evidence": "GSC shows 'affordable commercial auto insurance' at position 23.8 with 62 impressions and zero clicks, and 'affordable commercial vehicle insurance' at position 36.1 with 17 impressions, both with CTR below 2%. Combined 79 impressions with no existing blog post on the site. The 'personal-auto-wont-cover-work-driving' post (June 2026) confirms the query neighborhood is active. This is a pure content gap: impressions exist, the product page exists (/commercial/commercial-auto.html), and no blog post bridges them.",
-        "serp_landscape": "Progressive Commercial dominates positions 1-3 with Kentucky-specific carrier pages (progressivecommercial.com/commercial-auto-insurance/kentucky). NerdWallet and aggregators hold positions 4-6 with generic guides. EliteRiskAgent.com published an Owensboro-focused commercial auto post in July 2026, targeting Daviess County specifically. Nova Insurance Group published an electrician-specific commercial auto post (April 2026). No broad Kentucky small-business commercial auto guide exists from an independent agency serving Bullitt and Daviess counties. Progressive's carrier pages do not explain which businesses most commonly make the personal-to-commercial mistake, do not address PIP interaction on commercial policies, and do not mention Bullitt or Daviess County licensing context.",
-        "differentiation_angle": "Kentucky is one of the few states where PIP applies to commercial auto policies by default (confirmed: businessinsuranceusa.com). Most guides skip this. The post should anchor on the personal-policy-denial scenario (a vehicle used for business gets in an accident; personal policy denies the claim), walk through the Kentucky 25/50/25 commercial minimum under KRS 304.39-110, explain hired-and-non-owned auto (HNOA) for employees using personal vehicles on company business, and use Bullitt County contractor and Daviess County service-business examples throughout. The existing 'personal-auto-wont-cover-work-driving' post is the internal setup; this post is the solution.",
-        "direct_answer_target": "Kentucky requires commercial auto liability of at least 25/50/25 (or a $60,000 combined limit) plus $10,000 in PIP for business vehicles, the same framework as personal auto under KRS 304.39-110. Any vehicle used regularly for business, including pickups titled in your personal name, should be on a commercial policy. A personal auto claim for a work-related accident is routinely denied by carriers.",
         "questions_to_answer": [
           "Do I need commercial auto insurance for my work truck in Kentucky?",
           "What is the Kentucky minimum for commercial auto coverage?",
-          "How much does commercial auto insurance cost for a small business in Kentucky?",
           "What is hired and non-owned auto coverage and do I need it?",
           "Can I put a commercial auto policy on a vehicle titled in my personal name?",
           "What happens if I use my personal truck for work and get in an accident?",
           "Does commercial auto include PIP in Kentucky?"
         ],
-        "entities_to_cover": [
-          "Kentucky commercial auto minimums (KRS 304.39-110)",
-          "25/50/25 liability requirement",
-          "PIP (basic reparation benefits) on commercial policies",
-          "$60,000 combined single limit alternative",
-          "hired and non-owned auto (HNOA)",
-          "certificate of insurance (COI)",
-          "Bullitt County contractors",
-          "Daviess County service businesses",
-          "inland marine / tools and equipment coverage"
-        ],
-        "local_angle": "Bullitt County has an active construction market, with contractors along US-31E frequently crossing into Jefferson County for jobs. Daviess County has 222 construction establishments (confirmed: eliteriskagent.com). Both markets are dominated by small and solo contractors who may not realize their personal truck on a commercial job site is an uninsured exposure. The Way Agency writes commercial auto for both markets and can speak to what COIs on local job sites actually require.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -1183,19 +1342,78 @@
           "/insurance/owensboro-ky.html",
           "/insurance/mt-washington-ky.html"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Kentucky's minimum for work vehicles is 25/50/25 liability (or a $60,000 single limit) plus $10,000 in basic PIP, the same floor as for personal vehicles. For-hire carriers need higher limits under KRS 281.655. A personal auto policy may exclude or limit business use, so check its wording before relying on it.",
+        "writer_note": "Say: 25/50/25 (or a $60,000 single limit) plus $10,000 basic PIP is the floor for work vehicles; for-hire carriers need more under KRS 281.655. A personal policy may exclude or limit business use, so check the wording. Never say a personal policy will not pay, claims are routinely denied, or the law requires a commercial policy form. PIP work-loss cap: $500 a week on policies issued or renewed since July 15, 2026; older ones may have a lower cap. No prices, no 'affordable', no shopping language.",
+        "verified_facts": [
+          {
+            "fact": "KRS 304.39-110 requires vehicle liability limits of at least $25,000 per person and $50,000 per accident for bodily injury plus $25,000 for property damage, or a single limit of at least $60,000 per accident, plus basic reparation benefits (PIP). Motorcycles need only the liability part.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758"
+          },
+          {
+            "fact": "KRS 304.39-020 caps basic reparation benefits, known as PIP or no-fault coverage, at $10,000 per person per accident. They cover economic loss such as medical expense and lost income from work.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854"
+          },
+          {
+            "fact": "KRS 304.39-130 caps basic reparation (PIP) benefits for work loss and similar losses at $500 a week, for benefits issued or renewed on or after July 15, 2026.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855"
+          },
+          {
+            "fact": "Under KRS 304.20-020, uninsured motorist coverage must be included on motor vehicle liability policies issued in Kentucky for vehicles registered or principally garaged here, unless a named insured rejects it in writing.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815"
+          },
+          {
+            "fact": "Before a Kentucky motor carrier certificate is issued or renewed, KRS 281.655 requires property-hauling vehicles to carry $100,000 per person, $300,000 total injury and $50,000 property damage limits. Total injury rises to $600,000 above 18,000 pounds gross weight.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55499"
+          },
+          {
+            "fact": "KRS 281.605(5) exempts vehicles from Kentucky's motor carrier chapter, except safety rules, when a business hauls goods it owns, leases or holds for sale, lease, rent or bailment, incidental to an established private business that is not transport for hire.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53171"
+          },
+          {
+            "fact": "KRS 281.655(6) requires a single liability limit of at least $1,000,000 on each vehicle transporting hazardous material as defined in KRS 174.405, except petroleum products in bulk under 10,000 pounds, which have separate limits.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55499"
+          },
+          {
+            "fact": "Federal rule 49 CFR 387.9 requires $750,000 in financial responsibility for for-hire carriers of nonhazardous property in interstate or foreign commerce using vehicles with a gross vehicle weight rating of 10,001 pounds or more.",
+            "source": "https://www.ecfr.gov/current/title-49/section-387.9"
+          },
+          {
+            "fact": "KRS 304.39-048 lets auto insurers exclude all coverage while a delivery network driver is in a delivery available period or delivery service period. It applies to policies issued or renewed on or after January 1, 2025.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55741"
+          },
+          {
+            "fact": "In a consumer alert about ridesharing, the Kentucky Department of Insurance warns that many personal auto policies specifically exclude driving for hire, and tells drivers to ask their insurance agent what would be covered.",
+            "source": "https://insurance.ky.gov/ppc/Documents/KYDOI%20caridesharing040121mn.pdf"
+          },
+          {
+            "fact": "The Kentucky Department of Insurance checklist for personal auto policies says incidental business use may not be excluded.",
+            "source": "https://insurance.ky.gov/ppc/Documents/personalauto121409a.pdf"
+          },
+          {
+            "fact": "Kentucky Business One Stop says commercial auto coverage might, in some cases, extend to rented vehicles and to vehicles owned by employees and driven for company business.",
+            "source": "https://onestop.ky.gov/manage/Pages/insurance.aspx"
+          }
+        ],
         "sources": [
-          "https://www.businessinsuranceusa.com/kentucky-small-business-insurance",
-          "https://www.eliteriskagent.com/blog/commercial-auto-insurance-owensboro?hs_amp=true",
-          "https://www.theboswellagency.com/kentucky-contractor-insurance/",
-          "https://novainsurancegroup.com/blog/what-do-you-actually-need-for-contractor-insurance-in-kentucky/",
-          "https://www.progressivecommercial.com/commercial-auto-insurance/kentucky/"
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=46758",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57854",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57855",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45815",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55499",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53171",
+          "https://www.ecfr.gov/current/title-49/section-387.9",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55741",
+          "https://insurance.ky.gov/ppc/Documents/KYDOI%20caridesharing040121mn.pdf",
+          "https://insurance.ky.gov/ppc/Documents/personalauto121409a.pdf",
+          "https://onestop.ky.gov/manage/Pages/insurance.aspx"
         ]
       },
       "proposed_at": "2026-12-12",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 1718bc4d-5370-40fa-a838-05276ea41be7); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "fifth-wheel-travel-trailer-insurance-kentucky",
@@ -1400,7 +1618,7 @@
     {
       "slug": "kentucky-statutory-employer-workers-comp-subcontractors",
       "title": "The Kentucky Contractor Trap: Who Pays When Your Sub Has No Workers Comp",
-      "description": "A plain-language guide to KRS 342.610, the Kentucky law that makes general contractors liable for uninsured subcontractors' workers comp claims, and what Bullitt and Daviess County contractors must do to protect themselves.",
+      "description": "Under KRS 342.610, a Kentucky contractor can owe workers comp benefits to an uninsured subcontractor's employees. How the rule works, who it covers, and how to check a sub's coverage before and during the job.",
       "primary_keyword": "workers comp subcontractors Kentucky",
       "secondary_keywords": [
         "KRS 342.610 statutory employer",
@@ -1441,10 +1659,6 @@
         "timing": 10
       },
       "research_brief": {
-        "demand_evidence": "Workers comp queries are top performers in the dossier: 'do you have to have workers comp' (pos 1.0, 100% CTR) and 'workers compensation for general contractors' (pos 1.0, 100% CTR). The existing post workers-comp-requirements-kentucky-2026 ranks well but covers the threshold question. The subcontractor liability angle (KRS 342.610) is a sibling topic in the same query cluster and was not published in the dossier inventory.",
-        "serp_landscape": "Page 1 for 'workers comp subcontractors Kentucky' and 'KRS 342.610 statutory employer': workcompprofessionals.com (published 43 days ago, strong), eliteriskagent.com (Owensboro agency, published 30 days ago), novainsurancegroup.com (Nicholasville, published 45 days ago), kentuckycontractorauthority.com, rbisomerset.com (Somerset KY agency). None of these is a Bullitt or Daviess County agency. All competing pages are from other KY independent agencies, confirming the format is proven. The Boswell Agency and Clear Choice do not have this specific post.",
-        "differentiation_angle": "The post must open with the statutory employer rule as the hook (you hired a licensed sub with a signed contract and they still became your workers comp claim because their policy lapsed mid-project), cite KRS 342.610 specifically, explain the COI audit system in plain language, and add the Bullitt County residential construction boom context. Daviess County GCs near the Owensboro industrial corridor also face this risk with trade subs. The agency's E-E-A-T edge: local agents who have seen this scenario play out at audit time.",
-        "direct_answer_target": "Under KRS 342.610, any Kentucky contractor who hires a subcontractor without valid workers comp coverage becomes legally responsible for that subcontractor's injured workers. A signed 'independent contractor' agreement and a 1099 do not override the statute. The only protection is a current certificate of insurance from every sub before work begins.",
         "questions_to_answer": [
           "What happens if my subcontractor does not have workers comp in Kentucky?",
           "Does KRS 342.610 apply to me if I use 1099 contractors?",
@@ -1453,19 +1667,6 @@
           "Can I recover money from an uninsured sub after I pay their claim?",
           "Does my own workers comp policy cover my subcontractors automatically?"
         ],
-        "entities_to_cover": [
-          "KRS 342.610 (statutory employer provision)",
-          "KRS 342.630 (one-employee threshold)",
-          "certificate of insurance (COI)",
-          "Kentucky Department of Workers Claims",
-          "KEMI (Kentucky Employers Mutual Insurance)",
-          "experience modification rate",
-          "COI audit",
-          "additional insured endorsement",
-          "ghost policy",
-          "sole proprietor opt-out election"
-        ],
-        "local_angle": "Bullitt County is in an active residential construction cycle with new subdivisions along the I-65 corridor from Brooks to Mt. Washington. GCs in this market routinely subcontract framing, plumbing, and electrical work. Daviess County contractors serving the Owensboro industrial corridor face the same exposure with mechanical and fabrication subs. A local independent agent who reviews COIs and flags lapsed policies before the job starts is the practical fix this post leads to.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -1476,24 +1677,76 @@
           "/insurance/owensboro-ky.html",
           "/industries/general-contractors.html"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Under KRS 342.610, a Kentucky contractor who subcontracts any part of a contract, or a business that hires out work that is a regular or recurrent part of its trade, can owe workers comp benefits to an uninsured subcontractor's employees. The contractor can seek repayment. A certificate is evidence of coverage, not protection, so re-check during the job.",
+        "writer_note": "Say: if a sub has not secured workers comp, the contractor and its carrier are liable for benefits to the sub's employees and can seek repayment. Work that is a regular or recurrent part of your business counts. Re-check coverage during the job; the state's online lookup offers lapse notices by email for one year. Solo owners are covered only by electing in; the contractor's exposure there depends on facts. Never say: any sub, only protection, a certificate protects you, boom, or invented client stories. Refer legal questions to an attorney.",
+        "verified_facts": [
+          {
+            "fact": "Under KRS 342.610(2), a contractor who subcontracts all or any part of a contract, and that contractor's carrier, are liable for workers compensation to the subcontractor's employees unless the subcontractor has secured payment of that compensation.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47623"
+          },
+          {
+            "fact": "KRS 342.610(2) also treats as a contractor anyone who contracts with another for removing, excavating or drilling soil, rock or mineral, cutting or removing timber from land, or work that is a regular or recurrent part of their own trade, business, occupation or profession.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47623"
+          },
+          {
+            "fact": "KRS 342.610(2), which makes contractors liable for workers compensation to a subcontractor's employees, does not apply to the owner or lessee of land principally used for agriculture.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47623"
+          },
+          {
+            "fact": "In General Electric Co. v. Cain (2007), the Kentucky Supreme Court said KRS 342.610(2)(b) covers work that is customary, usual, normal or performed repeatedly, and that the business or a similar one would perform or be expected to perform with employees.",
+            "source": "https://hallapproved.com/ky/cases/supreme/2007/2185228"
+          },
+          {
+            "fact": "KRS 342.610(2) lets a contractor or its carrier that becomes liable for a subcontractor's workers compensation recover the compensation paid and necessary expenses from the subcontractor primarily liable.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47623"
+          },
+          {
+            "fact": "The Kentucky Department of Workers' Claims has an online Coverage Lookup for workers compensation policies. Users can sign up for email notices, for one year, if a selected policy is cancelled or has locations removed.",
+            "source": "https://kyworkersclaims.lms.ky.gov/CoverageLookup"
+          },
+          {
+            "fact": "Kentucky's six-factor test for employee or independent contractor weighs permanency, skill, the worker's investment, opportunity for profit or loss, control over the work, and whether the service is integral to the business. A worker economically dependent on the business is an employee.",
+            "source": "https://elc.ky.gov/Workers-Compensation/Pages/Employee-Independent-Contractor-Guide.aspx"
+          },
+          {
+            "fact": "KRS 342.630 requires any person with one or more employees in Kentucky who are subject to the workers compensation chapter to comply with it, other than a person engaged solely in agriculture.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533"
+          },
+          {
+            "fact": "Under KRS 342.012, business owners, qualified partners and qualified LLC members count as employees for workers compensation only if they elect coverage, which is done by an endorsement to a workers compensation policy.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44523"
+          },
+          {
+            "fact": "KRS 342.990 sets a civil fine of $100 to $1,000 per offense for employers who fail to maintain workers compensation coverage on their employees. Each employee and each day of violation is a separate offense.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607"
+          },
+          {
+            "fact": "KRS 342.700(3) makes it unlawful for an owner or employer to require another employer to waive its remedies under that section as a condition of receiving a contract or purchase order.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47624"
+          }
+        ],
         "sources": [
-          "https://www.workcompprofessionals.com/kentucky-contractors-statutory-employer-workers-comp/ (KRS 342.610 statutory employer rule, COI audit recommendation)",
-          "https://www.kemi.com/treatment-of-contract-labor-and-subcontractors-effective-january-2022/ (KEMI official guidance on uninsured subcontractor premium charges)",
-          "https://novainsurancegroup.com/blog/what-insurance-does-a-subcontractor-need-in-kentucky/ (workers comp required from first employee, KRS 342 citation)",
-          "https://kentuckycontractorauthority.com/kentucky-contractor-workers-compensation-requirements/ (KRS 342.630 one-employee threshold, COI verification steps)",
-          "https://firsthr.app/compliance-hub/kentucky/kentucky-workers-compensation (KRS 342.610 statutory text and employer posting requirements)"
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47623",
+          "https://hallapproved.com/ky/cases/supreme/2007/2185228",
+          "https://kyworkersclaims.lms.ky.gov/CoverageLookup",
+          "https://elc.ky.gov/Workers-Compensation/Pages/Employee-Independent-Contractor-Guide.aspx",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44523",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52607",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47624"
         ]
       },
       "proposed_at": "2026-12-26",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 1c96d871-7817-48e3-bb59-36ca64f7ee86); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     },
     {
       "slug": "manufacturing-insurance-owensboro-daviess-county",
       "title": "Manufacturing Insurance in Owensboro: A Daviess County Business Guide",
-      "description": "A local guide for Owensboro and Daviess County manufacturers on the core coverages a production facility needs, what a small shop pays in Kentucky, and how equipment breakdown and product liability fit into a complete program.",
+      "description": "A local guide for Owensboro and Daviess County manufacturers: the core coverages a production facility should review, where equipment breakdown and product liability fit, and when Kentucky requires workers comp.",
       "primary_keyword": "manufacturing insurance Owensboro Kentucky",
       "secondary_keywords": [
         "Daviess County manufacturing insurance",
@@ -1536,33 +1789,13 @@
         "timing": 10
       },
       "research_brief": {
-        "demand_evidence": "The site has a /industries/manufacturing.html page with no blog support content. Manufacturing is identified in the dossier competitor data (Alfa Vision query, Owensboro local searches) as an Owensboro-market priority. The Greater Owensboro EDC reports 125 manufacturing establishments producing $1.4 billion in Daviess County GDP (2023), confirming a sizable commercial client base. Manufacturing is listed as one of Kentucky's top commercial insurance demand sectors (Kentucky has approximately 340,000 small businesses with manufacturing as a top industry per coverforgeusa.com).",
-        "serp_landscape": "Page 1 for 'manufacturing insurance Owensboro Kentucky': manufacturinginsurancegroup.com (a national niche broker with a dedicated Owensboro page, 93 days old), T.H.E. Insurance Group (local Owensboro agency, very thin page, no blog post), allenthomasgroup.com (national broker, Owensboro business page), linvilleinsurance.com and durrettinsurance.com (Kentucky/Indiana agencies, thin pages). No local independent Owensboro agency has a blog post on this topic. T.H.E. Insurance Group's page is essentially a one-paragraph stub indexed over a decade ago. The manufacturinginsurancegroup.com page is strong but generic and does not mention Owensboro's actual industrial base (Metalsa automotive frames, bourbon support, healthcare).",
-        "differentiation_angle": "The post wins by naming Owensboro's actual manufacturing context (Metalsa's automotive frame plant in Daviess County, the bourbon support and distillery supply chain, healthcare manufacturing) and explaining how those specific operations drive different coverage needs: product liability for automotive components, equipment breakdown for precision metal fabrication, business interruption for facilities integrated into regional supply chains. The Way Agency's Owensboro presence (second market) is a direct E-E-A-T signal no national broker page can replicate.",
-        "direct_answer_target": "A small Owensboro manufacturing operation with under 20 employees typically pays $3,000 to $6,000 per year for a bundled program covering general liability, commercial property, and workers compensation. Mid-size shops adding product liability and equipment breakdown coverage can expect $10,000 to $25,000 annually, depending on the type of product manufactured and the value of machinery on the floor.",
         "questions_to_answer": [
           "What insurance does a manufacturing business in Owensboro need?",
-          "How much does manufacturing insurance cost in Kentucky?",
           "What is product liability insurance for manufacturers?",
           "Does my commercial property policy cover equipment breakdown?",
           "What is business interruption insurance and do Kentucky manufacturers need it?",
           "Is workers comp required for every manufacturing employee in Kentucky?"
         ],
-        "entities_to_cover": [
-          "commercial property insurance",
-          "general liability",
-          "product liability",
-          "equipment breakdown coverage",
-          "business interruption (business income) insurance",
-          "workers compensation (KRS 342.630)",
-          "commercial auto",
-          "umbrella policy",
-          "Daviess County manufacturing GDP ($1.4B, 2023)",
-          "Kentucky workers compensation (KEMI)",
-          "Ohio River flood exposure",
-          "tornado risk (western Kentucky)"
-        ],
-        "local_angle": "Owensboro sits at the center of Daviess County's $1.4 billion manufacturing economy. The Metalsa automotive frame plant, bourbon production support businesses, and healthcare supply operations all require coverage that standard small business BOPs do not fully address. The Way Agency serves Owensboro as its second market and can place specialty commercial lines through Smart Choice that local captive agents cannot access. References to Smothers Park area businesses and the Ohio River industrial corridor ground the post in Owensboro's real commercial geography.",
         "recommended_schema": [
           "FAQPage",
           "Article"
@@ -1575,19 +1808,70 @@
           "/insurance/daviess-county-ky.html",
           "/industries/manufacturing.html"
         ],
+        "differentiation_angle": "Written from a licensed Kentucky advisor's view: explain the rule, what it leaves out, and what to check on your own policy. Use only the facts in verified_facts for laws, limits and figures. Follow every limit in writer_note.",
+        "direct_answer_target": "Most Owensboro and Daviess County manufacturers should review general liability, commercial property, workers compensation, equipment breakdown, product liability and business income coverage. Kentucky requires workers comp from the first covered employee, with limited exemptions. What a program costs depends on the product, payroll, building and machinery.",
+        "writer_note": "Say: Kentucky requires workers comp from the first covered employee, with limited exemptions. The basic businessowners policy excludes boiler breakdown and does not cover flood; tell readers to check their own policy. Business income coverage generally needs direct damage from a covered cause. Use Owensboro EDC figures with their year, and the January 2000 tornado. Explain what drives cost. Never give premium ranges, promise the flood discount to every reader, say 340,000 businesses, name market partners, imply Metalsa is a client, or claim other agents cannot place coverage.",
+        "verified_facts": [
+          {
+            "fact": "According to the Greater Owensboro Economic Development Corporation, manufacturing generated $1.6 billion in GDP in Daviess County in 2024, nearly 24 percent of the county's total economic output.",
+            "source": "https://edc.owensboro.com/goedc-celebrates-national-manufacturing-month-2025/"
+          },
+          {
+            "fact": "According to a September 2025 release from the Greater Owensboro Economic Development Corporation, manufacturing employs more than 7,400 people in Greater Owensboro, 14.8 percent of the total workforce.",
+            "source": "https://edc.owensboro.com/goedc-celebrates-national-manufacturing-month-2025/"
+          },
+          {
+            "fact": "According to the Greater Owensboro Economic Development Corporation, Daviess County has 125 manufacturing establishments.",
+            "source": "https://edc.owensboro.com/manufacturing/"
+          },
+          {
+            "fact": "KRS 342.630 requires any person with one or more employees in Kentucky who are subject to the workers compensation chapter to comply with it, other than a person engaged solely in agriculture.",
+            "source": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533"
+          },
+          {
+            "fact": "Kentucky's workers compensation agency says there are no exceptions to the coverage requirement for family member employees, temporary employees or part-time employees.",
+            "source": "https://elc.ky.gov/Workers-Compensation/Pages/Security-Compliance.aspx"
+          },
+          {
+            "fact": "The basic businessowners policy excludes breakdown of a steam boiler, according to the Insurance Information Institute. Coverage for mechanical or electrical breakdown of boilers, machines and other equipment can be added for an additional premium.",
+            "source": "https://www.iii.org/publication/insuring-your-business-small-business-owners-guide-to-insurance/specific-coverages/property-insurance"
+          },
+          {
+            "fact": "Business income and extra expense coverage in a businessowners policy generally applies only when the business has a direct loss from a covered cause, according to the Insurance Information Institute.",
+            "source": "https://www.iii.org/publication/insuring-your-business-small-business-owners-guide-to-insurance/specific-coverages/property-insurance"
+          },
+          {
+            "fact": "Contingent business interruption coverage, also called business income from dependent properties, applies when a business depends on another operation that cannot conduct its usual business because it was damaged by a covered cause of loss.",
+            "source": "https://www.iii.org/publication/insuring-your-business-small-business-owners-guide-to-insurance/specific-coverages/property-insurance"
+          },
+          {
+            "fact": "According to Daviess County, more than 15 square miles in the Urban Service Area are in flood-prone areas, and major floods hit low-lying land along the Ohio River, Green River and Panther Creek basins in 1937, 1997, 2011 and 2025.",
+            "source": "https://daviessky.org/flooding"
+          },
+          {
+            "fact": "Flood insurance takes effect 30 days after the policy is issued, according to Daviess County's flood information page.",
+            "source": "https://daviessky.org/flooding"
+          },
+          {
+            "fact": "According to the National Weather Service, an F-3 tornado that struck Owensboro on January 3, 2000 destroyed about 100 homes and caused major damage to another 700. Its survey also listed dozens of businesses damaged or destroyed.",
+            "source": "https://www.weather.gov/media/pah/Top10Events/2000/January3.pdf"
+          }
+        ],
         "sources": [
-          "https://manufacturinginsurancegroup.com/kentucky/owensboro/ (Daviess County $1.4B manufacturing GDP, Metalsa plant, small shop cost $3K-$6K/yr)",
-          "https://coverforgeusa.com/states/kentucky/business (Kentucky 340K small businesses, manufacturing as top industry)",
-          "https://castironinsurance.com/manufacturing-insurance-kentucky/ (Kentucky state regulations requiring workers comp for manufacturing businesses)",
-          "https://allenthomasgroup.com/commercial-insurance/kentucky/owensboro/ (manufacturing insurance packages for Owensboro/Daviess County, tornado/hail exposure)",
-          "https://www.theinsurancegroupowensboro.com/business-insurance/manufacturers-insurance/ (T.H.E. Insurance Group Owensboro manufacturers page, thin competitor)"
+          "https://edc.owensboro.com/goedc-celebrates-national-manufacturing-month-2025/",
+          "https://edc.owensboro.com/manufacturing/",
+          "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32533",
+          "https://elc.ky.gov/Workers-Compensation/Pages/Security-Compliance.aspx",
+          "https://www.iii.org/publication/insuring-your-business-small-business-owners-guide-to-insurance/specific-coverages/property-insurance",
+          "https://daviessky.org/flooding",
+          "https://www.weather.gov/media/pah/Top10Events/2000/January3.pdf"
         ]
       },
       "proposed_at": "2026-12-26",
-      "approved_at": null,
-      "approved_by": null,
-      "status": "proposed",
-      "notes": "Proposed by topic research (task 1c96d871-7817-48e3-bb59-36ca64f7ee86); needs approval before it can be scheduled."
+      "approved_at": "2026-12-28",
+      "approved_by": "partner@thewayagency.com",
+      "status": "approved",
+      "notes": "Approved by the owner on 2026-12-28. Legal and price claims checked against primary sources on 2026-12-29; title, description and brief corrected where they overstated. The licensed reviewer still approves the finished post."
     }
   ]
 }
