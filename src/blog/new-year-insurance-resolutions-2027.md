@@ -9,6 +9,10 @@ modified: 2026-12-30
 reading_time: 6 min read
 related_page: null
 tags: insurance resolutions, coverage review new year, insurance planning 2027, insurance new year checklist
+reviewer: Kelly McCallister
+reviewer_slug: kelly-mccallister
+reviewer_title: Client Care Specialist
+reviewed_date: 2026-12-30
 ---
 
 A new year is a good excuse to look at the things you have been putting off. For most people, insurance is near the top of that list. You signed up for a policy, set up autopay, and stopped thinking about it. That is understandable, but it can cost you.

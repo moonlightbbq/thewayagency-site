@@ -2142,7 +2142,7 @@
       "canonical_priority": "tertiary",
       "is_link_target": false,
       "receives_future_links": false,
-      "status": "approved",
+      "status": "published",
       "source": "markdown",
       "notes": "Light seasonal piece for a holiday week.",
       "reviewer": "Kelly McCallister",
@@ -2162,7 +2162,9 @@
       "approved_date": "2026-12-30",
       "approved_publish_date": "2026-12-30",
       "approved_via": "silence",
-      "approval_mac": "Ide5wmqZNim8yKvPlDftWRvOo9uCckRPz-aTHwNUU3E"
+      "approval_mac": "Ide5wmqZNim8yKvPlDftWRvOo9uCckRPz-aTHwNUU3E",
+      "credited_sha256": "d6ba93cc531a52637e92a09069d6e3ed9ac1f9f063b340f0024e53e9b780a3c4",
+      "credit_mac": "nnIBbNMXA3zMkSLuRRrfgrS2S6fQpsxwIf8luQw40fY"
     },
     {
       "week": 44,
@@ -3104,7 +3106,7 @@
       "page_role": "supporting",
       "is_link_target": false,
       "receives_future_links": true,
-      "status": "planned",
+      "status": "in-review",
       "source": "queue-lock",
       "locked_at": "2026-10-09",
       "notes": "From topic research task 604dcd9f-1acf-4e11-b37d-e2661ee4a50c (2026-10-02). Its automated quality check failed on a judge input cap, so the topics never reached the backlog; the owner reviewed the six proposals and approved this one directly on 2026-10-03. A licensed agent must verify the 815 KAR 20:080 licensing and $250k liability figures. Back-posted 2026-11-27 (owner: \"back post those articles\"): its 2026-10-21 slot passed with no draft (planner window bug, Y-85a), so it goes live 2026-12-19 after the normal licensed review and shows 2026-10-21 (display_date). Re-queued 2026-12-28 (owner): Audrey Lillpop approved it 2026-12-03, then #158 edited the text (12/12), so the publisher refused it on 12/19 (approved_bytes_changed). It goes to Kelly McCallister for a fresh review and publishes 2027-01-13; it still shows 2026-10-21 (display_date). \"2026\" dropped from the title.",
@@ -3159,7 +3161,9 @@
       },
       "reviewer": "Kelly McCallister",
       "reviewer_email": "kelly@thewayagency.com",
-      "reviewer_slug": "kelly-mccallister"
+      "reviewer_slug": "kelly-mccallister",
+      "review_sent_date": "2026-12-30",
+      "consent_notice": "2027-01-13:kelly@thewayagency.com:4e460a6ac9a06f3fb035581457d1eaacba6306fc03840b3633f5e47416895d11"
     },
     {
       "publish_date": "2027-01-09",
