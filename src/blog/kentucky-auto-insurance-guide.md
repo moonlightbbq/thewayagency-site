@@ -39,18 +39,21 @@ Most Kentucky drivers stay with the no-fault default. PIP pays your medical bill
 
 ## What changes on January 1, 2027
 
-Kentucky starts checking vehicle insurance electronically. Insurers report the personal vehicles they cover, and the state looks for yours by its vehicle identification number, or VIN ([2025 Ky. Acts ch. 39](https://apps.legislature.ky.gov/law/acts/25RS/documents/0039.pdf)).
+Kentucky replaces its monthly insurance reports with an online insurance verification system. Insurers report the personal vehicles they cover, and the state looks for yours by its vehicle identification number, or VIN ([2025 Ky. Acts ch. 39](https://apps.legislature.ky.gov/law/acts/25RS/documents/0039.pdf)).
 
-- **After 7 days in a row without coverage on file,** the state sends the owner a notice.
-- **You have 14 days, counted from the day your insurance ended,** to show proof or get coverage on file. After that, the state can revoke the registration. The days do not start when the letter arrives.
+- **The notice comes sooner.** After 7 days in a row without coverage on file, the state notifies the owner. Until now it took two monthly reports.
+- **The insurance card rule is tighter.** If the clerk's system does not show your vehicle when you register, renew or transfer it, an insurance card counts only if its effective date is no more than 7 days before you apply. It was 45 days.
+
+Two rules are already in effect:
+
+- **You have 14 days, counted from the day your insurance ended,** to show proof of insurance or have coverage appear in the state's system. If neither happens in time, the law requires the state to revoke the registration. The 14 days do not start when the notice arrives, and they are not a grace period: you still cannot drive uninsured.
 - **Getting a revoked registration back** costs $40, plus proof of insurance, at the county clerk's office.
-- **If the clerk's system does not show your vehicle,** an insurance card counts only if the policy took effect no more than 7 days before you apply.
 
 Four ways to stay out of trouble:
 
 1. When you change companies, start the new policy before the old one ends.
 2. Check that the VIN on your insurance card matches your registration. One wrong character can make an insured car look uninsured.
-3. If you get a notice and you are insured, contact your agent or insurer right away and keep your proof of insurance handy.
+3. If you get a notice and you are insured, send your proof of insurance to your county clerk or the state before the 14 days run out. Then ask your agent or insurer to correct the record.
 4. Before you take insurance off a car you are storing, ask your county clerk what happens to the registration.
 
 ## Coverage beyond the minimums
