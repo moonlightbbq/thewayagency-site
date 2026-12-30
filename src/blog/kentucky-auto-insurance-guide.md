@@ -46,7 +46,7 @@ Kentucky replaces its monthly insurance reports with an online insurance verific
 
 Two rules are already in effect:
 
-- **You have 14 days, counted from the day your insurance ended,** to show proof of insurance or have coverage appear in the state's system. If neither happens in time, the law requires the state to revoke the registration. The 14 days do not start when the notice arrives, and they are not a grace period: you still cannot drive uninsured.
+- **You have 14 days, counted from the day your insurance ended,** to show proof of insurance or have coverage appear in the state's system. If neither happens in time, the law requires the state to revoke the registration. The 14 days do not start when the notice arrives, and they are not a grace period: the law requires coverage the whole time the vehicle is registered, even if you do not drive it ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032)).
 - **Getting a revoked registration back** costs $40, plus proof of insurance, at the county clerk's office.
 
 Four ways to stay out of trouble:
