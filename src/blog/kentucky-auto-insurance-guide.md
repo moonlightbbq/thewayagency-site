@@ -4,7 +4,7 @@ slug: kentucky-auto-insurance-guide
 description: Kentucky is a choice no-fault state with unique auto insurance requirements. Learn about minimum coverage, PIP, and how to get the right protection without overpaying.
 author: The Way Agency
 date: 2026-04-01
-modified: 2026-12-13
+modified: 2026-12-30
 reading_time: 7 min read
 related_page: /personal/auto.html
 tags: auto insurance, kentucky, no-fault, PIP, car insurance
@@ -36,6 +36,25 @@ In most states, you are either in a no-fault system or a tort (at-fault) system.
 **Tort (you reject the tort limitation):** You file the Department of Insurance form rejecting Kentucky's limits on your right to sue before an accident. You then keep your full right to sue, others can sue you for full damages, and you generally can no longer collect PIP benefits ([KRS 304.39-060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30030)).
 
 Most Kentucky drivers stay with the no-fault default. PIP pays your medical bills faster since you do not have to wait for a liability determination. If you are thinking about rejecting the tort limitation, talk it through with your agent first: it changes who can sue you as well as what you can collect.
+
+## What changes on January 1, 2027
+
+Kentucky replaces its monthly insurance reports with an online insurance verification system. Insurers report the personal vehicles they cover, and the state looks for yours by its vehicle identification number, or VIN ([2025 Ky. Acts ch. 39](https://apps.legislature.ky.gov/law/acts/25RS/documents/0039.pdf)).
+
+- **The notice comes sooner.** After 7 days in a row without coverage on file, the state notifies the owner. Until now it took two monthly reports.
+- **The insurance card rule is tighter.** If the clerk's system does not show your vehicle when you register, renew or transfer it, an insurance card counts only if its effective date is no more than 7 days before you apply. It was 45 days.
+
+Two rules are already in effect:
+
+- **You have 14 days, counted from the day your insurance ended,** to show proof of insurance or have coverage appear in the state's system. If neither happens in time, the law requires the state to revoke the registration. The 14 days do not start when the notice arrives, and they are not a grace period: the law requires coverage the whole time the vehicle is registered, even if you do not drive it ([KRS 304.39-080(5)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=30032)).
+- **Getting a revoked registration back** costs $40, plus proof of insurance, at the county clerk's office.
+
+Four ways to stay out of trouble:
+
+1. When you change companies, start the new policy before the old one ends.
+2. Check that the VIN on your insurance card matches your registration. One wrong character can make an insured car look uninsured.
+3. If you get a notice and you are insured, send your proof of insurance to your county clerk or the state before the 14 days run out. Then ask your agent or insurer to correct the record.
+4. Before you take insurance off a car you are storing, ask your county clerk what happens to the registration.
 
 ## Coverage beyond the minimums
 
