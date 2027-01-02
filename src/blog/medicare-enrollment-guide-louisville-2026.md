@@ -36,7 +36,7 @@ Timing matters with Medicare. Miss a window and you could face penalties or gaps
 
 **Initial Enrollment Period (IEP).** This is the seven-month window around your 65th birthday: it starts three months before your birthday month, includes your birthday month, and extends three months after. This is your best opportunity to enroll without penalties or complications. If you are still working and covered by an employer plan, you may be able to delay, but talk to someone before you assume that.
 
-**General Enrollment Period.** If you missed your IEP and are not covered by an employer plan, you can sign up between January 1 and March 31 each year. Coverage begins July 1. Late enrollment penalties may apply, so this is not the ideal route.
+**General Enrollment Period.** If you missed your IEP and are not covered by an employer plan, you can sign up between January 1 and March 31 each year. Late enrollment penalties may apply, so this is not the ideal route.
 
 **Medicare Advantage and Part D Open Enrollment (October 15 - December 7).** This is the annual window to switch Medicare Advantage plans, move between Advantage and Original Medicare, or change your Part D plan. Changes take effect January 1 of the following year.
 
