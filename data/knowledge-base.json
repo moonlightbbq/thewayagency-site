@@ -1228,7 +1228,7 @@
     {
       "id": "medicare-cost",
       "question": "How much does Medicare cost?",
-      "answer": "Most people pay $0 for Part A (hospital). Part B costs $185/month in 2026 for most enrollees, with higher-income individuals paying more. Medicare Supplement plans range from $80-$300/month depending on the plan letter and your age. Medicare Advantage plans can have $0 premiums with copays at point of service. Part D drug plans range from $10-$80/month. We help compare total out-of-pocket costs across all options.",
+      "answer": "Most people pay $0 for Part A (hospital). Part B has a monthly premium, with higher-income individuals paying more. Medicare Supplement plans range from $80-$300/month depending on the plan letter and your age. Medicare Advantage plans can have $0 premiums with copays at point of service. Part D drug plans range from $10-$80/month.",
       "category": "health",
       "product": "medicare",
       "related_products": [
